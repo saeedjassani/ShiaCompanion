@@ -40,6 +40,15 @@
   a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
+- **Islamic centers: on the branch, admin-only, not shipped.** Home
+  suggests the nearest center from a directory (`islamic_centers/directory`
+  in Firestore, edited in the admin *Centers Directory*). Following a center
+  reads its public Google Calendar (iCal) on the device and shows its
+  programs on Home and in *Center Programs*. Left: deploy the rules, fill in
+  the directory, check it on a phone, then ungate `centerProgramsEnabled`.
+  The steps are under "Shipping it" in `docs/ISLAMIC_CENTERS.md`, with ideas
+  for later (reminders, account sync, a shareable center link).
+
 - **Missing-zikr restoration: done (2026-12-23).** Every unfavorited uid is
   restored or retired except `I49`, `I100`, `I101` and `I107`, left out on
   purpose; see `scripts/RESTORING_MISSING_ZIKRS.md`, whose tools
