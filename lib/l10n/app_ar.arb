@@ -1483,6 +1483,6 @@
   "prayerCalendarFailed": "تعذّر تحديث تقويمك. حاول مرة أخرى.",
   "prayerCalendarCalendarGone": "لم يعد ذلك التقويم موجودًا على هذا الهاتف. اختر تقويمًا آخر.",
   "prayerCalendarNoLocation": "اختر مدينتك أولًا لتكون الأوقات صحيحة لمكانك.",
-  "prayerCalendarEventNote": "وقت الصلاة في {place}، من Shia Companion",
-  "prayerCalendarEventNoteNoPlace": "وقت الصلاة، من Shia Companion"
+  "prayerCalendarEventNote": "وقت {prayer} في {place}، من Shia Companion",
+  "prayerCalendarEventNoteNoPlace": "وقت {prayer}، من Shia Companion"
 }

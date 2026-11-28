@@ -309,9 +309,10 @@ class PrayerCalendarService extends ChangeNotifier {
     if (changes.isEmpty) return 0;
 
     final place = city;
-    final description = place == null || place.isEmpty
-        ? l10n.prayerCalendarEventNoteNoPlace
-        : l10n.prayerCalendarEventNote(place);
+    // The title is the time's name in the app language ('Fajr').
+    String descriptionFor(String prayer) => place == null || place.isEmpty
+        ? l10n.prayerCalendarEventNoteNoPlace(prayer)
+        : l10n.prayerCalendarEventNote(prayer, place);
 
     // Saved as it goes, so an app closed halfway still knows what it wrote
     // and never adds a second copy.
@@ -336,7 +337,7 @@ class PrayerCalendarService extends ChangeNotifier {
           title: event.title,
           start: event.start,
           end: event.end,
-          description: description,
+          description: descriptionFor(event.title),
         );
         tracked.add(
           TrackedPrayerEvent(

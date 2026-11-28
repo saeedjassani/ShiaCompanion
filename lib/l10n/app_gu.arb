@@ -1483,6 +1483,6 @@
   "prayerCalendarFailed": "તમારું કેલેન્ડર અપડેટ થઈ શક્યું નહીં. ફરી પ્રયાસ કરો.",
   "prayerCalendarCalendarGone": "તે કેલેન્ડર હવે આ ફોન પર નથી. બીજું પસંદ કરો.",
   "prayerCalendarNoLocation": "પહેલાં તમારું શહેર પસંદ કરો, જેથી સમય તમારી જગ્યા માટે સાચા હોય.",
-  "prayerCalendarEventNote": "{place} માટે નમાઝનો સમય, Shia Companion તરફથી",
-  "prayerCalendarEventNoteNoPlace": "નમાઝનો સમય, Shia Companion તરફથી"
+  "prayerCalendarEventNote": "{place} માટે {prayer}નો સમય, Shia Companion તરફથી",
+  "prayerCalendarEventNoteNoPlace": "{prayer}નો સમય, Shia Companion તરફથી"
 }
