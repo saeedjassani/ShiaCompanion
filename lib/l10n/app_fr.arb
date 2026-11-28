@@ -1483,6 +1483,6 @@
   "prayerCalendarFailed": "Impossible de mettre à jour votre agenda. Réessayez.",
   "prayerCalendarCalendarGone": "Cet agenda n’est plus sur ce téléphone. Choisissez-en un autre.",
   "prayerCalendarNoLocation": "Choisissez d’abord votre ville, pour que les horaires soient justes là où vous êtes.",
-  "prayerCalendarEventNote": "Horaire de prière pour {place}, par Shia Companion",
-  "prayerCalendarEventNoteNoPlace": "Horaire de prière, par Shia Companion"
+  "prayerCalendarEventNote": "{prayer} : horaire pour {place}, par Shia Companion",
+  "prayerCalendarEventNoteNoPlace": "{prayer} : horaire, par Shia Companion"
 }

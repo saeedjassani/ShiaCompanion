@@ -5045,18 +5045,28 @@
   "@prayerCalendarNoLocation": {
     "description": "On the prayer-times-in-your-calendar page when no location is set yet, above a Choose city button (prayerChooseCity)."
   },
-  "prayerCalendarEventNote": "Prayer time for {place}, from Shia Companion",
+  "prayerCalendarEventNote": "{prayer} time for {place}, from Shia Companion",
   "@prayerCalendarEventNote": {
     "placeholders": {
+      "prayer": {
+        "type": "String",
+        "example": "Fajr"
+      },
       "place": {
         "type": "String",
         "example": "London"
       }
     },
-    "description": "Notes of each prayer-time event the app adds to the calendar. {place} is the city the times are for. Keep Shia Companion in Latin letters."
+    "description": "Notes of each prayer-time event the app adds to the calendar. {prayer} is the time's name, as in prayerFajr...prayerMidnight (it can be Sunrise or Midnight too); {place} is the city the times are for. Keep Shia Companion in Latin letters."
   },
-  "prayerCalendarEventNoteNoPlace": "Prayer time from Shia Companion",
+  "prayerCalendarEventNoteNoPlace": "{prayer} time, from Shia Companion",
   "@prayerCalendarEventNoteNoPlace": {
-    "description": "Notes of each prayer-time event the app adds to the calendar, when the place has no name. Keep Shia Companion in Latin letters."
+    "placeholders": {
+      "prayer": {
+        "type": "String",
+        "example": "Fajr"
+      }
+    },
+    "description": "Notes of each prayer-time event the app adds to the calendar, when the place has no name. {prayer} is the time's name, as in prayerFajr...prayerMidnight. Keep Shia Companion in Latin letters."
   }
 }

@@ -1483,6 +1483,6 @@
   "prayerCalendarFailed": "به‌روزرسانی تقویم ممکن نشد. دوباره تلاش کنید.",
   "prayerCalendarCalendarGone": "آن تقویم دیگر روی این گوشی نیست. تقویم دیگری انتخاب کنید.",
   "prayerCalendarNoLocation": "ابتدا شهر خود را انتخاب کنید تا اوقات برای جایی که هستید درست باشد.",
-  "prayerCalendarEventNote": "وقت شرعی به افق {place}، از Shia Companion",
-  "prayerCalendarEventNoteNoPlace": "وقت شرعی، از Shia Companion"
+  "prayerCalendarEventNote": "وقت {prayer} به افق {place}، از Shia Companion",
+  "prayerCalendarEventNoteNoPlace": "وقت {prayer}، از Shia Companion"
 }
