@@ -44,6 +44,14 @@ cd android/wear
 ./gradlew :app:recordRoborazziDebug    # screenshots -> app/build/outputs/roborazzi/
 ```
 
+**Round screens.** Every item in a `TransformingLazyColumn` applies
+`rememberTransformationSpec()`, so it shrinks and fades near the top and
+bottom edges instead of running past the bezel: Material components through
+`transformation = SurfaceTransformation(spec)`, the app's own rows through
+`transformingSurface`/`transforming` (`ui/ListItems.kt`), each after
+`Modifier.transformedHeight(this, spec)`. Play rejected 100146 for full-width
+rows cut off at the edges; a new list item needs the same.
+
 Library versions are the newest that build with the phone app's toolchain (AGP
 8.13, compileSdk 36). Wear Compose 1.7 needs AGP 9.1 and compileSdk 37; move
 both builds up together.
@@ -121,7 +129,9 @@ Things a screenshot cannot show:
 4. **Check the version codes** in the run's log the first time (below).
 5. **Store listing:** Wear OS screenshots (from the artifact, or the
    emulator), and the Wear OS quality checklist (dark, round-friendly, works
-   offline, tile and complication previews). The tile's picker preview
+   offline, tile and complication previews). The full description must name
+   the tile and the complications: Play rejected 100146 for leaving them out
+   (2026-11-28; the wording is in `docs/STORE_LISTING.md`). The tile's picker preview
    (`res/drawable/tile_preview.xml`) is still the Maghrib glyph; replace it
    with a screenshot of the tile from a device.
 6. Promote from the Wear OS internal track when ready.

@@ -36,7 +36,10 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 import com.developer110.shiacompanion.wear.R
 import com.developer110.shiacompanion.wear.data.SyncProblem
 import com.developer110.shiacompanion.wear.data.WatchSnapshot
@@ -63,51 +66,120 @@ fun HomeScreen(
     val now by rememberTickingNow(clock, initial.nextChange)
     val state = buildHomeState(snapshot, now, zone)
     val listState = rememberTransformingLazyColumnState()
+    // Every item shrinks and fades as it nears the round screen's top or
+    // bottom edge, so none is cut off there (see ListItems.kt).
+    val spec = rememberTransformationSpec()
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             when (state.mode) {
                 HomeMode.LOADED -> {
                     if (state.location.isNotEmpty()) {
-                        item { LocationHeader(state.location) }
+                        item {
+                            LocationHeader(
+                                state.location,
+                                SurfaceTransformation(spec),
+                                Modifier.fillMaxWidth().transformedHeight(this, spec),
+                            )
+                        }
                     }
-                    state.next?.let { next -> item { NextPrayerBanner(next, now) } }
+                    state.next?.let { next ->
+                        item {
+                            NextPrayerBanner(
+                                next,
+                                now,
+                                SurfaceTransformation(spec),
+                                Modifier.fillMaxWidth().transformedHeight(this, spec),
+                            )
+                        }
+                    }
                     state.rows.forEach { row ->
-                        row.dayBreak?.let { label -> item { DayBreak(label) } }
-                        item { PrayerTimeRow(row) }
+                        row.dayBreak?.let { label ->
+                            item {
+                                DayBreak(
+                                    label,
+                                    Modifier.fillMaxWidth().transformedHeight(this, spec)
+                                        .transforming(SurfaceTransformation(spec)),
+                                )
+                            }
+                        }
+                        item {
+                            PrayerTimeRow(
+                                row,
+                                SurfaceTransformation(spec),
+                                Modifier.fillMaxWidth().transformedHeight(this, spec),
+                            )
+                        }
                     }
                 }
                 HomeMode.WAITING_FOR_PHONE -> item {
                     SyncPrompt(
                         title = stringResource(R.string.waiting_for_phone_title),
                         message = stringResource(R.string.waiting_for_phone_message),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec)
+                            .transforming(SurfaceTransformation(spec)),
                     )
                 }
                 HomeMode.NEEDS_LOCATION -> item {
                     SyncPrompt(
                         title = stringResource(R.string.location_needed_title),
                         message = stringResource(R.string.location_needed_message),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec)
+                            .transforming(SurfaceTransformation(spec)),
                     )
                 }
             }
 
             if (state.mode != HomeMode.LOADED || problem != null) {
-                item { SyncButton(isRequesting, onSync, primary = state.mode != HomeMode.LOADED) }
-                problem?.let { item { ProblemText(it) } }
+                item {
+                    SyncButton(
+                        isRequesting,
+                        onSync,
+                        primary = state.mode != HomeMode.LOADED,
+                        transformation = SurfaceTransformation(spec),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                    )
+                }
+                problem?.let {
+                    item {
+                        ProblemText(
+                            it,
+                            Modifier.fillMaxWidth().transformedHeight(this, spec)
+                                .transforming(SurfaceTransformation(spec)),
+                        )
+                    }
+                }
             }
 
-            item { CalendarButton(state, now, onOpenCalendar) }
+            item {
+                CalendarButton(
+                    state,
+                    now,
+                    onOpenCalendar,
+                    SurfaceTransformation(spec),
+                    Modifier.fillMaxWidth().transformedHeight(this, spec),
+                )
+            }
             item {
                 FilledTonalButton(
                     onClick = onOpenCounter,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                    transformation = SurfaceTransformation(spec),
                     icon = { Icon(painterResource(R.drawable.ic_tasbeeh), contentDescription = null) },
                     label = { Text(stringResource(R.string.tasbeeh_counter), maxLines = 2) },
                 )
             }
 
             if (state.mode == HomeMode.LOADED && problem == null) {
-                item { SyncButton(isRequesting, onSync, primary = false) }
+                item {
+                    SyncButton(
+                        isRequesting,
+                        onSync,
+                        primary = false,
+                        transformation = SurfaceTransformation(spec),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                    )
+                }
             }
             state.lastSync?.let { lastSync ->
                 item {
@@ -116,7 +188,8 @@ fun HomeScreen(
                         style = MaterialTheme.typography.bodyExtraSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec)
+                            .transforming(SurfaceTransformation(spec)),
                     )
                 }
             }
@@ -125,8 +198,8 @@ fun HomeScreen(
 }
 
 @Composable
-private fun LocationHeader(location: String) {
-    ListHeader {
+private fun LocationHeader(location: String, transformation: SurfaceTransformation, modifier: Modifier) {
+    ListHeader(modifier = modifier, transformation = transformation) {
         Icon(
             painterResource(R.drawable.ic_location),
             contentDescription = null,
@@ -146,14 +219,18 @@ private fun LocationHeader(location: String) {
 }
 
 @Composable
-private fun NextPrayerBanner(next: com.developer110.shiacompanion.wear.data.PrayerScheduleEntry, now: Instant) {
+private fun NextPrayerBanner(
+    next: com.developer110.shiacompanion.wear.data.PrayerScheduleEntry,
+    now: Instant,
+    transformation: SurfaceTransformation,
+    modifier: Modifier,
+) {
     val zone = LocalZone.current
     val isToday = next.time.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate()
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(24.dp))
+        modifier = modifier
+            .transformingSurface(transformation, MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(24.dp))
             .padding(vertical = 10.dp, horizontal = 12.dp),
     ) {
         Text(
@@ -193,11 +270,10 @@ private fun NextPrayerBanner(next: com.developer110.shiacompanion.wear.data.Pray
 
 /** Names the day the rows below belong to: a rule with a label, not a row of its own. */
 @Composable
-private fun DayBreak(label: String) {
+private fun DayBreak(label: String, modifier: Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .padding(start = 12.dp, end = 12.dp, top = 6.dp),
     ) {
         Text(
@@ -217,13 +293,12 @@ private fun DayBreak(label: String) {
 }
 
 @Composable
-private fun PrayerTimeRow(row: PrayerRow) {
+private fun PrayerTimeRow(row: PrayerRow, transformation: SurfaceTransformation, modifier: Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(50))
+        modifier = modifier
+            .transformingSurface(transformation, MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(50))
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         Box(
@@ -256,10 +331,10 @@ private fun PrayerTimeRow(row: PrayerRow) {
 }
 
 @Composable
-private fun SyncPrompt(title: String, message: String) {
+private fun SyncPrompt(title: String, message: String, modifier: Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+        modifier = modifier.padding(horizontal = 8.dp),
     ) {
         Icon(
             painterResource(R.drawable.ic_phone),
@@ -280,7 +355,13 @@ private fun SyncPrompt(title: String, message: String) {
 }
 
 @Composable
-private fun SyncButton(isRequesting: Boolean, onSync: () -> Unit, primary: Boolean) {
+private fun SyncButton(
+    isRequesting: Boolean,
+    onSync: () -> Unit,
+    primary: Boolean,
+    transformation: SurfaceTransformation,
+    modifier: Modifier,
+) {
     val label = stringResource(if (primary) R.string.sync_now else R.string.refresh)
     val icon: @Composable () -> Unit = {
         if (isRequesting) {
@@ -293,7 +374,8 @@ private fun SyncButton(isRequesting: Boolean, onSync: () -> Unit, primary: Boole
         Button(
             onClick = onSync,
             enabled = !isRequesting,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = modifier,
+            transformation = transformation,
             icon = { icon() },
             label = { Text(label) },
         )
@@ -301,7 +383,8 @@ private fun SyncButton(isRequesting: Boolean, onSync: () -> Unit, primary: Boole
         FilledTonalButton(
             onClick = onSync,
             enabled = !isRequesting,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = modifier,
+            transformation = transformation,
             icon = { icon() },
             label = { Text(label) },
         )
@@ -309,7 +392,7 @@ private fun SyncButton(isRequesting: Boolean, onSync: () -> Unit, primary: Boole
 }
 
 @Composable
-private fun ProblemText(problem: SyncProblem) {
+private fun ProblemText(problem: SyncProblem, modifier: Modifier) {
     Text(
         text = stringResource(
             when (problem) {
@@ -320,7 +403,7 @@ private fun ProblemText(problem: SyncProblem) {
         style = MaterialTheme.typography.bodyExtraSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+        modifier = modifier.padding(horizontal = 8.dp),
     )
 }
 
@@ -329,7 +412,13 @@ private fun ProblemText(problem: SyncProblem) {
  * sent a calendar it is just the word, so the screen is still reachable.
  */
 @Composable
-private fun CalendarButton(state: HomeState, now: Instant, onClick: () -> Unit) {
+private fun CalendarButton(
+    state: HomeState,
+    now: Instant,
+    onClick: () -> Unit,
+    transformation: SurfaceTransformation,
+    modifier: Modifier,
+) {
     val day = state.hijriDay
     val subtitle = when {
         day == null -> null
@@ -340,7 +429,8 @@ private fun CalendarButton(state: HomeState, now: Instant, onClick: () -> Unit) 
     }
     FilledTonalButton(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier,
+        transformation = transformation,
         icon = { Icon(painterResource(R.drawable.ic_calendar), contentDescription = null) },
         label = {
             Text(
