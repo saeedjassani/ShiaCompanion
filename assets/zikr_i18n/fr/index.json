@@ -77,10 +77,35 @@
     "O3": "Ziyarat du mercredi",
     "Q4|E154": "Doua Ihtijâb (L’Invocation du Voilement)",
     "AA22": "Première nuit de Ramadan — Autres actes",
-    "AA18": "Actes et invocations des jours de Ramadan"
+    "AA18": "Actes et invocations des jours de Ramadan",
+    "E1": "Doua Istighâthah الکامل التام",
+    "E146": "Invocations au lever et au coucher du soleil",
+    "E17": "Doua durant l’occultation de l’Imam al-Mahdî (que Dieu hâte sa réapparition) - Long اَللّٰهُمَّ عَرِّفْنِيْ نَفْسَكَ",
+    "E27": "Doua Machlûl",
+    "E44": "Doua de glorification de Dieu",
+    "E87": "Invocations du matin et du soir",
+    "E90": "Invocations avant et après les prières rituelles",
+    "F3": "Prière de la Nuit (version courte)",
+    "G2": "Ziyarat Amînallâh",
+    "G23|J3": "Ziyarat du vendredi",
+    "I1": "Actes entre l’aube et le lever du soleil",
+    "J3": "Ziyarat du vendredi",
+    "J6": "Actes recommandés du vendredi",
+    "Y1": "Importance du mois de Cha‘bân",
+    "Y10": "Quinzième jour de Cha‘bân",
+    "Y2": "Actes généraux de Cha‘bân",
+    "Y5": "Première nuit de Cha‘bân",
+    "Y6": "Premier jour de Cha‘bân"
   },
   "audio": {
-    "labels": {},
-    "reciters": {}
+    "labels": {
+      "e1_isteghatha.mp3": "Istighâthah (demande de secours) - Imam al-Mahdî (que Dieu hâte sa réapparition)",
+      "ziyarat_ameenallah_96k.mp3": "Ziyarat Amînallâh",
+      "ziyarat_imam_mahdi_friday_96k.mp3": "Ziyarat de l’Imam al-Mahdî (que Dieu hâte sa réapparition)",
+      "dua_mashlool_husayn_ghareeb_96k.mp3": "Doua Machlûl"
+    },
+    "reciters": {
+      "Husayn Ghareeb": "Husayn Ghareeb"
+    }
   }
 }
