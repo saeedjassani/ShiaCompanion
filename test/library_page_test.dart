@@ -8,6 +8,7 @@ import 'package:shia_companion/pages/chapter_list_page.dart';
 import 'package:shia_companion/pages/library_page.dart';
 import 'package:shia_companion/services/library_progress_store.dart';
 import 'package:shia_companion/services/library_service.dart';
+import 'package:shia_companion/utils/library_authors.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/widgets/zikr_list_row.dart';
 
@@ -72,6 +73,39 @@ void main() {
           in tester.widgetList<ZikrListRow>(find.byType(ZikrListRow))) {
         expect(row.subtitle, contains(author));
       }
+    });
+
+    testWidgets('an author link lists that author alone, under their name',
+        (tester) async {
+      final books = (await tester.runAsync(LibraryService.loadBooks))!;
+      final slug = libraryAuthorSlug('Ayatullah Murtadha Mutahhari')!;
+      final theirs = books
+          .where((book) => libraryAuthorSlug(book.author) == slug)
+          .toList();
+      expect(theirs.length, greaterThan(3));
+      final name = libraryAuthorName(slug, theirs.map((b) => b.author))!;
+
+      await pumpPushed(tester, LibraryPage(authorSlug: slug));
+
+      expect(find.text(name.toUpperCase()), findsOneWidget);
+      expect(find.text('ALL BOOKS'), findsNothing);
+      final rows = tester.widgetList<ZikrListRow>(find.byType(ZikrListRow));
+      expect(rows, isNotEmpty);
+      for (final row in rows) {
+        expect(libraryAuthorSlug(row.subtitle), slug);
+      }
+
+      // "All books" goes back to the whole library.
+      await tester.tap(find.text('All books'));
+      await tester.pumpAndSettle();
+      expect(find.text('ALL BOOKS'), findsOneWidget);
+      expect(find.text('Request a book'), findsOneWidget);
+    });
+
+    testWidgets('an author link no book has opens the whole library',
+        (tester) async {
+      await pumpPushed(tester, LibraryPage(authorSlug: 'nobody-at-all'));
+      expect(find.text('ALL BOOKS'), findsOneWidget);
     });
 
     testWidgets('offers a request when nothing matches', (tester) async {
