@@ -308,6 +308,13 @@ function applySeoHead(html, seo) {
     '',
   );
   output = output.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(seo.titleTag)}</title>`);
+  if (seo.robots) {
+    output = replaceOrInsertHeadTag(
+      output,
+      /<meta\s+name=["']robots["'][^>]*>/i,
+      `<meta name="robots" content="${escapeHtml(seo.robots)}">`,
+    );
+  }
   output = replaceOrInsertHeadTag(
     output,
     /<meta\s+name=["']description["'][^>]*>/i,
@@ -806,6 +813,15 @@ function generateQuranPages(templateHtml, index) {
 // app-only, so the chapter titles are listed as text rather than linked:
 // each link would lead a crawler to an app shell it can only file as a copy
 // of the home page.
+//
+// Even so, a book page is a title, a few credits, chapter titles and often
+// the source site's own blurb - some 50 words of its own beside ~100 words of
+// site nav shared by every page. Search Console filed the 1,163 of them as
+// duplicate, thin content, and at 60% of the sitemap they dragged the zikr
+// and Quran pages down with them. So the book pages are `noindex, follow`
+// and left out of the sitemap: they still give a shared link a real title
+// and a crawler a real page, and /library (indexed) still links every book.
+// Put a book back only with text of its own (a summary written for it).
 
 function truncateAtWord(value, max) {
   const text = normalizeWhitespace(value);
@@ -894,6 +910,7 @@ function buildBookPageHtml(templateHtml, book) {
       titleTag,
       description,
       canonicalUrl,
+      robots: 'noindex, follow',
       structuredData: buildStructuredData({
         title,
         description,
@@ -1004,7 +1021,8 @@ function generateLibraryPages(templateHtml) {
   console.log(`Generated the /library index and ${books.length} book pages in ${GENERATED_LIBRARY_DIR}`);
   console.log(`Generated ${retiredCount} retired book redirect pages`);
 
-  return ['/library', ...sorted.map((book) => libraryBookPath(book.slug))];
+  // The book pages are noindex (see above), so only the index is listed.
+  return ['/library'];
 }
 
 function main() {

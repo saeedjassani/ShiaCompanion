@@ -289,19 +289,19 @@ test.describe('Library pages', () => {
   // always is); a local bundle made without it has no /library pages at all.
   const hasLibrary = fs.existsSync(path.join(BUILD_DIR, 'library', 'index.html'));
 
-  test('the sitemap lists /library and every book, and /library links to each', async ({request}) => {
+  test('the sitemap lists /library but no book, and /library links to every book', async ({request}) => {
     test.skip(!hasLibrary, 'bundle built without LIBRARY_INDEX');
     const locs = locsFrom(await (await request.get('/sitemap.xml')).text())
       .map((loc) => loc.slice(SITE_ORIGIN.length));
     expect(locs).toContain('/library');
-
-    const bookPaths = locs.filter((urlPath) => urlPath.startsWith('/library/'));
-    expect(bookPaths.length).toBeGreaterThan(1000);
+    // Book pages are thin copies of their source sites' listings; Search
+    // Console filed them as duplicates, so they are noindex and unlisted.
+    expect(locs.filter((urlPath) => urlPath.startsWith('/library/'))).toEqual([]);
 
     const html = await (await request.get('/library')).text();
-    const hrefs = new Set([...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]));
-    const unlinked = bookPaths.filter((urlPath) => !hrefs.has(urlPath));
-    expect(unlinked, 'book pages missing from the /library index').toEqual([]);
+    expect(html).toContain('<meta name="robots" content="index, follow">');
+    const bookPaths = [...html.matchAll(/href="(\/library\/[^"]+)"/g)].map((match) => match[1]);
+    expect(bookPaths.length).toBeGreaterThan(1000);
   });
 
   test('a book page lists its chapters without linking into app-only URLs', async ({request}) => {
@@ -313,6 +313,8 @@ test.describe('Library pages', () => {
     expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/library/tawassul">`);
     expect(html).toContain('<h1>Tawassul</h1>');
     expect(html).toContain('<h2>Chapters</h2>');
+    expect(html).toContain('<meta name="robots" content="noindex, follow">');
+    expect(html).not.toContain('content="index, follow"');
     // Chapter URLs only resolve to the app shell, which a crawler files as a
     // copy of the home page.
     expect(html).not.toMatch(/href="\/library\/tawassul\/[^"]+"/);
