@@ -160,6 +160,25 @@ void main() {
     expect(target?.segments, ['some-book', 'chapter-1']);
   });
 
+  test('an /library/author/<slug> link names the author, not a book', () {
+    final target = parseDeepLinkUri(
+      Uri.parse('https://shiacompanion.app/library/author/murtadha-mutahhari'),
+    );
+    expect(target?.type, libraryDeepLinkType);
+    expect(libraryAuthorSlugOf(target!), 'murtadha-mutahhari');
+    expect(
+      buildLibraryAuthorDeepLinkPath('murtadha-mutahhari'),
+      '/library/author/murtadha-mutahhari',
+    );
+    // A book and a chapter link are not author links.
+    expect(
+      libraryAuthorSlugOf(parseDeepLinkUri(
+        Uri.parse('https://shiacompanion.app/library/some-book/chapter-1'),
+      )!),
+      isNull,
+    );
+  });
+
   test('parseDeepLinkUri supports hash-based library links', () {
     final target = parseDeepLinkUri(
       Uri.parse('https://shiacompanion.app/#/library/some-book'),

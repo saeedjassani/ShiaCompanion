@@ -21,6 +21,13 @@ test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop');
 });
 
+// Two different ziyarats of Lady Fatimah (AP4, from the Rawdah; G52, for
+// her days in Jumada al-Awwal) share a title in assets/zikr.json. Renaming
+// one is a content call; any other clash fails.
+const KNOWN_TITLE_CLASHES = [
+  `title of ${SITE_ORIGIN}/zikr/ziyarah-of-lady-fatimah-al-zahra repeats ${SITE_ORIGIN}/zikr/ziyaarat-e-janab-e-faatemah-zahra-s-a's`,
+];
+
 function locsFrom(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 }
@@ -289,19 +296,44 @@ test.describe('Library pages', () => {
   // always is); a local bundle made without it has no /library pages at all.
   const hasLibrary = fs.existsSync(path.join(BUILD_DIR, 'library', 'index.html'));
 
-  test('the sitemap lists /library but no book, and /library links to every book', async ({request}) => {
+  test('the sitemap lists /library, the author pages and the indexed books only', async ({request}) => {
     test.skip(!hasLibrary, 'bundle built without LIBRARY_INDEX');
     const locs = locsFrom(await (await request.get('/sitemap.xml')).text())
       .map((loc) => loc.slice(SITE_ORIGIN.length));
     expect(locs).toContain('/library');
-    // Book pages are thin copies of their source sites' listings; Search
-    // Console filed them as duplicates, so they are noindex and unlisted.
-    expect(locs.filter((urlPath) => urlPath.startsWith('/library/'))).toEqual([]);
 
     const html = await (await request.get('/library')).text();
     expect(html).toContain('<meta name="robots" content="index, follow">');
-    const bookPaths = [...html.matchAll(/href="(\/library\/[^"]+)"/g)].map((match) => match[1]);
-    expect(bookPaths.length).toBeGreaterThan(1000);
+    const linked = new Set([...html.matchAll(/href="(\/library\/[^"]+)"/g)].map((match) => match[1]));
+    const books = [...linked].filter((urlPath) => !urlPath.startsWith('/library/author/'));
+    const authors = [...linked].filter((urlPath) => urlPath.startsWith('/library/author/'));
+    expect(books.length, '/library links every book').toBeGreaterThan(1000);
+    expect(authors.length, '/library links the author pages').toBeGreaterThan(40);
+
+    // Thin book pages were filed as duplicates when every book was listed:
+    // each listed page must be indexable, and each unlisted one noindex.
+    const listed = new Set(locs.filter((urlPath) => urlPath.startsWith('/library/')));
+    for (const urlPath of authors) expect(listed, `${urlPath} missing from the sitemap`).toContain(urlPath);
+    let indexedBooks = 0;
+    for (const urlPath of books) {
+      const page = fs.readFileSync(path.join(BUILD_DIR, urlPath, 'index.html'), 'utf8');
+      const noindex = page.includes('<meta name="robots" content="noindex, follow">');
+      expect(listed.has(urlPath), `${urlPath}: in the sitemap exactly when indexable`).toBe(!noindex);
+      if (!noindex) indexedBooks += 1;
+    }
+    expect(indexedBooks).toBeGreaterThan(300);
+    expect(indexedBooks).toBeLessThan(books.length);
+  });
+
+  test('an author page is indexed and lists their books', async ({request}) => {
+    test.skip(!hasLibrary, 'bundle built without LIBRARY_INDEX');
+    const response = await request.get('/library/author/murtadha-mutahhari', {maxRedirects: 0});
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/library/author/murtadha-mutahhari">`);
+    expect(html).toMatch(/<h1>Books by [^<]*Mutahhari<\/h1>/);
+    expect(html).toContain('<meta name="robots" content="index, follow">');
+    expect([...html.matchAll(/<h2><a href="\/library\/[^"]+">/g)].length).toBeGreaterThanOrEqual(3);
   });
 
   test('a book page lists its chapters without linking into app-only URLs', async ({request}) => {
@@ -313,12 +345,34 @@ test.describe('Library pages', () => {
     expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/library/tawassul">`);
     expect(html).toContain('<h1>Tawassul</h1>');
     expect(html).toContain('<h2>Chapters</h2>');
-    expect(html).toContain('<meta name="robots" content="noindex, follow">');
-    expect(html).not.toContain('content="index, follow"');
+    expect(html).toMatch(/"@type": "Book"/);
     // Chapter URLs only resolve to the app shell, which a crawler files as a
     // copy of the home page.
     expect(html).not.toMatch(/href="\/library\/tawassul\/[^"]+"/);
   });
+});
+
+test('no two pages in the sitemap share a title or a description', async ({request}) => {
+  const locs = locsFrom(await (await request.get('/sitemap.xml')).text());
+  const seen = {title: new Map(), description: new Map()};
+  const clashes = [];
+  for (const loc of locs) {
+    const urlPath = loc.slice(SITE_ORIGIN.length).replace(/^\//, '');
+    const file = [path.join(BUILD_DIR, urlPath, 'index.html'), path.join(BUILD_DIR, urlPath)]
+      .find((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
+    const html = fs.readFileSync(file, 'utf8');
+    const values = {
+      title: html.match(/<title>([\s\S]*?)<\/title>/)?.[1],
+      description: html.match(/<meta name="description"\s+content="([^"]*)"/)?.[1],
+    };
+    for (const [kind, value] of Object.entries(values)) {
+      if (!value) continue;
+      const other = seen[kind].get(value);
+      if (other) clashes.push(`${kind} of ${loc} repeats ${other}'s`);
+      else seen[kind].set(value, loc);
+    }
+  }
+  expect(clashes).toEqual(KNOWN_TITLE_CLASHES);
 });
 
 test('robots.txt allows crawling and advertises the sitemap', async ({request}) => {

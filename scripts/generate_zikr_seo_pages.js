@@ -222,7 +222,7 @@ function buildDescription(title, slug, content) {
     .find((line) => line.length >= 50);
 
   if (firstMeritLine) {
-    return normalizeWhitespace(firstMeritLine).slice(0, 155);
+    return truncateAtWord(firstMeritLine, 155);
   }
 
   // Only promise merits when the page actually shows a Merits section.
@@ -257,6 +257,7 @@ function buildStructuredData({
   description,
   canonicalUrl,
   section = {name: 'Zikr', path: '/zikr'},
+  parents = [],
 }) {
   return {
     '@context': 'https://schema.org',
@@ -284,9 +285,15 @@ function buildStructuredData({
           name: section.name,
           item: `${SITE_ORIGIN}${section.path}`,
         },
+        ...parents.map((parent, i) => ({
+          '@type': 'ListItem',
+          position: 3 + i,
+          name: parent.name,
+          item: `${SITE_ORIGIN}${parent.path}`,
+        })),
         {
           '@type': 'ListItem',
-          position: 3,
+          position: 3 + parents.length,
           name: title,
           item: canonicalUrl,
         },
@@ -805,23 +812,31 @@ function generateQuranPages(templateHtml, index) {
 // --- Library -----------------------------------------------------------------
 //
 // One page per book: what it is, who wrote and translated it, its chapter
-// titles and where it was first published. Deliberately not the chapters'
-// text: every book is copied from al-islam.org, alhassanain.org or
-// maaref-foundation.com, and pages of text that already lives elsewhere rank
-// for the original site rather than this one, and can pull the whole site's
-// standing down with them. Chapter links (/library/<book>/<chapter>) stay
-// app-only, so the chapter titles are listed as text rather than linked:
-// each link would lead a crawler to an app shell it can only file as a copy
-// of the home page.
+// titles, where it was first published and the author's other books.
+// Deliberately not the chapters' text: every book is copied from
+// al-islam.org, alhassanain.org or maaref-foundation.com, and pages of text
+// that already lives elsewhere rank for the original site rather than this
+// one, and can pull the whole site's standing down with them. Chapter links
+// (/library/<book>/<chapter>) stay app-only, so the chapter titles are listed
+// as text rather than linked: each link would lead a crawler to an app shell
+// it can only file as a copy of the home page.
 //
-// Even so, a book page is a title, a few credits, chapter titles and often
-// the source site's own blurb - some 50 words of its own beside ~100 words of
-// site nav shared by every page. Search Console filed the 1,163 of them as
-// duplicate, thin content, and at 60% of the sitemap they dragged the zikr
-// and Quran pages down with them. So the book pages are `noindex, follow`
-// and left out of the sitemap: they still give a shared link a real title
-// and a crawler a real page, and /library (indexed) still links every book.
-// Put a book back only with text of its own (a summary written for it).
+// Search Console filed the book pages as duplicate, thin content when all
+// 1,163 were indexed: many have little beyond a title and the ~100 words of
+// site nav every page shares, and at 60% of the sitemap they weighed on the
+// zikr and Quran pages too. So a book page is indexed only with at least
+// MIN_BOOK_OWN_WORDS words of its own (title, credits, description, chapter
+// titles); the rest are `noindex, follow` and left out of the sitemap, but
+// still give a shared link a real title and lead a crawler on to the books
+// they link. Every author with MIN_AUTHOR_BOOKS books or more gets an indexed
+// /library/author/<slug> page listing them, which the app opens as the
+// library filtered to that author (lib/utils/library_authors.dart makes the
+// slugs, for both).
+
+const MIN_BOOK_OWN_WORDS = 100;
+const MIN_AUTHOR_BOOKS = 3;
+const MORE_BY_AUTHOR_LIMIT = 12;
+const LIBRARY_AUTHOR_SEGMENT = 'author';
 
 function truncateAtWord(value, max) {
   const text = normalizeWhitespace(value);
@@ -829,6 +844,10 @@ function truncateAtWord(value, max) {
   const cut = text.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(' ');
   return `${(lastSpace > max / 2 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.]+$/, '')}…`;
+}
+
+function wordCount(value) {
+  return normalizeWhitespace(value).split(' ').filter(Boolean).length;
 }
 
 function sourceSiteName(sourceUrl) {
@@ -844,7 +863,7 @@ function sourceSiteName(sourceUrl) {
 // fine, since it is what the app opens at /library/<slug> either way.
 function safeBookSlug(slug) {
   const normalized = `${slug ?? ''}`.trim();
-  if (!/^[a-z0-9-]+$/.test(normalized)) {
+  if (!/^[a-z0-9-]+$/.test(normalized) || normalized === LIBRARY_AUTHOR_SEGMENT) {
     throw new Error(`Unsafe book slug: ${slug}`);
   }
   return normalized;
@@ -854,49 +873,123 @@ function libraryBookPath(slug) {
   return `/library/${slug}`;
 }
 
-function buildBookPageHtml(templateHtml, book) {
-  const {title, slug, author, meta} = book;
-  const canonicalPath = libraryBookPath(slug);
-  const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+function libraryAuthorPath(slug) {
+  return `/library/${LIBRARY_AUTHOR_SEGMENT}/${slug}`;
+}
+
+function bookCredits(book) {
+  return [
+    ['Subtitle', book.meta.subtitle],
+    ['Author', book.author],
+    ['Translator', book.meta.translator],
+    ['Compiler', book.meta.compiler],
+    ['Publisher', book.meta.publisher],
+  ].filter(([, value]) => value);
+}
+
+// The words a book page has that no other page does.
+function bookOwnWords(book) {
+  return wordCount(book.title)
+    + bookCredits(book).reduce((sum, [, value]) => sum + wordCount(value), 0)
+    + wordCount(book.meta.description)
+    + (book.meta.chapters ?? []).reduce((sum, chapter) => sum + wordCount(chapter), 0);
+}
+
+const ORGANIZATION_NAME = /\b(foundation|institute|institution|center|centre|congress|organi[sz]ation|publications?|publishers?|society|trust|committee|council|assembly|office|department|group|tebyan|rafed)\b/i;
+
+function schemaAgent(name, type) {
+  return {'@type': type ?? (ORGANIZATION_NAME.test(name) ? 'Organization' : 'Person'), name};
+}
+
+function bookStructuredEntity(book, canonicalUrl, description) {
+  const {meta} = book;
+  const entity = {
+    '@type': 'Book',
+    name: book.title,
+    url: canonicalUrl,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+  };
+  if (description) entity.description = description;
+  if (book.author) entity.author = schemaAgent(normalizeWhitespace(book.author));
+  if (meta.translator) entity.translator = schemaAgent(normalizeWhitespace(meta.translator), 'Person');
+  if (meta.compiler) entity.editor = schemaAgent(normalizeWhitespace(meta.compiler), 'Person');
+  if (meta.publisher) entity.publisher = schemaAgent(normalizeWhitespace(meta.publisher), 'Organization');
+  if (meta.subtitle) entity.alternativeHeadline = normalizeWhitespace(meta.subtitle);
+  return entity;
+}
+
+function chapterCountLabel(count) {
+  return `${count} chapter${count === 1 ? '' : 's'}`;
+}
+
+function bookDescription(book) {
+  const {title, author, meta} = book;
   const chapters = meta.chapters ?? [];
   const byline = author ? ` by ${author}` : '';
-  const description = meta.description
+  return meta.description
     ? truncateAtWord(meta.description, 155)
     : truncateAtWord(
       `Read ${title}${byline} free in the Shia Companion library`
         + (chapters.length > 0 ? `: ${chapters.length} chapters.` : '.'),
       155,
     );
+}
+
+function buildBookPageHtml(templateHtml, book, {authorPage, otherBooks}) {
+  const {title, slug, author, meta, description} = book;
+  const canonicalPath = libraryBookPath(slug);
+  const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+  const chapters = meta.chapters ?? [];
   const titleTag = [
     `${title}${TITLE_SUFFIX}`,
   ].find((candidate) => candidate.length <= MAX_TITLE_TAG_LENGTH) ?? title;
 
-  const credits = [
-    ['Subtitle', meta.subtitle],
-    ['Author', author],
-    ['Translator', meta.translator],
-    ['Compiler', meta.compiler],
-    ['Publisher', meta.publisher],
-  ].filter(([, value]) => value);
   const site = sourceSiteName(meta.source_url);
+  const creditHtml = ([label, value]) => {
+    const text = escapeHtml(normalizeWhitespace(value));
+    return label === 'Author' && authorPage
+      ? `      <p>${label}: <a href="${escapeHtml(authorPage.path)}">${text}</a></p>`
+      : `      <p>${label}: ${text}</p>`;
+  };
+  const moreBy = authorPage ? otherBooks.slice(0, MORE_BY_AUTHOR_LIMIT) : otherBooks;
+  const breadcrumb = [
+    '<a href="/">Shia Companion</a>',
+    '<a href="/library">Library</a>',
+    ...(authorPage ? [`<a href="${escapeHtml(authorPage.path)}">${escapeHtml(authorPage.name)}</a>`] : []),
+  ].join(' / ');
 
   const staticContent = [
     '  <main class="seo-zikr-content">',
     '    <article>',
-    '      <nav aria-label="Breadcrumb"><a href="/">Shia Companion</a> / <a href="/library">Library</a></nav>',
+    `      <nav aria-label="Breadcrumb">${breadcrumb}</nav>`,
     `      <h1>${escapeHtml(title)}</h1>`,
-    ...credits.map(([label, value]) => `      <p>${label}: ${escapeHtml(normalizeWhitespace(value))}</p>`),
+    ...bookCredits(book).map(creditHtml),
     meta.description ? `      <p>${escapeHtml(normalizeWhitespace(meta.description))}</p>` : '',
     `      <p><a href="${escapeHtml(canonicalPath)}">Read ${escapeHtml(title)} in Shia Companion</a></p>`,
     chapters.length > 0
       ? [
         '      <section>',
-        '        <h2>Chapters</h2>',
+        `        <h2>Chapters</h2>`,
+        `        <p>${chapterCountLabel(chapters.length)}.</p>`,
         '        <ol>',
         ...chapters.map((chapter) => `          <li>${escapeHtml(normalizeWhitespace(chapter))}</li>`),
         '        </ol>',
         '      </section>',
       ].join('\n')
+      : '',
+    moreBy.length > 0
+      ? [
+        '      <section>',
+        `        <h2>More by ${escapeHtml(normalizeWhitespace(authorPage?.name ?? author))}</h2>`,
+        '        <ul>',
+        ...moreBy.map((other) => `          <li><a href="${escapeHtml(libraryBookPath(other.slug))}">${escapeHtml(other.title)}</a></li>`),
+        '        </ul>',
+        authorPage
+          ? `        <p><a href="${escapeHtml(authorPage.path)}">All ${authorPage.books.length} books by ${escapeHtml(authorPage.name)}</a></p>`
+          : '',
+        '      </section>',
+      ].filter(Boolean).join('\n')
       : '',
     site
       ? `      <p>First published on <a href="${escapeHtml(meta.source_url)}" rel="nofollow">${escapeHtml(site)}</a>.</p>`
@@ -905,43 +998,113 @@ function buildBookPageHtml(templateHtml, book) {
     '  </main>',
   ].filter(Boolean).join('\n');
 
+  const structuredData = buildStructuredData({
+    title,
+    description,
+    canonicalUrl,
+    section: LIBRARY_SECTION,
+    parents: authorPage ? [{name: authorPage.name, path: authorPage.path}] : [],
+  });
+  structuredData.mainEntity = bookStructuredEntity(book, canonicalUrl, description);
+
   return buildPageHtml(templateHtml, {
     seo: {
       titleTag,
       description,
       canonicalUrl,
-      robots: 'noindex, follow',
-      structuredData: buildStructuredData({
-        title,
-        description,
-        canonicalUrl,
-        section: LIBRARY_SECTION,
-      }),
+      robots: book.indexed ? null : 'noindex, follow',
+      structuredData,
     },
     staticContent,
   });
 }
 
-function buildLibraryIndexPage(templateHtml, books) {
+function buildAuthorPageHtml(templateHtml, authorPage) {
+  const {name, books} = authorPage;
+  const canonicalUrl = `${SITE_ORIGIN}${authorPage.path}`;
+  const title = `Books by ${name}`;
+  const titleTag = [
+    `${title}${TITLE_SUFFIX}`,
+    title,
+  ].find((candidate) => candidate.length <= MAX_TITLE_TAG_LENGTH) ?? title;
+  const description = truncateAtWord(
+    `Read ${books.length} books by ${name} free in Shia Companion: `
+      + books.slice(0, 4).map((book) => book.title).join(', '),
+    155,
+  );
+
+  const staticContent = [
+    '  <main class="seo-zikr-content">',
+    '    <article>',
+    '      <nav aria-label="Breadcrumb"><a href="/">Shia Companion</a> / <a href="/library">Library</a></nav>',
+    `      <h1>${escapeHtml(title)}</h1>`,
+    `      <p>${books.length} books by ${escapeHtml(name)}, free to read in the Shia Companion library.</p>`,
+    ...books.map((book) => {
+      const chapters = book.meta.chapters ?? [];
+      return [
+        '      <section>',
+        `        <h2><a href="${escapeHtml(libraryBookPath(book.slug))}">${escapeHtml(book.title)}</a></h2>`,
+        book.meta.subtitle ? `        <p>${escapeHtml(normalizeWhitespace(book.meta.subtitle))}</p>` : '',
+        book.meta.description
+          ? `        <p>${escapeHtml(truncateAtWord(book.meta.description, 320))}</p>`
+          : '',
+        chapters.length > 0 ? `        <p>${chapterCountLabel(chapters.length)}.</p>` : '',
+        '      </section>',
+      ].filter(Boolean).join('\n');
+    }),
+    '    </article>',
+    '  </main>',
+  ].join('\n');
+
+  const structuredData = buildStructuredData({
+    title,
+    description,
+    canonicalUrl,
+    section: LIBRARY_SECTION,
+  });
+  structuredData['@type'] = 'CollectionPage';
+  structuredData.about = schemaAgent(name);
+
+  return buildPageHtml(templateHtml, {
+    seo: {titleTag, description, canonicalUrl, structuredData},
+    staticContent,
+  });
+}
+
+function buildLibraryIndexPage(templateHtml, books, authorPages) {
   const canonicalUrl = `${SITE_ORIGIN}/library`;
   const title = 'Islamic Library';
   const titleTag = `Islamic Library: ${books.length} Shia Books${TITLE_SUFFIX}`;
   const description = `Read ${books.length} Shia Islamic books free in Shia Companion: history, theology, ethics, the lives of the Ahl al-Bayt and more.`;
+  const authorsByPath = [...authorPages].sort((a, b) => a.name.localeCompare(b.name));
   const staticContent = [
     '  <main class="seo-zikr-content">',
     '    <article>',
     '      <nav aria-label="Breadcrumb"><a href="/">Shia Companion</a></nav>',
     `      <h1>${title}</h1>`,
     `      <p>${escapeHtml(description)}</p>`,
-    '      <ul>',
+    authorsByPath.length > 0
+      ? [
+        '      <section>',
+        '        <h2>Authors</h2>',
+        '        <ul>',
+        ...authorsByPath.map((page) => `          <li><a href="${escapeHtml(page.path)}">${escapeHtml(page.name)}</a> (${page.books.length})</li>`),
+        '        </ul>',
+        '      </section>',
+      ].join('\n')
+      : '',
+    '      <section>',
+    '        <h2>All books</h2>',
+    '        <ul>',
     ...books.map((book) => {
       const byline = book.author ? ` - ${escapeHtml(book.author)}` : '';
-      return `        <li><a href="${escapeHtml(libraryBookPath(book.slug))}">${escapeHtml(book.title)}</a>${byline}</li>`;
+      return `          <li><a href="${escapeHtml(libraryBookPath(book.slug))}">${escapeHtml(book.title)}</a>${byline}</li>`;
     }),
-    '      </ul>',
+    '        </ul>',
+    '      </section>',
     '    </article>',
     '  </main>',
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   return buildPageHtml(templateHtml, {
     seo: {
@@ -989,9 +1152,60 @@ function generateLibraryPages(templateHtml) {
     );
   }
 
+  const byTitle = (a, b) => a.title.localeCompare(b.title);
+  const booksByAuthor = new Map();
   for (const book of books) {
     book.meta = metadata[book.slug];
-    writePage(path.join('library', book.slug), buildBookPageHtml(templateHtml, book));
+    book.indexed = bookOwnWords(book) >= MIN_BOOK_OWN_WORDS;
+    const authorSlug = book.meta.author_slug;
+    if (!authorSlug) continue;
+    if (!/^[a-z0-9-]+$/.test(authorSlug)) throw new Error(`Unsafe author slug: ${authorSlug}`);
+    if (!booksByAuthor.has(authorSlug)) booksByAuthor.set(authorSlug, []);
+    booksByAuthor.get(authorSlug).push(book);
+  }
+
+  const authorPages = new Map();
+  for (const [authorSlug, authorBooks] of booksByAuthor) {
+    authorBooks.sort(byTitle);
+    if (authorBooks.length < MIN_AUTHOR_BOOKS) continue;
+    authorPages.set(authorSlug, {
+      slug: authorSlug,
+      path: libraryAuthorPath(authorSlug),
+      name: normalizeWhitespace(authorBooks[0].meta.author_name) || authorBooks[0].author,
+      books: authorBooks,
+    });
+  }
+
+  // The volumes of one work share its blurb; lead with each one's title so
+  // no two pages carry the same description.
+  const descriptionCounts = new Map();
+  for (const book of books) {
+    book.description = bookDescription(book);
+    descriptionCounts.set(book.description, (descriptionCounts.get(book.description) ?? 0) + 1);
+  }
+  for (const book of books) {
+    if (descriptionCounts.get(book.description) > 1) {
+      book.description = truncateAtWord(`${book.title}: ${book.description}`, 155);
+    }
+  }
+
+  for (const book of books) {
+    const authorSlug = book.meta.author_slug;
+    const otherBooks = (booksByAuthor.get(authorSlug) ?? []).filter((other) => other !== book);
+    writePage(
+      path.join('library', book.slug),
+      buildBookPageHtml(templateHtml, book, {
+        authorPage: authorPages.get(authorSlug) ?? null,
+        otherBooks,
+      }),
+    );
+  }
+
+  for (const authorPage of authorPages.values()) {
+    writePage(
+      path.join('library', LIBRARY_AUTHOR_SEGMENT, authorPage.slug),
+      buildAuthorPageHtml(templateHtml, authorPage),
+    );
   }
 
   // Retired duplicates still open in the app; give a crawler the same answer.
@@ -1011,18 +1225,26 @@ function generateLibraryPages(templateHtml) {
     retiredCount += 1;
   }
 
-  const sorted = [...books].sort((a, b) => a.title.localeCompare(b.title));
+  const sorted = [...books].sort(byTitle);
   fs.writeFileSync(
     path.join(GENERATED_LIBRARY_DIR, 'index.html'),
-    buildLibraryIndexPage(templateHtml, sorted),
+    buildLibraryIndexPage(templateHtml, sorted, [...authorPages.values()]),
     'utf8',
   );
 
-  console.log(`Generated the /library index and ${books.length} book pages in ${GENERATED_LIBRARY_DIR}`);
+  const indexedBooks = sorted.filter((book) => book.indexed);
+  console.log(
+    `Generated the /library index and ${books.length} book pages in ${GENERATED_LIBRARY_DIR} `
+    + `(${indexedBooks.length} indexed, ${books.length - indexedBooks.length} noindex)`,
+  );
+  console.log(`Generated ${authorPages.size} /library/author pages`);
   console.log(`Generated ${retiredCount} retired book redirect pages`);
 
-  // The book pages are noindex (see above), so only the index is listed.
-  return ['/library'];
+  return [
+    '/library',
+    ...[...authorPages.values()].sort((a, b) => a.slug.localeCompare(b.slug)).map((page) => page.path),
+    ...indexedBooks.map((book) => libraryBookPath(book.slug)),
+  ];
 }
 
 function main() {
@@ -1094,17 +1316,38 @@ function main() {
       title,
       slug,
       canonicalPath,
-      html: buildPageHtml(templateHtml, {
-        seo: {
-          titleTag,
-          description,
-          canonicalUrl,
-          structuredData: buildStructuredData({title, description, canonicalUrl}),
-        },
-        staticContent: buildStaticContent({title, description, canonicalPath, content}),
-      }),
+      canonicalUrl,
+      titleTag,
+      description,
+      content,
       aliases: Array.isArray(entry.slugAliases) ? entry.slugAliases.map(safeSlug) : [],
     });
+  }
+
+  // A description is the entry's first long merit line, and some entries
+  // open with the same one: the four Friday salawat, the namaz of each Imam
+  // after Ibn Tawus's shared preface. Search Console reports pages with the
+  // same description as duplicates of each other, so those lead with their
+  // own title.
+  const descriptionCounts = new Map();
+  for (const page of pages) {
+    descriptionCounts.set(page.description, (descriptionCounts.get(page.description) ?? 0) + 1);
+  }
+  for (const page of pages) {
+    if (descriptionCounts.get(page.description) > 1) {
+      page.description = truncateAtWord(`${page.title}: ${page.description}`, 155);
+    }
+    const {title, description, canonicalUrl, canonicalPath, content} = page;
+    page.html = buildPageHtml(templateHtml, {
+      seo: {
+        titleTag: page.titleTag,
+        description,
+        canonicalUrl,
+        structuredData: buildStructuredData({title, description, canonicalUrl}),
+      },
+      staticContent: buildStaticContent({title, description, canonicalPath, content}),
+    });
+    delete page.content;
   }
 
   pages.sort((a, b) => a.slug.localeCompare(b.slug));
