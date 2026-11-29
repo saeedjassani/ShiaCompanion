@@ -1376,5 +1376,29 @@
       "file": "ziyarat_nahiya_duasorg_96k.mp3",
       "label": "Ziyarat Nahiya"
     }
+  ],
+  "X2": [
+    {
+      "file": "dua_ya_man_yamliku_96k.mp3",
+      "label": "General Aamal in Rajab"
+    }
+  ],
+  "X15": [
+    {
+      "file": "dua_mabath_27rajab_96k.mp3",
+      "label": "Aamal of Laylat al-Mab'ath (27th Night)"
+    }
+  ],
+  "Y11": [
+    {
+      "file": "ziyarat_15shaban_husayn_96k.mp3",
+      "label": "Ziyarat on the 15th of Shaban"
+    }
+  ],
+  "Y9": [
+    {
+      "file": "dua_bihaqqi_laylatina_15shaban_96k.mp3",
+      "label": "Fifteenth Night of Shaban"
+    }
   ]
 }
