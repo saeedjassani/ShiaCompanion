@@ -1075,18 +1075,31 @@ Kazimayn and Karbala restorations.**
   merits. Notes in `scripts/zikr_i18n/SOURCES.md` (the two 2026-11-30
   sections); read by an independent Urdu reviewer.
 
+**Session 22 (2026-11-30): Urdu for Samarra, Qom/Rey and Mashhad.**
+
+- Urdu from the Urdu Mafatih (mafatih.duas.co, `web_source.py duasco`),
+  two opus agents in parallel: AL8 (67 of 69 verses; 13-14 left empty,
+  the page mistranslates them; merits not on the page), AL9 (all 50 and
+  merits), AE17 (all 49 and merits, Imamzadeh Hamzah's page too), G78
+  (31 of 34; the three counts have no Urdu) and AE3 (354 of 408: every
+  tab but al-Jawadiyya, which the site lacks; and the whole merits).
+  Notes in `scripts/zikr_i18n/SOURCES.md` ("Samarra and Qom/Rey",
+  "Mashhad"); read by an independent Urdu reviewer (opus), fixes applied.
+  Review items: "Session 22" under "Translations" in the review file.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (207 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (208 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing** (batch 19's were reviewed in session
    21). Done in Urdu in session 21: AH2's verses, AH9's farewell, AG21,
-   G31, B6's Kaf'ami tab. Still missing: merits and verses of AE3, AP8,
-   AQ2, AQ5, AM3, AE17, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines
+   G31, B6's Kaf'ami tab; in session 22: AL8, AL9, AE17, G78's verses,
+   AE3 (but al-Jawadiyya). Still missing: merits and verses of AP8,
+   AQ2, AQ5, AM3, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines
    are done; the Imam's words are not), AL8, AL9, AJ2's new merits and
    AM3's al-Kulayni paragraph (and AK7's Hannanah dua), the new merits of
    AL1, AL5, AL11 and AH9, AH9's verses 1-30 and 34-42, AH2's merits,
@@ -1094,15 +1107,13 @@ Kazimayn and Karbala restorations.**
    AG1's new merits and greeting, AG14's new merits paragraph, AQ6's,
    AQ7's, AI18's, AQ8's and AP15-AP21's verses and merits, AG5 tab 7's
    lines and new merits (no published Urdu, Persian or Gujarati found;
-   fzic.org has an Urdu rendering of AI18 of unstated origin), G78's
-   merits in fa/ar/gu and AE17's whole merits (`ziarat-shah-abdul-azeem`
-   and `ziarat-imamzadah-hamza` have the Urdu), AE3's whole merits (the
-   four Mashhad prose pages and `ziarat-imam-reza` have the Urdu), and
-   AP2's Arabic lines; and in fa/ar/gu everything above. **Next run:**
-   the next Urdu set from mafatih.duas.co - Samarra's AL8/AL9
-   (`ziarat-bibi-narjis`, `ziarat-bibi-hakima`), then Mashhad (AE3, AE17,
-   G78), then the session-6 Najaf/Kufa entries (in "Najaf"/"Kufa" there),
-   two opus agents in parallel, then one independent Urdu reviewer.
+   fzic.org has an Urdu rendering of AI18 of unstated origin), AE3's
+   al-Jawadiyya (not on mafatih.duas.co), AL8's merits, and AP2's
+   Arabic lines; and in fa/ar/gu everything above. **Next run:** the
+   next Urdu set from mafatih.duas.co - the session-6 Najaf/Kufa entries
+   (AK4, AK17, AK19, G60, G61, AK7's Hannanah dua; in "Najaf"/"Kufa"
+   there), then Madinah's AP8, AQ2, AQ5 and Baghdad's AM3, two opus
+   agents in parallel, then one independent Urdu reviewer.
    Scrape with `scripts/zikr_i18n/web_source.py duasco` and align with
    `deck_source.py align` (verses need a published source,
    `scripts/zikr_i18n/SOURCES.md`). Any guide key added later needs all
