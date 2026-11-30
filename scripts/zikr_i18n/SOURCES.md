@@ -463,7 +463,8 @@ the ؒ after scholars' names is dropped, as in the earlier files.
     "خلاصہ کے حاشیہ میں"; the two books "خطب امیر المؤمنین" and "یوم و
     لیلہ" named as our English has them, not the beliefs written in the
     second; "بن عبد الوہاب", "رئیس المحدثین" and "نواسۂ رسول" added
-    from our English; فضلیت. The Hamzah paragraph keeps our Arabic for
+    from our English; the orchard owner endows "یہ درخت اور اس کی جگہ", as
+    our English has it (the page "یہ باغ"); فضلیت. The Hamzah paragraph keeps our Arabic for
     the two lines left out there.
 - **G78:**
   - Blank: 2, 4 and 6 (the 34 takbirs, 33 tasbihs and 33 tahmids), which
@@ -496,12 +497,14 @@ the batches above (the pages' rows concatenated, one `align`).
 
 | uid | Zikr | Source | Segments |
 | --- | --- | --- | --- |
-| AE3 | Ziyarat of Imam Reza (a.s.) | https://mafatih.duas.co/izn-dukhool-common (izn), https://mafatih.duas.co/ziarat-imam-reza (first ziyarat), https://mafatih.duas.co/dua-ziarat-imam-reza (the dua after), https://mafatih.duas.co/ziarat-imam-reza-2 (other forms), https://mafatih.duas.co/ziarat-wida-imam-reza (farewell); merits from https://mafatih.duas.co/ziarat-imam-reza-merits, https://mafatih.duas.co/imam-reza-khorasan-journey, https://mafatih.duas.co/shah-abbas-mashhad-visit, https://mafatih.duas.co/imam-reza-miracles and the pages' introductions | 353 of 408 verses (izn 18/18, first ziyarat 192/192, dua 103/104, other forms 27/27, farewell 13/13), and the merits |
+| AE3 | Ziyarat of Imam Reza (a.s.) | https://mafatih.duas.co/izn-dukhool-common (izn), https://mafatih.duas.co/ziarat-imam-reza (first ziyarat), https://mafatih.duas.co/dua-ziarat-imam-reza (the dua after), https://mafatih.duas.co/ziarat-imam-reza-2 (other forms), https://mafatih.duas.co/ziarat-wida-imam-reza (farewell); merits from https://mafatih.duas.co/ziarat-imam-reza-merits, https://mafatih.duas.co/imam-reza-khorasan-journey, https://mafatih.duas.co/shah-abbas-mashhad-visit, https://mafatih.duas.co/imam-reza-miracles and the pages' introductions | 354 of 408 verses (izn 18/18, first ziyarat 192/192, dua 104/104, other forms 27/27, farewell 13/13), and the merits |
 
 - **Blank:** al-Jawadiyya (335-388, 54 verses): the site has only the
-  note about it (on the dua's page), not the ziyarat. 313 (بما تبت وتتوب
-  على جميع خلقك): the page turns وتتوب into a request ("اور تمام بندوں
-  کی توبہ بھی قبول فرما"); 314 takes the row's يا ارحم الراحمين.
+  note about it (on the dua's page), not the ziyarat.
+- **313** (بما تبت وتتوب على جميع خلقك): the page turns وتتوب into a
+  request ("اور تمام بندوں کی توبہ بھی قبول فرما"); rebuilt from the
+  rows' own words as "جیسے تو تمام بندوں کی توبہ قبول کرتا ہے" (the
+  reviewer); 314 takes the row's يا ارحم الراحمين.
 - **Izn:** the verses B6's Kaf'ami tab shares take B6's Urdu (same page);
   the rest divide the page's rows. 14 (علي بن موسى الرضا) is the name
   B6's 13 gives; the page prints "(فلاں بن فلاں)".
