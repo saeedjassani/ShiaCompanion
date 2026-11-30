@@ -1052,6 +1052,14 @@ In our text (not changed):
 - [ ] **AM3 merits**: the clause that the tombs are near one another in Baghdad and the Ibn al-Athir sentence are rendered from our English, not the site.
 - [ ] **AQ5**: no Urdu source (the Mafatih has no Khadijah ziyarat). Options: find a published Urdu of Murshid al-Anam's ziyarat; or leave the Arabic alone.
 
+### Session 23, the independent Urdu reviewer's open items
+- [ ] **AQ2 merits**: "has in fact deserted me" (جفاني) is the page's "مجھ پر ظلم کیا" (wronged me). Options: keep it as printed; or use "مجھ سے بے وفائی کی" / "مجھ پر جفا کی", which are closer to جفاني and to our English.
+- [ ] **AK19 seg 90**: يوجد الضعيف الذليل عندك قويا عزيزا is the page's "ہر کمزور آپ کے نزدیک طاقتور ہے". It drops الذليل/عزيزا, and 92 drops العزيز in the same way. Options: keep it as printed; or "ہر کمزور و ذلیل آپ کے نزدیک طاقتور و باعزت ہے" (the page has no wording for this).
+- [ ] **AK19 seg 104**: هدّت مصيبتك الانام ("your loss shattered people") is the page's mild "متاثر کیا". Options: keep it; or "ہلا کر رکھ دیا". Needs a native reader's call.
+- [ ] **G60 seg 30-31**: "میں گواہی دیتا ہوں کہ آپ کی فرمانبرداری / اور خیر خواہی کی ..." keeps the page's "کہ", which reads awkwardly before a noun object ("گواہی دیتا ہوں آپ کی فرمانبرداری ... کی"). It was left as printed. Options: drop "کہ"; or keep it.
+- [ ] **AP8 merits**: the Bihar sentence keeps the page's "کسی قدیم کتاب سے", which our English does not have. This review removed a similar addition in AK19's merits: "یہ زیارت ماہ رجب میں ہر امام کے روضۂ مبارک پر پڑھی جا سکتی ہے" before صاحب مزار قدیم. Options: keep both as they now stand; or add "the Rajab ziyarat can be read at any Imam's shrine in Rajab" to our English and restore the Urdu.
+- [ ] **AM3 merits**: "ابو جعفر محمد بن عثمان اسدی" (the page's nisba; he is usually called al-Amri) and "may Allah be pleased with them all", which is missing from the Urdu. Options: keep it as printed; or "محمد بن عثمان عمری" and add "رضی اللہ عنہم".
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in

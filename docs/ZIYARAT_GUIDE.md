@@ -1107,7 +1107,7 @@ Kazimayn and Karbala restorations.**
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (208 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (267 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-23:
    AH2's verses, AH9's farewell, AG21, G31, B6's Kaf'ami tab, AL8, AL9,
