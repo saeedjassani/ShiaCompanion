@@ -945,6 +945,45 @@ they are.
   - AG21 29 and 42 left empty: the page renders غاشم "فریب کار" and makes
     حجزتُ a request. Leave empty, or use the page anyway?
 
+- [ ] **Session 22, Urdu from the Urdu Mafatih: AL8, AL9, AE17, G78**
+  (notes: `scripts/zikr_i18n/SOURCES.md`, "Samarra and Qom/Rey"). Open:
+  - AL8 13 and 14 left empty: the page renders روح الله as Jibra'il (our
+    merits: Jesus asked for her hand) and makes her the one who sought
+    the bond with Muhammad. Leave empty, or use the page anyway? AL8's
+    merits are not translated: the page has only the line on where her
+    tomb is, not the Kamal al-Din account.
+  - G78 2, 4, 6 (the takbir/tasbih/tahmid counts) left empty: the page
+    has no Urdu for them. Use the corpus's standard «اللہ سب سے بڑا ہے»
+    etc., as AH2 38 does (see Session 21 above)?
+  - AE17 merits: our English says "Rijal al-Kashshi", the page and the
+    Arabic Mafatih say Rijal al-Najashi; the Urdu follows Najashi. Fix
+    the English?
+  - G78 14: its English line is a transliteration of verse 15. Fix in
+    the corpus (needs the English from a source).
+  - Arabic: صِفْوَةِ (AE17 1, G78 8) against صَفْوَةِ (AL9 1); AE17 27
+    رَسُولِ without the sukun, a stray "." ending AE17 27 and 49; AE17 40
+    lacks وَبِهٖ رَاضٍ, which AL9 41 and G78 33 have.
+  - A few short phrases in AL9's and AE17's merits ("joined to their
+    tombs", "with her own names", «رئیس المحدثین», «بن عبد الوہاب»,
+    «نواسۂ رسول») have no line on the page and were written from our
+    English. Fine?
+  - AE3 (notes: SOURCES.md, "Mashhad"): 354 of 408 verses. 313 (بما تبت
+    وتتوب على جميع خلقك): the page turns وتتوب into a request; the
+    reviewer rebuilt it from the page's own words («جیسے تو تمام بندوں کی
+    توبہ قبول کرتا ہے»), as 117-118 were. Keep, or blank until a second
+    Urdu Mafatih confirms it? Al-Jawadiyya (54 verses) is not on the site: look for another
+    published Urdu?
+  - AE3 merits: where the page disagrees with our English the Urdu follows
+    the English - a million hajj (page ایک لاکھ), the 23rd of Dhul Qa'dah
+    (page تیسویں), بقعہ (page قبہ). Confirm. Two short bits are rendered
+    from our English (narration 2's "a cord will be stretched out", the
+    last sentence of the Jawadiyya paragraph). Fine?
+  - AE17 6, 9, 10, 27 carry no (ص)/(ع), as the page has none there; the
+    rest of the file, AL9 and G78 do. Add them?
+  - AE3 Arabic: 111 and 173 مُحَمَّدٍ ۟اِلصَّادِقِ, 133 ۟اِلْعَامِلِ (a stray
+    U+06DF and a kasra on the wasla); 19 لَهٗ where the page and B6 have
+    لِذٰلِكَ.
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
