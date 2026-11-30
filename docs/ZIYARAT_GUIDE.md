@@ -1058,51 +1058,57 @@ usage warning before the reviews.**
   were not kept). The translators' open calls are in the review file,
   "Session 20" under "Translations".
 
+**Session 21 (2026-11-30): batch 19's reviews, then Urdu for the
+Kazimayn and Karbala restorations.**
+
+- Batch 19's translations read by one fresh opus reviewer per language:
+  fixes applied (fa B1 14, 40, AE19 439; ar
+  `site.masjid_al_nabawi.ziyarat.10.note`; gu B1 14; ur none). The
+  independent read of AP22, AP23, AQ9, B1, AN1, AE19 and AM6 against
+  duas.org, mafatih.duas.co, the Arabic Mafatih and Bihar (OpenITI) fixed
+  five transliteration slips (AM6, AE19, AN1); its doubtful readings and
+  the reviewers' open calls are in the review file ("Session 21").
+- Urdu from the Urdu Mafatih (mafatih.duas.co, `web_source.py duasco`):
+  AH2's verses (178 of 179, tabs 1 and 2), AH9's farewell (its 14 verses;
+  1-30 and 34-42 are on no page found yet), AG21 (35 of 37 verses and
+  merits), G31 (all 29 and merits), B6's Kaf'ami tab (all 20) and B6's
+  merits. Notes in `scripts/zikr_i18n/SOURCES.md` (the two 2026-11-30
+  sections); read by an independent Urdu reviewer.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (204 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (206 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
-3. **First: review batch 19's translations, then the independent read**
-   (session 20 translated them and stopped before the reviews). One fresh
-   opus reviewer per language (ur, fa, ar, gu), none of whom wrote them,
-   given the English and the translation of: the titles of AP22, AP23,
-   AQ9, B1, AE19, AM6 (`assets/zikr_i18n/<code>/index.json`), every
-   segment in `assets/zikr_i18n/<code>/{AP22,AP23,AQ9,B1,AE19,AM6}.json`
-   (`zikr_i18n.py template <code> --uids ...` shows the English beside
-   them), and the 25 guide keys the session-20 commits added to
-   `assets/ziyarat_guide_i18n/` (`git log --grep "Ziyarat Guide batch 19:"
-   -p -- assets/ziyarat_guide_i18n` lists them); apply their fixes, put their open questions in the review
-   file. Then one independent opus reader for the batch's Arabic,
-   transliteration and English (AP22, AP23, AQ9, B1, AN1, AE19, AM6)
-   against the sources their merits name. B1's Urdu verses are on
-   mafatih.duas.co `ziarat-journey-adaab`.
-   **Then, translations still missing:** merits and verses of AE3, AP8, AQ2,
-   AQ5, AM3, AE17, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines are
-   done; the Imam's words are not), AL8, AL9, AJ2's new merits and
-   AM3's al-Kulayni paragraph (and
-   AK7's Hannanah dua), the new merits of AL1, AL5, AL11 and AH9, AH2's
-   verses (tab 1's new opening, 2-38, and all of tab 2 but Persian's
-   seven; mafatih.duas.co's `ziarat-imam-kazim` and `-2` have the Urdu),
-   AG21's verses and merits (`khake-shifa` has the Urdu), G31's
-   (`ziarat-imams-wida`), B6's Kaf'ami tab (`izn-dukhool-common`), AG1's
-   new merits and greeting, AG14's new merits paragraph,
-   AQ6's, AQ7's, AI18's, AQ8's and AP15-AP21's verses and merits, AH9's farewell verses (`ziarat-kazmain-wida` has the Urdu), AG5 tab 7's lines and new merits (no published Urdu, Persian
-   or Gujarati found; fzic.org has an Urdu rendering of AI18 of unstated
-   origin), G78's merits in fa/ar/gu and AE17's whole merits
-   (`ziarat-shah-abdul-azeem` and `ziarat-imamzadah-hamza` have the
-   Urdu), AE3's whole merits (the four Mashhad prose pages and
-   `ziarat-imam-reza` have the Urdu), and AP2's Arabic lines - mafatih.duas.co's Urdu pages for the session-6
-   entries are in "Najaf"/"Kufa" there, AL8's and AL9's are
-   `ziarat-bibi-narjis` and `ziarat-bibi-hakima`, and all scrape with
-   `scripts/zikr_i18n/web_source.py duasco` (verses need a published
-   source, `scripts/zikr_i18n/SOURCES.md`). Any guide key added later
-   needs all four (`python3 -I scripts/ziyarat_maps/guide_keys.py check
-   <code>`); any entry restored later needs its labels and instructions
-   in `assets/zikr_i18n/<code>/`, segment-keyed (`docs/TRANSLATIONS.md`),
+3. **Translations still missing** (batch 19's were reviewed in session
+   21). Done in Urdu in session 21: AH2's verses, AH9's farewell, AG21,
+   G31, B6's Kaf'ami tab. Still missing: merits and verses of AE3, AP8,
+   AQ2, AQ5, AM3, AE17, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines
+   are done; the Imam's words are not), AL8, AL9, AJ2's new merits and
+   AM3's al-Kulayni paragraph (and AK7's Hannanah dua), the new merits of
+   AL1, AL5, AL11 and AH9, AH9's verses 1-30 and 34-42, AH2's merits,
+   B6's Majlisi tab (Urdu on `izn-dukhool-common` rows 27-75, not done),
+   AG1's new merits and greeting, AG14's new merits paragraph, AQ6's,
+   AQ7's, AI18's, AQ8's and AP15-AP21's verses and merits, AG5 tab 7's
+   lines and new merits (no published Urdu, Persian or Gujarati found;
+   fzic.org has an Urdu rendering of AI18 of unstated origin), G78's
+   merits in fa/ar/gu and AE17's whole merits (`ziarat-shah-abdul-azeem`
+   and `ziarat-imamzadah-hamza` have the Urdu), AE3's whole merits (the
+   four Mashhad prose pages and `ziarat-imam-reza` have the Urdu), and
+   AP2's Arabic lines; and in fa/ar/gu everything above. **Next run:**
+   the next Urdu set from mafatih.duas.co - Samarra's AL8/AL9
+   (`ziarat-bibi-narjis`, `ziarat-bibi-hakima`), then Mashhad (AE3, AE17,
+   G78), then the session-6 Najaf/Kufa entries (in "Najaf"/"Kufa" there),
+   two opus agents in parallel, then one independent Urdu reviewer.
+   Scrape with `scripts/zikr_i18n/web_source.py duasco` and align with
+   `deck_source.py align` (verses need a published source,
+   `scripts/zikr_i18n/SOURCES.md`). Any guide key added later needs all
+   four (`python3 -I scripts/ziyarat_maps/guide_keys.py check <code>`);
+   any entry restored later needs its labels and instructions in
+   `assets/zikr_i18n/<code>/`, segment-keyed (`docs/TRANSLATIONS.md`),
    each language read by an independent agent.
 4. **Phase 3, the rest of "Missing ziyarats"** (Najaf and Kufa done in
    session 6, but for Hud and Salih and Maytham, which the corpus never
