@@ -932,6 +932,19 @@ they are.
   - Persian I9/A4 link texts are written several ways (آیة الکرسی 26,
     آیت‌الکرسی 12, آیةالکرسی 9; تسبیح حضرت زهرا in seven forms): one form?
 
+- [ ] **Session 21, Urdu from the Urdu Mafatih** (AH2, AH9, AG21, G31,
+  B6; read by an independent reviewer, fixes applied). Open:
+  - AG21 merits, Imam al-Sadiq's rosary hadith: holding the rosary without
+    a word "seven times for each bead" is counted as استغفار in the Urdu,
+    glorification in the English. Keep, or the neutral «سات بار لکھا جائے
+    گا»?
+  - AH2 31-33: the page's (ع) after every kunya and name («ابو محمد (ع)
+    علی (ع) ابن الحسین (ع)»). Keep as printed, or one (ع) after the full name?
+  - AH2 38 (اللہ اکبر) has no line on the page; it carries the corpus's
+    standard «اللہ سب سے بڑا ہے». Keep? AH2 195 (شُكْرًا) left empty.
+  - AG21 29 and 42 left empty: the page renders غاشم "فریب کار" and makes
+    حجزتُ a request. Leave empty, or use the page anyway?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in

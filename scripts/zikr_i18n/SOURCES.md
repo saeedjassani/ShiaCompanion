@@ -395,7 +395,8 @@ had Urdu, by the same workflow and conventions as the batches above.
     headings, the Rumi verses or the instructions our segments already
     give. Typos fixed: جلیل القدیر, "انہوں حصول", حیات العیون (حیات
     الحیوان), راز یا نج, استعفار, فضلیت, اکھٹے, تواسے. Al-Majlisi's
-    "تو بہت بہتر ہو گا" is kept, though our English has "there is no harm".
+    "تو بہت بہتر ہو گا" became "تو کوئی حرج نہیں" (the reviewer:
+    the page turns a permission into a recommendation, against our English).
 - **G31:** merits are the page's introduction without its pointers to
   other parts of the book (the Husayn farewell "already given"), with
   "سابقہ زیارت جامعہ" linked to G30.
