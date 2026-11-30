@@ -488,6 +488,58 @@ Left for a human to check, in our text (not changed):
 - AE17 40 has no وَبِهٖ رَاضٍ, which AL9 41 and G78 33 have (the AE17 page
   lacks it too).
 
+### Urdu Mafatih al-Jinan — Mashhad (2026-11-30)
+
+The verses and merits of the Ziyarat of Imam al-Reza, whose labels and
+instructions already had Urdu, by the same workflow and conventions as
+the batches above (the pages' rows concatenated, one `align`).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AE3 | Ziyarat of Imam Reza (a.s.) | https://mafatih.duas.co/izn-dukhool-common (izn), https://mafatih.duas.co/ziarat-imam-reza (first ziyarat), https://mafatih.duas.co/dua-ziarat-imam-reza (the dua after), https://mafatih.duas.co/ziarat-imam-reza-2 (other forms), https://mafatih.duas.co/ziarat-wida-imam-reza (farewell); merits from https://mafatih.duas.co/ziarat-imam-reza-merits, https://mafatih.duas.co/imam-reza-khorasan-journey, https://mafatih.duas.co/shah-abbas-mashhad-visit, https://mafatih.duas.co/imam-reza-miracles and the pages' introductions | 353 of 408 verses (izn 18/18, first ziyarat 192/192, dua 103/104, other forms 27/27, farewell 13/13), and the merits |
+
+- **Blank:** al-Jawadiyya (335-388, 54 verses): the site has only the
+  note about it (on the dua's page), not the ziyarat. 313 (بما تبت وتتوب
+  على جميع خلقك): the page turns وتتوب into a request ("اور تمام بندوں
+  کی توبہ بھی قبول فرما"); 314 takes the row's يا ارحم الراحمين.
+- **Izn:** the verses B6's Kaf'ami tab shares take B6's Urdu (same page);
+  the rest divide the page's rows. 14 (علي بن موسى الرضا) is the name
+  B6's 13 gives; the page prints "(فلاں بن فلاں)".
+- **Divisions:** one Arabic row over two or three of our verses was
+  divided at the clause boundary, in order (5-9, 29-30, 36-38, 48-49,
+  54-57, 60-63, 72-79, 86-90, 95-96, 106-110, 113-144 in pairs, 163-165,
+  172-183, 191-197, 203-205, 219-222, 231-237, 272-273, 279-282,
+  309-324, 332-333, 393-398, 431-434). 117-118 (لسانك في خلقك الناطق
+  بحكمك) and 121-123 (الرضا المرتضى عبدك) are rebuilt from the row's
+  own words so each half sits with its Arabic.
+- **Kept as printed but loose:** 79 بعلمك as "علم دے کر"; 143 تعجل بها
+  فرجه without "hasten"; 181 اتاك اليقين as "شہید ہو گئے" (as AH2); 191 drops وافدا; 207 عليهم as "ظالموں"; 244 مليّا as "مختار";
+  283, 285 (يا موصوف من وحده as "کہ جو یگانہ ہے"), 287; 433
+  واسترعيك as "آپ کی توجہ چاہتا ہوں".
+- **Fixes:** 181 restores مخلصا ("خلوص سے"), dropped "اور" restored in
+  39, 64, 70, 147, 326; 212 الصادق as "تصدیق کرنے والے", now "صاحب صدق"
+  (the page's word at 175); 290 يصرف السوء as "معاف کرنے والا" (copied
+  from 292), now "دور کرنے والا" (the page's word at 264); 135 "کی طرف"
+  -> "کی طرف سے"; 253 "کہ جو" -> "اے وہ جو" for يا من; typos تیری نبی
+  (49), حیا درانہ (297), لگا تار (398), خدا ور (435); آلؑ محمدؐ written
+  "آل محمد (ص)"; Lady Fatimah (س) in 86 and 166.
+- **Merits:** our English's 31 paragraphs in order, from the four prose
+  pages and the ziyarat pages' introductions and notes, without their
+  book pointers ("روز جمعہ کے اعمال", "پہلے باب کی پانچویں فصل") but
+  keeping the one our English keeps (the 27th of Rajab). Where the page
+  and our English differ the English is followed: 4's ألف ألف حجة is
+  "دس لاکھ" (the page has "ایک لاکھ"); 3's بقعة "جگہ" (page "قبہ"); 18's
+  23rd of Dhul Qa'dah "تئیسویں" (page "تیسویں"); 20's "a plot of
+  Paradise" (page "گھر"); al-Hamra' (page "سرخ"); Mirza Muhammad Rida
+  (page "رضائی"). Shaykh al-Baha'i's and the dome's Persian are given in
+  their sense, as our English does. Not from the site: 2's "a cord will
+  be stretched out" (the page lacks it), and the Jawadiyya paragraph's
+  last sentence (the copies' additions), both rendered from our English.
+
+Left for a human to check, in our Arabic (not changed): 111 and 173
+مُحَمَّدٍ ۟اِلصَّادِقِ and 133 ۟اِلْعَامِلِ (a stray U+06DF and a kasra on
+the wasla); 19 لَهٗ where the page (and B6) have لِذٰلِكَ.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
