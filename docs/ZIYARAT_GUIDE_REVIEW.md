@@ -945,6 +945,29 @@ they are.
   - AG21 29 and 42 left empty: the page renders غاشم "فریب کار" and makes
     حجزتُ a request. Leave empty, or use the page anyway?
 
+- [ ] **Session 22, Urdu from the Urdu Mafatih: AL8, AL9, AE17, G78**
+  (notes: `scripts/zikr_i18n/SOURCES.md`, "Samarra and Qom/Rey"). Open:
+  - AL8 13 and 14 left empty: the page renders روح الله as Jibra'il (our
+    merits: Jesus asked for her hand) and makes her the one who sought
+    the bond with Muhammad. Leave empty, or use the page anyway? AL8's
+    merits are not translated: the page has only the line on where her
+    tomb is, not the Kamal al-Din account.
+  - G78 2, 4, 6 (the takbir/tasbih/tahmid counts) left empty: the page
+    has no Urdu for them. Use the corpus's standard «اللہ سب سے بڑا ہے»
+    etc., as AH2 38 does (see Session 21 above)?
+  - AE17 merits: our English says "Rijal al-Kashshi", the page and the
+    Arabic Mafatih say Rijal al-Najashi; the Urdu follows Najashi. Fix
+    the English?
+  - G78 14: its English line is a transliteration of verse 15. Fix in
+    the corpus (needs the English from a source).
+  - Arabic: صِفْوَةِ (AE17 1, G78 8) against صَفْوَةِ (AL9 1); AE17 27
+    رَسُولِ without the sukun, a stray "." ending AE17 27 and 49; AE17 40
+    lacks وَبِهٖ رَاضٍ, which AL9 41 and G78 33 have.
+  - A few short phrases in AL9's and AE17's merits ("joined to their
+    tombs", "with her own names", «رئیس المحدثین», «بن عبد الوہاب»,
+    «نواسۂ رسول») have no line on the page and were written from our
+    English. Fine?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
