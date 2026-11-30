@@ -405,6 +405,89 @@ had Urdu, by the same workflow and conventions as the batches above.
   the same page but not done yet. Merits are the page's introduction and
   the two izns' opening lines.
 
+### Urdu Mafatih al-Jinan — Samarra and Qom/Rey (2026-11-30)
+
+The verses of four ziyarats whose labels and instructions already had
+Urdu, by the same workflow and conventions as the batches above. The
+page's ؐ/ؑ marks are written (ص)/(ع), (س) for a woman, ﴿عج﴾ as (عج), and
+the ؒ after scholars' names is dropped, as in the earlier files.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL8 | Ziyarat of Lady Narjis (s.a.) — Samarra | https://mafatih.duas.co/ziarat-bibi-narjis | 67 of 69 verses |
+| AL9 | Ziyarat of Lady Hakimah (s.a.) — Samarra | https://mafatih.duas.co/ziarat-bibi-hakima | all 50 verses, and the merits |
+| AE17 | Ziyarat of Abd al-Azim al-Hasani | https://mafatih.duas.co/ziarat-shah-abdul-azeem, https://mafatih.duas.co/ziarat-imamzadah-hamza (merits) | all 49 verses, and the merits |
+| G78 | Ziyarat of Lady Masuma (s.a.) of Qom | https://mafatih.duas.co/ziarat-bibi-masooma | 31 of 34 verses (its merits already had Urdu) |
+
+- **AL8:**
+  - Blank: 13 (الْمَخْطُوْبَةُ مِنْ رُوْحِ اللّٰهِ الْاَمِيْنِ: the page makes
+    روح الله "جبرائیل امین", where our merits say Jesus asked for her hand)
+    and 14 (وَمَنْ رَغِبَ فِيْ وُصْلَتِهَا مُحَمَّدٌ: the page makes her the
+    one who sought the bond with Muhammad).
+  - 9: the page's "کی بیٹی کی مانند ہیں" made ابنة a likeness like
+    شبيهة; it now reads "کی بیٹی ہیں" (8 gets the "ہیں").
+  - Divided at the Arabic comma: 19-20, 23-24, 31-32, 40-41, 44-45,
+    47-48; "اور" added at 20 and 48 for the و.
+  - Kept as printed but loose: 6 الحاملة as "اٹھایا", 8 adds "زچگی میں",
+    29 مؤثرة هواهم as "نرم دل، نرم خو", 37 ما به اغناك as "جس کی حد
+    نہیں", 38 drops وامراك, 66 adds "مہدی", 70 "پس" for و. 1's (ص) stands
+    for our صلى الله عليه وآله, which the page's Arabic lacks.
+  - Typo fixed: 55 "ہاں" for أن, now "کہ".
+  - Merits: not translated. The page has only the line that her tomb is
+    behind Imam al-Askari's; our account from Kamal al-Din and her other
+    names are not on it.
+- **AL9:**
+  - Rows joined in order (10, 12-15, 19, 31, 40, 42, 48); 49-50 divided
+    at يا ارحم الراحمين.
+  - Kept as printed but loose: 22 "نور امامت و چراغ ہدایت", 40 repeats
+    "اللہ کا تقرب چاہتا ہوں" for التسليم, 46 "عقیدے", 49 وسلّم as
+    "درود بھیجے".
+  - Typos fixed: بزگزیدہ (1), "سلام ہوعیسیٰ" (5), "وپاکیزہ" (16),
+    اکھٹے (37).
+  - Merits: the page's prose (Zayd al-Shahham's hadith, Qummi's note on
+    her tomb), without "قبل ازیں ہم نے" and with the Masuma ziyarat linked
+    to G78. "and is joined to their tombs" and "with Lady Hakimah's own
+    names" are not on the page; they follow our English.
+- **AE17:**
+  - Rows joined in order (10, 12-14, 27, 28, 41, 47); 33-34 divided at
+    صلوات الله عليكم.
+  - Fixes: 28 پرودگار; 32 "آپ میں سے نبی" for نبيكم, now "آپ کے نبی"
+    (as on the Masuma page); spacing in 35.
+  - Kept as printed but loose: 22-23 ولي وليك as "وارث" and وصي وصيك as
+    "جانشین", 39 drops التسليم, 45 "جس گروہ میں ہوں".
+  - Merits: the two pages' prose in our English's order, without the
+    page's note on buses from Tehran or the dream's "(اور یہ وہی جگہ ہے
+    ...)". Corrections to the page: "خود کو ساربانوں میں شامل کر کے" (the
+    book's سكن سربانان, a quarter of Rey) now "سربانان میں ٹھہرے"; "اسی
+    روایت کا خلاصہ" (al-Shahid al-Thani's margin of al-Khulasah) now
+    "خلاصہ کے حاشیہ میں"; the two books "خطب امیر المؤمنین" and "یوم و
+    لیلہ" named as our English has them, not the beliefs written in the
+    second; "بن عبد الوہاب", "رئیس المحدثین" and "نواسۂ رسول" added
+    from our English; فضلیت. The Hamzah paragraph keeps our Arabic for
+    the two lines left out there.
+- **G78:**
+  - Blank: 2, 4 and 6 (the 34 takbirs, 33 tasbihs and 33 tahmids), which
+    the page prints in Arabic only. AH2 38 took the corpus's
+    "اللہ سب سے بڑا ہے" for the same takbir; if the owner keeps that,
+    these three can follow.
+  - Each of our verses joins two or three rows; 28-29 divided at
+    صلوات الله عليكم. One (ع) per name as printed (علی (ع) بن ابی طالب (ع)),
+    as in AH2.
+  - Kept as printed but loose: 22 as AE17's, 32 drops التسليم, 33 يا سيدي
+    as "اے ہمارے خدا", 35 "جس گروہ میں ہوں".
+  - Fixes: 23 "رسولَ" and the و the page dropped between فاطمہ and
+    خدیجہ; "ہوکہ" (27); ولئ written ولیِ.
+
+Left for a human to check, in our text (not changed):
+- G78 14's English line is a transliteration of 15
+  ("alssalamu `alayka ya `aliyyu bna alhusayni...").
+- AE17 merits name "Rijal al-Kashshi"; the page (and the Arabic Mafatih)
+  have Rijal al-Najashi, which the Urdu follows.
+- AE17 1 and G78 8 have صِفْوَةِ, AL9 1 صَفْوَةِ; AE17 27 رَسُولِ without
+  the sukun the corpus writes, and a closing "." in AE17 27 and 49.
+- AE17 40 has no وَبِهٖ رَاضٍ, which AL9 41 and G78 33 have (the AE17 page
+  lacks it too).
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
