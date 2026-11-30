@@ -967,6 +967,18 @@ they are.
     tombs", "with her own names", «رئیس المحدثین», «بن عبد الوہاب»,
     «نواسۂ رسول») have no line on the page and were written from our
     English. Fine?
+  - AE3 (notes: SOURCES.md, "Mashhad"): 353 of 408 verses. 313 (بما تبت
+    وتتوب على جميع خلقك) left empty: the page turns وتتوب into a request.
+    Al-Jawadiyya (54 verses) is not on the site: look for another
+    published Urdu?
+  - AE3 merits: where the page disagrees with our English the Urdu follows
+    the English - a million hajj (page ایک لاکھ), the 23rd of Dhul Qa'dah
+    (page تیسویں), بقعہ (page قبہ). Confirm. Two short bits are rendered
+    from our English (narration 2's "a cord will be stretched out", the
+    last sentence of the Jawadiyya paragraph). Fine?
+  - AE3 Arabic: 111 and 173 مُحَمَّدٍ ۟اِلصَّادِقِ, 133 ۟اِلْعَامِلِ (a stray
+    U+06DF and a kasra on the wasla); 19 لَهٗ where the page and B6 have
+    لِذٰلِكَ.
 
 ## Tooling
 
