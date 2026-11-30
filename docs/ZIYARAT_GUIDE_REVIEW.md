@@ -984,6 +984,74 @@ they are.
     U+06DF and a kasra on the wasla); 19 لَهٗ where the page and B6 have
     لِذٰلِكَ.
 
+### Session 23, Urdu from the Urdu Mafatih: AK4, AK17, AK19, G60, G61, AK7 (notes: `scripts/zikr_i18n/SOURCES.md`, "Najaf and Kufa")
+Blanks (the page lacks the segment or gets it wrong):
+
+- [ ] **AK4 seg 84** (وَمَنْ فَرَضَ عَلَيَّ طَاعَتَهٗ): blank; the page's "وہ جس نے اپنی اطاعت مجھ پر واجب ٹھہرائی" makes the Imam the one who imposed obedience. Options: leave blank; or "اور اس کی معرفت سے جس کی اطاعت اس نے مجھ پر واجب ٹھہرائی" (ours).
+- [ ] **AK4 seg 96** (the three takbirs in the courtyard): not on the page. Options: the corpus's "اللہ سب سے بڑا ہے" (as AH2 38), three times; or leave blank with G78 2/4/6 and AK17 2, AK19 6.
+- [ ] **AK4 seg 136** (مُتَوَجِّهًا اِلٰى مَقَامِكَ): blank; the page's "آپ کے مقام بلند کے ذریعے" means "by means of your lofty station". Options: blank; or "آپ کے مقام کی طرف رخ کیے ہوئے" (ours).
+- [ ] **AK17 seg 2 and AK19 seg 6** (the takbir at the gate / the 100 takbirs): the pages print اللہ اکبر in Arabic only. Same decision as G78 2, 4, 6 and AH2 38.
+- [ ] **AK17 segs 138-139** (وَعَلَيْهِ يُعْرَضُوْنَ وَعَنْهُ يُسْاَلُوْنَ): the page has "اس پر معترض ہوتے اور اس کے متعلق پوچھتے ہیں" (they object to him and ask about him). Options: blank; or "جس کے سامنے وہ پیش کیے جائیں گے" / "اور جس کے بارے میں ان سے پوچھا جائے گا" (ours).
+- [ ] **G60 merits**: paragraph 1 (Muslim ibn Aqil's lineage, his mission to Kufa, his death on 9 Dhul Hijjah, his shrine) is not on the site and is left out of the Urdu merits. Options: leave out; render it from our English; find a published Urdu source.
+
+Kept as printed but worth a native reader's look:
+
+- [ ] **G60 seg 25** (وَقُتِلْتَ عَلٰى مِنْهَاجِ الْمُجَاهِدِيْنَ): "آپ نے ... مجاہدوں کی روش پر جنگ کی" (fought, not were slain). Option: "آپ خدا کی راہ میں مجاہدوں کی روش پر قتل کیے گئے". Same in **G60 seg 66** (قَتَلَتْكُمْ as "آپ سے جنگ کی") and **AK19 seg 114** (قَتَلَتْكَ as "آپ سے جنگ کی").
+- [ ] **G60 segs 30-31**: divided in order from "میں گواہی دیتا ہوں کہ آپ کی فرمانبرداری / اور خیر خواہی کی جو آپ نے..."; 30 reads incomplete on its own and the page drops الوفاء. Option: 30 "میں گواہی دیتا ہوں کہ آپ نے فرمانبرداری اور وفا کی".
+- [ ] **G60 seg 99** (الْمُخْبِتِيْنَ as "خدا سے محبت رکھنے والوں"): the Abbas page has "اہل حق" for the same word. Option: "عاجزی کرنے والوں".
+- [ ] **AK4 segs 35-36**: rebuilt from the row's words so each half sits with its Arabic ("اور مجھے عزت بخشی ہے" / "ان بزرگواروں سے محبت رکھنے کی جو نشان فضیلت،"); check the Urdu still reads well.
+- [ ] **AK4 segs 70-71** (بِمَا اَنْتَ اَعْلَمُ بِهٖ مِنِّيْ وَمِنْ سِرِّيْ وَنَجْوَايَ): the page makes سری ونجوای the object ("you know my inner self and secret better than I"). Option: blank both.
+- [ ] **AK4 seg 115** (الْفَاتِحِ لِمَا اسْتُقْبِلَ as "علوم آسمانی کے بیان کرنے والے") and **116** (adds "مادی و روحانی علوم"): loose.
+- [ ] **AK4 segs 52, 150**: the salawat (صَلَّى اللّٰهُ عَلَيْهِ وَاٰلِهٖ), a (ص) on the page, takes the page's wording from elsewhere ("خدا رحمت کرے ان پر اور ان کی آل (ع) پر"). OK?
+- [ ] **AK17 seg 82**: the page's مورث (testator) changed to وارث (heir). Confirm.
+- [ ] **AK17 seg 130** (التَّقِيَّةِ as "تقیہ"): may read as dissimulation in Urdu. Option: "پرہیزگار".
+- [ ] **AK17 seg 194**: the page's "اصل عنایت" read as a typo for "اہل عنایت". Confirm.
+- [ ] **AK17 segs 165-166** (تَسْمَعُ كَلَامِيْ as "میرے کلام ... کا مشاہدہ"): "hear" is lost. Option: "میں گواہی دیتا ہوں کہ آپ میرا کلام سنتے ہیں" / "اور میرے قیام کا مشاہدہ کر رہے ہیں".
+- [ ] **AK19 seg 111**: the page's "آپ کے سامنے" for اِلَى اللّٰهِ changed to "خدا کے سامنے". Confirm.
+- [ ] **AK19 seg 108**: rebuilt as "خدا لعنت کرے اس پر جس نے آپ پر جھوٹ باندھا" because the page's "خدا لعنت کرے آپ پر جھوٹ باندھنے والے پر" can read as a curse on the Imam. OK?
+- [ ] **AK19 seg 44** (مُحْتَسِبًا as "احتیاط") and **AK7 seg 16** (as "اصلاح حال کی خاطر"): both lose "seeking reward". Option: "اجر کی امید رکھتے ہوئے".
+- [ ] **AK19 seg 49** (مِنْ صِدِّيْقٍ as "صاحب صدق مسلمانوں"): the truthful one is the Imam, not the Muslims.
+- [ ] **AK19 seg 162**: "آپ کے منہ پر ہاتھ پھیرا" may read as the Prophet's face; the Arabic has the Imam's own face.
+- [ ] **AK19 seg 210**: addresses Allah as "آپ" (the rest of the dua has "تو").
+- [ ] **AK19 segs 158, 184**: the page's gloss ﴿علیؑ﴾ written "یعنی علی (ع)". OK?
+- [ ] **G61 seg 8** (قُبُوْرَهُمْ as "ظالموں کی قبروں"): loose.
+
+Merits choices:
+
+- [ ] **AK17 merits**: "supplicate earnestly" written "بہت زیادہ دعا کرے" (page: "بہت زیادہ ذکر الٰہی کرے"); "the righteous believers" written "صالح مومنین" (page: "ایک صالح مؤمن"). Follow the page or our English?
+- [ ] **AK4 merits**: "for every step" (the book's بكل خطوة) left out of both Farhat al-Ghari hadiths because our English leaves it out; "مجبوراً" (the page's misreading of غير متجبر) written "نہ سرکشی سے". Should our English (and the Urdu) restore "for every step"?
+- [ ] **AK19 merits**: our English says al-Qummi suggests Khidr's words as the ziyarat of the day of martyrdom; the page says they are fitting on the Mab'ath too and are the martyrdom-day ziyarat. Fix our English, then the Urdu?
+- [ ] **AK7 merits**: "on the old road from Najaf to Kufa" is from our English, not the page.
+
+In our text (not changed):
+
+- [ ] **AK17 seg 1**: our instruction says the takbir at Bab al-Salam is 3 times; the Urdu Mafatih says thirty (تیس مرتبہ). Check the Arabic Mafatih.
+- [ ] **AG18 segs 76-87**: the dua after the prayer at al-Abbas has no Urdu; G60 102-113 has the same Urdu from the Abbas page and can be copied.
+
+### Session 23, Urdu from the Urdu Mafatih: AP8, AQ2, AM3; AQ5 not on the site (notes: SOURCES.md, "Madinah and Baghdad")
+- [ ] **AM3 seg 1-15**: the salutations on the Prophet, Khadijah, Fatimah and the twelve Imams are blank; the Urdu Mafatih gives them only as a prose instruction. Options: leave the Arabic alone; or fill them in the book's own style ("سلام ہو رسول خدا (ص) پر", "سلام ہو امیر المومنین علی (ع) بن ابی طالب پر", ...) as our own translation (`own`), which would be a first for this batch.
+- [ ] **AQ2 seg 13-14**: the page's row (متقربا الى رسول الله صلى الله عليه وآله بذلك) is all in 13 ("اور اسی طرح حضرت رسول (ص) کی قربت کے لئے"), 14 (the salawat with بذلك) is blank. Options: keep; or split our Arabic so بذلك goes with 13 and 14 is the bare salawat, which would then take the corpus's "خدا رحمت کرے ان پر اور ان کی آل (ع) پر".
+- [ ] **AQ2 seg 3, 9, 46, 90**: the separate salawat take the corpus's "خدا رحمت کرے ان پر اور ان کی آل (ع) پر" (G1, G2, AH2), not the page, which folds them into the name as ؐ. Check this reads well mid-sentence (46 sits between "قبر مبارک کے ساتھ لپٹا ہوا ہوں" and "تاکہ مجھ کو..."). Options: keep; or blank them and write (ص) on the name before.
+- [ ] **AQ2 seg 117-118**: the page drops الصديقين; 117 adds "صدیقوں" ("جو نبیوں، صدیقوں،"). Options: keep the restored word; or blank 117 and give 118 the page's whole row.
+- [ ] **AQ2 seg 21, AP8 seg 60**: the book's "آیا کھڑا ہوں / آیا کھڑا ہے" kept as printed. Options: keep; or "آ کھڑا ہوا ہوں / آ کھڑا ہوا ہے".
+- [ ] **AQ2 seg 61**: "گویا میرا جرم بڑا ہے" ("as though my offence is great") for فقد عظم جرمي; 94 renders the same Arabic "کہ میرا جرم بہت بڑا ہے". Options: keep; or 61 "کہ میرا جرم بڑا ہے".
+- [ ] **AQ2 seg 47**: "تاکہ مجھ کو اس روز تیرے عذاب سے پناہ ملے" drops سخطك ومقتك and makes the uncle's protection passive. Options: keep as printed.
+- [ ] **AQ2 merits**: the Prophet's "جفاني" is the page's "مجھ پر ظلم کیا" (our English "deserted me"); the last sentence (martyred Shawwal 3 AH, marked on the 15th) is rendered from our English, not the site. Check wording.
+- [ ] **AP8 seg 17-18**: rebuilt from the page's words - "سب تعریف خدا کیلئے ہے بہت زیادہ" / "اور پاک ہے خدا صبح و شام کے وقت" (the page had "بہت زیادہ" on the tasbih as "وہ بہت زیادہ پاک ہے خدا"). Check it reads naturally.
+- [ ] **AP8 seg 16**: "اللہ بزرگ تر ہے، ساری بزرگی کے ساتھ" for الله اكبر كبيرا, as printed. Options: keep; or the usual "اللہ بزرگ تر ہے بہت بزرگ".
+- [ ] **AP8 seg 30, 31, 33, 34**: "آپ پر سلام ہو جو ..." without "اے" for ايها/يا, as printed (11, 13 and 159 had "اے" restored where it read wrong without it). Options: keep; or add "اے" for consistency ("آپ پر سلام ہو اے وہ جو ...").
+- [ ] **AP8 seg 74, 80-82**: the page reads ما اقمتني عليه as the ziyarat ("زیارت کی معرفت بخشی کہ مجھے یہاں کھڑا کیا ہے") and 81-82 as being in the shrine; 80 بما خصصتني به as "جن کو تو نے اپنے لئے خاص قرار دیا ہے". Loose but kept.
+- [ ] **AP8 seg 93**: the page's singular "ایمان رکھتا ہوں" for آمنّا (the corpus memory had "ہم ایمان رکھتے ہیں خدا اور رسول (ص) پر"). Options: keep the page; or the plural.
+- [ ] **AP8 seg 101**: نجي الله as "اللہ کے راز پر سلام". Options: keep; or "رازدار" (a one-word fix).
+- [ ] **AP8 seg 166**: "اللہ کے رسول (ص) اور نبیوں کے خاتم" reads as two people for رسول الله خاتم النبيين. Options: keep as printed; or drop the "اور" ("اللہ کے رسول (ص)، نبیوں کے خاتم").
+- [ ] **AP8 seg 136**: the page's "اور ان کے وسیلے سے" changed to "کہ ان کے وسیلے سے" (ان تجعل). Confirm.
+- [ ] **AP8 seg 147-148**: rebuilt as "اور سب مومنین و مومنات کو" / "زندہ و مردہ". Check it reads naturally.
+- [ ] **AP8 merits**: Kamil's question "کی زیارت کرنا ضروری ہے؟" changed to "کی زیارت کی جائے؟" to match our English; "شیخ مفید نے" and the last line (Ibrahim, Misbah al-Za'ir) are from our English, not the site.
+- [ ] **AM3 seg 30**: "ان کے دشمنوں" changed to "اس کے دشمنوں" (اعدائه = Allah's). Confirm.
+- [ ] **AM3 seg 21, 25**: قمت خاصا وانصرفت سابقا as "آپ نیابت خاصہ پر قائم ہوئے اور رہبر و رہنما بنے", ومن ثقة ما امكنك as "ثابت قدم ہیں", as printed. Loose; keep?
+- [ ] **AM3 merits**: the clause that the tombs are near one another in Baghdad and the Ibn al-Athir sentence are rendered from our English, not the site.
+- [ ] **AQ5**: no Urdu source (the Mafatih has no Khadijah ziyarat). Options: find a published Urdu of Murshid al-Anam's ziyarat; or leave the Arabic alone.
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
