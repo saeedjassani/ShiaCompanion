@@ -341,6 +341,70 @@ Left for a human to check, in our Arabic (not changed):
   تَجْعَلْنَ, 534 یَنْفَعُنِیْ / اَعْطَیْنَتِیْ, 228 كهيعص in Urdu letters,
   missing spaces in 359, 571, 593.
 
+### Urdu Mafatih al-Jinan — Kazimayn (2026-11-30)
+
+The verses of two Kazimayn ziyarats whose labels and instructions already
+had Urdu, by the same workflow and conventions as the batch above
+(`web_source.py duasco`, `deck_source.py align`, each segment read against
+our Arabic, a row divided at the Arabic clause boundary in order).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AH2 | Ziyarat of Imam Musa al-Kazim (a.s.) | https://mafatih.duas.co/ziarat-imam-kazim (tab 1), https://mafatih.duas.co/ziarat-imam-kazim-2 (tab 2) | 178 of 179 verses |
+| AH9 | Ziyarat Common to Imam al-Kazim & Imam al-Jawad (a.s.) | https://mafatih.duas.co/ziarat-kazmain-wida (the farewells, 51-57 and 59-65) | the 14 farewell verses |
+
+- **AH2:**
+  - The page's Arabic matches ours throughout; its rows were joined in order.
+  - 38 (اللہ اکبر, said four times on entering) is not on the page; it
+    takes the corpus-standard published "اللہ سب سے بڑا ہے".
+  - Blank: 195 (شُكْرًا, said 100 times in sajdah), which the page lacks.
+  - Kept as printed but loose: 7 اکرم مأتی as "بہت اچھا مہمان نواز", 50
+    معدن الوحی as "وحی کے ممتاز عالم", 65 اقمت احکام as "پہنچائے", and
+    اتاک الیقین as "شہید ہو گئے" (69, 87, 159). 34 drops the kunya یا ابا
+    الحسن; 12 adds "پاک" to آل.
+  - Fixes: 31 a dropped "اے"; spacing typos in 27 (عبدا للہ), 54, 56, 121
+    (سا تھ); 71 drops the editorial "[اس سے پہلے]".
+- **AH9:** the farewells' Arabic matches ours; أستودعك الله (53, 61) and
+  each closing رحمة الله وبركاته (52, 60) divided off their rows. The
+  rest of AH9's verses (1-30, 34-42) are not on this page.
+
+Left for a human to check, in our Arabic (not changed): AH2 50
+ٱلْوَحْي ِٱلْمُبِينِ (a stray space before the kasra).
+
+### Urdu Mafatih al-Jinan — Karbala restorations (2026-11-30)
+
+The verses of three restored entries whose labels and instructions already
+had Urdu, by the same workflow and conventions as the batches above.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AG21 | Merits and Etiquettes of the Soil (Turbah) of Imam Husayn (a.s.) | https://mafatih.duas.co/khake-shifa | 35 of 37 verses, and the merits |
+| G31 | Bidding Farewell (Wida) to the Holy Imams (a.s.) | https://mafatih.duas.co/ziarat-imams-wida | all 29 verses, and the merits |
+| B6 | Izn-e-Dukhool (Permission to Enter) | https://mafatih.duas.co/izn-dukhool-common (first izn) | the Kaf'ami tab's 20 verses, and the merits |
+
+- **AG21:**
+  - Blank: 29 (غاشم as "فریب کار", deceiver) and 42 (حجزتُ made a
+    request, "دور کر دے", and بدیع as "پرورش").
+  - 27-28: the page's row ends "تیری نگہداری و تیری پناہ میں"; it is
+    divided at وجوارك. 30-31 divide its "وما خلقت من خلقك" row in order.
+  - Kept as printed but loose: 38 drops وفيهم وبهم; 43 has "اور ہم نے"
+    for اِنَّا. 4's ناناؑ is written (ص), ماںؑ (س).
+  - The page's 17:44 verse (between the eating and the rosary) is not in
+    our entry; it is quoted in the merits.
+  - Merits: the page's prose, in its order, without the narration
+    headings, the Rumi verses or the instructions our segments already
+    give. Typos fixed: جلیل القدیر, "انہوں حصول", حیات العیون (حیات
+    الحیوان), راز یا نج, استعفار, فضلیت, اکھٹے, تواسے. Al-Majlisi's
+    "تو بہت بہتر ہو گا" became "تو کوئی حرج نہیں" (the reviewer:
+    the page turns a permission into a recommendation, against our English).
+- **G31:** merits are the page's introduction without its pointers to
+  other parts of the book (the Husayn farewell "already given"), with
+  "سابقہ زیارت جامعہ" linked to G30.
+- **B6:** the page's "(فلاں بن فلاں)" is dropped from 12 (our 13 says
+  where to name the Imam); typo خداکی (22). The Majlisi tab (26) is on
+  the same page but not done yet. Merits are the page's introduction and
+  the two izns' opening lines.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
