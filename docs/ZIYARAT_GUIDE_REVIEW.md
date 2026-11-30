@@ -742,6 +742,23 @@ yet, and none of their titles, labels or instruction lines is translated
   salutations were vowelled by the agent (duas.org lacks them); «اَتَوَسَّلُ
   اِلَى اللّٰهِ بِالشَّفَاعَةِ اِلَيْهِ» rendered "asking him to intercede".
 
+- [ ] **Session 21, the independent read of batch 19** (against duas.org,
+  mafatih.duas.co, the Arabic Mafatih and Bihar on OpenITI). Doubtful
+  readings, not changed:
+  - AE19 tab 2 line 221 (Seven Hadith): duas.org reads «صَلِّ عَلٰى مُحَمَّدٍ
+    وَاٰلِ مُحَمَّدٍ النَّبِيِّ وَالْوَصِيِّ...»; ours drops «وَاٰلِ مُحَمَّدٍ» (no
+    second copy reachable). Restore it (and its English), or keep?
+  - AN1 tab 0 line 163: «الْآخِذِ بِالنَّارِ», very likely «بِالثَّارِ» (the
+    avenger); the English leaves the phrase out. Line 131: «وَالْاَغْرَابِ»
+    probably «وَالْاَعْرَابِ» (Bedouins; English "strangers"). Line 218: «لَوْلَا
+    الْبِنَا لِاَخِيْكَ» likely «لَوْلَا الْبَدَاۤءُ» (English "your brother's
+    precedence" is a guess). Correct them?
+  - AM6 tab 0 line 58: Bihar has no «وَ» before «الْمَحَجَّةِ الْعُظْمٰى»; ours
+    adds one. Drop it?
+  - B1 tab 2 line 2: «عِبَرًا» (ours) or the Urdu Mafatih's «عَبْرًا»?
+  - AE19 and AM6 merits cite Bihar vols. 102/100, OpenITI numbers them
+    99/97 (edition numbering). Name the edition?
+
 ## Corpus problems: still open from the owner's session-2 decisions
 
 Decisions applied (history, in the guide): G82 retitled "Ziyarat of Lady
@@ -867,9 +884,9 @@ they are.
     say માથા તરફ; AQ8 29 «સવાબ ... હદિયો કરો» or «સવાબ બક્ષો».
 
 - [ ] **Session 20, batch 19's titles, labels and guide keys** (AP22, AP23,
-  AQ9, B1, AE19, AM6 and the 25 guide keys, all four languages). **Not yet
-  read by independent reviewers** (the run stopped at the usage warning);
-  the next run does that first. The translators' open calls:
+  AQ9, B1, AE19, AM6 and the 25 guide keys, all four languages). Read by
+  independent reviewers in session 21 (see the item below). The
+  translators' open calls:
   - "Ziyarat of the Seven Hadith" (AE19 167, `site.imam_reza_shrine.ziyarat.14`,
     `plan.mashhad_haram.reza_tomb.ziyarat.9`): Urdu/Persian زیارت هفت حدیث,
     Gujarati ઝિયારતે હફ્ત હદીસ, Arabic زيارة الأحاديث السبعة (no established
@@ -892,6 +909,28 @@ they are.
     and Arabic A116 links سورہ توحید/سورة التوحيد vs اخلاص (≈120 to 19);
     Gujarati સૂરએ ફાતિહા (155) vs ફાતેહા (57, and the index title);
     Persian آیة الکرسی / آیت‌الکرسی / آیةالکرسی (23/8/7).
+
+- [ ] **Session 21, the independent reviews of batch 19's translations**
+  (one fresh opus reviewer per language; their fixes are applied: fa B1 14,
+  40, AE19 439; ar `site.masjid_al_nabawi.ziyarat.10.note`; gu B1 14). Their
+  open calls:
+  - Quran text, not the batch: the app's English Quran at 28:27 (A32, and
+    so B1 31) reads "you will find me to a righteous person" (missing "be"?);
+    the Gujarati Quran there has «નથા» (for નથી) in 28:27 and «શાક્ષિ» (for
+    સાક્ષી), «સચ્ચાઈ» (probably સખ્તાઈ, 'udwan) in 28:28. Fix the Quran
+    files?
+  - Digits in zikr instructions: Urdu and Gujarati overlays mix Latin and
+    native digits (gu 136 Latin to 164 Gujarati before "વાર"); B1 uses
+    Latin, the guide native. One rule, then a pass? (Joins the Persian
+    digits question above.)
+  - Gujarati ziyarat farewell: house style «(Imam)ને વિદાય આપો» (AE19 44, AM6
+    44, ~8 more) where «વિદાય લો» is the traveller's side. Keep, or switch
+    all?
+  - Arabic: the guide labels "Ziyarat from X" read «الزيارة من …»; or «زيارة
+    من …»? B1 61 «صلاة مقصورة (صلاة القصر)» or Mafatih's plain «صلاة مقصورة»?
+    AE19 438 (عج) beside 439 (عجل الله فرجه): unify?
+  - Persian I9/A4 link texts are written several ways (آیة الکرسی 26,
+    آیت‌الکرسی 12, آیةالکرسی 9; تسبیح حضرت زهرا in seven forms): one form?
 
 ## Tooling
 
