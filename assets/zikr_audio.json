@@ -1376,5 +1376,30 @@
       "file": "ziyarat_nahiya_duasorg_96k.mp3",
       "label": "Ziyarat Nahiya"
     }
+  ],
+  "AK8": [
+    {
+      "file": "ziyarat_aminullah_fani_96k.mp3",
+      "label": "Ziyarat Aminullah",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "AS24": [
+    {
+      "file": "dua_parents_sahifa24_96k.mp3",
+      "label": "Sahifa Sajjadiya 24: For Parents"
+    }
+  ],
+  "AS20": [
+    {
+      "file": "dua_makarim_akhlaq_96k.mp3",
+      "label": "Sahifa Sajjadiya 20: Makarim al-Akhlaq (Noble Moral Traits)"
+    }
+  ],
+  "AS15": [
+    {
+      "file": "dua_when_sick_sahifa15_96k.mp3",
+      "label": "Sahifa Sajjadiya 15: When Sick"
+    }
   ]
 }
