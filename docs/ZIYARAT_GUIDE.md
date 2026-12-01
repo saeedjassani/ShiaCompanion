@@ -1087,6 +1087,37 @@ Kazimayn and Karbala restorations.**
   "Mashhad"); read by an independent Urdu reviewer (opus), fixes applied.
   Review items: "Session 22" under "Translations" in the review file.
 
+**Session 23 (2026-12-01): working through the review list - IN
+PROGRESS; if this note is still here, resume it.**
+
+- Done and pushed: a Baghdad site for Uthman ibn Sa'id's tomb
+  (`uthman_ibn_said_tomb`, links AM6, AM3; bcf388b3); `translit.py`'s
+  «بِئْرَ» and `zikr_i18n.py check`'s Quran reciter (5cfe3c1f); the two
+  Tooling review items closed.
+- The owner chose, for the 206 open items in
+  `docs/ZIYARAT_GUIDE_REVIEW.md`: **close the source-backed ones** -
+  re-check each against sources, close it if they back the app (one-line
+  reason), fix what is clearly fixable, and leave OPEN only real owner
+  decisions, each with a recommendation.
+- Six opus agents were each given a slice of the review file and the
+  brief in `docs/ziyarat_review_wip/brief.md`; slices 1-6: lines 25-158
+  (AE3 to AK7), 159-313 (AJ3 to AH9), 314-462 (Karbala, B6, Madinah s12),
+  463-683 (Baghdad to batch 17), 684-840 (batch 19 to "Unverified"), 841-
+  end (Translations). Their verdicts (CLOSED/FIXED/OPEN per item) are in
+  `docs/ziyarat_review_wip/review_<n>.md`, and their fixes in the assets;
+  both were pushed every 10 minutes as "WIP" commits.
+- **To resume:** for each slice whose report is missing or stops short,
+  start one opus agent on the brief for just the items not yet in its
+  report. Then: `python3 scripts/zikr_i18n/zikr_i18n.py rebase`;
+  `python3 -I scripts/zikr_arabic/source_check.py . baseline` (after
+  checking what it flags); `guide_keys.py check <code>` for ur/fa/ar/gu;
+  `flutter test`; an independent opus reviewer per language for every
+  translated string the reports list; then rewrite
+  `docs/ZIYARAT_GUIDE_REVIEW.md` so it keeps only the OPEN items (with
+  their recommendations) plus a short "Closed 2026-12-01" log, delete
+  `docs/ziyarat_review_wip/`, replace this note with the session's
+  summary, and open a PR.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
