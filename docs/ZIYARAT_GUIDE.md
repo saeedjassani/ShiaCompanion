@@ -1087,36 +1087,33 @@ Kazimayn and Karbala restorations.**
   "Mashhad"); read by an independent Urdu reviewer (opus), fixes applied.
   Review items: "Session 22" under "Translations" in the review file.
 
-**Session 23 (2026-12-01): working through the review list - IN
-PROGRESS; if this note is still here, resume it.**
+**Session 23 (2026-12-01): the review list, re-checked against sources.**
 
-- Done and pushed: a Baghdad site for Uthman ibn Sa'id's tomb
-  (`uthman_ibn_said_tomb`, links AM6, AM3; bcf388b3); `translit.py`'s
-  «بِئْرَ» and `zikr_i18n.py check`'s Quran reciter (5cfe3c1f); the two
-  Tooling review items closed.
-- The owner chose, for the 206 open items in
-  `docs/ZIYARAT_GUIDE_REVIEW.md`: **close the source-backed ones** -
-  re-check each against sources, close it if they back the app (one-line
-  reason), fix what is clearly fixable, and leave OPEN only real owner
-  decisions, each with a recommendation.
-- Six opus agents were each given a slice of the review file and the
-  brief in `docs/ziyarat_review_wip/brief.md`; slices 1-6: lines 25-158
-  (AE3 to AK7), 159-313 (AJ3 to AH9), 314-462 (Karbala, B6, Madinah s12),
-  463-683 (Baghdad to batch 17), 684-840 (batch 19 to "Unverified"), 841-
-  end (Translations). Their verdicts (CLOSED/FIXED/OPEN per item) are in
-  `docs/ziyarat_review_wip/review_<n>.md`, and their fixes in the assets;
-  both were pushed every 10 minutes as "WIP" commits.
-- **To resume:** for each slice whose report is missing or stops short,
-  start one opus agent on the brief for just the items not yet in its
-  report. Then: `python3 scripts/zikr_i18n/zikr_i18n.py rebase`;
-  `python3 -I scripts/zikr_arabic/source_check.py . baseline` (after
-  checking what it flags); `guide_keys.py check <code>` for ur/fa/ar/gu;
-  `flutter test`; an independent opus reviewer per language for every
-  translated string the reports list; then rewrite
-  `docs/ZIYARAT_GUIDE_REVIEW.md` so it keeps only the OPEN items (with
-  their recommendations) plus a short "Closed 2026-12-01" log, delete
-  `docs/ziyarat_review_wip/`, replace this note with the session's
-  summary, and open a PR.
+- A Baghdad site for Uthman ibn Sa'id's tomb (`uthman_ibn_said_tomb`,
+  links AM6 and AM3); `translit.py`'s «بِئْرَ» and `zikr_i18n.py
+  check`'s Quran reciter fixed.
+- The owner chose to close the source-backed review items. Six opus
+  agents re-checked all 206 open items in `docs/ZIYARAT_GUIDE_REVIEW.md`
+  against mafatih.duas.co, duas.org, the Arabic Mafatih and Bihar
+  (OpenITI, fetched raw from GitHub), alkafeel and fzic: 156 closed, 69
+  fixed, 35 left as real decisions, each with a recommendation. The
+  file now lists only those, then a log of what was closed or fixed.
+- Fixes, in brief: readings settled by the sources (AE3 izn «لِذٰلِكَ»,
+  G68 «تامة … مترادفة», AL5's fathas, AJ3 «تَحُلُّ», AM6, AE19, AH2/AH5
+  «شُكْرًا شُكْرًا»), English slips (AH2/AH5 "showing enmity towards your
+  enemies", AL9/G78, AP5, B6, AP2), structure (AL7 two tabs, AL1's repeated
+  title, AG14's headings, AH9's narration lines to merits), new links and
+  merits (AG21 from AD3/R1, G30 -> G31, G1, G51, H17), "Aqeel" -> "Aqil",
+  silah «وَاٰلِهٖ» in this list's entries; translations: Urdu خاک شفا and
+  نماز تحیت مسجد, Arabic «كما أورده» and مئة, Urdu سو مرتبہ, Persian
+  آیت‌الکرسی, Gujarati ઇમામ, ફાતેહા, મુબાહલા, માથા તરફ (the published
+  Gujarati Quran keeps its own spellings; only decode typos were fixed
+  there), honorifics in ur AE17. Each changed translation was read by a
+  fresh reviewer per language.
+- Found, not done: `silah.py` misses «وَاٰلِهِ» about 80 more times outside
+  this list's entries (item 8 in `scripts/RESTORING_MISSING_ZIKRS.md`);
+  AL11 tab 1's lost Sardab ziyarat and AG5 tab 6's cut qunoot (both in
+  Bihar, now open review items).
 
 **What's left (start here):**
 
@@ -1124,7 +1121,8 @@ PROGRESS; if this note is still here, resume it.**
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (208 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (35 items after session 23's pass,
+   each with a recommendation). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing** (batch 19's were reviewed in session
    21). Done in Urdu in session 21: AH2's verses, AH9's farewell, AG21,
