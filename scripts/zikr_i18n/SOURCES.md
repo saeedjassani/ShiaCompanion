@@ -1,8 +1,9 @@
 # Where the zikr translations come from
 
-Every translated line should come from a **published** translation, never a
-machine translation. These sources have been used, and these tried and turned
-down. Not bundled into the app.
+Every translated line should come from a **published** translation where
+one exists. Since 2026-11-27 zikrs without one are machine translated: see
+"Machine translation" at the end. These sources have been used, and these
+tried and turned down. Not bundled into the app.
 
 ## Urdu
 
@@ -1571,3 +1572,55 @@ refrain once).
   QuranEnc French translations: Sunni.
 - al-islam.org's copy of Fakhri: it refuses scripted downloads (403), also
   from the owner's Mac.
+
+## Machine translation
+
+From 2026-11-27 the owner machine-translated zikrs that no published source
+covers, with Gemini 4 Hydrogen (High) via Antigravity, translating each
+segment from its Arabic with the English as a gloss. The batches are PRs
+#456, #461-#465, #469, #471, #475, #481 and #482. The model audited its own
+output, so a published translation should replace any of these when one is
+found. Merits notes of the same zikrs are MT too.
+
+These zikrs are MT as of #482. "Partly" lists the MT segments out of the
+file's translated segments; the rest came from the sources above. Where a
+batch corrected an already-sourced line (shifted into the next segment, or
+misread), its PR names the line: Persian E17 (hawzah.net) had 14 lines
+rewritten this way, and Persian E8 (Dua Alqama) 36, a run shifted by one.
+
+- **Urdu**, wholly MT: A3, AA18, AA22, D12, E20, E36, E93, E146, E150, E154, E155, G64, G67, G68, G81, H1, H2, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, M1, N1, Q1, X10, X14, X15, Y7, Y11.
+  Partly MT (MT segments / translated segments): AA12 (5/648), AL17 (31/33), D3 (100/129), E10 (4/66), E11 (4/53), E17 (57/58), E28 (3/96), E29 (1/706), E33 (17/18), E35 (64/65), E37 (6/64), E44 (1/4), E45 (32/34), E55 (13/15), E85 (26/27), E87 (67/98), E90 (83/84), E101 (47/63), E141 (34/38), E144 (168/170), F2 (77/97), F3 (53/75), G2 (8/62), H3 (40/41), I1 (41/47), J3 (32/33), J6 (29/58), L3 (10/36), M3 (53/55), N3 (29/30), O3 (28/29), P1 (434/487), X1 (5/9), X2 (9/10), X3 (178/186), X4 (7/27), X5 (38/65), X6 (5/18), X7 (78/99), X13 (4/9), Y2 (3/7), Y3 (53/54), Y4 (4/140), Y9 (61/91), Y10 (1/5).
+- **Persian**, wholly MT: A3, AA18, AA22, D12, E11, E20, E36, E93, E146, E150, E154, E155, G64, G67, G68, G81, H1, H2, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, M1, N1, Q1, X4, X10, X14, X15, Y7, Y11.
+  Partly MT (MT segments / translated segments): AL17 (31/33), D3 (101/129), E1 (51/55), E8 (37/186), E10 (4/66), E17 (14/58), E26 (1/194), E33 (17/18), E35 (64/65), E37 (2/64), E44 (1/4), E45 (32/34), E55 (13/15), E85 (26/27), E87 (67/98), E90 (83/84), E101 (46/63), E141 (34/38), E144 (9/170), F2 (77/97), F3 (53/75), H3 (40/41), I1 (41/47), J3 (32/33), J6 (29/58), L3 (34/36), M3 (53/55), N3 (29/30), O3 (28/29), X1 (5/9), X2 (9/10), X3 (178/186), X5 (38/65), X6 (5/18), X7 (78/99), X13 (5/9), Y2 (3/7), Y3 (53/54), Y4 (4/140), Y9 (61/91), Y10 (1/5).
+- **Gujarati**, wholly MT: A3, AA18, AA22, D12, E8, E11, E20, E36, E93, E146, E150, E154, E155, G12, G64, G67, G68, G81, H1, H2, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, M1, N1, X4, X10, X14, X15, Y7, Y11.
+  Partly MT (MT segments / translated segments): AA12 (646/648), AL17 (31/33), D3 (100/129), E1 (51/55), E10 (61/66), E17 (57/58), E26 (9/194), E27 (256/257), E28 (5/96), E29 (605/706), E33 (17/18), E35 (64/65), E37 (3/64), E44 (1/4), E45 (32/34), E55 (13/15), E85 (26/27), E87 (67/98), E90 (83/84), E101 (46/63), E141 (34/38), E144 (168/170), F2 (77/97), F3 (53/75), G2 (59/62), H3 (40/41), I1 (41/47), J3 (32/33), J6 (29/58), L3 (34/36), M3 (53/55), N3 (29/30), O3 (28/29), X1 (5/9), X2 (9/10), X3 (179/186), X5 (38/65), X6 (5/18), X7 (78/99), X13 (4/9), Y2 (3/7), Y3 (53/54), Y4 (15/140), Y9 (61/91), Y10 (1/5).
+- **French**, wholly MT: A3, AL17, AA18, AA22, D3, D12, E1, E8, E10, E11, E17, E20, E26, E27, E28, E29, E33, E36, E37, E44, E45, E55, E85, E87, E90, E93, E101, E141, E144, E146, E150, E154, E155, F2, F3, G2, G64, G67, G68, G81, H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, I1, J3, J6, L3, M1, M3, N1, N3, O3, Q1, X1, X2, X3, X4, X5, X6, X7, X10, X11, X13, X14, X15, Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y9, Y10, Y11.
+  Partly MT (MT segments / translated segments): none.
+
+### Independent review (2026-12-01)
+
+A reviewer that did not write the batches read about 125 consecutive
+segments in each language against the Arabic:
+
+- **Meaning errors:** 2/127 in Urdu, 1/122 in Persian, 5/132 in Gujarati and
+  2/128 in French. All ten are fixed.
+- **Minor issues:** another 7-11% of the sampled segments have minor issues
+  (wording, small glosses or additions); the clear-cut ones are fixed.
+
+The errors MT is most likely to repeat elsewhere:
+
+- **Rare words loosened into generic pious ones.** المنتجبين became "pure",
+  منتهى الرحمة "the last mercy", بقية "a leftover trace", صمد "a needy aim".
+- **Gujarati grammar.** A relative clause like كل مكروه أوّله سخطه is
+  rendered as a restrictive "જે... હોય" clause. Perfect verbs with a general
+  sense, such as ما شاء ربي كان, are put in the past tense.
+- **Honorifics differ between batches.** Bare "محمد اور آلِ محمد" and
+  "آلِ محمد (ص)" appear. MT lines now use (ص) for the Prophet and (ع) for
+  his Household. Sourced files keep their source's own convention.
+- **French typography and the Basmala.** #462 and #465 used plain spaces
+  before `! ? ; :`; these are now no-break spaces, as in the rest of the
+  corpus. A dua's standalone Basmala is now lechiisme's «Par [la Grâce du]
+  Nom de Dieu, le Tout-Miséricordieux, le Très-Miséricordieux !».
+  «[Commencer] par le Nom de DIEU...» stays Fakhri's Quran wording only.
+  E33 and E85 keep «Au Nom de Dieu», because the litany that follows repeats
+  it.
