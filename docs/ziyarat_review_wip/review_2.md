@@ -35,3 +35,39 @@
 ### AL5, AL1, AL11 (session 8)
 - FIXED  | AL5's permission to enter (AL4) | the fatha on the names after «يَا مَوْلَايَ» is right (they follow a vocative in the accusative) and is what mafatih.duas.co and history print; the Arabic Mafatih (OpenITI, p. 781) has the same names in the same order. One slip of the same kind remained in the ziyarat's opening: «يَا اَبَا الْحَسَنِ عَلِيُّ بْنَ مُحَمَّدٍ الزَّكِيُّ الرَّاشِدُ النُّورُ الثَّاقِبُ» had damma where mafatih.duas.co and history both print «عَلِيَّ بْنَ مُحَمَّدٍ الزَّكِيَّ الرَّاشِدَ النُّوْرَ الثَّاقِبَ»; fixed with its transliteration (A'LIYYABNA, AZZAKIYYAR RAASHEDA, ANNOORAS SAAQEBA) in `assets/zikr/AL5`. The label and the instruction line stand.
 - FIXED  | AL1's and AL11's new merits | read against the Arabic Mafatih (OpenITI, pp. 780, 794: the house, its door and window, the mosque now inside the shrine; the Sardab's old entrance near Lady Narjis's grave, Dunbuli's rebuilding, permission at every door) and mafatih.duas.co `ziarat-syed-hussain-merits` (al-Husayn: "the two grandsons", Abu al-Tayyib, Shajarat al-Awliya'): they agree. Fixed the old house-style slips in AL11's first lines: "Rabeeul Anam" -> "Rabi' al-Anam", "Behaar al-Anwaar ... pg." -> "Bihar al-Anwar ... p.", "ziyaarat of Imam-e-Zamaan ... Sayed Ali Ibn Taawoos" -> "ziyarat of Imam al-Mahdi ... Sayyid Ali ibn Tawus", "ziyarah" -> "ziyarat" (`assets/zikr/AL11`, merits only).
+
+### AH2 Kazimayn (session 9)
+- CLOSED | AH2 tab 1: the lost opening; keep the kiss? | the Arabic Mafatih (OpenITI `1359CabbasQummi.MafatihJinan`, pp. 740-743) has every restored step in this order (takbirs and dua at the door, entry, the twelve «أأدخل», four takbirs) and «ثم تنكب على القبر وتقبله وتعفر خديك عليه» - the kiss is in the book (and in the Urdu); Ansariyan dropped it. Keep.
+- CLOSED | AH2 tab 1: the names after «ءَاَدْخُلُ يَا» (change AH5 too?) | the fatha is right (accusative after a vocative); AH5's copy was already given the fatha in commit ebb55e16 ("AH5 case endings fixed"), so the two agree now.
+- CLOSED | AH2 tab 1: «صَلَّىٰ ٱللَّهُ عَلَيْهِ وَآلِهِ» after «مِلَّةِ رَسُولِ ٱللَّهِ» | the Arabic Mafatih has it: «وعلى ملة رسول الله صلى الله عليه وآله» (p. 740), as do history, AH5 and duas.org.
+- CLOSED | AH2 tab 1: «مَاْتِيٍّ» | the word is مَأْتِيّ (Arabic Mafatih «واكرم مأتي»); «مَاْتِيٍّ» is the corpus's Indo-Pak spelling of that hamza (81 «مَاْ» against 5 «مَأْ» in the corpus, as AL8's «وَمَاْوَاكِ»), the transliteration reads ma'tiyyin, and AH5 now has the same spelling.
+- CLOSED | AH2 tab 2, "Ziyarat by Shaykh al-Mufid", is AH3 | line by line it is the Arabic Mafatih's "زيارة اخرى ... قال المفيد والشهيد ومحمد ابن المشهدي" (pp. 743-745), complete, nothing missing or added.
+- FIXED  | AH2 tab 2: «شُكْرًا» once under "say 100 times" | the Arabic Mafatih has «شكرا شكرا مائة مرة» (p. 745; the Urdu too). Already «شُكْرًا شُكْرًا» / SHUKRAN SHUKRAN / "Thanks, thanks." in the tree when I reached it (another agent's edit, same in AH5); that changes an Arabic verse, so AH2 and AH5 need the rebase (segment 195 of AH2, 71 of AH5).
+- CLOSED | AH2 tab 2: the cheeks laid "on the ground" or "on the grave" | the Arabic Mafatih has «واسجد وقل ... ثم أقلب خدك الايمن ... ثم أقلب خدك الايسر ... ثم عد الى السجود»: the cheek is turned in the prostration after the prayer, so on the ground (Ansariyan, duas.org); the Urdu's "on the grave" is its gloss.
+- CLOSED | AH2 tab 2: "Ask permission at its door" links Izn-e-Dukhool (B6) | Mafatih says only «واستأذن», but in its Samarra chapter (p. 794) it says every door and every ziyarat has its permission and the general one serves; B6 is that general text. Keep the link.
+- FIXED  | AH2 tab 2: Ansariyan's English | read against the Arabic: one real error, «مُعَادِيًا لِاَعْدَاۤئِكَ» rendered "incurring the animosity of your enemies" (it means showing enmity to them); now "showing enmity towards your enemies" in tab 2 and in the same line of tab 1, the corpus's usual rendering (`assets/zikr/AH2`, English only). The rest stands. (AH5 has the same two mistranslated lines; not touched, as AH5 is not in this slice and was being edited by another agent.)
+
+### AH9 Kazimayn merits (session 9)
+- CLOSED | AH9's merits | checked against mafatih.duas.co `ali-baghdadi-story`: Hajj Ali asks for the most excellent ziyarat, and the sayyid says «زیارت امین اللہ افضل ہے» and recites it in the dual «اَلسَّلَامُ عَلَيْكُمَا يَا اَمِيْنَيِ اللّٰهِ» for both Imams - so "asked for the best ziyarat, he said it is Ziyarat Aminullah and recited it" and the guide's G2 note ("recited it here for both Imams, saying it is the best") are right in all four languages. The other events (the khums, the out-of-season river and trees, the three questions, the greeting of the Imam of the Age, Ziyarat Warith, the Maghrib prayer) match the Urdu.
+
+## Files changed
+- `assets/zikr/AJ3` - «لَا تَحُلُّ» (TAHULLU).
+- `assets/zikr/AJ2` - merits: Hudhayfah's governorship; Tahdhib tied to the fourth form.
+- `assets/ziyarat_guide.json` + `assets/ziyarat_guide_i18n/{ar,fa,gu,ur}.json` - `site.salman_al_farsi_shrine.ziyarat.0.note` drops Tahdhib al-Ahkam.
+- `assets/zikr/AL9` - two English lines.
+- `assets/zikr/G78` - takbir opening English/transliteration, «صَفْوَةِ», transliteration + English for the «سِبْطَيْ نَبِيِّ الرَّحْمَةِ» line, the same two English lines as AL9.
+- `assets/zikr/AL5` - «عَلِيَّ بْنَ مُحَمَّدٍ الزَّكِيَّ الرَّاشِدَ النُّورَ الثَّاقِبَ» and their transliteration.
+- `assets/zikr/AL11` - merits spelling (Rabi' al-Anam, Bihar al-Anwar, ziyarat, Sayyid Ali ibn Tawus).
+- `assets/zikr/AH2` - English "showing enmity towards your enemies" (tabs 1 and 2).
+Checks: `source_check.py` on AJ2 AJ3 AL5 AL8 AL9 G78 - nothing new (only flags already in the baseline); `guide_keys.py check` ur/fa/ar/gu - 0 missing, 0 stale; `flutter test test/ziyarat_guide_test.dart` - passes.
+
+## Structure changed (rebase needed)
+- None from my edits: AJ2, AJ3, AL5, AL9, G78 still match their segment anchors (G78's added transliteration/English sit inside an existing verse segment; «صَفْوَةِ» does not change the anchor).
+- But the tree has other agents' edits that need the rebase: AH2 (segment 195) and AH5 (segment 71), «شُكْرًا» -> «شُكْرًا شُكْرًا»; and AH9 (tab restructure from segment 33 on).
+
+## Translated strings changed
+- `assets/ziyarat_guide_i18n/ar.json` `site.salman_al_farsi_shrine.ziyarat.0.note`: «زيارة سلمان، من مصباح الزائر وتهذيب الأحكام، وتُختم بوداعه.» -> «زيارة سلمان، من مصباح الزائر، وتُختم بوداعه.»
+- `fa.json`, same key: «زیارت سلمان، از «مصباح الزائر» و «تهذیب الاحکام»، که با وداع او پایان می‌یابد.» -> «زیارت سلمان، از «مصباح الزائر»، که با وداع او پایان می‌یابد.»
+- `gu.json`, same key: «મિસ્બાહુઝ્ઝાએર અને તહઝીબુલ અહકામમાંથી સલમાનની ઝિયારત, તેમની વિદાય સાથે પૂરી થતી.» -> «મિસ્બાહુઝ્ઝાએરમાંથી સલમાનની ઝિયારત, તેમની વિદાય સાથે પૂરી થતી.»
+- `ur.json`, same key: «مصباح الزائر اور تہذیب الاحکام سے سلمان کی زیارت، جو ان کے وداع پر ختم ہوتی ہے۔» -> «مصباح الزائر سے سلمان کی زیارت، جو ان کے وداع پر ختم ہوتی ہے۔»
+(Each only drops the Tahdhib phrase; no zikr overlay was changed.)
