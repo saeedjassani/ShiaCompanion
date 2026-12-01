@@ -70,3 +70,38 @@
 - OPEN   | Honorifics: (r.a.) for Aqil, Abdullah ibn Ja'far and Halimah; none for Abbas or the aunts | duas.org titles Abbas "(a.s.)"; Adab al-Haramayn gives none of them one; the guide's buried-names carry none for any of them. A policy call. Recommend: leave as is: (a.s.) is the house style for Imams and prophets only, and nothing in the sources settles (r.a.) for Abbas.
 - FIXED  | AP20 line 6 names "Ali" | English is now "Peace be upon your father al-Murtada, the one well pleased.": the title in the Arabic already names him, and the line sits in the series «جَدِّكَ الْمُصْطَفٰى ... اَبِيْكَ الْمُرْتَضَى ... الْحَسَنِ وَالْحُسَيْنِ ... فَاطِمَةَ» (duas.org). English only, untranslated.
 - CLOSED | Not done: Abdullah, the Prophet's father, and the martyrs of al-Harrah | Done in session 19: AP22 (two forms, from duas.org checked against Adab al-Haramayn) and AP23, linked from the Prophet's Mosque and al-Baqi.
+
+## Counts
+52 verdicts for the slice's 49 items (AI18's two variant items merged into one OPEN; AH5's "part 1" item split into its split question and its tab-3 check; AL11's two-part item and AG18's two-part item each give two lines; one new OPEN found: AG5 tab 6's cut-short qunoot): 33 CLOSED, 11 FIXED, 8 OPEN.
+
+## Files changed
+- assets/zikr/AH5 (seg 70/71 shukran doubled; seg 208 «وَا نَا» -> «وَأَنَا»)
+- assets/zikr/AH2 (seg 195 shukran doubled)
+- assets/zikr/AH9 (segs 55, 63 English "We believe"; old segs 33 and 43 moved into merits as a new paragraph)
+- assets/zikr/AL11 (stray truncated English line, old seg 57, removed)
+- assets/zikr/AL7 (two tabs; seg 70 + «وَٱفْعَلْ بِي كَذَا وَكَذَا»; old seg 71 removed; new merits)
+- assets/zikr/G1 (new merits: the Imam's letter, English)
+- assets/zikr/AG5 (new seg 107 link to E131 in the salawat tab; new verse seg 193 tasbih forty times in tab 6)
+- assets/zikr/AG18 (seg 73 rewritten as a note; repeated line, old seg 74, removed)
+- assets/zikr/AP20 (seg 2 English drops "Ali")
+- assets/zikr_i18n/{ur,fa,ar,gu}/AH5.json (seg 70; fa seg 71)
+- assets/zikr_i18n/{ur,fa,ar,gu}/AL7.json (seg 0)
+- assets/zikr_i18n/{ur,fa,ar,gu}/AG18.json (seg 73)
+
+## Structure changed (rebase needed)
+- AH9: old segs 33 and 43 removed (their ur/fa/ar/gu drop, intended).
+- AL11: old seg 57 removed (its ur/fa/ar/gu drop, intended).
+- AL7: now data + 1 tab (seg count 87 -> 86): seg 0 becomes the first tab label (translations updated in place), seg 70 changed (untranslated), old seg 71 removed (its translations drop, intended), old 72 is the second tab's label with an unchanged anchor.
+- AG5: two new segments (107 line, 193 verse); everything after shifts.
+- AG18: old seg 74 removed; seg 73's anchor kept (its text still starts "It is expedient to say this form of ziya...") so its edited translations carry over.
+- AH5, AH2: same count; the shukran verse anchor changed in place (AH5 71, AH2 195; carried over, AH5 fa 71 already updated).
+- source_check new flags to accept: AL7 «صَلِّ عَلَىٰ جَمَاعَتِهِمْ وَٱفْعَلْ بِي كَذَا وَكَذَا» (from the Urdu Mafatih), AG5 the forty-times tasbih (duas.org/Bihar), G1 MISSING of the letter's Arabic block (now told in merits, as the Mafatih places it in the Sardab rites). AP20's 16 "+NOT IN SOURCE" are not from this pass (new uid, no snapshot).
+
+## Translated strings changed (for the independent reviewer)
+- ur/AH5 seg 70: "پھر آپ دوبارہ سجدے میں جا سکتے ہیں اور یہ کلمہ سو مرتبہ دہرا سکتے ہیں:" -> "...اور سو مرتبہ یہ کہہ سکتے ہیں:"
+- fa/AH5 seg 70: "...و این کلمه را صد مرتبه تکرار کنی:" -> "...و صد مرتبه این را بگویی:"; fa/AH5 seg 71: "سپاس" -> "سپاس، سپاس"
+- ar/AH5 seg 70: "...وتكرر الكلمة الآتية مئة مرة:" -> "...وتقول مئة مرة:"
+- gu/AH5 seg 70: "...અને આ શબ્દ સો વખત પઢી શકો છો:" -> "...અને સો વખત આ પઢી શકો છો:"
+- AL7 seg 0 (now the first tab label "Dua after the Ziyarat"): ur "نماز - دعا - الوداع" -> "زیارت کے بعد کی دعا"; fa "نماز - دعا - وداع" -> "دعای پس از زیارت"; ar "صلاة - دعاء - الوداع" -> "الدعاء بعد الزيارة"; gu "નમાઝ - દુઆ - વિદાય" -> "ઝિયારત પછીની દુઆ" (same wording as AH5's "Dua After Ziyarat" label, seg 193, in each language)
+- AG18 seg 73 (ur/fa/ar/gu): the second sentence ("then enter, throw yourself on the tomb and say the following words facing the qiblah:") deleted, leaving only the "best said behind the tomb facing the qiblah, as al-Tusi advises in Tahdhib" sentence, to match the new English.
+- New English with no translation yet (hidden outside English): AG5 seg 107 (E131 link line), AG5 seg 193 (verse), AL7 seg 70 (changed verse), AH9's new merits paragraph, AL7 merits, G1 merits.
