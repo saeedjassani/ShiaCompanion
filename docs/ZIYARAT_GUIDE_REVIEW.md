@@ -983,14 +983,3 @@ they are.
   - AE3 Arabic: 111 and 173 مُحَمَّدٍ ۟اِلصَّادِقِ, 133 ۟اِلْعَامِلِ (a stray
     U+06DF and a kasra on the wasla); 19 لَهٗ where the page and B6 have
     لِذٰلِكَ.
-
-## Tooling
-
-- [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
-  batch 17's new uids).
-
-- [ ] **`zikr_i18n.py check <code>` fails in all four languages** on
-  `unknown reciter 'Shahriar Parhizkar'` (PR #450's Quran reciter in each
-  `index.json`): the check knows only `zikr_audio.json`'s reciters. Not
-  from the Madinah batch. Teach the check about that reciter (or add him to
-  `zikr_audio.json`)?
