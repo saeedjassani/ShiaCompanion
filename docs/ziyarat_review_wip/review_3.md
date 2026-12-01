@@ -46,3 +46,22 @@
 - CLOSED | AP1/AP3: Yazid ibn Abd al-Malik | Urdu Mafatih "یزید بن عبد الملک سے اور اس نے اپنے باپ اور دادا سے".
 - OPEN   | AP4's first line: stand in the Rawdah | AP4's merits already say most scholars visit her from the Rawdah, and the guide's G52 note at the Prophet's Mosque says so too. Recommend: leave AP4 line 0 as is (changing it means four re-translations for no new information).
 - CLOSED | AP10 dropped | The owner's decision stands; AP2's merits mention al-Uzri's qasida and al-Jawahiri's wish (Urdu Mafatih `qasida-azariya`). Nothing to check.
+
+## Counts
+Closed 29, fixed 6, open 6 (41 items). Partial outcomes inside an item: B6 «وَاَعْلَمُ» is confirmed within its FIXED line, and the AP12 Fath rewording is confirmed within its OPEN line.
+
+## Files changed
+- assets/zikr/AD3: AG21 link added to the soil merit (al-Mufid, Eid al-Fitr).
+- assets/zikr/R1: AG21 link added to al-Tusi's Ashura merit.
+- assets/zikr/G30: new last line in the last tab, pointing to G31.
+- assets/zikr/B6: Kaf'ami's "secondly" line, English only.
+- assets/zikr/AP5: two English lines in the dua and tab 1, plus the merits pointer to K3 and G50.
+- assets/zikr.json: AP5 now has "day": "03-17".
+
+## Structure changed (rebase needed)
+- G30: one instruction line added at the end of its last tab. G30 has no overlays, so the rebase is a no-op. No other segment counts changed; the AD3/R1/AP5 merits and the B6/AP5 English lines were edited in place.
+
+## Translated strings changed
+None. Only English lines and untranslated merits were changed. B6 segment 31 and the AP5 dua lines have no ur/fa/ar/gu translation.
+
+Checks: source_check flags nothing new for AD3, R1, G30, B6 or AP5. flutter test test/ziyarat_guide_test.dart passes.
