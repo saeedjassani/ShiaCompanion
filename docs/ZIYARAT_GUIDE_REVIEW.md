@@ -122,6 +122,26 @@ anything there by copying it back up.
 
 - [ ] **Al-Jawadiyya (54 verses) has no Urdu.** Not on mafatih.duas.co. Recommend: leave hidden in Urdu and look for it in the next published-translation run (item 3), not draft it.
 
+### Native-reader notes from the 2026-12-01 translation reviewers (not changed)
+
+- [ ] **Persian:** AL11 477 renders تنحنح as «سرفه‌ای بکنی» («تنحنحی کن»?);
+  AG5 193 «موارد زیر را چهل مرتبه بخوان» is stiff («این ذکر را چهل مرتبه
+  بگو»?); G68 17 «پیاپی و پشت سر هم» is redundant; five «کنار پاها» left
+  in other files (AG18 now «پایین پا»).
+- [ ] **Arabic:** AL11 544 «تدخل الرواق» («الصُّفّة»?); AL11 626's gloss
+  «(أي الجزء الأخير من الصلاة)» could go; AH9 48 «فإذا أردت» straight
+  after the heading («إذا أردت»?); AK4 43 «باب حصن النجف» or «باب سور
+  النجف».
+- [ ] **Urdu:** تربت still in G11 (mixed with خاک شفا), I7 and Y7 (where it
+  means a turbah or a grave - probably right there); I9 link texts vary
+  (تسبیح زہرا, تسبیحِ زہرا (س), ...); AE17 10 «ابن» where the other lines
+  say «بن».
+- [ ] **Gujarati:** Latin and Gujarati digits mixed («2 રકાત» / «૨ રકાત»;
+  shown as native digits either way); «હદિયો કરો» / «હદિયા તરીકે અર્પણ
+  કરો» both used; AG5 161 «મસ્તક તરફની બાજુએ» vs «માથાની બાજુએ». AL1 41
+  («…ત્યારે આ કહી શકો છો:») was changed after the Gujarati reviewer
+  finished.
+
 ## Closed or fixed on 2026-12-01 (log)
 
 

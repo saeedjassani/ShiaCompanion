@@ -37,9 +37,7 @@
   before resuming. Start the session with this repo selected (best in
   the "Shia Companion" cloud environment): without it there is no push
   and no Flutter. Check push, Flutter and mafatih.duas.co first ("Before
-  a batch" there). **Session 23's review-list pass may be unfinished:**
-  if `docs/ziyarat_review_wip/` exists, resume it first ("Session 23"
-  in the doc). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
+  a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
 - **Missing-zikr restoration is mid-way.** 70 unfavorited uids are still
