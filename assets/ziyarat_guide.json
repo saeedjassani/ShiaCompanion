@@ -1530,9 +1530,9 @@
           "id": "kufa",
           "name": "Kufa",
           "arabicName": "الكوفة",
-          "about": "Kufa was the capital of Imam Ali (a.s.) during his caliphate and the city where he was struck in the mihrab of its mosque on 19 Ramazan 40 AH. Muslim ibn Aqeel (a.s.) was martyred here as Imam Husayn (a.s.)'s envoy. The Imams counted Masjid al-Kufa among the four great mosques of Islam and praised Masjid al-Sahla as a place where prayers are answered. Today it is joined to Najaf, about 10 km east of the shrine.",
+          "about": "Kufa was the capital of Imam Ali (a.s.) during his caliphate and the city where he was struck in the mihrab of its mosque on 19 Ramazan 40 AH. Muslim ibn Aqil (a.s.) was martyred here as Imam Husayn (a.s.)'s envoy. The Imams counted Masjid al-Kufa among the four great mosques of Islam and praised Masjid al-Sahla as a place where prayers are answered. Today it is joined to Najaf, about 10 km east of the shrine.",
           "tips": [
-            "Most pilgrims come for the day from Najaf; start at Masjid al-Kufa, which holds the tombs of Muslim ibn Aqeel (a.s.) and Hani ibn Urwah (a.s.), then visit the House of Imam Ali (a.s.) and Maytham al-Tammar next to it.",
+            "Most pilgrims come for the day from Najaf; start at Masjid al-Kufa, which holds the tombs of Muslim ibn Aqil (a.s.) and Hani ibn Urwah (a.s.), then visit the House of Imam Ali (a.s.) and Maytham al-Tammar next to it.",
             "The acts of Masjid al-Kufa are a long sequence of prayers at its stations; allow a few hours and bring the app's entries open on your phone.",
             "Go to Masjid al-Sahla in the evening: the acts there are best between Maghrib and Isha, especially on the night before Wednesday (Tuesday night), when it is very full.",
             "Masjid al-Kufa is crowded on 19-21 Ramazan, the nights Imam Ali (a.s.) was struck and martyred, and on Thursday nights for Dua Kumayl."
@@ -1576,7 +1576,7 @@
               "tips": [
                 "The mihrab where Imam Ali (a.s.) was struck is at the front of the prayer hall, on the qibla side; its prayer is the last tab of the mosque's acts.",
                 "The station of Prophet Adam (a.s.) is at the seventh column and the station of Gabriel at the fifth, as the mosque's acts describe.",
-                "The station of Imam al-Sadiq (a.s.) is near the shrine of Muslim ibn Aqeel (a.s.)."
+                "The station of Imam al-Sadiq (a.s.) is near the shrine of Muslim ibn Aqil (a.s.)."
               ],
               "sources": [
                 "https://en.wikipedia.org/wiki/Great_Mosque_of_Kufa",
@@ -1590,14 +1590,14 @@
             },
             {
               "id": "muslim_ibn_aqeel_shrine",
-              "name": "Shrine of Muslim ibn Aqeel (a.s.)",
+              "name": "Shrine of Muslim ibn Aqil (a.s.)",
               "arabicName": "مرقد مسلم بن عقيل (ع)",
               "kind": "shrine",
               "location": [
                 32.0286,
                 44.4015
               ],
-              "about": "Muslim ibn Aqeel (a.s.), cousin of Imam Husayn (a.s.), came to Kufa as his envoy, was betrayed and was killed by Ibn Ziyad on 9 Dhul Hijjah 60 AH, the Day of Arafah, before the Imam reached Iraq. He is buried under the golden dome on the eastern side of Masjid al-Kufa, next to the old governor's palace where he was killed. Al-Mukhtar al-Thaqafi, who later rose to avenge Karbala, is buried in the same complex.",
+              "about": "Muslim ibn Aqil (a.s.), cousin of Imam Husayn (a.s.), came to Kufa as his envoy, was betrayed and was killed by Ibn Ziyad on 9 Dhul Hijjah 60 AH, the Day of Arafah, before the Imam reached Iraq. He is buried under the golden dome on the eastern side of Masjid al-Kufa, next to the old governor's palace where he was killed. Al-Mukhtar al-Thaqafi, who later rose to avenge Karbala, is buried in the same complex.",
               "ziyarat": [
                 {
                   "uid": "G60"
@@ -1609,7 +1609,7 @@
                   "name": "Al-Mukhtar al-Thaqafi",
                   "arabicName": "المختار الثقفي",
                   "diedAh": 67,
-                  "note": "Led the uprising in Kufa that punished the killers of Imam Husayn (a.s.); killed in 67 AH and buried at the back of the shrine of Muslim ibn Aqeel (a.s.)."
+                  "note": "Led the uprising in Kufa that punished the killers of Imam Husayn (a.s.); killed in 67 AH and buried at the back of the shrine of Muslim ibn Aqil (a.s.)."
                 }
               ],
               "tips": [
@@ -1631,14 +1631,14 @@
                 32.0293,
                 44.4016
               ],
-              "about": "Hani ibn Urwah (a.s.), an elder of the tribe of Murad, sheltered Muslim ibn Aqeel (a.s.) in his house in Kufa and was killed by Ibn Ziyad for refusing to give him up, in 60 AH. His domed tomb stands against the eastern wall of Masjid al-Kufa, a few steps north of Muslim's shrine.",
+              "about": "Hani ibn Urwah (a.s.), an elder of the tribe of Murad, sheltered Muslim ibn Aqil (a.s.) in his house in Kufa and was killed by Ibn Ziyad for refusing to give him up, in 60 AH. His domed tomb stands against the eastern wall of Masjid al-Kufa, a few steps north of Muslim's shrine.",
               "ziyarat": [
                 {
                   "uid": "G61"
                 }
               ],
               "tips": [
-                "Visit him straight after Muslim ibn Aqeel (a.s.); the two shrines are next to each other."
+                "Visit him straight after Muslim ibn Aqil (a.s.); the two shrines are next to each other."
               ],
               "sources": [
                 "https://en.wikipedia.org/wiki/Great_Mosque_of_Kufa",
@@ -1949,7 +1949,7 @@
                 {
                   "id": "muslim_tomb",
                   "kind": "tomb",
-                  "name": "Tomb of Muslim ibn Aqeel (a.s.)",
+                  "name": "Tomb of Muslim ibn Aqil (a.s.)",
                   "arabicName": "مرقد مسلم بن عقيل (ع)",
                   "osm": "w1154985723",
                   "site": "muslim_ibn_aqeel_shrine",
@@ -1971,7 +1971,7 @@
                   "osm": "w1155191904",
                   "site": "muslim_ibn_aqeel_shrine",
                   "person": "mukhtar_al_thaqafi",
-                  "note": "At the back of the shrine of Muslim ibn Aqeel (a.s.).",
+                  "note": "At the back of the shrine of Muslim ibn Aqil (a.s.).",
                   "location": [
                     32.028555,
                     44.401145
@@ -3131,21 +3131,21 @@
           "id": "musayyib",
           "name": "Musayyib",
           "arabicName": "المسيب",
-          "about": "A town on the Euphrates about 35 km north-east of Karbala, between Karbala and Baghdad. Pilgrims stop here for the shrine attributed to the two young sons of Muslim ibn Aqeel (a.s.).",
+          "about": "A town on the Euphrates about 35 km north-east of Karbala, between Karbala and Baghdad. Pilgrims stop here for the shrine attributed to the two young sons of Muslim ibn Aqil (a.s.).",
           "tips": [
             "Musayyib is usually visited as a short stop on the road between Karbala and Baghdad or Kazimayn; the shrine lies a few kilometres east of the town centre."
           ],
           "sites": [
             {
               "id": "sons_of_muslim_shrine",
-              "name": "Shrine of the Sons of Muslim ibn Aqeel (a.s.)",
+              "name": "Shrine of the Sons of Muslim ibn Aqil (a.s.)",
               "arabicName": "مرقد أولاد مسلم بن عقيل (ع)",
               "kind": "shrine",
               "location": [
                 32.7855,
                 44.313
               ],
-              "about": "A twin-domed shrine attributed to Muhammad and Ibrahim, the two young sons of Muslim ibn Aqeel (a.s.). By the narration in Shaykh al-Saduq's al-Amali, they were captured after Karbala, escaped from prison in Kufa and were killed on the bank of the Euphrates. Some sources hold that the two boys were not Muslim's own sons, and their ages differ between accounts.",
+              "about": "A twin-domed shrine attributed to Muhammad and Ibrahim, the two young sons of Muslim ibn Aqil (a.s.). By the narration in Shaykh al-Saduq's al-Amali, they were captured after Karbala, escaped from prison in Kufa and were killed on the bank of the Euphrates. Some sources hold that the two boys were not Muslim's own sons, and their ages differ between accounts.",
               "ziyarat": [
                 {
                   "uid": "G62"
@@ -3154,13 +3154,13 @@
               "buried": [
                 {
                   "id": "muhammad_ibn_muslim",
-                  "name": "Muhammad ibn Muslim ibn Aqeel (a.s.)",
+                  "name": "Muhammad ibn Muslim ibn Aqil (a.s.)",
                   "arabicName": "محمد بن مسلم بن عقيل (ع)",
                   "note": "The elder of the two brothers, by tradition killed with his brother on the Euphrates."
                 },
                 {
                   "id": "ibrahim_ibn_muslim",
-                  "name": "Ibrahim ibn Muslim ibn Aqeel (a.s.)",
+                  "name": "Ibrahim ibn Muslim ibn Aqil (a.s.)",
                   "arabicName": "إبراهيم بن مسلم بن عقيل (ع)",
                   "note": "The younger brother, buried beside him."
                 }
@@ -5869,9 +5869,9 @@
                 },
                 {
                   "id": "hamidah_bint_muslim",
-                  "name": "Hamidah bint Muslim ibn Aqeel",
+                  "name": "Hamidah bint Muslim ibn Aqil",
                   "arabicName": "حميدة بنت مسلم بن عقيل",
-                  "note": "Said to be the daughter of Muslim ibn Aqeel (a.s.), who was among the captives."
+                  "note": "Said to be the daughter of Muslim ibn Aqil (a.s.), who was among the captives."
                 },
                 {
                   "id": "fiddah",

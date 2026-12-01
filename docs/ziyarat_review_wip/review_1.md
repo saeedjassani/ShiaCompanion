@@ -37,3 +37,49 @@
 - FIXED  | AK4: "gate of Najaf" / "first door of the shrine" | The Arabic Mafatih (p. 530) says «فاذا بلغت باب حصن النجف» and «فاذا بلغت العتبة الاولى». Ansariyan follows it; the Urdu loosens it. Segment 43 is now "At the gate in the walls of Najaf, say:" and segment 58 "At the first threshold, say:" (the old wording put the threshold at the shrine, which comes later, after the courtyard gate). Updated in assets/zikr/AK4 and the ur/fa/ar/gu segments 43 and 58 (listed below).
 - CLOSED | AK4 English | Read line by line against the Arabic: every line renders its Arabic, and the merged opening praise ("All praise be to Allah, glory be to Allah, and there is no god but Allah.") is exact.
 - CLOSED | AK4 source | The whole entry matches mafatih.duas.co `ziarat-imam-ali` rows 1-99 word for word (spelling aside: لو لا, ءَاَدْخُلُ, جاۤئك) and the Arabic Mafatih pp. 528-531. The 112 "not in source" flags only mean our history has no Arabic to compare against, so accept them.
+
+### AK17 the Prophet's birthday (session 6)
+- CLOSED | «وَكَانَ شُهُوْدُهَا الْمَلَاۤئِكَةَ الْاَصْفِيَاۤءَ» | History's reading (شهودُها as kana's subject, الملائكةَ as predicate) is plain grammar. mafatih.duas.co's «…الْمَلَائِكَۃُ الْاَصْفِیَاءُ» works only with an implied pronoun subject. The consonants are the same in every source (Arabic Mafatih, OpenITI), so keep history's.
+- CLOSED | Sham'un al-Safa is now "(Simon Peter)" | Sham'un al-Safa ("the rock", Cephas) is Simon Peter, not Simon the Zealot. Correct.
+- CLOSED | «خَاتِمَ الْحَصٰى» "sealer of the pebbles", lines 179-184 in the third person | Literal and right: it refers to the reports of the Imam sealing a pebble with his ring (Umm Ghanim/Habbaba al-Walibiyya). The third person follows the Arabic. The whole text matches mafatih.duas.co `ziarat-ameer-maulid-nabi` (99% word match, spelling only).
+- CLOSED | No surahs or dua after the six-unit prayer | The Arabic Mafatih (OpenITI p. 587): «ثم صل ست ركعات للزيارة ركعتين للامير وركعتين لادم وركعتين لنوح وادع الله كثيرا». No surahs and no set dua; the app's two lines say exactly this.
+
+### AK19 the Mab'ath (session 6)
+- CLOSED | Mafatih's third form, «وَاَمْرُكَ حِلْمٌ وَعَزْمٌ» | It is in the Arabic Mafatih too (OpenITI p. 592: «وقولك حكم وحتم، وامرك حلم وعزم، ورأيك علم وحزم»). Keep.
+- OPEN   | The merits' second form («اَلسَّلَامُ عَلٰى اَبِي الْاَئِمَّةِ وَمَعْدِنِ النُّبُوَّةِ», al-Majlisi's "seventh" in Tuhfat al-Za'ir), not linked | Mafatih names it only by that opening, which nobody has seen elsewhere (not in Bihar on OpenITI). AK5's Fourth Ziyarat («اَلسَّلَامُ عَلٰى اَبِي الْاَئِمَّةِ وَخَلِيْلِ النُّبُوَّةِ…») comes, in Mafatih, from al-Mazar al-Qadim (via Mustadrak), the same book Mafatih cites for tying the second form to the Mab'ath night. So it is probably the same ziyarat, with «معدن» a slip of memory for «خليل», but that is not proven. Recommend: link AK5 tab 4 from the merits, worded "probably the form Mafatih means", or leave it unlinked until someone checks Tuhfat al-Za'ir.
+- FIXED  | Loose source English kept | assets/zikr/AK19 (these segments have no translations): segment 11 "O inheritor of Moses, to whom Allah spoke." («كَلِيْمِ اللّٰهِ»); segment 49 "on behalf of Islam and its people, with the best reward of a truthful one." («وَعَنِ الْاِسْلَامِ وَاَهْلِهٖ مِنْ صِدِّيْقٍ اَفْضَلَ الْجَزَاۤءِ», following segment 48's "may Allah reward you on behalf of His Messenger,"); segment 220 "and call on You in hope and in fear," («رَغَبًا وَرَهَبًا», as Quran 21:90).
+
+### AK7 tab 2, G60 and G61 (session 6)
+- CLOSED | AK7 tab 2, Masjid al-Hannanah | Identical to mafatih.duas.co `masjid-hanana`, word for word (100%); tab 1 matches `ziarat-imam-hussain-head` (spelling only).
+- CLOSED | G60 «وَمَنْ اَلَّبَ عَلَيْكَ» | duas.org (`ziyarat-muslim-ibn-aqeel-hani-e-urwa`) has «وَمَنْ أَلَّبَ عَلَيْكَ وَلَمْ يُعِنْكَ», form II. The consonants are the same in the Arabic Mafatih. أَلَّبَ عليه ("rallied people against him") is the verb that fits; mafatih.duas.co's «اَلَبَّ» gives no fitting sense. Source-backed; keep.
+- CLOSED | G60: the dua after the prayer copied in | The Arabic Mafatih itself (OpenITI p. 625) quotes the dua's opening at Muslim's grave («اللهم صل على محمد وآل محمد ولا تدع لي ذنبا… وهذا هو الدعاء الذي يدعى به في مرقد العباس») and sends the farewell to al-Abbas's ziyarat. Rule 5 ("one text lives in one place") covers named texts with their own entry; this dua has none, and AG18 has no tab to link. Keep it copied in and the farewell linked.
+- FIXED  | G60/G61 titles say "Aqeel" | Titles now "Ziyarat of Muslim ibn Aqil (a.s.)" (G60) and "Ziyarat of the Sons of Muslim ibn Aqil (a.s.)" (G62), in assets/zikr.json and assets/zikr/G60, G62; slugs unchanged. The entries' own text, AP16's title and wikishia already spell it Aqil. Also changed: AP16's merits and every "ibn Aqeel" in assets/ziyarat_guide.json (17, English only; ids such as `muslim_ibn_aqeel_shrine` unchanged; the overlays have no Latin spelling). The (a.s.) on Muslim and Hani stays, as the house uses it for Hamzah (AQ2) and al-Abbas; the guide and the translated titles use (ع) too. If the owner wants (r.a.) for Hani, as in Mafatih's «رحمة الله ورضوانه عليه», that is a one-word change.
+
+## Files changed
+- assets/zikr/AE3: izn ending لَهٗ -> لِذٰلِكَ (+translit); silah «وَاٰلِهٖ» x2 and «بِاِفْضَالِهٖ»
+- assets/zikr/G68: segment 17 salawat («تَامَّۃً … مُتَرَادِفَۃً»), transliteration, English
+- assets/zikr_i18n/{ur,fa,gu,fr}/G68.json: segment 17
+- assets/zikr/AP2: segment 26 English ("greet you with peace")
+- assets/zikr/AE17, AQ2, AK17, AK19: silah «وَاٰلِهِ» -> «وَاٰلِهٖ» (Arabic lines only)
+- assets/zikr/AK19: English of segments 11, 49, 220
+- assets/zikr/AK4: English instructions, segments 43 and 58
+- assets/zikr_i18n/{ur,fa,ar,gu}/AK4.json: segments 43 and 58
+- assets/zikr.json and assets/zikr/G60, G62: titles "Aqeel" -> "Aqil" (slugs unchanged)
+- assets/zikr/AP16: merits "Muslim ibn Aqeel" -> "Aqil"
+- assets/ziyarat_guide.json: "ibn Aqeel" -> "ibn Aqil" (17 English strings; ids unchanged)
+
+## Structure changed (rebase needed)
+No line was added, removed or split. Content changed inside segments of translated zikrs, so the anchors may drift: AE3 (segment 19 Arabic; silah marks in tabs 2 and 4), G68 (segment 17), AQ2, AE17, AK17, AK19 (silah marks; AK19 English), AK4 and AP2 (English only). Run `zikr_i18n.py rebase`.
+source_check: AE3 now flags «فَاِنْ لَمْ اَكُنْ اَهْلًا لِذٰلِكَ فَاَنْتَ اَهْلٌ لِذٰلِكَ» (the Mafatih reading, accept it with `baseline`; the old لَهٗ line's entry will stop firing). G60, G62, G68 and AP16 are not restored uids (not in the snapshot), so their flags don't count toward the test.
+
+## Translated strings changed (for the independent reviewer)
+- assets/zikr_i18n/ur/G68.json seg 17: «کثیر، نشوونما پانے والی، پاکیزہ، پیہم، مسلسل اور فراوان رحمتیں نازل فرما» -> «کثیر، کامل، پاکیزہ، پیہم، مسلسل اور پے در پے رحمتیں نازل فرما»
+- assets/zikr_i18n/fa/G68.json seg 17: «درودی بسیار، بالنده، پاکیزه، پیوسته، پیاپی و فراوان،» -> «درودی بسیار، کامل، پاکیزه، پیوسته، پیاپی و پشت سر هم،»
+- assets/zikr_i18n/gu/G68.json seg 17: «પુષ્કળ, વધતી રહેનારી, પાકીઝા, સતત, નિરંતર અને ભરપૂર સલવાત,» -> «પુષ્કળ, સંપૂર્ણ, પાકીઝા, સતત, નિરંતર અને એક પછી એક આવતી સલવાત,»
+- assets/zikr_i18n/fr/G68.json seg 17: «d’une multitude de prières croissantes, pures, continues, successives et abondantes,» -> «d’une multitude de prières parfaites, pures, continues, ininterrompues et successives,»
+- assets/zikr_i18n/ur/AK4.json seg 43: «نجف کے دروازے پر کہیں:» -> «نجف کی فصیل کے دروازے پر کہیں:»; seg 58: «روضے کے پہلے دروازے پر کہیں:» -> «پہلی چوکھٹ پر کہیں:»
+- assets/zikr_i18n/fa/AK4.json seg 43: «بر دروازهٔ نجف بگو:» -> «بر دروازهٔ باروی نجف بگو:»; seg 58: «بر نخستین در حرم بگو:» -> «بر نخستین آستانه بگو:»
+- assets/zikr_i18n/ar/AK4.json seg 43: «فإذا بلغت باب النجف فقل:» -> «فإذا بلغت باب حصن النجف فقل:»; seg 58: «فإذا بلغت الباب الأول من المرقد فقل:» -> «فإذا بلغت العتبة الأولى فقل:» (Mafatih's own words)
+- assets/zikr_i18n/gu/AK4.json seg 43: «નજફના દરવાજે કહો:» -> «નજફના કોટના દરવાજે કહો:»; seg 58: «રોઝાના પહેલા દરવાજે કહો:» -> «પહેલા ઉંબરે કહો:»
+
+Checks run: guide_keys.py check ur/fa/ar/gu (0 missing, 0 stale); flutter test test/ziyarat_guide_test.dart (all passed); all edited JSON parses.
