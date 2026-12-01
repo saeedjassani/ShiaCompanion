@@ -11,3 +11,10 @@
 - CLOSED | Honorifics | The sources give Abd Manaf none (al7ajj «زيارة عبد مناف جد النبي», Adab al-Haramayn "Ziyarat Of Abd ul-Manaf", where Abu Talib gets ('A)); Qasim has none in any source either. Urdu «حضرت قاسم» is the language's courtesy title, not an (a.s.), and matches the guide's Urdu.
 - CLOSED | "Forefather" in the titles | Matches the sources' «جد النبي» (Urdu «جد», Arabic «جد») and the guide's own buried-notes in every language (fa «نیای», gu «વડવા», ur «جد»), as the independent reviewers chose.
 - CLOSED | Hijr Isma'il | Done in batch 17: AQ8, linked from Masjid al-Haram (`ziyarat` AQ8), checked against al7ajj and Adab al-Haramayn.
+
+### Iran (session 15)
+- CLOSED | G78's merits, last paragraph | Matches mafatih.duas.co `ziarat-bibi-masooma` (علامہ مجلسی ... علی بن ابراہیم ... سعد اشعری قمی ... "اے سعد تمہارے قرب میں ہماری ایک قبر ہے" ... سرہانے کی طرف قبلہ رخ) sentence for sentence.
+- CLOSED | AE17's merits, Hamzah paragraph | The Arabic Mafatih (OpenITI, p. 834) opens it «ثم قال المحقق المذكور», i.e. the scholar just quoted for the ziyarat, «فخر المحققين جمال الدين في مزاره» (p. 831); al-Damad is quoted earlier only for the narrations. The Urdu Mafatih's attribution, which AE17 follows, is right.
+- CLOSED | G28 into G78 | mafatih.duas.co `ziarat-imamzadah-merits` is the introduction that ends by naming Lady Masuma first, with nothing to recite of its own; as her merits it is kept whole, and a prose-only page is what ZIKR_STRUCTURE retires.
+- CLOSED | G78's Urdu merits (جواد / تقی; معصومہ with or without (س)) | «امام محمد جواد (ع)» keeps the entry in step with the English and the guide's Urdu (جواد 26 times, تقی 3); «معصومہ کے نام سے معروف» without (س) is how the Urdu Mafatih itself words that phrase («حضرت معصومہ کے نام سے معروف»).
+- CLOSED | Shiraz | Mafatih has no ziyarat for Shah Cheragh or Alaeddin Husayn, nor any general form for the Imams' sons (Arabic Mafatih searched), so linking nothing is what the sources support; a generic form would be new content.
