@@ -3548,6 +3548,53 @@
           ],
           "sites": [
             {
+              "id": "uthman_ibn_said_tomb",
+              "name": "Tomb of Uthman ibn Sa'id al-Amri",
+              "arabicName": "مرقد عثمان بن سعيد العمري",
+              "kind": "tomb",
+              "location": [
+                33.3432,
+                44.3858
+              ],
+              "about": "The shrine of Uthman ibn Sa'id al-Amri, a trusted companion of Imam al-Hadi (a.s.) and Imam al-Askari (a.s.) and the first of the Four Deputies of Imam al-Mahdi (a.t.f.s.), who died in Baghdad around 265 AH and was succeeded by his son Muhammad. Shaykh al-Tusi saw his grave in the mosque of Darb on Maydan Street. Today it stands in the old market lanes of Rusafa between al-Maydan square and the Qishla, beside al-Rashid and al-Mutanabbi streets, and it is being rebuilt and enlarged under the holy shrine of al-Abbas (a.s.).",
+              "ziyarat": [
+                {
+                  "uid": "AM6",
+                  "note": "Al-Majlisi's ziyarat of Uthman ibn Sa'id, found in old manuscripts."
+                },
+                {
+                  "uid": "AM3",
+                  "note": "Recited at the tomb of each deputy, naming him."
+                },
+                {
+                  "uid": "G29",
+                  "tab": 5,
+                  "label": "At the Grave of a Believer",
+                  "note": "The general visit to a believer's grave."
+                }
+              ],
+              "buried": [
+                {
+                  "id": "uthman_ibn_said_al_amri",
+                  "name": "Uthman ibn Sa'id al-Amri",
+                  "arabicName": "عثمان بن سعيد العمري",
+                  "note": "First deputy of Imam al-Mahdi (a.t.f.s.), companion of Imam al-Hadi (a.s.) and Imam al-Askari (a.s.), and father of the second deputy."
+                }
+              ],
+              "tips": [
+                "In the deputies' ziyarat, greet him by name: Uthman ibn Sa'id.",
+                "The shrine is reached through narrow market lanes off al-Rashid Street, near al-Maydan square; ask locally for the shrine of the first deputy (al-safir al-awwal).",
+                "It was closed for rebuilding in 2025; check that it has reopened before you go."
+              ],
+              "sources": [
+                "https://shiawaves.com/arabic/news/175466",
+                "https://m-mahdi.net/posts/6980",
+                "https://al-islam.org/special-deputies/first-deputy-hazrat-uthman-b-saeed-al-amri-ra",
+                "https://en.wikishia.net/view/Uthman_b._Sa'id",
+                "https://nominatim.openstreetmap.org/ (ساحة الميدان, القشلة)"
+              ]
+            },
+            {
               "id": "muhammad_ibn_uthman_tomb",
               "name": "Tomb of Muhammad ibn Uthman al-Amri (Khilani Mosque)",
               "arabicName": "مرقد محمد بن عثمان العمري (جامع الخلاني)",
