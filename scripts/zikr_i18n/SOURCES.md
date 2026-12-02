@@ -1225,6 +1225,47 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AL11 tab 2 (2026-12-02, later)
+
+The verses of AL11's last tab (tab 2 of its `tabs`), Ibn Tawus's ziyarat (segments 572-663;
+its label and two instructions already had Urdu), by the same workflow
+and conventions as the batches above (`web_source.py duasco`,
+`deck_source.py align`, each segment read against our Arabic, a row
+divided at the Arabic clause boundary in order). ؑ written (ع).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL11 | Ziyarat at the Holy Sardab — Samarra | https://mafatih.duas.co/ziarat-hujjat-3 ("تیسری زیارت", rows 1-54, all scraped; the page's Arabic matches ours row for row) | 88 of the tab's 89 verses (574-626, 628-663 but 647) |
+
+- Blank: 647 (الوتر الموتور, "the unique whose folks have not been
+  avenged yet"): the page's "انتقام لینے والے" makes him the avenger
+  and drops الوتر.
+- Divided at the Arabic clause boundary, in order: every "السلام على X،
+  وY" row into its two lines ("سلام ہو X" / "اور Y پر"), and 591-592,
+  609-610, 612-613, 614-616 (rows 25-26), 618-619, 620-623, 629-640,
+  641-644, 647-650, 651-653 (rows 47-48: "ان پر" / "اور ان کے بزرگان
+  پر" moved apart to follow عليه / وعلى آبائه), 655-658, 660-661,
+  662-663. 637-638: the page's "حکمت و سچائی اور موعظۂ حسنہ" follows our
+  Arabic's order, "اور حکمت،" / "موعظۂ حسنہ اور سچائی کی دعوت دینے
+  والے ہیں".
+- Kept as printed but loose: 574 الحق الجديد as "امام بر حق اور زندہ
+  مجدد" (the page has "مجدد ہے زندہ"; the word order is ours); 578 مهدي
+  الامم as "قوموں کے رہبر"; 579 جامع الكلم as "تمام کلمات الہی کے
+  عالم" (knower, not combiner; 609 has "وحدتِ کلمہ" for يجمع به الكلم);
+  583 كلمة المحمود as "تعریف کیے ہوئے کلمے" (drops that the Word is the
+  Praised One's, as AH9 3 drops نوري الله); 598 adds "متکبروں"; 599
+  المأثور as "مقرر شدہ"; 601 بقية الله as "آخری نمائندہ"; 606 الولي
+  للامر as "صاحب حکومت"; 608 drops عز وجل; 613 drops به; 616 موالي as
+  "حاکم"; 637-638 الصادع as "دعوت دینے والے".
+- Fixes: 587 "او صیاء" spaced; 601 "سلام ہو جو" now "سلام ہو اس پر جو"
+  (as the page's other rows); 605 the page's editorial "[سلام ہو اس پر
+  جو]" unbracketed (our Arabic has the السلام); 641 "محو انتظام" (typo)
+  now "محو انتظار" for المترقب, and the page's gloss "﴿تیرے جلال و
+  جبروت سے﴾" on الخائف dropped (it makes him fear God's majesty; our
+  English has only "the afraid", and the phrase echoes Musa's خائفا
+  يترقب, fear of enemies); 643 "کشتئ" now "کشتیٔ"; 663 پرودگار now
+  پروردگار.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
