@@ -1070,6 +1070,19 @@ In our text (not changed):
 - [ ] **AG18 seg 83, 86**: شمل as "پریشانی" and 86's awkward "تیری خوشنودی اور میرے لیے مفید ہو" - the same Urdu as the shipped G60 102-113. Change both together or keep.
 - [ ] **AQ6, AQ7, AQ8, AP15-AP21**: not on mafatih.duas.co (the Urdu Mafatih does not carry them). Options: find another published Urdu; or leave the Arabic alone.
 
+### Session 24, second set: AJ3, AJ2, AL1, AL5, AL11 merits; AP2 (notes: SOURCES.md, "Mada'in and Samarra merits" and "AP2, the Prophet's ziyarat"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+- [ ] **AJ2 merits, the four forms of Salman's ziyarat**: our English says the form given (the first) is also in al-Tusi's Tahdhib; the Urdu Mafatih says it is the fourth (Hadiyyat al-Za'irin). The Urdu follows our English. Options: check the Arabic/Persian Mafatih and fix our English; or keep.
+- [ ] **AJ3 merits**: Dalaf's father is "Ibn Bujayr" in our English, بحیر on the page. Urdu follows our English (بجیر). Check the Arabic; or keep.
+- [ ] **AJ2 merits, Hudhayfah's death**: our English: before the Imam reached Kufa; the page: before the army reached al-Mada'in. Urdu follows our English. Which is right?
+- [ ] **AL11 merits paragraphs 1-2** (the Rabi' al-Anam note, Majlisi's old-copy note, Bihar 102:115) are not in the Mafatih: the Urdu is translated from our English. Options: keep; or drop them from the Urdu.
+- [ ] **AL11 merits paragraph 3** calls Ibn Tawus's ziyarat "the first ziyarat ... in the Holy Cellar", but it is the entry's third tab (and the Mafatih's third); paragraphs 1-4 read like notes left from the old entry. Options: reword our English (the Urdu follows); or fold them into the later paragraphs.
+- [ ] **AJ3 seg 8, 10**: "وراثت چھوڑ گئے" and 10's "اس لیے کہ تم ... نہ کرو" (reads on from 9, not as a warning) kept as printed. Keep?
+- [ ] **AP2 seg 8, our Arabic**: وَنَجِيْبِكَ where the Mafatih has وَنَجِیِّكَ (our English "Your Confidant" translates نجيّك). Options: correct the Arabic to نجيّك; or keep نجيب and make the English "Your Chosen One".
+- [ ] **AP2 seg 8, our Arabic**: فَبَلَغَ اللّٰهُ بِكَ - the page and our English read فَبَلَّغَ. Correct to فَبَلَّغَ? And ذُنُوْبِيً has a stray tanwin (ذُنُوْبِيْ).
+- [ ] **AP2 merits**: the English line on Gabriel ("used to stay after he would ask permission") is unclear. Reword to "this was his place when he asked permission to come to the Holy Prophet" (as the Urdu and the Mafatih say)?
+- [ ] **AP2 merits / AP12**: mafatih.duas.co's `wazaef-zawaar-madina` says ten thousand for a prayer in the Prophet's Mosque, `ziarat-rasoolullah` and our English a thousand. AP2 keeps a thousand; check AP12 too?
+- [ ] **AP2 seg 6, 8**: حتى اتاك اليقين as "وصال" (6) and "اطمینان ہو گیا" (8), as printed. Make 8 "وصال" too?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
