@@ -1225,6 +1225,97 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AJ2, AL1, AL5 verses (2026-12-02, later)
+
+The verses of the three entries whose merits, labels and instructions
+already had Urdu, by the same workflow and conventions as the batches
+above (`web_source.py duasco`, `deck_source.py align`, each segment read
+against our Arabic, a row divided at the Arabic clause boundary in order;
+ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah; وصئ written وصیِ, کیلئے "کے
+لیے"). `web_source.py` found every row on the five pages (55, 28 and
+144 on the main pages, 10 on the farewell, 14 on the salawat); a parser of
+our own agreed, numbered without gaps.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AJ2 | Ziyarat of Salman al-Farsi | https://mafatih.duas.co/ziarat-salman-farsi (rows 1-55) | 70 of the 71 verses; 73 of 74 segments |
+| AL1 | Combined Ziyarat of Imam al-Naqi & Imam al-Askari — Samarra | https://mafatih.duas.co/ziarat-imams-samara (rows 1-28), https://mafatih.duas.co/ziarat-samara-wida (rows 1-10, the farewell) | all 51 verses, so every segment of AL1 |
+| AL5 | Ziyarat of Imam Ali al-Naqi — Samarra | https://mafatih.duas.co/ziarat-imam-naqi (rows 1-100: the izn, the takbir, the ziyarat and the dua at the tomb), https://mafatih.duas.co/salawat-imam-naqi (rows 1-14, the salawat tab) | all 150 verses, so every segment of AL5 |
+
+- **AJ2:**
+  - Blank: 37 (لَعَنَ اللّٰهُ مَنْ اَعْنَتَكَ فِيْ اَهْلِ بَيْتِ نَبِيِّكَ). The
+    page's Arabic is فِیْ ٲَھْلِ بَیْتِكَ and its Urdu "آپ کے خاندان کے
+    متعلق" translates that, not our "the Household of your Prophet".
+  - The page's Arabic otherwise matches ours. Divided at the Arabic
+    boundary, in order: 1-3, 4-5, 12-13, 26-27, 28-29, 30-31, 32-33, 34-35,
+    40-41, 44-45, 47-48, 49-50 ("آپ سے ملا دے" stays in 49 with its verb),
+    54-55 (rows 41-42), 58-59, 65-66, 68-70 (rows 52-53).
+  - 44-45: the page's row 34 has no صلى الله عليه وآله in its Arabic but
+    translates it ("ان پر خدا رحمت کرے اور ان کی آل (ع) پر"); that is 45,
+    and 44 drops the (ص) after رسول, since the salawat follows (as AP2 32).
+  - Kept as printed but loose: 6 الراشدين as "ہدایت دینے والے"; 8 puts
+    الامين on the Messenger, as the page's Arabic (الْاَمِیْنِ) reads it
+    (ours, ٱلامِينَ, and our English give it to Salman); 10 without "اے"; 11 بقية الله as "خدا کے مخصوص"; 15
+    كما ندبك as "جیسی چاہیے تھی"; 17 "اولاد رسول (ص) کا مقام بیان کیا جو
+    انہوں نے آپ کو بتایا تھا" for دعوت الى الاهتمام بذريته كما وقفك; 22
+    runs on into 23 without its "ہیں"; 36 مواليك as "دوستوں" (our English
+    "chiefs"); 52 without "اور"; 58 "پس" for و; 62 المؤتى منه as "جس سے
+    خدا دیتا ہے"; 63 adds "ہمیشہ". The و the page drops at the head of 15,
+    16, 17, 18 is left out, as in AH9.
+  - Fixes: "نیکور کاروں" (11) now "نیکوکاروں"; "لیا جاتا یے" (62) now
+    "ہے"; "ملا دے دے" (49) now "ملا دے"; 46 gets "اور آپ پر" for وعليك,
+    which the page's Urdu drops; کیلئے (23, 31, 66).
+- **AL1:**
+  - The pages' Arabic matches ours, but for 36: ours has فَرَجِهِمْ, the
+    page فَرَجِہٖ; the page's "اس کی کشائش" fits our English ("his
+    relief") and is used.
+  - Divided at the Arabic boundary, in order: 6-7, 8-9, 10-11, 12-13,
+    22-23, 26-27, 31-33 (rows 24-25), 36-37; in the farewell 50-51, 55-56,
+    58-59.
+  - 43-44 (the addition, which repeats 26-27) take the page's own row 20,
+    as 26-27; the page prints no separate addition.
+  - Kept as printed but loose: 3 حجتي as "حجت خدا" (as AH9); 5 بدا لله في
+    شانكما as "خدا نے جن کی شان ظاہر فرمائی" (as AH9 37); 18 "کہ" at the
+    head; 29 "پہلے اور آخری ظالم" (singular); 53 "اس پر جس کی طرف ...
+    رہبری فرمائی"; 57 without "اور".
+  - Fixes: 5 "سلام آپ دونوں پر" now "سلام ہو آپ دونوں پر"; 53 drops the
+    page's ؑ after آپ (addressed to both Imams).
+- **AL5:**
+  - The page's Arabic matches ours throughout (its 22-24 have the
+    accusative عَلِیَّ ... الزَّكِیَّ الرَّاشِدَ, ours the nominative).
+  - 19 (the takbir, a hundred times) is the page's own row 15, "خدا بزرگ
+    تر ہے".
+  - Divided at the Arabic boundary, in order: 4-5, 16-17, 21-22, 23-24,
+    48-49, 60-61, 62-63, 65-66, 67-68, 76-77, 78-79, 80-81, 82-83, 84-85,
+    86-87, 90-91, 92-93, 95-96, 98-99, 101-103 (rows 78-79: "جو ہدایت
+    والے" goes to 102 with الراشد), 105-106, 107-108, 109-110, 111-112,
+    113-114, 119-120, 122-123, 124-125, 128-129, 130-131; in the salawat
+    137-138, 144-145, 146-147, 150-151, 152-154.
+  - Kept as printed but loose: 29 آل الله as "خدا کے پیارے"; 38 عنصر as
+    "جزوِ"; 40 ركن as "جزو"; 54 adds "عظیم"; 61 في بريته as "مخلوق پر";
+    64 كلمة التقوى as "روح پرہیزگاری"; 72 المحبو بحجة الله as "خدا کی
+    طرف سے حجت"; 77 drops مقر; 81 drops مثواي; 101 adds "امام" and the
+    two Imams' titles (نقی، تقی); 103 الخلل as "پریشان خیالی"; 108 adds
+    "امام"; 120 ناهضا بها as "اسے بلند کیا"; 124 كشف الغمة as "ہر پردہ
+    ہٹایا"; 136 "درود بھیج", 152 "رحمت کر" (both صلّ).
+  - Fixes: "ہوکہ" (51), "بیان کر نے" (55), "خطا ولغزش" (102) spaced;
+    "موسٰی" (11, 12) written موسیٰ; 65 "ہدایت کے دروازہ" now "ہدایت کا
+    دروازہ"; 101 "علیؑ نقیؑ" one (ع); 139 "قائم قام" now "قائم مقام".
+  - The rest of the ziarat-imam-naqi page (rows 101-144, the prayer after
+    the ziyarat) is not in AL5.
+
+Left for a human to check, in our text (not changed):
+- AJ2 37 اَهْلِ بَيْتِ نَبِيِّكَ, where the Urdu page (and, it seems, the
+  Mafatih) has اَهْلِ بَيْتِكَ. If ours is right, 37 needs an Urdu from
+  another source; if the page's, our Arabic and English change and the
+  page's "خدا لعنت کرے اس پر جس نے آپ کے خاندان کے متعلق آپ کو رنجیدہ
+  کیا" fills it.
+- AL1 36 فَرَجِهِمْ (our English "his relief"); the page has فَرَجِہٖ.
+- AJ2 8 ٱلامِينَ (Salman the "faithful companion"); the page has
+  الْاَمِیْنِ, the Messenger's epithet, and its Urdu "خدا کے امین رسول (ص)
+  کے صحابی" follows that. If ours stands, 8 needs another source or goes
+  blank.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
