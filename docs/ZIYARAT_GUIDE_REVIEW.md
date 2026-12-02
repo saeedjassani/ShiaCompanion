@@ -1098,11 +1098,25 @@ In our text (not changed):
 - [ ] **AG18 121**: أهل التقوى as "بچانے والا"; "تو ہی اس لائق ہے کہ تجھ سے ڈرا جائے"? (36 is loose too, noted in SOURCES.md.)
 - [ ] **AJ2 merits**: Salman is "ہیں" in the Prophet's sayings but "ہے" in Imam al-Sadiq's quote (paragraph 2). Acceptable?
 
-### Session 25, Urdu for AL11 tab 2 (Ibn Tawus's Sardab ziyarat, 574-663, from `ziarat-hujjat-3`; notes: SOURCES.md, "Urdu for AL11 tab 2"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+### Session 25, Urdu for AL11 tab 2 (Ibn Tawus's Sardab ziyarat, 574-663, from `ziarat-hujjat-3`; notes: SOURCES.md, "Urdu for AL11 tab 2"). Read by the session-26 independent Urdu reviewer.
 - [ ] **AL11 647** (الوتر الموتور) left empty: the page's "انتقام لینے والے" makes him the avenger and drops الوتر. Keep empty, or take the page's?
 - [ ] **AL11 641**: the page's gloss "(تیرے جلال و جبروت سے)" on الخائف dropped (read as fear of enemies, as Musa's خائفا يترقب). Right?
 - [ ] **AL11 579, 583** kept as printed but loose: جامع الكلم as "کلمات الہی کے عالم"; كلمة المحمود as "praised word" (losing that the Word is God's). Keep, or leave them empty?
 - [ ] **AL11 574**: the page's "مجدد ہے زندہ" reordered to "زندہ مجدد ہے". Or drop "زندہ"?
+
+### Session 26, Urdu from the Urdu Mafatih: AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7 (notes: SOURCES.md, the "(2026-12-02, later)" sections)
+- [ ] **AJ2 37** left empty: our Arabic «في اهل بيت نبيك», the page (probably the Mafatih) «في اهل بيتك». If the page is right, our Arabic and English change and its Urdu fills 37.
+- [ ] **AJ2 8**: ours ٱلامِينَ ("faithful" describes Salman, as our English says); the page الْاَمِیْنِ (the Messenger), its Urdu follows that and is kept. Keep, or blank it?
+- [ ] **AL1 36**: our Arabic فَرَجِهِمْ (plural), our English "his relief"; the page فَرَجِہٖ and its Urdu "اس کی" is used. Fix our Arabic or English?
+- [ ] **AL11 555** (وَزِيَارَةِ اَبِيهِ وَجَدِّهٖ) left empty: the page reads it as "for I have also visited his father and grandfather". Keep empty?
+- [ ] **AL11 479**: the Bismillah is Arabic only on the page; filled from the corpus's Quran Urdu (as AP2 4). Keep?
+- [ ] **AL11 503, 515-519**: the page's own words reordered to sit with their Arabic (503: "his occultation" was a third thing blessed). Check.
+- [ ] **AL11 521-522**: شمت as "بدکار ہم پر زیادتی کرتے ہیں" (wrong us, not gloat), as printed; 404-405 read ظاهره كباطنه of the speaker. Keep or blank?
+- [ ] **AL11, our Arabic**: 521 شَمِتَ مِنَا (the page بِنَا; no shadda); 458 and 537 end مُحَمَّدٍٍ (doubled tanwin). Fix?
+- [ ] **AG14 142** left empty: the page makes وفي وليك يا ولي المؤمنين "when I am at the court of Your wali". Keep empty?
+- [ ] **AG14, our Arabic**: 149 lacks وَابْنُ الشَّهِيدِ (the page, G6 52 and the Arabic Mafatih have it); 73 has عليه السلام where G6 7 has the Ali/Wali Allah line; 132 لإَِنَّكَ (doubled hamza), 153 فَرَضَيِتْ (typo). Fix?
+- [ ] **AH4 20, 28; AK15 38**: loose as printed (المقبور بالجور "ظلم کے ساتھ رکھا گیا", ولاء "حکومت", حسن المؤازرة "ان کے ہاں حاضر ہونے"). A native reader's check.
+- [ ] **G13 (Ziyarat Jamia Kabira, 414 segments without Urdu)**: mafatih.duas.co has `ziarat-jamia-kabira`. CLAUDE.md says its Urdu waits on a trustworthy source: is the Urdu Mafatih acceptable for it?
 
 ## Tooling
 

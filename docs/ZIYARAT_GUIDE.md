@@ -1136,8 +1136,25 @@ sets and AL11 tab 2; stopped at the usage warning (seven-day).**
   verses from `ziarat-hujjat-3` (647 left empty). Notes in SOURCES.md.
   **Not yet read by an independent reviewer.**
 - The usage warning showed after the first two agents finished; the
-  three other batch agents (AJ2/AL1/AL5, AL11 tab 1, AG14 and the
-  survey) were stopped before committing anything, so they start over.
+  three other batch agents were stopped. The owner then asked for the
+  next run in the same session (session 26).
+
+**Session 26 (2026-12-02, same session, at the owner's word "do the
+next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
+
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel (the AL11 and AG14 agents resumed from their stopped
+  worktrees): AJ2 73 of 74 (37 left: our Arabic differs from the
+  page's), AL1 all 62 (the farewell from `ziarat-samara-wida`), AL5 all
+  156 (the salawat from `salawat-imam-naqi`), AL11 tab 1 231 of 232
+  (`ziarat-hujjat-2`; 555 left, mistranslated), AG14 178 of 179 (G6's
+  reviewed Urdu where the Arabic is G6's, else `ziarat-warisa`; 142
+  left, mistranslated), and from the survey AK15 (all 37,
+  `ziarat-najaf-wida`), AH4 (all 60) and AH7 (all 15). Notes in the
+  five "(2026-12-02, later)" sections of SOURCES.md. Every new segment
+  (and session 25's AL11 tab 2) read by one independent Urdu reviewer
+  (opus). Review items: "Session 26" under "Translations" in the
+  review file.
 
 **What's left (start here):**
 
@@ -1145,7 +1162,7 @@ sets and AL11 tab 2; stopped at the usage warning (seven-day).**
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (301 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (313 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1155,20 +1172,32 @@ sets and AL11 tab 2; stopped at the usage warning (seven-day).**
    AQ6, AQ7, AQ8, AP15-AP21, AE3's al-Jawadiyya, AL8's merits (AI18 has
    an Urdu of unstated origin on fzic.org; AG5 tab 7 has none found).
    **Next run, in order:**
-   (a) one independent Urdu reviewer (opus, fresh) over AL11 tab 2
-   (574-663, commit "Urdu for AL11 tab 2"; notes in SOURCES.md, "Urdu
-   for AL11 tab 2"); apply its fixes, add its questions to the review
-   file.
-   (b) the verses still without Urdu whose pages exist on
-   mafatih.duas.co: AJ2 (`ziarat-salman-farsi`, 71 of 74 segments
-   left), AL1 (`ziarat-imams-samara`, 51 of 62), AL5
-   (`ziarat-imam-naqi`, 150 of 156), AL11 tab 1 (the second Sardab
-   ziyarat, segments up to 571; `ziarat-hujjat-2`; tab 2 done in
-   session 25), AG14 (`ziarat-warisa` and the Husayn pages; check
-   its verses), then `zikr_i18n.py check ur` for any other ziyarat
-   entry linked from the guide that has untranslated verses and a
-   page in the sitemap. One opus agent per set, then one independent
-   Urdu reviewer.
+   Session 26 did AJ2 (but 37), AL1, AL5, AL11 (but 555, 647), AG14
+   (but 142), AK15, AH4 and AH7. **Next run:** the guide-linked
+   entries below still lack Urdu verses (counts from session 26's
+   survey; pages matched by sitemap slug only, so open each page and
+   check it holds the text before aligning). Take the largest first,
+   about 3 sets of 300-500 segments per run, one opus agent per set,
+   then one independent Urdu reviewer over all of them:
+   - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`), AC1
+     513 (`ziarat-ghadeer`), AI3 456 (the 11 `masjid-kufa-*` pages),
+     AE19 416 (`ziarat-imam-reza-2`, `dua-ziarat-imam-reza`,
+     `ziarat-wida-imam-reza`; the Sahifa Radawiyya forms may not be
+     there), AP5 289 (`ziarat-rasoolullah-distance`), G30 249
+     (`ziarat-jamia-3`..`-5`?), AL6 239 (`ziarat-imam-askari`), AH5 234
+     (`ziarat-imam-taqi`, `-2`..`-4`), AI15 181 (`masjid-sahla`);
+   - medium: AG5 175 (not tab 7), G83 163 (`ziarat-ashoora-2`), AG8 160
+     (`ziarat-imam-hussain-1`..`-6`), G75 152 (`ziarat-arafa`), AG6 139,
+     AC3 135 (`ziarat-eids`), E12 106, AK6 104, AL7 80 (its dua needs a
+     page besides `ziarat-samara-wida`), AN1 73, E3 69
+     (`dua-after-ziarat-imams`), G74 68, AL15 65, G7 49 (vs AG18), AI16
+     39 (`masjid-zaid`), AI4 32, B1 27, AC2 27, I9 25;
+   - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
+     G78, B3, and the short non-Mafatih forms G50-G82, which have no
+     page.
+   - G13 (Jamia Kabira, 414) is on `ziarat-jamia-kabira`, but CLAUDE.md
+     holds its Urdu for a trustworthy source: an owner question (review
+     file), not autopilot work.
    After that, Persian, Arabic and Gujarati have no published source
    found for these entries (see SOURCES.md): when that Urdu is done and
    nothing else owner-free is left, the autopilot should stop (disable
