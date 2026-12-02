@@ -1060,6 +1060,16 @@ In our text (not changed):
 - [ ] **AP8 merits**: the Bihar sentence keeps the page's "کسی قدیم کتاب سے", which our English does not have. This review removed a similar addition in AK19's merits: "یہ زیارت ماہ رجب میں ہر امام کے روضۂ مبارک پر پڑھی جا سکتی ہے" before صاحب مزار قدیم. Options: keep both as they now stand; or add "the Rajab ziyarat can be read at any Imam's shrine in Rajab" to our English and restore the Urdu.
 - [ ] **AM3 merits**: "ابو جعفر محمد بن عثمان اسدی" (the page's nisba; he is usually called al-Amri) and "may Allah be pleased with them all", which is missing from the Urdu. Options: keep it as printed; or "محمد بن عثمان عمری" and add "رضی اللہ عنہم".
 
+### Session 24, Urdu from the Urdu Mafatih: B6 (Majlisi izn), AG18 76-87, AH9, AH2 merits (notes: `scripts/zikr_i18n/SOURCES.md`, the two 2026-12-02 sections)
+- [ ] **AH9 merits**: where the Urdu Mafatih and our English differ, the English was followed: the mocker says the woman's son "will die" in prison (page: "مر گیا ہے", has died); he is not called a Hanbali (the page does); Imam al-Naqi's answer keeps "more comprehensive" (أجمع, which the page drops); the Prophet and Amir al-Mu'minin are two reports (page: one). Options: keep the English as the reference; or correct our English where the page is right (died / Hanbali).
+- [ ] **AH2 merits**: "بغداد میں" as our English and the Arabic ببغداد; the page says "کاظمین میں". Keep?
+- [ ] **AH9 seg 27**: اولیائك المصطفين (all Allah's chosen friends) is the page's "اپنے ان دونوں چنے ہوئے ولیوں", narrowed to the two Imams. Options: keep as printed; or "اپنے برگزیدہ اولیاء".
+- [ ] **AH9 seg 3**: "آپ زمین کی تاریکیوں میں دو نور ہیں" drops "of Allah" (نوري الله). Options: keep; or "...میں خدا کے دو نور ہیں".
+- [ ] **AH9 seg 11, 37**: محتسبين "ہوشمندی سے", اتاكما اليقين "شہید ہو گئے" (as in AH2), and بدا لله في شأنه "جن کی شان خدا نے ظاہر فرمائی" (our English: "re-decided"). Loose but published; keep?
+- [ ] **B6 seg 26** (the Majlisi izn, one long verse): لو كان حاضرا في المكان as "اگرچہ وہ کسی جگہ محدود نہیں ہے" (our English: "as if He is present therein") and عوائده الجميلة في الامم السالفين as "سابقہ امتوں سے خوب تر" (better than, not as with, the past nations); smaller loose phrases listed in SOURCES.md. Options: keep as printed; or bring these two closer to the Arabic.
+- [ ] **AG18 seg 83, 86**: شمل as "پریشانی" and 86's awkward "تیری خوشنودی اور میرے لیے مفید ہو" - the same Urdu as the shipped G60 102-113. Change both together or keep.
+- [ ] **AQ6, AQ7, AQ8, AP15-AP21**: not on mafatih.duas.co (the Urdu Mafatih does not carry them). Options: find another published Urdu; or leave the Arabic alone.
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
