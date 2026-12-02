@@ -1118,6 +1118,8 @@ In our text (not changed):
 - [ ] **AH4 20, 28; AK15 38**: loose as printed (المقبور بالجور "ظلم کے ساتھ رکھا گیا", ولاء "حکومت", حسن المؤازرة "ان کے ہاں حاضر ہونے"). A native reader's check.
 - [ ] **G13 (Ziyarat Jamia Kabira, 414 segments without Urdu)**: mafatih.duas.co has `ziarat-jamia-kabira`. CLAUDE.md says its Urdu waits on a trustworthy source: is the Urdu Mafatih acceptable for it?
 
+- [ ] **Session-26 reviewer (fixed AL1 24's spelling only)**: AJ2 24 صاحب العاشرة as "ایمان کے دس درجوں کے مالک" (our English "the tenth rank"); AL11 468 the page's gloss "امام العصر (ع)" for به; AL11 513 the odd "تو بھی"; AH4 26 سيدة النساء as "سیدہ زہرا (س)"; AH4 9-10 both start "کہ". All the page's wording: keep, or blank?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
