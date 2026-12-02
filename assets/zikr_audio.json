@@ -1382,5 +1382,23 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AS9": [
+    {
+      "file": "dua_yearning_forgiveness_sahifa9_96k.mp3",
+      "label": "Sahifa Sajjadiya 9: Yearning for Forgiveness"
+    }
+  ],
+  "AS11": [
+    {
+      "file": "dua_good_outcomes_sahifa11_96k.mp3",
+      "label": "Sahifa Sajjadiya 11: For Good Outcomes"
+    }
+  ],
+  "AS12": [
+    {
+      "file": "dua_confession_repentance_sahifa12_96k.mp3",
+      "label": "Sahifa Sajjadiya 12: Confession and Repentance"
+    }
   ]
 }
