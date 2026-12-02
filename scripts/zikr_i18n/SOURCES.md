@@ -1225,6 +1225,82 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AL11 tab 1 (2026-12-02, later)
+
+The verses of AL11's second tab, "Second Ziyarat at the Sardab" (340-571),
+whose label and instructions already had Urdu, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic, a row divided at the Arabic
+clause boundary in order). ؐ/ؑ written (ص)/(ع), کیلئے written "کے لیے".
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL11 | Ziyarat at the Holy Sardab — Samarra | https://mafatih.duas.co/ziarat-hujjat-2 (rows 1-168, all of them; the scraper's 168 rows match the page's numbering with no gap) | 226 of tab 1's 227 verses (342-571 but 555); with the 5 lines already done, 231 of the tab's 232 segments |
+
+- **AL11 tab 1:**
+  - The page's Arabic matches ours row for row (but 521, below). Rows 1-98 are the gate
+    (342-477), 99-149 the Sardab (481-544), 150-168 the hall (546-571).
+  - Blank: 555 (وَزِيَارَةِ اَبِيهِ وَجَدِّهٖ). The page's row 156 reads it
+    as a statement, "کہ میں نے ان کے باپ دادا کی زیارت بھی کی ہے" (for I
+    have visited his father and grandfather too), where it is a second
+    object of لا تقطع اثري (do not cut off my trace from his shrine and
+    from visiting his father and grandfather). 554 takes the rest of the
+    row.
+  - 479 (the Bismillah before going down) is printed in Arabic only, in
+    the page's instruction; it takes the corpus's Quran Urdu, "عظیم اور
+    دائمی رحمتوں والے خدا کے نام سے" (translation memory), as AP2 4 took
+    the memory's takbir.
+  - Translation memory not used where the page has its own rendering
+    (342, 351, 358, 452, 457, 458, 471, 473, 482, 484, 537, 543, 544).
+  - Divided at the Arabic clause boundary, in order: 342-343, 351-352,
+    353-354, 358-359, 361-362, 367-368, 369-370, 371-372, 375-376,
+    383-384, 386-387, 388-389, 390-391, 392-393, 394-395, 396-397,
+    402-405 (rows 45-46; "اس پر" goes to 403 with بهذا, and 404 gets a
+    "ہے" so it reads alone), 407-408, 410-411, 413-414, 415-416, 420-421,
+    424-425, 426-427, 428-429, 431-432, 438-439, 442-443, 444-445,
+    446-447, 449-450, 454-455, 456-457, 460-461, 466-467, 468-469,
+    475-476, 482-483, 491-492, 493-494, 496-497, 502-503 (rows 116-117),
+    513-514, 527-528, 533-534, 535-536, 538-539, 542-543, 546-548 (rows
+    150-151), 550-551, 557-558 (the row's "دنیا وآخرت میں" goes to 558
+    with its Arabic), 559-560, 561-562, 566-567, 568-569 (rows 165-166).
+  - 510-511 (rows 124-125): the page's "میری موت" for الموت stays in 510
+    with its row; 511 is row 125.
+  - 515-519 (rows 128-130) rebuilt from the rows' own words so each part
+    sits with its Arabic: "کفن سمیت،" / "تاکہ میں ان کے رو برو جہاد
+    کروں" / "اس صف میں جس کی تو نے تعریف فرمائی ہے" / "اپنی کتاب میں،
+    جسے تو نے کہا کہ" / 61:4 in quotation marks, as the page words it.
+  - Kept as printed but loose: 346 بقية الله as "خدا نے ... آپ کو باقی
+    رکھا"; 348 and 425 الاعلام الباهرة as "لہراتے ہوئے جھنڈے"; 349 يا ابن
+    العترة الطاهرة as "ان کے فرزند جن کی عترت پاک ہے"; 358 without "اے"
+    ("جو خدا کی حجت ہیں"); 361 drops بعض (ببعض نعوتك, "وہ اوصاف"); 382
+    لا تدافع as "دور نہیں ہوتے"; 385 الجاحدين المارقين as "ضدی جاہل
+    دشمنوں"; 393 صدقت اقواله as "اقوال میں سچائی آتی ہے"; 404-405 ظاهره
+    كباطنه read of the speaker ("میرا ظاہر میرے باطن جیسا"), where our
+    English reads it of the declaration; 409 نظام الدين as "دین کے
+    نگہدار"; 420 فابذل as "تاکہ" (a subjunctive reading); 422 ربي as
+    "خدا"; 437 اعدائك as "دشمنوں"; 460-461 read ومغيبك as describing
+    the كلمة ("جو تیری زمین پر پوشیدہ و غائب"), not as a second object;
+    464 بعد الخمول as "جب وہ کمزور ہو"; 467 الغمة as "باطل کا پردہ";
+    495 فابى الله as "خدا نے انہیں روکا"; 496 ايده بالحياة as "زندہ رکھ
+    کر قوت دے"; 501 الجبت والطاغوت as "بت پرست و سرکش"; 506 adds "ان کے
+    ہاتھوں"; 521 شمت بنا الفجار as "بدکار ہم پر زیادتی کرتے ہیں"
+    (gloating, not wronging) and 522 tied to them ("جن سے بدلہ لینا"); 526
+    بين يدي as "کے عہد میں"; 564 glosses the names (حسن عسکری (ع) بن علی
+    نقی (ع)); 571 بحبهم as "محبت کا اجر".
+  - Fixes: 427 "آپ کا امر" now "آپ کے امر"; 457 and 571 پرودگار; 503
+    "اور ان کی غیبت و دوری پر" made the occultation a third thing blessed;
+    now "اور ان کی غیبت و دوری میں ان کے ساتھیوں پر" (اعوانه على غيبته),
+    the row's own words reordered; 512 "اس پرحاوی"; 536 "لگا تار"; 544 a
+    doubled ؐ; 548 "پرفرض"; 556 "اے معبود" restored for اللهم, which the
+    page drops; 558 "وآخرت" spaced; 569 the page's brackets dropped
+    ("[رقم فرما]"); 537 "محمدؐ وآلؑ محمدؐ" written "محمد (ص) و آل محمد
+    (ص)".
+
+Left for a human to check, in our text (not changed):
+- AL11 521 has شَمِتَ مِنَا; the page has شَمِتَ بِنَا (and مِنَا lacks
+  its shadda in any case).
+- AL11 458 and 537 end مُحَمَّدٍٍ with a doubled tanwin.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
