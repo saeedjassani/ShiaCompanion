@@ -1070,25 +1070,39 @@ In our text (not changed):
 - [ ] **AG18 seg 83, 86**: شمل as "پریشانی" and 86's awkward "تیری خوشنودی اور میرے لیے مفید ہو" - the same Urdu as the shipped G60 102-113. Change both together or keep.
 - [ ] **AQ6, AQ7, AQ8, AP15-AP21**: not on mafatih.duas.co (the Urdu Mafatih does not carry them). Options: find another published Urdu; or leave the Arabic alone.
 
-### Session 24, second set: AJ3, AJ2, AL1, AL5, AL11 merits; AP2 (notes: SOURCES.md, "Mada'in and Samarra merits" and "AP2, the Prophet's ziyarat"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+### Session 24, second set: AJ3, AJ2, AL1, AL5, AL11 merits; AP2 (notes: SOURCES.md, "Mada'in and Samarra merits" and "AP2, the Prophet's ziyarat"). Read by an independent Urdu reviewer in session 25 (fixes applied; its questions under "Session 25" below).
 - [ ] **AJ2 merits, the four forms of Salman's ziyarat**: our English says the form given (the first) is also in al-Tusi's Tahdhib; the Urdu Mafatih says it is the fourth (Hadiyyat al-Za'irin). The Urdu follows our English. Options: check the Arabic/Persian Mafatih and fix our English; or keep.
 - [ ] **AJ3 merits**: Dalaf's father is "Ibn Bujayr" in our English, بحیر on the page. Urdu follows our English (بجیر). Check the Arabic; or keep.
 - [ ] **AJ2 merits, Hudhayfah's death**: our English: before the Imam reached Kufa; the page: before the army reached al-Mada'in. Urdu follows our English. Which is right?
 - [ ] **AL11 merits paragraphs 1-2** (the Rabi' al-Anam note, Majlisi's old-copy note, Bihar 102:115) are not in the Mafatih: the Urdu is translated from our English. Options: keep; or drop them from the Urdu.
 - [ ] **AL11 merits paragraph 3** calls Ibn Tawus's ziyarat "the first ziyarat ... in the Holy Cellar", but it is the entry's third tab (and the Mafatih's third); paragraphs 1-4 read like notes left from the old entry. Options: reword our English (the Urdu follows); or fold them into the later paragraphs.
-- [ ] **AJ3 seg 8, 10**: "وراثت چھوڑ گئے" and 10's "اس لیے کہ تم ... نہ کرو" (reads on from 9, not as a warning) kept as printed. Keep?
+- [ ] **AJ3 seg 8**: "وراثت چھوڑ گئے" kept as printed. Keep? (Seg 10 is now a warning, "خبردار! ...", from the session-25 review.)
 - [ ] **AP2 seg 8, our Arabic**: وَنَجِيْبِكَ where the Mafatih has وَنَجِیِّكَ (our English "Your Confidant" translates نجيّك). Options: correct the Arabic to نجيّك; or keep نجيب and make the English "Your Chosen One".
 - [ ] **AP2 seg 8, our Arabic**: فَبَلَغَ اللّٰهُ بِكَ - the page and our English read فَبَلَّغَ. Correct to فَبَلَّغَ? And ذُنُوْبِيً has a stray tanwin (ذُنُوْبِيْ).
 - [ ] **AP2 merits**: the English line on Gabriel ("used to stay after he would ask permission") is unclear. Reword to "this was his place when he asked permission to come to the Holy Prophet" (as the Urdu and the Mafatih say)?
 - [ ] **AP2 merits / AP12**: mafatih.duas.co's `wazaef-zawaar-madina` says ten thousand for a prayer in the Prophet's Mosque, `ziarat-rasoolullah` and our English a thousand. AP2 keeps a thousand; check AP12 too?
 - [ ] **AP2 seg 6, 8**: حتى اتاك اليقين as "وصال" (6) and "اطمینان ہو گیا" (8), as printed. Make 8 "وصال" too?
 
-### Session 24, third set: AG18 (all), AG1, AG14 (notes: SOURCES.md, "Karbala: AG18, AG1, AG14"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+### Session 24, third set: AG18 (all), AG1, AG14 (notes: SOURCES.md, "Karbala: AG18, AG1, AG14"). Read by an independent Urdu reviewer in session 25 (fixes applied; its questions under "Session 25" below).
 - [ ] **AG1 merits, Resurrection Day paragraph**: our English gives the reason as "Husayn shall be the source of inestimable favor"; the Mafatih says it is the honour people see the visitors receive. Urdu follows the English. Options: keep; or change the English and Urdu to the book's reading.
 - [ ] **AG1 merits, Imam al-Sadiq's dua**: "in their estrangement and in their homelands" misreads غربتهم عن أوطانهم ("while away from their homelands"). Urdu follows the English. Options: keep; or correct both.
 - [ ] **AG1 merits, special occasions**: the book has the night of his birth; our English "his birthday (3 Sha'ban)". Options: keep; or "the night of his birth".
 - [ ] **AG14 merits**: our English leaves out the walking reward "for every step" (as AK4 does). Options: leave out; or add to English and Urdu.
 - [ ] **AG18 and G60**: their shared clauses are worded differently in Urdu, each from its own Mafatih page (Abbas; Muslim ibn Aqeel). Options: keep per page (suggested); or unify.
+
+### Session 25: the independent Urdu reviewer of session 24's second and third sets (fixes applied: AJ3 10, AG18 101, 104, 128, AG1 and AG14 merits, AL11 merits, AP2 merits spelling)
+- [ ] **AG14 merits**: the reviewer added Urdu for the lines the page gave only in Arabic (the gardens with the Prophets ... those in al-Ha'ir), in its own wording, as the English translates them. Keep, or drop those lines from the Urdu?
+- [ ] **AP2 seg 22**: ان ترد علي نعمتك is "مجھے اپنی نعمت عطا فرما"; the English is "renew Your boons to me". Make it "مجھ پر اپنی نعمت لوٹا دے"?
+- [ ] **AG18 118-120**: قد استوجب as "جب ان کے گناہوں کی بخشش واجب..." (as printed); "جن کے لیے ... واجب ہو چکی" fits the Arabic and English better. Change?
+- [ ] **AG18 57-62**: 57-61 past tense, 62 future; the English reads them all as wishes ("may Allah..."). Make them optative, consistently?
+- [ ] **AG18 121**: أهل التقوى as "بچانے والا"; "تو ہی اس لائق ہے کہ تجھ سے ڈرا جائے"? (36 is loose too, noted in SOURCES.md.)
+- [ ] **AJ2 merits**: Salman is "ہیں" in the Prophet's sayings but "ہے" in Imam al-Sadiq's quote (paragraph 2). Acceptable?
+
+### Session 25, Urdu for AL11 tab 2 (Ibn Tawus's Sardab ziyarat, 574-663, from `ziarat-hujjat-3`; notes: SOURCES.md, "Urdu for AL11 tab 2"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+- [ ] **AL11 647** (الوتر الموتور) left empty: the page's "انتقام لینے والے" makes him the avenger and drops الوتر. Keep empty, or take the page's?
+- [ ] **AL11 641**: the page's gloss "(تیرے جلال و جبروت سے)" on الخائف dropped (read as fear of enemies, as Musa's خائفا يترقب). Right?
+- [ ] **AL11 579, 583** kept as printed but loose: جامع الكلم as "کلمات الہی کے عالم"; كلمة المحمود as "praised word" (losing that the Word is God's). Keep, or leave them empty?
+- [ ] **AL11 574**: the page's "مجدد ہے زندہ" reordered to "زندہ مجدد ہے". Or drop "زندہ"?
 
 ## Tooling
 

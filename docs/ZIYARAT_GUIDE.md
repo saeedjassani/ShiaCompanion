@@ -1125,13 +1125,27 @@ for Kazimayn, B6 and AG18.**
 - **Stopped at the usage warning (seven-day) before the independent
   Urdu review of those three sets**: the next run does it first.
 
+**Session 25 (2026-12-02, 3am run): the review of session 24's last
+sets and AL11 tab 2; stopped at the usage warning (seven-day).**
+
+- Session 24's second and third sets (AP2, AJ2, AJ3, AL1, AL5, AL11,
+  AG1, AG14, AG18) read by an independent Urdu reviewer (opus): fixes
+  applied (AJ3 10, AG18 101, 104, 128, the merits of AG1, AG14, AL11 and
+  AP2); its questions in the review file, "Session 25".
+- AL11 tab 2 (Ibn Tawus's Sardab ziyarat, 574-663): Urdu for 88 of 89
+  verses from `ziarat-hujjat-3` (647 left empty). Notes in SOURCES.md.
+  **Not yet read by an independent reviewer.**
+- The usage warning showed after the first two agents finished; the
+  three other batch agents (AJ2/AL1/AL5, AL11 tab 1, AG14 and the
+  survey) were stopped before committing anything, so they start over.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (291 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (301 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1141,18 +1155,16 @@ for Kazimayn, B6 and AG18.**
    AQ6, AQ7, AQ8, AP15-AP21, AE3's al-Jawadiyya, AL8's merits (AI18 has
    an Urdu of unstated origin on fzic.org; AG5 tab 7 has none found).
    **Next run, in order:**
-   (a) one independent Urdu reviewer (opus, fresh) over session 24's
-   second and third sets: `git log` for "Urdu for AP2", "Urdu for AJ3",
-   "Urdu for AG18, AG1 and AG14"; diff those overlays (AP2, AJ2, AJ3,
-   AL1, AL5, AL11, AG1, AG14, AG18) against their parent commits, with
-   the notes in SOURCES.md's 2026-12-02 sections; apply its fixes and
-   add its questions to the review file.
+   (a) one independent Urdu reviewer (opus, fresh) over AL11 tab 2
+   (574-663, commit "Urdu for AL11 tab 2"; notes in SOURCES.md, "Urdu
+   for AL11 tab 2"); apply its fixes, add its questions to the review
+   file.
    (b) the verses still without Urdu whose pages exist on
    mafatih.duas.co: AJ2 (`ziarat-salman-farsi`, 71 of 74 segments
    left), AL1 (`ziarat-imams-samara`, 51 of 62), AL5
-   (`ziarat-imam-naqi`, 150 of 156), AL11 (`ziarat-hujjat-2`,
-   `ziarat-hujjat-3`, the Sardab pages; 643 of 664, split it over two
-   agents by tab), AG14 (`ziarat-warisa` and the Husayn pages; check
+   (`ziarat-imam-naqi`, 150 of 156), AL11 tab 1 (the second Sardab
+   ziyarat, segments up to 571; `ziarat-hujjat-2`; tab 2 done in
+   session 25), AG14 (`ziarat-warisa` and the Husayn pages; check
    its verses), then `zikr_i18n.py check ur` for any other ziyarat
    entry linked from the guide that has untranslated verses and a
    page in the sitemap. One opus agent per set, then one independent
