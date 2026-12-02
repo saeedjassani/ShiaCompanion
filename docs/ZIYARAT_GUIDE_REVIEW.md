@@ -1060,6 +1060,36 @@ In our text (not changed):
 - [ ] **AP8 merits**: the Bihar sentence keeps the page's "کسی قدیم کتاب سے", which our English does not have. This review removed a similar addition in AK19's merits: "یہ زیارت ماہ رجب میں ہر امام کے روضۂ مبارک پر پڑھی جا سکتی ہے" before صاحب مزار قدیم. Options: keep both as they now stand; or add "the Rajab ziyarat can be read at any Imam's shrine in Rajab" to our English and restore the Urdu.
 - [ ] **AM3 merits**: "ابو جعفر محمد بن عثمان اسدی" (the page's nisba; he is usually called al-Amri) and "may Allah be pleased with them all", which is missing from the Urdu. Options: keep it as printed; or "محمد بن عثمان عمری" and add "رضی اللہ عنہم".
 
+### Session 24, Urdu from the Urdu Mafatih: B6 (Majlisi izn), AG18 76-87, AH9, AH2 merits (notes: `scripts/zikr_i18n/SOURCES.md`, the two 2026-12-02 sections)
+- [ ] **AH9 merits**: where the Urdu Mafatih and our English differ, the English was followed: the mocker says the woman's son "will die" in prison (page: "مر گیا ہے", has died); he is not called a Hanbali (the page does); Imam al-Naqi's answer keeps "more comprehensive" (أجمع, which the page drops); the Prophet and Amir al-Mu'minin are two reports (page: one). Options: keep the English as the reference; or correct our English where the page is right (died / Hanbali).
+- [ ] **AH2 merits**: "بغداد میں" as our English and the Arabic ببغداد; the page says "کاظمین میں". Keep?
+- [ ] **AH9 seg 27**: اولیائك المصطفين (all Allah's chosen friends) is the page's "اپنے ان دونوں چنے ہوئے ولیوں", narrowed to the two Imams. Options: keep as printed; or "اپنے برگزیدہ اولیاء".
+- [ ] **AH9 seg 3**: "آپ زمین کی تاریکیوں میں دو نور ہیں" drops "of Allah" (نوري الله). Options: keep; or "...میں خدا کے دو نور ہیں".
+- [ ] **AH9 seg 11, 37**: محتسبين "ہوشمندی سے", اتاكما اليقين "شہید ہو گئے" (as in AH2), and بدا لله في شأنه "جن کی شان خدا نے ظاہر فرمائی" (our English: "re-decided"). Loose but published; keep?
+- [ ] **B6 seg 26** (the Majlisi izn, one long verse): لو كان حاضرا في المكان as "اگرچہ وہ کسی جگہ محدود نہیں ہے" (our English: "as if He is present therein") and عوائده الجميلة في الامم السالفين as "سابقہ امتوں سے خوب تر" (better than, not as with, the past nations); smaller loose phrases listed in SOURCES.md. Options: keep as printed; or bring these two closer to the Arabic.
+- [ ] **AG18 seg 83, 86**: شمل as "پریشانی" and 86's awkward "تیری خوشنودی اور میرے لیے مفید ہو" - the same Urdu as the shipped G60 102-113. Change both together or keep.
+- [ ] **AQ6, AQ7, AQ8, AP15-AP21**: not on mafatih.duas.co (the Urdu Mafatih does not carry them). Options: find another published Urdu; or leave the Arabic alone.
+
+### Session 24, second set: AJ3, AJ2, AL1, AL5, AL11 merits; AP2 (notes: SOURCES.md, "Mada'in and Samarra merits" and "AP2, the Prophet's ziyarat"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+- [ ] **AJ2 merits, the four forms of Salman's ziyarat**: our English says the form given (the first) is also in al-Tusi's Tahdhib; the Urdu Mafatih says it is the fourth (Hadiyyat al-Za'irin). The Urdu follows our English. Options: check the Arabic/Persian Mafatih and fix our English; or keep.
+- [ ] **AJ3 merits**: Dalaf's father is "Ibn Bujayr" in our English, بحیر on the page. Urdu follows our English (بجیر). Check the Arabic; or keep.
+- [ ] **AJ2 merits, Hudhayfah's death**: our English: before the Imam reached Kufa; the page: before the army reached al-Mada'in. Urdu follows our English. Which is right?
+- [ ] **AL11 merits paragraphs 1-2** (the Rabi' al-Anam note, Majlisi's old-copy note, Bihar 102:115) are not in the Mafatih: the Urdu is translated from our English. Options: keep; or drop them from the Urdu.
+- [ ] **AL11 merits paragraph 3** calls Ibn Tawus's ziyarat "the first ziyarat ... in the Holy Cellar", but it is the entry's third tab (and the Mafatih's third); paragraphs 1-4 read like notes left from the old entry. Options: reword our English (the Urdu follows); or fold them into the later paragraphs.
+- [ ] **AJ3 seg 8, 10**: "وراثت چھوڑ گئے" and 10's "اس لیے کہ تم ... نہ کرو" (reads on from 9, not as a warning) kept as printed. Keep?
+- [ ] **AP2 seg 8, our Arabic**: وَنَجِيْبِكَ where the Mafatih has وَنَجِیِّكَ (our English "Your Confidant" translates نجيّك). Options: correct the Arabic to نجيّك; or keep نجيب and make the English "Your Chosen One".
+- [ ] **AP2 seg 8, our Arabic**: فَبَلَغَ اللّٰهُ بِكَ - the page and our English read فَبَلَّغَ. Correct to فَبَلَّغَ? And ذُنُوْبِيً has a stray tanwin (ذُنُوْبِيْ).
+- [ ] **AP2 merits**: the English line on Gabriel ("used to stay after he would ask permission") is unclear. Reword to "this was his place when he asked permission to come to the Holy Prophet" (as the Urdu and the Mafatih say)?
+- [ ] **AP2 merits / AP12**: mafatih.duas.co's `wazaef-zawaar-madina` says ten thousand for a prayer in the Prophet's Mosque, `ziarat-rasoolullah` and our English a thousand. AP2 keeps a thousand; check AP12 too?
+- [ ] **AP2 seg 6, 8**: حتى اتاك اليقين as "وصال" (6) and "اطمینان ہو گیا" (8), as printed. Make 8 "وصال" too?
+
+### Session 24, third set: AG18 (all), AG1, AG14 (notes: SOURCES.md, "Karbala: AG18, AG1, AG14"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+- [ ] **AG1 merits, Resurrection Day paragraph**: our English gives the reason as "Husayn shall be the source of inestimable favor"; the Mafatih says it is the honour people see the visitors receive. Urdu follows the English. Options: keep; or change the English and Urdu to the book's reading.
+- [ ] **AG1 merits, Imam al-Sadiq's dua**: "in their estrangement and in their homelands" misreads غربتهم عن أوطانهم ("while away from their homelands"). Urdu follows the English. Options: keep; or correct both.
+- [ ] **AG1 merits, special occasions**: the book has the night of his birth; our English "his birthday (3 Sha'ban)". Options: keep; or "the night of his birth".
+- [ ] **AG14 merits**: our English leaves out the walking reward "for every step" (as AK4 does). Options: leave out; or add to English and Urdu.
+- [ ] **AG18 and G60**: their shared clauses are worded differently in Urdu, each from its own Mafatih page (Abbas; Muslim ibn Aqeel). Options: keep per page (suggested); or unify.
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
