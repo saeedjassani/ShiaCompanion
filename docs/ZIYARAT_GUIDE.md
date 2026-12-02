@@ -1087,33 +1087,50 @@ Kazimayn and Karbala restorations.**
   "Mashhad"); read by an independent Urdu reviewer (opus), fixes applied.
   Review items: "Session 22" under "Translations" in the review file.
 
+**Session 23 (2026-11-30): Urdu for Najaf, Kufa, Madinah and Baghdad.**
+
+- Urdu from the Urdu Mafatih (mafatih.duas.co, `web_source.py duasco`),
+  two opus agents in parallel: AK4 (138 of 141 verses), AK17 (191 of
+  194), AK19 (226 of 227), G60 (all 111; the dua after the prayer from
+  the al-Abbas page), G61 (all 18), AK7 (all 35: the head ziyarat and
+  the Hannanah dua), AP8 (all 178), AQ2 (135 of 136), AM3 (16 of 31: the
+  page gives the opening salutations only as prose), each with merits
+  (G60's without the biography paragraph, not on the site). AQ5 (Lady
+  Khadijah) is not in the Urdu Mafatih. Notes in
+  `scripts/zikr_i18n/SOURCES.md` ("Najaf and Kufa", "Madinah and
+  Baghdad"); read by an independent Urdu reviewer (opus). Review items:
+  "Session 23" under "Translations" in the review file.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (208 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (267 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
-3. **Translations still missing** (batch 19's were reviewed in session
-   21). Done in Urdu in session 21: AH2's verses, AH9's farewell, AG21,
-   G31, B6's Kaf'ami tab; in session 22: AL8, AL9, AE17, G78's verses,
-   AE3 (but al-Jawadiyya). Still missing: merits and verses of AP8,
-   AQ2, AQ5, AM3, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines
-   are done; the Imam's words are not), AL8, AL9, AJ2's new merits and
-   AM3's al-Kulayni paragraph (and AK7's Hannanah dua), the new merits of
-   AL1, AL5, AL11 and AH9, AH9's verses 1-30 and 34-42, AH2's merits,
-   B6's Majlisi tab (Urdu on `izn-dukhool-common` rows 27-75, not done),
-   AG1's new merits and greeting, AG14's new merits paragraph, AQ6's,
-   AQ7's, AI18's, AQ8's and AP15-AP21's verses and merits, AG5 tab 7's
-   lines and new merits (no published Urdu, Persian or Gujarati found;
-   fzic.org has an Urdu rendering of AI18 of unstated origin), AE3's
-   al-Jawadiyya (not on mafatih.duas.co), AL8's merits, and AP2's
-   Arabic lines; and in fa/ar/gu everything above. **Next run:** the
-   next Urdu set from mafatih.duas.co - the session-6 Najaf/Kufa entries
-   (AK4, AK17, AK19, G60, G61, AK7's Hannanah dua; in "Najaf"/"Kufa"
-   there), then Madinah's AP8, AQ2, AQ5 and Baghdad's AM3, two opus
-   agents in parallel, then one independent Urdu reviewer.
+3. **Translations still missing.** Done in Urdu in sessions 21-23:
+   AH2's verses, AH9's farewell, AG21, G31, B6's Kaf'ami tab, AL8, AL9,
+   AE17, G78's verses, AE3 (but al-Jawadiyya), AK4, AK17, AK19, G60,
+   G61, AK7, AP8, AQ2, AM3 (but its opening salutations 1-15). Still
+   missing in Urdu: AQ5 (not in the Urdu Mafatih), AJ3's Imam's words,
+   AJ2's new merits, the new merits of AL1, AL5, AL11 and AH9, AH9's
+   verses 1-30 and 34-42, AH2's merits, B6's Majlisi tab (Urdu on
+   `izn-dukhool-common` rows 27-75), AG18 76-87 (the dua after the
+   prayer: the same `ziarat-abbas` rows 56-68 G60 102-113 used), AG1's
+   new merits and greeting, AG14's new merits paragraph, AQ6's, AQ7's,
+   AI18's, AQ8's and AP15-AP21's verses and merits, AG5 tab 7's lines and
+   new merits (no published Urdu, Persian or Gujarati found; fzic.org has
+   an Urdu rendering of AI18 of unstated origin), AE3's al-Jawadiyya,
+   AL8's merits, and AP2's Arabic lines; and in fa/ar/gu everything
+   above. **Next run:** the remaining Urdu on mafatih.duas.co - B6's
+   Majlisi tab and AG18 76-87 (both from pages already used), AH9's
+   verses 1-30 and 34-42 and AH2's merits (search the site's sitemap for
+   the Kazimayn pages), then AQ6/AQ7/AQ8/AP15-AP21 if the sitemap has
+   them; one opus agent per pair of sets, then one independent Urdu
+   reviewer. After Urdu: Persian, Arabic and Gujarati have no published
+   source found for these entries (see SOURCES.md) - when Urdu is done
+   and nothing else owner-free is left, the autopilot should stop.
    Scrape with `scripts/zikr_i18n/web_source.py duasco` and align with
    `deck_source.py align` (verses need a published source,
    `scripts/zikr_i18n/SOURCES.md`). Any guide key added later needs all
