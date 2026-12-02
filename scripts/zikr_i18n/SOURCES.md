@@ -1084,6 +1084,147 @@ Left for a human to check, in our text (not changed):
   ask permission" could read "this was his place when he asked permission
   to come to the Holy Prophet"; the Urdu already says the latter.
 
+### Urdu Mafatih al-Jinan — Karbala: AG18, AG1, AG14 (2026-12-02)
+
+The rest of AG18's verses, AG1's greeting, and the merits of all three, by
+the same workflow and conventions as the batches above (`web_source.py
+duasco`, each row read against our Arabic, a row divided at the Arabic
+clause boundary in order). ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah;
+نبئ written نبیِ.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AG18 | Ziyarat of Hazrat Abbas (a.s.) — Karbala | https://mafatih.duas.co/ziarat-abbas (rows 1-55, 69-112; its introduction and the note after row 55 for the merits) | the 122 verses besides 76-87, so every segment of AG18; and the merits |
+| AG1 | Merits of Visiting Imam Husayn (a.s.) | https://mafatih.duas.co/ziarat-imam-hussain-merits and https://mafatih.duas.co/ziarat-imam-hussain-times (the merits); the greeting's two lines from https://mafatih.duas.co/ziarat-ashoora (row 4) and https://mafatih.duas.co/ziarat-imam-hussain-3 (row 16) | the greeting (2-3), so every segment of AG1; and the merits |
+| AG14 | Ziyarat Warith — Karbala | the prose of https://mafatih.duas.co/ziarat-warisa and https://mafatih.duas.co/additions-ziarat-warisa | the merits |
+
+- **AG18:**
+  - The page's Arabic matches ours word for word, apart from our 9's صلى
+    الله عليه وآله (the page puts a ؐ in its Urdu). It is not G60's text:
+    57 of AG18's 134 verses share their Arabic with G60 (Muslim ibn
+    Aqil's ziyarat is modelled on this one), but G60's Urdu came from the
+    Muslim page, which words them differently (only 16 identical,
+    12 of them the dua 76-87). So AG18 follows its own page, and the
+    template's translation-memory fills from G60 were replaced.
+  - 74 (the opening salutation repeated, which the page prints in Arabic
+    only with "....." after the Shaykh's note) takes the page's own row
+    28, as 39.
+  - Divided at the Arabic clause boundary, in order: 2-3, 7-9 (rows 6-7:
+    "میں گواہی دیتا ہوں آپ کی اس اطاعت، تائید، / وفاداری اور خیر خواہی
+    پر / جو آپ نے نبیِ اکرم (ص) کے جانشین سے کی ہے"), 10-13, 14-15,
+    16-17, 18-19 (rows 12-13), 22-23, 27-28 (rows 20-21: "آپ کا مہمان
+    ہوں" goes to 27 with وافدا اليكم), 29-30, 31-32, 33-34, 44 (rows
+    33-34 joined), 50-51, 53-54, 59-60, 63-64, 67-68, 69-70, 71-72,
+    92-93, 95-96 (rows 74-75), 101-102, 105-106 (rows 83-84: "(ایسے عمل
+    جو) بڑے اجر و ثواب" goes to 105 with الثواب الجزيل), 108 (rows 86-87
+    joined), 111-112, 113-114, 116-117 (rows 93-94), 119-120, 123-124,
+    128-129, 134-135.
+  - 128-129: the page folds صلى الله عليه وآله into a ؐ; 129 takes the
+    page's own words for it elsewhere ("خدا رحمت کرے ان پر اور ان کی آل
+    (ع) پر", as AK4 52 and 150), and 128 drops its (ص).
+  - Kept as printed but loose: 5 الزاكيات الطيبات as "بہترین رحمتیں"; 6
+    ابن as "نور چشم"; 7 التصديق as "تائید"; 13 المهتضم as "جن کو تنگ کیا
+    گیا"; 19 احتسبت as "خیر خواہی کی"; 36 (من الكافرين as "میرا کوئی تعلق
+    نہیں"); 37 قتلتكم as "جنگ کی" (as G60 66); 43 adds "رحمت ہو"; 44-45
+    مضيت as "جان دی"; 57-61 in the past tense (as the page); 62 حشرك as
+    "ساتھ رکھے گا"; 71 المخبتين as "اہل حق"; 95 glosses اخيك as "برادر
+    حسین (ع)"; 107 درجة آبائك as "ان بزرگوں کے مقام"; 113-114 drop بهم;
+    121 اهل التقوى as "بچانے والا"; 123 استرعيك as "آپ کا التفات چاہتا
+    ہوں"; 134-136 put the deathbed clauses as "اس وقت جب میری موت واقع
+    ہو تجھ پر ایمان ... اور میرا یقین ہو".
+  - Fixes: 92 "ایمان میں سے ان سے" now "ایمان میں ان سے"; 98 a dropped
+    "اور"; 123 التفاف (typo) now التفات; 136 drops the page's "ان سب پر
+    سلام ہو", which our Arabic (and the page's) does not have; spacing
+    typos "پرحاضر" (53), "پرجس" (98), "آل محمدپر" (133, now with its
+    (ص)), "پررحمت" (139); "کیلئے" written "کے لیے" (44).
+  - Merits: our English's three paragraphs. The first is the page's
+    introduction (Ibn Qulawayh's narration), its "یوں کہو:" ending "یہ
+    کلمات کہو۔"; the second our English's one line on Ibn Tawus and al-Mufid,
+    in the words of the page's note after row 55; the third links AG19 by
+    its Urdu title, حضرت عباس (ع) کی قدر و منزلت. The page's "فضائل جناب
+    عباسؑ" paragraph (Imam al-Sajjad's words on his two wings) belongs to
+    AG19 and is not used here.
+- **AG1:**
+  - 2-3 (the greeting from far away, which the times page prints in
+    Arabic only): 2 is the Urdu Mafatih's own for the same line at the
+    head of Ziyarat Ashura ("آپ پر سلام ہو اے ابا عبد اللہ"), 3 its own
+    in the third Husayn ziyarat and the adab page. The translation memory
+    offered G4's "اے ابو عبد الله الحسین (ع)", which adds الحسین.
+  - Merits: our English's nineteen paragraphs - the first sixteen from
+    the merits page (its last sentence pointing to the special ziyarats is
+    left out, as our English has "impossible to contain"), the last three
+    (**خاص مواقع۔**, the time narration and **دور سے۔**) from the times
+    page, without its pointers to Hajj Ali al-Baghdadi's story and to the
+    "absolute ziyarat"; Y7 is linked by its Urdu title, 3 شعبان. Where the
+    page and our English differ the English is followed:
+    - "equal to hajj, umrah and jihad": the page adds "بلکہ اس سے بھی کئی
+      درجے افضل", left out;
+    - the angels who see the visitor off are "یہی فرشتے" (the page: "اتنے
+      ہی فرشتے", as many);
+    - the Resurrection Day paragraph gives our English's reason ("کیونکہ اس
+      دن امام حسین (ع) بے پایاں فضل و نعمت کا سرچشمہ ہوں گے"); the page's
+      is "ان کی عزت وتکریم کو دیکھ کر", seeing the visitors' honour;
+    - "through authoritative chains" (معتبر اسناد) is ours; the page has
+      none;
+    - in Imam al-Sadiq's dua: "ordered us to convey His Message" is "ہمیں
+      اپنا پیغام پہنچانے کی ذمہ داری سونپی" (page: "ہمیں علوم نبوت
+      دیے"); "enraging our enemies. All that because they have intended
+      Your pleasure" is "ہمارے دشمنوں کو غیظ دلانے آئے ہیں، اور اس سے وہ
+      تیری خوشنودی چاہتے تھے" (page: "جس کے باعث ہمارے دشمن ان کے دشمن ہو
+      گئے، حالانکہ وہ ... تیرے پیغمبرؐ کو راضی و خوش کرنا چاہتے تھے");
+      "award them on behalf of us with ... Your pleasure" is "ہماری طرف سے
+      اپنی خوشنودی" (page: "ہماری خوشنودی"); "in the best way" (بہترین
+      نگہبان) and "all your created beings, strong or weak ... Satanic men
+      and jinn" are added; "the best of what they hoped ... in their
+      estrangement and in their homelands" is our English's (page: "اس سے
+      کہیں زیادہ ... جس کی وہ تجھ سے امید رکھتے ہیں"); "they have
+      preferred us to their sons, family and relatives" is its own sentence;
+    - "May Allah accept me as ransom for you!" is added to Mu'awiyah's
+      first reply, in the page's words from his second;
+    - his birthday is "آپ کی ولادت کا دن (3 شعبان)" (page: "آپ کی ولادت
+      کی رات", the night); the dates in brackets are ours; "his tomb"
+      (قبر) where the page has "امام حسینؑ پر";
+    - "visiting him is the best of deeds" is "بہترین عمل" (page: "ایک
+      عمل خیر");
+    - Sadir's answer is "perhaps once a year" (page: "کچھ سال ایسے تھے جن
+      میں میں نے زیارت کی ہے"), and "five times a week, or once a day"
+      is "ہفتے میں پانچ مرتبہ یا دن میں ایک مرتبہ" (page: "ہر جمعہ کو
+      پانچ مرتبہ اور دن میں ایک مرتبہ"); the page's four questions
+      (day, week, month, year) are one, as in our English; Ibn Abi Umayr
+      is left out of Hisham's chain, as in our English.
+  - Typos fixed: فضلیت (twice), "سابقہ امت" (امتوں), "پیغمبر اوصیاء"
+    (a comma), کیلئے. "اے معاویہ ابن وھب" is "اے معاویہ", as our English.
+- **AG14:** merits, our English's five paragraphs:
+  - "Ghusl" and "Short steps" from the Warith page's instructions on the
+    Euphrates and on walking; "Ghusl" leaves out the chain (Imam al-Sadiq
+    from his father, from his father, from the Prophet), as our English
+    does; "Short steps" leaves out "for every step" (ایک ایک قدم کے بدلے)
+    and has "لکھے گا" for "shall record", as our English.
+  - 13:4 is quoted from the Urdu Quran (A17 4), up to "ترجیح دیتے ہیں"
+    as our English; the page cites it as سورۃ النحل، آیہ 4.
+  - The last two from the additions page: G6 linked by its Urdu title,
+    زیارت وارثہ; "بلند پایہ" added for our "most sublime"; متعبر (typo)
+    is معتبر. The closing line's Urdu is the Warith page's own row 129; the
+    added lines are given in Arabic only, as the page gives them. Shaykh
+    al-Nuri's verdict is our English's one sentence in the page's words
+    (without his story of the student and the Mafatih's long digression on
+    Dua Mujir, Jawshan and Dua Hubbi, which our English does not have).
+
+Left for a human to check (not changed):
+- AG1 merits, the Resurrection Day paragraph: our English says all will
+  wish to be among the visitors "because Imam al-Husayn shall be the source
+  of inestimable favor"; the book (and the page) says it is for the honour
+  they see the visitors given.
+- AG1 merits, Sadiq's dua: our English's "the best of what they have hoped
+  for in their estrangement and in their homelands" - the book's أفضل ما
+  أمّلوا منك في غربتهم عن أوطانهم is "in their being away from their
+  homelands".
+- AG1 merits: the book (and the page) has the night of his birth among the
+  occasions; our English has "his birthday (3 Sha'ban)".
+- AG14 merits: as AK4's, our English leaves out "for every step".
+
+- Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |

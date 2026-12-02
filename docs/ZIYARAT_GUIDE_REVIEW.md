@@ -1083,6 +1083,13 @@ In our text (not changed):
 - [ ] **AP2 merits / AP12**: mafatih.duas.co's `wazaef-zawaar-madina` says ten thousand for a prayer in the Prophet's Mosque, `ziarat-rasoolullah` and our English a thousand. AP2 keeps a thousand; check AP12 too?
 - [ ] **AP2 seg 6, 8**: حتى اتاك اليقين as "وصال" (6) and "اطمینان ہو گیا" (8), as printed. Make 8 "وصال" too?
 
+### Session 24, third set: AG18 (all), AG1, AG14 (notes: SOURCES.md, "Karbala: AG18, AG1, AG14"). Not yet read by an independent reviewer (the usage warning): the next run does that first.
+- [ ] **AG1 merits, Resurrection Day paragraph**: our English gives the reason as "Husayn shall be the source of inestimable favor"; the Mafatih says it is the honour people see the visitors receive. Urdu follows the English. Options: keep; or change the English and Urdu to the book's reading.
+- [ ] **AG1 merits, Imam al-Sadiq's dua**: "in their estrangement and in their homelands" misreads غربتهم عن أوطانهم ("while away from their homelands"). Urdu follows the English. Options: keep; or correct both.
+- [ ] **AG1 merits, special occasions**: the book has the night of his birth; our English "his birthday (3 Sha'ban)". Options: keep; or "the night of his birth".
+- [ ] **AG14 merits**: our English leaves out the walking reward "for every step" (as AK4 does). Options: leave out; or add to English and Urdu.
+- [ ] **AG18 and G60**: their shared clauses are worded differently in Urdu, each from its own Mafatih page (Abbas; Muslim ibn Aqeel). Options: keep per page (suggested); or unify.
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in
