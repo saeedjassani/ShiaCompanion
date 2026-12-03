@@ -1382,5 +1382,23 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AS17": [
+    {
+      "file": "dua_refuge_from_satan_sahifa17_96k.mp3",
+      "label": "Sahifa Sajjadiya 17: Seeking Refuge from Satan"
+    }
+  ],
+  "AS21": [
+    {
+      "file": "dua_in_sorrow_sahifa21_96k.mp3",
+      "label": "Sahifa Sajjadiya 21: In Sorrow"
+    }
+  ],
+  "AS22": [
+    {
+      "file": "dua_in_hardship_sahifa22_96k.mp3",
+      "label": "Sahifa Sajjadiya 22: In Hardship"
+    }
   ]
 }
