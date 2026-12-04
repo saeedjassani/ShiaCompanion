@@ -66,6 +66,28 @@ SIZE = (908, 908)
 
 # The line every language's Play description adds for the watch app.
 WEAR_MARKER = 'Wear OS'
+
+# Listings with no full description in docs/STORE_LISTING.md: their Wear OS
+# line is added after the description's last bullet. The French follows the
+# watch app's own French strings (android/wear/.../values-fr/strings.xml).
+EXTRA_WEAR_LINES = {
+    'fr-FR': '• Application Wear OS : horaires de prière, calendrier hégirien et compteur '
+             'de tasbih sur votre montre, une tuile (Tile) des horaires de prière, et des '
+             'complications de cadran pour la prochaine prière, la date hégirienne et le '
+             'compte du tasbih',
+}
+
+
+def with_wear_line(current, line):
+    """current with line added after its last bullet, or None if it has no bullet."""
+    if WEAR_MARKER in current:
+        return current
+    parts = current.replace('\r\n', '\n').split('\n')
+    bullets = [i for i, part in enumerate(parts) if part.lstrip().startswith('•')]
+    if not bullets:
+        return None
+    parts.insert(bullets[-1] + 1, line)
+    return '\n'.join(parts)
 FULL_DESCRIPTION_LIMIT = 4000
 
 
@@ -203,6 +225,13 @@ def main():
     try:
         listings = edit.listings()
         print(f'Play listing languages: {", ".join(sorted(listings))}')
+        for code, line in EXTRA_WEAR_LINES.items():
+            if code in listings and code not in descriptions:
+                added = with_wear_line(listings[code].get('fullDescription', ''), line)
+                if added is None:
+                    print(f'{code}: no bullet to add the Wear OS line after, left alone.')
+                elif len(added) <= FULL_DESCRIPTION_LIMIT:
+                    descriptions[code] = added
         extra = sorted(set(listings) - set(descriptions))
         if extra:
             print(f'Not in docs/STORE_LISTING.md, left alone: {", ".join(extra)}')
