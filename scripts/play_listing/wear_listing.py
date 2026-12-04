@@ -186,7 +186,9 @@ class Edit:
             headers={'Content-Type': 'image/png'})['image']
 
     def validate(self):
-        self._call('POST', self.url(':validate'))
+        # Needs the same flag as commit, or Play answers 400 "Changes cannot be
+        # sent for review automatically".
+        self._call('POST', self.url(':validate'), params={'changesNotSentForReview': 'true'})
 
     def commit(self):
         # changesNotSentForReview: Play has rejected a Wear OS build, so it
