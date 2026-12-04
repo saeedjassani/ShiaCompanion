@@ -1139,6 +1139,20 @@ In our text (not changed):
 - [ ] **AI15 1**: our English instruction ends with a stray "All Audio together", and its reviewed Urdu carries it ("تمام آڈیو ایک ساتھ"). Remove from both?
 - [ ] **AI15 merits**: none in English; the page's introduction (Imam al-Sadiq to Abu Basir on the mosque's merits) could supply them. Add?
 
+### Session 28, Urdu from the Urdu Mafatih: AL6, G30, AE19 (notes: SOURCES.md, the three "(2026-12-04, PM)" sections). Read by an independent Urdu reviewer (fix applied: AE19 98).
+- [ ] **AL6 72, 189, 220** left empty (the page reads اناب as "دنیا سے گئے", اتحفنا بولايته as "show us his kingdom", ومشاويه الفطرة as a second thing cast on their heads). Keep empty?
+- [ ] **AL6 188 / 209**: loose renderings kept from the page: 188 واحرسنا بدولته as "ان کی حکومت آنے تک باقی رکھنا"; 209 دائرة السوء as "شیطانوں کا گھیرا تنگ کر". Acceptable?
+- [ ] **AL6 225-226**: the Urdu page divides the row cleanly here, while AL6's Persian (Ansarian) leaves both blank. Look at the Persian again?
+- [ ] **G30 tab labels 9, 19, 66, 91, 172, 187, 210 and line 266** (the pointer to E3) have no Urdu on the page; they show as the localized "Part N". Write our own wording (with a review) or leave?
+- [ ] **G30 44, 97, 103, 114, 138, 163, 194, 226, 244, 265** left empty (the page mistranslates or drops a word in each; see SOURCES.md). Keep empty? 265: the closing salam is said with تجھ, as if to God.
+- [ ] **G30 142** غيرت المقام: the page's "خلافت غیروں نے لے لی", our English "moved al-Maqam". Keep the printed Urdu?
+- [ ] **G30 44, 60, 135, 139, 147**: our Arabic carries bracketed variant readings; the page prints one. Which should stay?
+- [ ] **G30 125** "اپنے بھائی" for فِيْ اَخِيْهِ (keep as printed, or "ان کے بھائی", our own words); **G30 124** "جانشینیِ خلافت" as an izafat where the Arabic lists three nouns (keep, or "جانشینی، خلافت"). Also loose: 182 "جنگ آزما" for المتقدمين, 201 "تعلقِ حرمت".
+- [ ] **AE19**: 80 of 416 verses filled; the Sahifa Radawiyya forms are mostly not in the Mafatih (al-Kitab al-Atiq 2-53, the dome greeting and izn 56-81, Haft Hadith 169-251, Tuhfat al-Za'ir 255-389 and 423-437, Imam al-Zaman 440-446 empty). Accept a partial fill, or wait for an Urdu Sahifa Radawiyya?
+- [ ] **AE19 92**: our Arabic نَجِيِّ اللّٰهِ, the Mafatih نبي الله (first Mashhad ziyarat, Ziyarat Warith); 92 empty until settled. Which reading?
+- [ ] **AE19 108**: مخلصا restored as "خلوص سے" from AE3 181 (the page's Urdu drops it). Keep?
+- [ ] **Urdu honorifics, corpus-wide**: after آل محمد the files use "(ص)" 70 times and "(ع)" 8 times (G30 260 has (ع), AE19 126/147 (ص)); after a plural or "آپ" AL6 drops the page's ؑ, G30 keeps it (93, 154, 160, 208; "آپ (ع)" in 22 other files). Standardise one way?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in

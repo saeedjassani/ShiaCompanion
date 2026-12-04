@@ -1174,13 +1174,36 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
   in the review file.
 - AK5 (664) was skipped: open PR #498 machine-translates it.
 
+**Session 28 (2026-12-04, PM): Urdu for AL6, G30 and AE19.**
+
+- PRs #495 and #500 (sessions 25-27; #500 contains #495) were still
+  open with CI green; this session's permission check refused both a
+  merge and enabling auto-merge, so this run is stacked on #500's branch
+  again (its PR contains both). **The owner should merge this run's PR**
+  (or #500 first).
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AL6 236 of 239 verses (`ziarat-imam-askari`,
+  `thursday-ziarat`, `salawat-imam-askari`; 72, 189, 220 empty; no
+  English merits); G30 239 of 249 verses plus 10 labels/instructions and
+  the merits, from `ziarat-jamia-mulhiqat` (the `ziarat-jamia-3..5`
+  slugs are other texts); AE19 only 80 of 416 (its Sahifa Radawiyya
+  forms are mostly not on the site: the agent matched all 697 pages and
+  filled only runs the Mafatih also prints). Read by one independent
+  Urdu reviewer (opus): one fix (AE19 98). Notes in the three
+  "(2026-12-04, PM)" sections of SOURCES.md; review items "Session 28"
+  in the review file.
+- `zikr_i18n.py check ur` reports one error on master too: "unknown
+  reciter 'Shahriar Parhizkar'" in `assets/zikr_i18n/ur/index.json`
+  (from an audio/MT batch, not this guide's work). Full `flutter test`:
+  two page tests flaked under load and passed alone.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (331 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (343 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1192,8 +1215,10 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    **Next run, in order:**
    Session 26 did AJ2 (but 37), AL1, AL5, AL11 (but 555, 647), AG14
    (but 142), AK15, AH4 and AH7; session 27 AC1, AI3, AP5 and AI15
-   (blanks listed in the review file). If PR #495 is still open, merge
-   it (or this run's PR, which contains it) first. **Next run:** the guide-linked
+   (blanks listed in the review file); session 28 AL6, G30 and AE19
+   (AE19 only partly: its forms are mostly not on the site). If PRs
+   #495/#500 or session 28's are still open, stack on the newest
+   autopilot branch again (merging is refused to these sessions). **Next run:** the guide-linked
    entries below still lack Urdu verses (counts from session 26's
    survey; pages matched by sitemap slug only, so open each page and
    check it holds the text before aligning). Take the largest first,
@@ -1201,11 +1226,9 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    then one independent Urdu reviewer over all of them:
    - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`; only
      once PR #498, its machine translation, is merged or closed - then
-     the published Urdu replaces the MT segment by segment), AE19 416 (`ziarat-imam-reza-2`, `dua-ziarat-imam-reza`,
-     `ziarat-wida-imam-reza`; the Sahifa Radawiyya forms may not be
-     there), G30 249
-     (`ziarat-jamia-3`..`-5`?), AL6 239 (`ziarat-imam-askari`), AH5 234
-     (`ziarat-imam-taqi`, `-2`..`-4`);
+     the published Urdu replaces the MT segment by segment), AH5 234
+     (`ziarat-imam-taqi`, `-2`..`-4`) - **next run: AH5, AG5 and G83**
+     (or AG8), about three sets;
    - medium: AG5 175 (not tab 7), G83 163 (`ziarat-ashoora-2`), AG8 160
      (`ziarat-imam-hussain-1`..`-6`), G75 152 (`ziarat-arafa`), AG6 139,
      AC3 135 (`ziarat-eids`), E12 106, AK6 104, AL7 80 (its dua needs a
