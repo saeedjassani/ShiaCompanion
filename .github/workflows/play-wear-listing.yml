@@ -1,0 +1,97 @@
+name: Play Wear OS listing
+
+# Manual only: Actions -> Play Wear OS listing -> Run workflow. Puts
+# docs/STORE_LISTING.md's Google Play full descriptions (each naming the
+# Wear OS tile and complications) and five fresh square Wear OS screenshots
+# (android/wear's StoreScreenshotTest) on the Play listing, through
+# scripts/play_listing/wear_listing.py.
+#
+# dry_run (the default) prints each language's description diff and the
+# Wear OS screenshots it has now, and changes nothing. A real run commits the
+# edit with changesNotSentForReview=true: nothing goes to review, and no
+# track or release is touched. See "Shipping it" in docs/WEAR_OS.md.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run - show what would change, change nothing
+        type: boolean
+        default: true
+
+# Never two Play edits at once: committing one invalidates the other.
+concurrency:
+  group: play-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    name: Update the Wear OS store listing
+    environment: Prod
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS" ]; then
+            echo "::error::Missing GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS in the Prod environment. See \"Uploading test builds\" in docs/CI.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Writes the five 908x908 PNGs to app/build/outputs/store-screenshots.
+      - name: Render the store screenshots
+        working-directory: android/wear
+        run: ./gradlew :app:testDebugUnitTest --tests '*StoreScreenshotTest*' --console=plain
+
+      - name: Keep the screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: wear-store-screenshots
+          path: android/wear/app/build/outputs/store-screenshots
+          if-no-files-found: error
+          retention-days: 30
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Play API client
+        run: pip install google-auth requests
+
+      - name: Update the listing
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--screenshots android/wear/app/build/outputs/store-screenshots)
+          [ "$DRY_RUN" = "true" ] || args+=(--commit)
+          python3 -I scripts/play_listing/wear_listing.py "${args[@]}" | tee "$RUNNER_TEMP/listing.log"
+
+      - name: Summary
+        if: always()
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "### Wear OS listing: dry run, nothing changed"
+            else
+              echo "### Wear OS listing updated, not sent for review"
+              echo
+              echo "Press \"Send for review\" on Play Console's Publishing overview when ready."
+            fi
+            echo
+            echo '```'
+            sed -n '/== Summary ==/,$p' "$RUNNER_TEMP/listing.log" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
