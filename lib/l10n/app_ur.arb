@@ -1269,7 +1269,7 @@
   "settingsPrayerMethodAutomaticHint": "آپ کے مقام کے مطابق: {method}",
   "settingsPrayerMethodIraq": "عراق کے مقدس روضے",
   "settingsEventDates": "ایام کی تاریخیں",
-  "settingsEventDatesBody": "کچھ ایام مختلف جگہوں پر مختلف تاریخوں کو منائے جاتے ہیں: مثلاً امام رضا (ع) کی شہادت برصغیر میں 17 صفر کو اور ایران و عراق میں صفر کے آخری دن۔ منتخب کریں کہ کیلنڈر، وِجٹس اور ایام کی اطلاعات کس کی تاریخوں پر چلیں۔",
+  "settingsEventDatesBody": "کچھ ایام مختلف جگہوں پر مختلف تاریخوں کو منائے جاتے ہیں: مثلاً امام رضا (ع) کی شہادت برصغیر میں ۱۷ صفر کو اور ایران و عراق میں صفر کے آخری دن ہوتی ہے۔ منتخب کریں کہ کیلنڈر، ویجٹس اور اسلامی ایام کی اطلاعات کس علاقے کی تاریخوں کے مطابق ہوں۔",
   "settingsEventDatesAutomaticHint": "آپ کے مقام کے مطابق: {tradition}",
   "settingsEventDatesAutomaticNoLocation": "مقام معلوم ہونے تک تمام تاریخیں",
   "settingsEventDatesSubcontinent": "برصغیر",
