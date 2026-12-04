@@ -1225,6 +1225,970 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AL11 tab 1 (2026-12-02, later)
+
+The verses of AL11's second tab, "Second Ziyarat at the Sardab" (340-571),
+whose label and instructions already had Urdu, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic, a row divided at the Arabic
+clause boundary in order). ؐ/ؑ written (ص)/(ع), کیلئے written "کے لیے".
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL11 | Ziyarat at the Holy Sardab — Samarra | https://mafatih.duas.co/ziarat-hujjat-2 (rows 1-168, all of them; the scraper's 168 rows match the page's numbering with no gap) | 226 of tab 1's 227 verses (342-571 but 555); with the 5 lines already done, 231 of the tab's 232 segments |
+
+- **AL11 tab 1:**
+  - The page's Arabic matches ours row for row (but 521, below). Rows 1-98 are the gate
+    (342-477), 99-149 the Sardab (481-544), 150-168 the hall (546-571).
+  - Blank: 555 (وَزِيَارَةِ اَبِيهِ وَجَدِّهٖ). The page's row 156 reads it
+    as a statement, "کہ میں نے ان کے باپ دادا کی زیارت بھی کی ہے" (for I
+    have visited his father and grandfather too), where it is a second
+    object of لا تقطع اثري (do not cut off my trace from his shrine and
+    from visiting his father and grandfather). 554 takes the rest of the
+    row.
+  - 479 (the Bismillah before going down) is printed in Arabic only, in
+    the page's instruction; it takes the corpus's Quran Urdu, "عظیم اور
+    دائمی رحمتوں والے خدا کے نام سے" (translation memory), as AP2 4 took
+    the memory's takbir.
+  - Translation memory not used where the page has its own rendering
+    (342, 351, 358, 452, 457, 458, 471, 473, 482, 484, 537, 543, 544).
+  - Divided at the Arabic clause boundary, in order: 342-343, 351-352,
+    353-354, 358-359, 361-362, 367-368, 369-370, 371-372, 375-376,
+    383-384, 386-387, 388-389, 390-391, 392-393, 394-395, 396-397,
+    402-405 (rows 45-46; "اس پر" goes to 403 with بهذا, and 404 gets a
+    "ہے" so it reads alone), 407-408, 410-411, 413-414, 415-416, 420-421,
+    424-425, 426-427, 428-429, 431-432, 438-439, 442-443, 444-445,
+    446-447, 449-450, 454-455, 456-457, 460-461, 466-467, 468-469,
+    475-476, 482-483, 491-492, 493-494, 496-497, 502-503 (rows 116-117),
+    513-514, 527-528, 533-534, 535-536, 538-539, 542-543, 546-548 (rows
+    150-151), 550-551, 557-558 (the row's "دنیا وآخرت میں" goes to 558
+    with its Arabic), 559-560, 561-562, 566-567, 568-569 (rows 165-166).
+  - 510-511 (rows 124-125): the page's "میری موت" for الموت stays in 510
+    with its row; 511 is row 125.
+  - 515-519 (rows 128-130) rebuilt from the rows' own words so each part
+    sits with its Arabic: "کفن سمیت،" / "تاکہ میں ان کے رو برو جہاد
+    کروں" / "اس صف میں جس کی تو نے تعریف فرمائی ہے" / "اپنی کتاب میں،
+    جسے تو نے کہا کہ" / 61:4 in quotation marks, as the page words it.
+  - Kept as printed but loose: 346 بقية الله as "خدا نے ... آپ کو باقی
+    رکھا"; 348 and 425 الاعلام الباهرة as "لہراتے ہوئے جھنڈے"; 349 يا ابن
+    العترة الطاهرة as "ان کے فرزند جن کی عترت پاک ہے"; 358 without "اے"
+    ("جو خدا کی حجت ہیں"); 361 drops بعض (ببعض نعوتك, "وہ اوصاف"); 382
+    لا تدافع as "دور نہیں ہوتے"; 385 الجاحدين المارقين as "ضدی جاہل
+    دشمنوں"; 393 صدقت اقواله as "اقوال میں سچائی آتی ہے"; 404-405 ظاهره
+    كباطنه read of the speaker ("میرا ظاہر میرے باطن جیسا"), where our
+    English reads it of the declaration; 409 نظام الدين as "دین کے
+    نگہدار"; 420 فابذل as "تاکہ" (a subjunctive reading); 422 ربي as
+    "خدا"; 437 اعدائك as "دشمنوں"; 460-461 read ومغيبك as describing
+    the كلمة ("جو تیری زمین پر پوشیدہ و غائب"), not as a second object;
+    464 بعد الخمول as "جب وہ کمزور ہو"; 467 الغمة as "باطل کا پردہ";
+    495 فابى الله as "خدا نے انہیں روکا"; 496 ايده بالحياة as "زندہ رکھ
+    کر قوت دے"; 501 الجبت والطاغوت as "بت پرست و سرکش"; 506 adds "ان کے
+    ہاتھوں"; 521 شمت بنا الفجار as "بدکار ہم پر زیادتی کرتے ہیں"
+    (gloating, not wronging) and 522 tied to them ("جن سے بدلہ لینا"); 526
+    بين يدي as "کے عہد میں"; 564 glosses the names (حسن عسکری (ع) بن علی
+    نقی (ع)); 571 بحبهم as "محبت کا اجر".
+  - Fixes: 427 "آپ کا امر" now "آپ کے امر"; 457 and 571 پرودگار; 503
+    "اور ان کی غیبت و دوری پر" made the occultation a third thing blessed;
+    now "اور ان کی غیبت و دوری میں ان کے ساتھیوں پر" (اعوانه على غيبته),
+    the row's own words reordered; 512 "اس پرحاوی"; 536 "لگا تار"; 544 a
+    doubled ؐ; 548 "پرفرض"; 556 "اے معبود" restored for اللهم, which the
+    page drops; 558 "وآخرت" spaced; 569 the page's brackets dropped
+    ("[رقم فرما]"); 537 "محمدؐ وآلؑ محمدؐ" written "محمد (ص) و آل محمد
+    (ص)".
+
+Left for a human to check, in our text (not changed):
+- AL11 521 has شَمِتَ مِنَا; the page has شَمِتَ بِنَا (and مِنَا lacks
+  its shadda in any case).
+- AL11 458 and 537 end مُحَمَّدٍٍ with a doubled tanwin.
+
+### Urdu for AL11 tab 2 (2026-12-02, later)
+
+The verses of AL11's last tab (tab 2 of its `tabs`), Ibn Tawus's ziyarat (segments 572-663;
+its label and two instructions already had Urdu), by the same workflow
+and conventions as the batches above (`web_source.py duasco`,
+`deck_source.py align`, each segment read against our Arabic, a row
+divided at the Arabic clause boundary in order). ؑ written (ع).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL11 | Ziyarat at the Holy Sardab — Samarra | https://mafatih.duas.co/ziarat-hujjat-3 ("تیسری زیارت", rows 1-54, all scraped; the page's Arabic matches ours row for row) | 88 of the tab's 89 verses (574-626, 628-663 but 647) |
+
+- Blank: 647 (الوتر الموتور, "the unique whose folks have not been
+  avenged yet"): the page's "انتقام لینے والے" makes him the avenger
+  and drops الوتر.
+- Divided at the Arabic clause boundary, in order: every "السلام على X،
+  وY" row into its two lines ("سلام ہو X" / "اور Y پر"), and 591-592,
+  609-610, 612-613, 614-616 (rows 25-26), 618-619, 620-623, 629-640,
+  641-644, 647-650, 651-653 (rows 47-48: "ان پر" / "اور ان کے بزرگان
+  پر" moved apart to follow عليه / وعلى آبائه), 655-658, 660-661,
+  662-663. 637-638: the page's "حکمت و سچائی اور موعظۂ حسنہ" follows our
+  Arabic's order, "اور حکمت،" / "موعظۂ حسنہ اور سچائی کی دعوت دینے
+  والے ہیں".
+- Kept as printed but loose: 574 الحق الجديد as "امام بر حق اور زندہ
+  مجدد" (the page has "مجدد ہے زندہ"; the word order is ours); 578 مهدي
+  الامم as "قوموں کے رہبر"; 579 جامع الكلم as "تمام کلمات الہی کے
+  عالم" (knower, not combiner; 609 has "وحدتِ کلمہ" for يجمع به الكلم);
+  583 كلمة المحمود as "تعریف کیے ہوئے کلمے" (drops that the Word is the
+  Praised One's, as AH9 3 drops نوري الله); 598 adds "متکبروں"; 599
+  المأثور as "مقرر شدہ"; 601 بقية الله as "آخری نمائندہ"; 606 الولي
+  للامر as "صاحب حکومت"; 608 drops عز وجل; 613 drops به; 616 موالي as
+  "حاکم"; 637-638 الصادع as "دعوت دینے والے".
+- Fixes: 587 "او صیاء" spaced; 601 "سلام ہو جو" now "سلام ہو اس پر جو"
+  (as the page's other rows); 605 the page's editorial "[سلام ہو اس پر
+  جو]" unbracketed (our Arabic has the السلام); 641 "محو انتظام" (typo)
+  now "محو انتظار" for المترقب, and the page's gloss "﴿تیرے جلال و
+  جبروت سے﴾" on الخائف dropped (it makes him fear God's majesty; our
+  English has only "the afraid", and the phrase echoes Musa's خائفا
+  يترقب, fear of enemies); 643 "کشتئ" now "کشتیٔ"; 663 پرودگار now
+  پروردگار.
+
+### Urdu for AJ2, AL1, AL5 verses (2026-12-02, later)
+
+The verses of the three entries whose merits, labels and instructions
+already had Urdu, by the same workflow and conventions as the batches
+above (`web_source.py duasco`, `deck_source.py align`, each segment read
+against our Arabic, a row divided at the Arabic clause boundary in order;
+ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah; وصئ written وصیِ, کیلئے "کے
+لیے"). `web_source.py` found every row on the five pages (55, 28 and
+144 on the main pages, 10 on the farewell, 14 on the salawat); a parser of
+our own agreed, numbered without gaps.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AJ2 | Ziyarat of Salman al-Farsi | https://mafatih.duas.co/ziarat-salman-farsi (rows 1-55) | 70 of the 71 verses; 73 of 74 segments |
+| AL1 | Combined Ziyarat of Imam al-Naqi & Imam al-Askari — Samarra | https://mafatih.duas.co/ziarat-imams-samara (rows 1-28), https://mafatih.duas.co/ziarat-samara-wida (rows 1-10, the farewell) | all 51 verses, so every segment of AL1 |
+| AL5 | Ziyarat of Imam Ali al-Naqi — Samarra | https://mafatih.duas.co/ziarat-imam-naqi (rows 1-100: the izn, the takbir, the ziyarat and the dua at the tomb), https://mafatih.duas.co/salawat-imam-naqi (rows 1-14, the salawat tab) | all 150 verses, so every segment of AL5 |
+
+- **AJ2:**
+  - Blank: 37 (لَعَنَ اللّٰهُ مَنْ اَعْنَتَكَ فِيْ اَهْلِ بَيْتِ نَبِيِّكَ). The
+    page's Arabic is فِیْ ٲَھْلِ بَیْتِكَ and its Urdu "آپ کے خاندان کے
+    متعلق" translates that, not our "the Household of your Prophet".
+  - The page's Arabic otherwise matches ours. Divided at the Arabic
+    boundary, in order: 1-3, 4-5, 12-13, 26-27, 28-29, 30-31, 32-33, 34-35,
+    40-41, 44-45, 47-48, 49-50 ("آپ سے ملا دے" stays in 49 with its verb),
+    54-55 (rows 41-42), 58-59, 65-66, 68-70 (rows 52-53).
+  - 44-45: the page's row 34 has no صلى الله عليه وآله in its Arabic but
+    translates it ("ان پر خدا رحمت کرے اور ان کی آل (ع) پر"); that is 45,
+    and 44 drops the (ص) after رسول, since the salawat follows (as AP2 32).
+  - Kept as printed but loose: 6 الراشدين as "ہدایت دینے والے"; 8 puts
+    الامين on the Messenger, as the page's Arabic (الْاَمِیْنِ) reads it
+    (ours, ٱلامِينَ, and our English give it to Salman); 10 without "اے"; 11 بقية الله as "خدا کے مخصوص"; 15
+    كما ندبك as "جیسی چاہیے تھی"; 17 "اولاد رسول (ص) کا مقام بیان کیا جو
+    انہوں نے آپ کو بتایا تھا" for دعوت الى الاهتمام بذريته كما وقفك; 22
+    runs on into 23 without its "ہیں"; 36 مواليك as "دوستوں" (our English
+    "chiefs"); 52 without "اور"; 58 "پس" for و; 62 المؤتى منه as "جس سے
+    خدا دیتا ہے"; 63 adds "ہمیشہ". The و the page drops at the head of 15,
+    16, 17, 18 is left out, as in AH9.
+  - Fixes: "نیکور کاروں" (11) now "نیکوکاروں"; "لیا جاتا یے" (62) now
+    "ہے"; "ملا دے دے" (49) now "ملا دے"; 46 gets "اور آپ پر" for وعليك,
+    which the page's Urdu drops; کیلئے (23, 31, 66).
+- **AL1:**
+  - The pages' Arabic matches ours, but for 36: ours has فَرَجِهِمْ, the
+    page فَرَجِہٖ; the page's "اس کی کشائش" fits our English ("his
+    relief") and is used.
+  - Divided at the Arabic boundary, in order: 6-7, 8-9, 10-11, 12-13,
+    22-23, 26-27, 31-33 (rows 24-25), 36-37; in the farewell 50-51, 55-56,
+    58-59.
+  - 43-44 (the addition, which repeats 26-27) take the page's own row 20,
+    as 26-27; the page prints no separate addition.
+  - Kept as printed but loose: 3 حجتي as "حجت خدا" (as AH9); 5 بدا لله في
+    شانكما as "خدا نے جن کی شان ظاہر فرمائی" (as AH9 37); 18 "کہ" at the
+    head; 29 "پہلے اور آخری ظالم" (singular); 53 "اس پر جس کی طرف ...
+    رہبری فرمائی"; 57 without "اور".
+  - Fixes: 5 "سلام آپ دونوں پر" now "سلام ہو آپ دونوں پر"; 53 drops the
+    page's ؑ after آپ (addressed to both Imams).
+- **AL5:**
+  - The page's Arabic matches ours throughout (its 22-24 have the
+    accusative عَلِیَّ ... الزَّكِیَّ الرَّاشِدَ, ours the nominative).
+  - 19 (the takbir, a hundred times) is the page's own row 15, "خدا بزرگ
+    تر ہے".
+  - Divided at the Arabic boundary, in order: 4-5, 16-17, 21-22, 23-24,
+    48-49, 60-61, 62-63, 65-66, 67-68, 76-77, 78-79, 80-81, 82-83, 84-85,
+    86-87, 90-91, 92-93, 95-96, 98-99, 101-103 (rows 78-79: "جو ہدایت
+    والے" goes to 102 with الراشد), 105-106, 107-108, 109-110, 111-112,
+    113-114, 119-120, 122-123, 124-125, 128-129, 130-131; in the salawat
+    137-138, 144-145, 146-147, 150-151, 152-154.
+  - Kept as printed but loose: 29 آل الله as "خدا کے پیارے"; 38 عنصر as
+    "جزوِ"; 40 ركن as "جزو"; 54 adds "عظیم"; 61 في بريته as "مخلوق پر";
+    64 كلمة التقوى as "روح پرہیزگاری"; 72 المحبو بحجة الله as "خدا کی
+    طرف سے حجت"; 77 drops مقر; 81 drops مثواي; 101 adds "امام" and the
+    two Imams' titles (نقی، تقی); 103 الخلل as "پریشان خیالی"; 108 adds
+    "امام"; 120 ناهضا بها as "اسے بلند کیا"; 124 كشف الغمة as "ہر پردہ
+    ہٹایا"; 136 "درود بھیج", 152 "رحمت کر" (both صلّ).
+  - Fixes: "ہوکہ" (51), "بیان کر نے" (55), "خطا ولغزش" (102) spaced;
+    "موسٰی" (11, 12) written موسیٰ; 65 "ہدایت کے دروازہ" now "ہدایت کا
+    دروازہ"; 101 "علیؑ نقیؑ" one (ع); 139 "قائم قام" now "قائم مقام".
+  - The rest of the ziarat-imam-naqi page (rows 101-144, the prayer after
+    the ziyarat) is not in AL5.
+
+Left for a human to check, in our text (not changed):
+- AJ2 37 اَهْلِ بَيْتِ نَبِيِّكَ, where the Urdu page (and, it seems, the
+  Mafatih) has اَهْلِ بَيْتِكَ. If ours is right, 37 needs an Urdu from
+  another source; if the page's, our Arabic and English change and the
+  page's "خدا لعنت کرے اس پر جس نے آپ کے خاندان کے متعلق آپ کو رنجیدہ
+  کیا" fills it.
+- AL1 36 فَرَجِهِمْ (our English "his relief"); the page has فَرَجِہٖ.
+- AJ2 8 ٱلامِينَ (Salman the "faithful companion"); the page has
+  الْاَمِیْنِ, the Messenger's epithet, and its Urdu "خدا کے امین رسول (ص)
+  کے صحابی" follows that. If ours stands, 8 needs another source or goes
+  blank.
+
+### Urdu Mafatih al-Jinan — AG14's verses, AK15, AH4, AH7 (2026-12-02, later)
+
+The verses of AG14 (whose labels, instructions and merits already had
+Urdu) and of three short entries linked from the Ziyarat Guide, by the
+same workflow and conventions as the batches above (`web_source.py
+duasco`, `deck_source.py align`, each segment read against our Arabic, a
+row divided at the Arabic clause boundary in order). Each page's rows
+were checked against its own numbering (1..n, none skipped). ؐ/ؑ written
+(ص)/(ع), (س) for Lady Fatimah; where the page marks every name in a
+nasab (محمدؑ بن علیؑ) one (ع) follows the whole name; کیلئے written
+"کے لیے".
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AG14 | Ziyarat Warith — Karbala | https://mafatih.duas.co/ziarat-warisa (rows 2-129), via G6's reviewed Urdu where the Arabic is G6's | 154 verses, so 178 of 179 segments; 142 blank |
+| AK15 | Bidding Farewell to Imam Ali (a.s.) — Najaf | https://mafatih.duas.co/ziarat-najaf-wida (rows 1-33) | all 37 verses, so every segment |
+| AH4 | Salawat Upon Imam Musa al-Kazim (a.s.) — Kazimayn | https://mafatih.duas.co/salawat-ziarat-imam-kazim (rows 1-32, 2-49), https://mafatih.duas.co/salawat-imam-kazim (rows 1-11, 52-63) | all 60 verses, so every segment |
+| AH7 | Invocation of Blessings Upon Imam al-Jawad (a.s.) — Kazimayn | https://mafatih.duas.co/salawat-imam-taqi (rows 1-11) | all 15 verses, so every segment |
+
+- **AG14:**
+  - AG14 is G6 (Ziyarat Warith, from the same page) inside the whole
+    Misbah rite: the ghusl dua, the words at the Ha'ir's door, the
+    permission to enter, the ziyarat, the words at the grave and after
+    the prayer, Ali al-Akbar and the martyrs. Where a segment's Arabic is
+    G6's, G6's reviewed Urdu (with its fixes to the page: تاریک, ستونوں,
+    واپسی, دوستو, آپ for تم) is used unchanged (67-72, 74-83, 85-95,
+    102-103, 108-111, 145-148, 150-153, 163-168, 171, 174-175, 178); where
+    G6 joins or splits the same Arabic differently it is divided at our
+    boundary (84 = G6 18-19; 96-97 = G6 31; 98 = G6 32 and the head of
+    33; 99-101 = the rest of 33-34; 106-107 = G6 41-42; 169-170 = G6
+    64; 173 = the end of G6 66 and 67; 149 is G6 52
+    without "شہید کے فرزند", see below). The rest is the page's rows.
+  - The template's translation-memory suggestions (from AA10, AG18 and
+    others) were not used: AG14 follows its own page, as AG18 does.
+  - Blank: 142 (وفي وليك يا ولي المؤمنين): the page has "جب تیرے اس
+    ولی اور مومنوں کے مولا کے دربار میں ہوں", "when I am at the court of
+    Your wali", for "(my hope) in Your wali", and makes the vocative to
+    Allah an epithet of the Imam. 141 ("جس کی میں تجھ سے امید کرتا
+    ہوں") reads on without it.
+  - 73: the page's "اے امیر المؤمنینؑ کے وارث و جانشین" without "و
+    جانشین", as G6 7 drops it (our Arabic has only وارث).
+  - Divided at the Arabic boundary, in order: 2-4 (rows 3-4; the page
+    puts حرزا's "بچانے والا" at the end of row 4, so it is in 4), 15-16,
+    31-32, 36-37, 38-39, 40-41, 51-52, 53-54, 60-61, 63-64, 113-114,
+    115-116, 118-119, 121-122 (the "میں" ending row 86 moves to 121 with
+    قصدت), 130-131, 136-138, 139-141 (rows 101-102: "اور مجھ کو اس پر
+    وہ بہترین اجر دے" stays in 140 with وأجرني), 156-158 (rows
+    114-115).
+  - Kept as printed but loose: 15 كبيرا not rendered ("خدا بزرگ تر
+    ہے"); 20 رسل ربنا as "خدا کے رسول" (the page's ؐ dropped, as the
+    Arabic is plural); 30 المحجلين as "چمکتے ہوئے چہروں والوں"; 31
+    فاطمة as "فاطمہ زہرا"; 38 ربي as "خدا"; 40 ابدا not rendered; 50
+    بقصدك as "آپ کی تمنا کرتے ہوئے"; 52 نبي الله as "نبی"; 128 holds
+    the page's "تیرے لیے" (لك opens 129 in our Arabic); 130 لأن as "یہی
+    وجہ ہے کہ"; 133 "درود بھیج" where the corpus often has "رحمت فرما".
+  - Fixes: 37 and 39 "رہتے ہو"/"کھڑے ہو" made "رہتے ہیں"/"کھڑے ہیں"
+    (they follow "آپ پر سلام ہو"), and 39 drops the ؑ after حسین, since
+    the row renders عليه السلام as "سلام ہو اس امام پر"; 40 "تم" made
+    "آپ"; 104 ايابكم as "آپ کی واپسی" (the page: "آپ کے باپ دادا", G6's
+    fix); 105 the page's brackets round "یقین رکھتا ہوں" dropped (موقن
+    is in this row's Arabic); restored و at the head of 6, 16, 50, 63;
+    155 ولئ written ولیِ; spacing typos "ومنزہ" (17), "خداکے" (57),
+    "عبدا للہ" (171, as G6).
+- **AK15:**
+  - The page's Arabic matches ours throughout.
+  - Divided at the Arabic boundary, in order: 12-21 (two names a row),
+    25-27 (rows 19-20), 31-34 (rows 25-28), 37-38 (rows 31-33); 28 joins
+    rows 21-22.
+  - Kept as printed but loose: 3 استرعيك as "آپ کی توجہ چاہتا ہوں"; 8
+    توفيتني as "میں ... مر جاؤں"; 24 رد عليهم as "ان کے حکم کو رد کیا";
+    27 وانهم as "کہ وہ"; 37 المناصحة as "ان سے نصیحت حاصل کرنے" and 38
+    حسن المؤازرة as "ان کے ہاں حاضر ہونے".
+  - Fixes: the "اور" the page puts before 4 (آمنا) dropped, and one
+    restored before 5 and 24.
+- **AH4:**
+  - Both pages' Arabic matches ours throughout.
+  - Divided at the Arabic boundary, in order: 3-4, 5-6, 7-8, 9-10 (rows
+    5-6: "صبح ہونے تک" goes to 10 with its row), 11-12, 13-14, 16-17,
+    19-20, 21-22, 26-27, 28-29, 30-31, 33-34, 35-36, 37-38, 40-41, 45-46
+    (rows 29-30), 47-48, 56-57, 61-62 (rows 9-10).
+  - Kept as printed but loose: 4 وصي as "قائم مقام"; 7 وارث as
+    "مالک"; 8 الحكم والآثار as "علوم و اعمال"; 20 المقبور بالجور as
+    "ظلم کے ساتھ رکھا گیا"; 27 بإرث مغصوب as "ان کا حق غصب کیا گیا";
+    28 ولاء as "حکومت"; 60 يلقى as "پھیلائیں"; 63 غفور as "پردہ پوش".
+  - Fixes: 31 "آپ کو" made "ان کو" (the rest of the salawat speaks of
+    him in the third person), as 60 "آپؑ کی" made "ان کی"; typos جنارے
+    (24, now جنازے), پرودگار (61, now پروردگار); "وسخت", "آہ وزاری",
+    "بد عت واہل" spaced; 46's "رضوان خوشنودی" written "رضوان
+    (خوشنودی)"; restored و before 45 and 58.
+- **AH7:**
+  - The page's Arabic matches ours throughout; 4-5, 6-7, 8-9 and 14-16
+    (rows 9-10) divided at the Arabic boundary, in order.
+  - Kept as printed but loose: 16 بقية اوصيائك as "اوصیاء میں سے موجود
+    وصی".
+  - Fix: a و restored before 11.
+
+Left for a human to check, in our text (not changed):
+- AG14 149 is اَلسَّلاَمُ عَلَيْكَ أَيُّهَا ٱلشَّهِيدُ alone; the page,
+  the Arabic Mafatih and G6 52 have وَابْنُ الشَّهِيدِ after it.
+- AG14 73 adds عليه السلام after أمير المؤمنين; G6 7 has علي ... ولي
+  الله, the page neither.
+- AG14 132 لإَِنَّكَ has a doubled hamza mark (لِأَنَّكَ).
+- AG14 153 فَرَضَيِتْ (فَرَضِيَتْ, as 87).
+
+### Urdu for AP5, AI15 (2026-12-04)
+
+The verses of two entries whose labels and instructions already had
+Urdu, and AP5's merits, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, `deck_source.py align`, each
+segment read against our Arabic, a row divided at the Arabic clause
+boundary in order; ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah, Lady
+Khadijah and Lady Aminah; نبئ written نبیِ, کیلئے "کے لیے").
+`web_source.py` found every row on the six pages (251, 21, 20, 106, 82
+and 25), numbered without gaps.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AP5 | Ziyarat of the Holy Prophet (s.a.w.a.) from a Distance | https://mafatih.duas.co/ziarat-rasoolullah-distance (rows 1-251: the ziyarat, the dua after the prayer, the farewell), https://mafatih.duas.co/ziarat-rasoolullah-juma (rows 1-18, the Friday ziyarat), https://mafatih.duas.co/salawat-rasool-by-imam-ali (rows 1-20); merits from the prose of those three pages | 283 of the 289 verses; with the 9 lines already done, 292 of 298 segments; and the merits |
+| AI15 | Masjid al-Sahlah | https://mafatih.duas.co/masjid-sahla (rows 1-106), https://mafatih.duas.co/masjid-kufa-maqam-nuh (rows 41-76, the Maqam Nuh prayer that 151 points to, and the prostration after it) | 179 of the 181 verses; with the 22 lines already done, 201 of 203 segments |
+
+- **AP5:**
+  - The pages' Arabic matches ours row for row (one row a verse), so
+    nothing is divided.
+  - Blank:
+    - 46 (الفائز بالسباق والفائت عن اللحاق): the page's "کسی غیر کی
+      پیروی کرنے سے منع کیے گئے" (forbidden to follow another) for
+      الفائت عن اللحاق, the one none can catch up with.
+    - 58 (وصدعت بامره واحتملت الاذى في جنبه): "اس کے دین کے لیے پریشانی
+      اٹھائی" for صدعت بامره, proclaiming His command openly; the row
+      then says the second clause again.
+    - 201 (بموقفي في هذا اليوم): "اس روز میری قرار گاہ پر رحم کر" makes it
+      a second plea for mercy today; it is the reason for 200's (have
+      mercy on my standing then for my standing today).
+    - 203 (اجعل ... مع اوليائك منطلقي): "مجھے چھوڑ دے اور آزاد قرار دے"
+      reads منطلقي as being released, not as my going.
+    - 267 (حتى يحكم الله بدينه): the page puts "خدا ظہور قائم (ع) کا حکم
+      فرمائے" in place of the words (until Allah judges by His religion).
+    - 294 (وحباء السلام وشفاعة الاسلام): "صلح و نیکی کا اجر اور تبلیغ
+      اسلام کا صلہ" has the intercession of Islam as a reward for
+      preaching it.
+  - Kept as printed but loose: 47 تسليم عارف بحقك as "آپ کے حق کو جانتا
+    ہوں" (the greeting dropped); 55 رسالات as "احکام"; 57 adds
+    "بہترین"; 75-76 "اس سے بہتر کہ جو کسی نبی کو ..." (the reward "better
+    than" a prophet's); 101 خير خيرتك as "نیک لوگوں میں سے نیک"; 108-109
+    as "اونچی شان عطا کی ..." (He gave him rank, for He immersed him in
+    it); 115 العهر والسفاح as "بد نگاہوں اور برے کاموں" (a euphemism);
+    119 حرمك as "اپنے گھر"; 123 قاتل as "قتل کیا"; 126-128 the verb
+    (اوجبت) sits in 128 ("تو نے ہر ایک سختی و مکر کے بدلے میں ... عطا
+    کی"), 126-127 its objects; 150 in the past tense; 175 الفرائص as
+    "دل"; 176 الآفكة as "تہمت پر پکڑ" and الآزفة as "بدحالی"; 180
+    النشر as "پرے باندھنے" and العرض as "اعمال نامے کھلنے"; 186 ينبئهم
+    as "دکھائے گا"; 206 الغر الكرام as "آبرومند لوگوں"; 207 افوز
+    بحسناتي as "نیکیوں تک پہنچوں"; 233 الشامخة as "بہترین"; 261 glosses
+    السيدة الكبرى as Lady Khadijah ("بی بی خدیجہ کبریٰ (س)"); 265 على
+    بركة الحق as "برکت حاصل کرنے کے لیے" and الخلف glossed "قائم (ع)".
+  - 137 (the salawat after محمد) gets (ص), which the page's Urdu drops;
+    141, 159, 161 and 242 drop the page's ؐ after محمد/رسول/نبی, since the
+    Arabic's salawat follows in the same verse (as AP2 32); 75, 76 and 83
+    drop it after a generic or plural prophet/messenger (کسی نبی، کسی
+    رسول، اس کے رسول), and 160 after ان (its آپ (ص) stays).
+  - 138-140 (4:64) and 278-279 (33:56) are the page's words, in quotation
+    marks.
+  - Rebuilt from the rows' own words: 252-253 (the page puts 253's
+    "تحیت اور سلام" in 252 and again in 253; now "اور اپنے نبی محمد (ص)
+    ... کی روح کو اس وقت" / "اور ہر وقت میری طرف سے تحیت اور سلام پہنچا
+    دے"); 254-255 (the page's 254 drops السلام and puts "اور اس کی
+    برکتیں" at the head of 255; now "اور آپ پر سلام ہو اے خدا کے رسول
+    (ص)، اور اللہ کی رحمت اور اس کی برکتیں ہوں" / "خدا اس سلام کو ...").
+  - Fixes: 62 gets "رہے" so it reads alone; 113 "حفاظت کی،" now
+    "حفاظت،" (the verb is 114's معین کی); 141 and 161 "سلام ہو" for the
+    page's "سلام" / its trailing salawat; 155 "اور آپ" restored for انت;
+    202 a doubled "مجھے"; 204 (ع) for عليهم السلام; 214 a full stop
+    mid-sentence; 217 "یا" restored for او; 218 the second "اے مہربان"
+    restored (the page has one) and commas; 241 "دینا جہان" (typo) now
+    "دنیا جہان"; 269 "میں" restored; 106 "نبئ آخر" written "نبیِ آخر";
+    spacing typos "بھیجتاہوں" (82), "خداکے" (259), "پندو نصیحت" (56,
+    60), "وآخرین" (37), "ثانی وشریک" (245), "عہدشکنی" (296), "نجیب
+    وپاکیزہ" (262-263); "عبدالمطلب" written "عبد المطلب" (28, 32).
+  - Merits: our English's six paragraphs, from the three pages' prose.
+    The first is the distance page's introduction (Zad al-Ma'ad, 17
+    Rabi al-Awwal), with al-Shahid added as our English names him (the
+    page has al-Mufid and Ibn Tawus) and its last sentence, linking AP2 by
+    its Urdu title, rendered from our English. The second is the Friday
+    page's introduction; where it differs our English is followed: "one
+    who is far away" (page: "جو شخص اپنے شہر میں ہو") and "two clean
+    garments" ("دو پاکیزہ کپڑے"; page: "پاکیزہ لباس"). The third is the
+    salawat page's introduction, A37 linked as the instruction 277 links
+    it. The fourth and fifth are the Friday page's closing note; "as one
+    who emigrated to me in my lifetime" is our English's ("میری طرف ہجرت
+    کی ہو"; page: "میرے پاس آیا ہو"). The sixth points to K3 and E128 by
+    their Urdu titles; the Friday page's pointer to the Saturday
+    ziyarats is there, but E128's narrator (Imam al-Askari) is rendered
+    from our English (the salawat page only says another salawat comes
+    at the end of the ziyarat chapter).
+- **AI15:**
+  - The page's Arabic matches ours, but our text is unvowelled in places
+    and has typos (below).
+  - Blank:
+    - 6 (وخير الاسماء لله): "اور خدا کے بہترین نام سے" (by God's best
+      name) for the nominal sentence "the best Names are Allah's".
+    - 178 (واسترني بسترك الواقي): "اپنی پہچان والی ڈھال" for the
+      protecting cover.
+  - 152-195 and 197-201 are the Maqam Nuh prayer in Masjid al-Kufah
+    (which 151 points to) and the prostration after it, from that page's
+    rows 41-76; 179-180 (the same Arabic as 147-148) take the Sahla
+    page's own row 105, since the Maqam Nuh page's "اے وہ جو ہر چیز کی
+    مدد وکفالت کرتا ہے اور کوئی چیز تیری مدد نہیں کرتی" says nothing
+    helps Him; 194's يا كريم takes the page's "اے کریم" (row 37 of the
+    same page) for its "اے بلند".
+  - Divided at the Arabic boundary, in order: 3-5 (rows 1-2; row 1 drops
+    ومن الله, restored as "خدا کی طرف سے" in 4), 6-7, 19-20 (rows 15-16:
+    "وہ نظر جو مہربان ہو" goes to 20 with نظرة رحيمة), 24-25, 27-28,
+    29-30, 31-33, 34-35, 44-45 ("پاک کر میرے دل کو" goes to 45 with
+    وطهر قلبي), 54-55, 57-58, 60-61 (rebuilt "... تیرے محفوظ، پوشیدہ نام
+    کے واسطے سے" / "جو زندہ و پائندہ ہے"), 62-63, 69-70, 71-72, 77-78,
+    91-92, 96-97, 101-102, 105-106, 109-110, 116-117, 126-127, 128-129,
+    130-131, 135-136, 137-138 (rows 98-99), 145-146, 147-148, 149-150;
+    from Maqam Nuh 153-154, 155-156, 157-158, 159-160, 162-163, 164-165,
+    166-167, 179-180, 182-184 (rows 63-64: "اے مہربان" goes from 182 to
+    183), 187-188, 189-190, 192-193, 200-201. 37 joins rows 26-27 and 38
+    rows 28-29 (the four tasbihat, each printed with "سات مرتبہ").
+  - Kept as printed but loose: 8 الله العلي العظيم as "اس علی و عظیم";
+    12 drops بهم; 86 and
+    199 احصيت as "جانتا ہے"; 97 رفدك as "قبولیت"; 100 "مجھے پہنچا اپنی
+    رحمت تک جو میں نے چاہی ہے" (His mercy as the goal, not the means);
+    106 اخلقت as "آلودہ"; 122-123 خير عمري آخره as "میری آخری عمر کو
+    بہتر"; 134 "ان آنکھوں"; 146 حولك as "حرکت" (as 8); 171 "خود سے میری
+    ملاقات کے دن"; 176 drops ممن (from those whose worry...); 177 درعك as
+    "قلعے"; 189 "اے بلند عظمت والے"; 201 كريم as "بخشنے والے".
+  - Fixes: 129 "اے غالب" restored for يا قاهر, which the page drops; 65
+    "اور" restored; 121 "یہ رحمت" now "یہ کہ ... رحمت"; 163 "جن پر"
+    added and 57 gets "ہے" so each reads alone; typos گشائش (76,
+    now کشائش), "رکھتا یے" (135), مبعود (186); "اے معبود!میری" (14),
+    "چاہتاہوں" (31) spaced; 99 the page's brackets dropped ("[نماز]").
+  - AI15 has no merits note in English; the page's introduction (Imam
+    al-Sadiq to Abu Basir on the mosque's merits) is there for one.
+
+Left for a human to check, in our text (not changed):
+- AP5 46's English "most advanced in position, and unovertakable" fits the
+  Arabic; any Urdu source for it needs الفائت عن اللحاق read so.
+- AP5 65 فَبَلَغَ اللّٰهُ بِكَ, as AP2 8 (the page has the same; فَبَلَّغَ
+  is the reading our English follows).
+- AI15 14 مَقْبُولَهً (مَقْبُولَةً), 115-116 حيِنَ (حِينَ), 102 يَا ا رْحَمَ (a
+  stray space); much of AI15's Arabic lacks hamzas and vowels (اسالك,
+  احصيت, اعمالي), where the page has them.
+- AI15 1's Urdu (already reviewed) ends "تمام آڈیو ایک ساتھ", carried from
+  "All Audio together" at the end of our English instruction - a stray
+  label in both.
+
+### Urdu for AI3 (2026-12-04)
+
+The verses and merits of the acts of Masjid al-Kufa, whose labels and
+instructions already had Urdu, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, each row read against our Arabic, a
+row divided at the Arabic clause boundary in order). Every page's row
+count matched its own numbering (none skipped). ؐ/ؑ written (ص)/(ع), (س)
+for Lady Fatimah and Hawwa; نبئ written نبیِ; "کیلئے"/"لئے" written "کے
+لیے"/"لیے". The salawat صلى الله عليه وآله, which the pages fold into a
+ؐ, takes the pages' own words for it elsewhere ("خدا رحمت کرے ان پر اور ان
+کی آل (ع) پر", as AK4 52), and the name before it drops its (ص) (5, 46,
+61, 123).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AI3 | Recommended Acts (Aamal) of Masjid al-Kufah | https://mafatih.duas.co/masjid-kufa-entry (2-63), https://mafatih.duas.co/masjid-kufa-pillar4 (68-117), https://mafatih.duas.co/masjid-kufa-pillar7 (121-244, and 366, 368, 370), https://mafatih.duas.co/dua-amn (236, row 2), https://mafatih.duas.co/masjid-kufa-pillar5 (248-280), https://mafatih.duas.co/masjid-kufa-pillar3 (286-364), https://mafatih.duas.co/masjid-kufa-maqam-nuh (376-500), https://mafatih.duas.co/masjid-kufa-mehrab (506-519); merits from the pillar7, pillar5 and pillar3 pages' prose | 452 of 456 verses, and the merits |
+
+- The other Kufa pages in the sitemap are other entries: dakka-qada (AI4),
+  center (AI5), maqam-imam6 (Imam al-Sadiq's seat), namaz-hajat and merits
+  (prose only, not in AI3's English); kufa is the index.
+- Blank:
+  - 216 (وهو يريد ان يعذبهم, "while He intended to punish them"): the
+    page has "کہ وہ ان پر عذاب کی دعا کر چکے تھے", Yunus having prayed
+    for their punishment.
+  - 390 (لعلمي بوحدانيتك وصمدانيتك, "because I know Your oneness"): the
+    page has "تاکہ تیری یکتائی ... کے ساتھ وابستہ ہو جاؤں", "so that I may
+    be bound to Your oneness".
+  - 413: our Arabic is ولا حائف في عدلك ("nor unjust"); the page's is
+    خائف, and its Urdu "اور نہ عدل کرنے میں خائف ہے" (afraid) follows it.
+  - 461 (واسترني بسترك الواقي): the page's "اپنی پہچان والی ڈھال" (a
+    recognising shield) for الواقي, perhaps a typo.
+- Divided at the Arabic clause boundary, in order: 2-3, 13-14, 15-16 (row
+  9 joins 16), 17-19 (rows 10-11: "اور ان کی حکمت کے مقام پر، سلام ہو
+  ان کے بزرگوں" / "آدم (ع) و نوح (ع) ..."), 24-25, 28-29, 30-31, 32-34
+  (rows 21-22), 38-39, 40-41, 45-46, 47-49 (rows 31-32), 50-51, 55-56,
+  58-59, 60-61, 70-71, 79-80, 81-82, 83-85, 86-87, 88-89, 91-92, 95-97,
+  102-104, 105-106, 110-111, 121-123, 124-125, 129-130, 134-135, 139-140,
+  144-145, 150-151, 153-154, 159-160, 162-163, 171-174, 175-178 (rows
+  88-92), 187-194, 201-202, 205-206, 213-214, 222-223, 227-230, 232-233,
+  239-240, 243-244, 250-251, 275-278, 292-294 (the page's "اے میرے
+  مالک", يا سيدي, opens its next row and goes back to 294), 296-299,
+  300-301, 311-318, 322-323, 325-326, 327-328, 331-333 (the page's
+  "مالک" for the third يا سيدي opens its next row), 343-344, 350-351,
+  353-354, 361-362, 377-379 (the page's "اے اللہ" for يا الله opens its
+  next row), 383-384, 392-393, 395-396, 401-403, 406-409, 412, 415-416,
+  418-419, 422-423, 425-427, 429-433, 436-450, 465-467 (يا شفيق يا رفيق
+  falls across two rows), 470-476, 483-484, 486-490, 506-517.
+- 83-85 (صلى الله عليه وآله وعليك وعلى جميع المرسلين...): the page has
+  "ہم ایمان رکھتے ہیں آپ پر، تمام رسولوں، پیغمبروں اور صادقین پر" ("we
+  believe in you ..."), a misreading of the blessing. Rebuilt from the
+  page's words: 83 the salawat as above, 84 "اور آپ پر اور تمام رسولوں،",
+  85 "پیغمبروں اور صادقین پر".
+- 235-236 (Sahifa 7's first two lines, which the pillar7 page stops after
+  one): 235 is the pillar7 page's (without its اللهم, which our text does
+  not have), 236 the Dua Amn page's row 2. 364, 366, 368 and 370 (the
+  lines the Abu Hamza story points to, which the pillar3 page names in
+  Arabic only) take the page's own rows 80+82 and the pillar7 page's rows
+  for the same words, so 225/370 and 208/366 read alike.
+- 416 (عليه السلام, which the page folds into a ؑ after Yunus) is "ان پر
+  سلام ہو", the page's words at 62.
+- Kept as printed but loose: 6 مباركا as "بہترین"; 18 drops آثار; 29
+  خاصة نفس المنتجبين as "پاک اصل لوگوں کی روحانی خاصیت"; 37 مهيمن
+  القاضي الاعلى as "تسلط رکھنے والے منصف"; 39 زلفى as "بلند تر"; 79-80
+  (المرسلين والصديقين as one group, "خدا کے مامور کیے ہوئے حق گو"); 98-99
+  (اولياء وموالي and قسمي dropped); 102-104 (فصل المقام وفصل الخطاب as
+  places, اعين الحي الذي لا ينام as "کھلی آنکھیں ... جو سوتی نہیں");
+  109; 113 وليا as "مالک"; 128 على مواهب الله as "خدا کی بخششوں ...
+  والے"; 135; 152 and 342 احب الاشياء as "پسندیدہ چیزوں"; 160 drops
+  البيان; 164 رجاء عفوك as "پردہ پوشی"; 219 مكاني as "کھڑے"; 231-232;
+  250-251 (four names as two); 261 كفيته as "مدد"; 397-400 وضعته as
+  "نازل کیا"; 401-403 عند as "کی خاطر"; 459; 460 درع as "قلعے"; 462-463
+  (يكفي من كل شيء ولا يكفي منه شيء as "help"); 482 احصيت as "جانتا ہے";
+  484, 494, 500 يا كريم as "اے بخشنے والے"; 493 فليحسن العفو as "تو
+  بہترین پردہ پوشی کرنے والا ہے".
+- Fixes: 21 "ان ائمہؑ" (plural, for الامام) now "امام (ع)"; 10 "کہ خدا
+  پاک تر ہے" now "اور"; 14 adds "پاکیزہ" (الطاهرين, which the row drops);
+  72, 152, 351, 353 a dropped "اور"; 95 drops a stray "اور" (علي is
+  وصيه); 105 "حکمائے الٰہی میں" now "ہیں"; 124 adds "اور" (ولا اله);
+  175, 301 "خزانہ" now "خزانے"; 198, 323 add "تک" (منتهى رضاك); 203
+  "اس بارے میں"; 240 "چھپی باتوں کا جانتا ہے" now "کو جانتا ہے"; 443
+  "پیمانہ کو" now "پیمانے کو"; 477 يا كريم as "اے بلند" now "اے کریم",
+  the page's word at 427; typos پرودگار (227), مبعود (469), "تا لے"
+  (409), "توبہت" (487), "بے چار گی" (497), "برلانے" (474), "مانگتاہوں"
+  (291, 359), "والاہوں" (299); 87 نبئ written نبیِ.
+- Merits: our English's paragraphs 1, 3-5 and 7-15 (of 15). Left out,
+  not on the site: 2 (Bab al-Thu'ban, where the serpent came to Imam
+  Ali) and 6 (Gabriel's visit to Imam Ali at the fifth column). 1 and 5
+  are ours in the pages' words (the entry page's "مصباح الزائر وغیرہ میں
+  ہے", the pillar5 page's "حضرت جبرئیل علیہ السلام کا مقام نماز" and "سید
+  بن طاؤس نے فرمایا ہے"); 3 the pillar7 page's opening line; 4 its closing
+  paragraph; 7-12 the pillar5 page's introduction and its note after row
+  29; 13-15 the pillar3 page's last two paragraphs, linking AK5 by its
+  Urdu title. Where the page and our English differ the English is
+  followed: 4 "one could hardly pass" (page: "بمشکل بکری گذر سکتی تھی",
+  a goat), the angels' second night left out, al-Kafi's "صحیح سند" left
+  out, "this is the place where Imam Ali used to be" without "where he
+  prayed", and Imam al-Hasan's taking his place "at the seventh column"
+  (page: "وہاں"); 10 attributed to Imam al-Sadiq (page: "ایک حدیث میں");
+  13 without the tasbih; 14 "a turban, a shirt and a jubbah" (page: "سر
+  پر عمامہ، جسم پر زرہ", a coat of mail) and the sixth column (page:
+  seventh); the page's closing sentences (the Amir's seventh ziyarat, and
+  Abu Hamza going on with the Imam) are our pointer to AK5.
+
+Left for a human to check, in our text (not changed):
+- AI3 413: our ولا حائف في عدلك against the Urdu Mafatih's خائف.
+- AI3 merits, Abu Hamza's story: our English has the Imam stop at the
+  sixth column and wear "a shirt and a jubbah"; the Urdu Mafatih (the
+  book) has the seventh column and a coat of mail (زرہ).
+- AI3 merits: the Imam Ali narration's "one could hardly pass" is the
+  book's "a goat could hardly pass"; our English also leaves out the
+  angels who come the next night.
+
+### Urdu for AC1 (2026-12-04)
+
+The verses and merits of the Ghadir ziyarat, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic). ؐ/ؑ written (ص)/(ع), (س)
+for Lady Fatimah; ﴿…﴾ glosses written (…); ئ izafat written یِ; "کیلئے"
+written "کے لیے".
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AC1 | Ziyarat on the Day of Ghadir | https://mafatih.duas.co/ziarat-ghadeer (the second ziyarat, rows 1-463, all scraped: 494 rows numbered 1-494; rows 464-494 are the page's third, short ziyarat, not ours); its introduction for the merits | 509 of the 513 untranslated (1, 3-189, 191-468, 470-482, 485-514), so 511 of 515; and the merits |
+
+- **Blank:** 190 (من عدل بك من فرض الله عليه ولايتك: the page's "جو ...
+  آپ کی ولایت سے منہ موڑے رہا" reads عدل عن, "turned away from your
+  wilayah", for "equated with you one on whom your wilayah was made
+  obligatory", as our English has it); 469 (our 468 has ولا يحيط, "nor
+  can the maligner comprehend", as our English; the page's Arabic and
+  Urdu have يحبط, "چھپا نہیں سکتا"); 483-484 (ولما رأيت ان قتلت
+  الناكثين...: the page has "آپ سے لڑتے ہیں", "they fight you", for "you
+  had killed / fought them"; 485 takes the next row).
+- **Divided:** our lines are the old English Mafatih's wrapped lines,
+  which break mid-clause (امين الله / على وحيه, آل / محمد), so nearly
+  every row is divided at our line breaks, in order. A row whose phrase
+  straddles a break sits whole in the segment that holds most of its
+  Arabic (e.g. 6 takes "اس کی وحی اور محکم امر کے امانت دار" for امين
+  الله على وحيه; 29, 43, 57, 63, 72, 124, 133, 206, 289, 329); where Urdu
+  word order allowed, a row is cut into its own phrases instead (98-99
+  "آپ نے اپنی رضا مندی کا اظہار نہیں کیا / رضائے الہی کے خلاف سہل
+  پسندی سے"; 147-148; 401-402 "اور سب سے عجیب اور بڑی مصیبت / آپ کے
+  حق کا انکار کیے جانے کے بعد یہ ہے"; 486-487; 490-492; 506-508).
+- **Left out of a row** (the rest of it kept): 85, the gloss ﴿علیؑ﴾
+  after صراط مستقیم; 101, "دیکھنے، سننے" for مراقبا, so مراقبا has no
+  Urdu; 360, "ان کا عذر و بہانہ سن کر" (بعد الاعذار misread as "on
+  hearing their excuses"; our English: "after completing the argument");
+  455, "اور نافرمانی کی" (والجور عن القصد read as a second act; our
+  English: "their mistakes and tyranny").
+- **Fixes:** 161 جحدك "آپ سے جنگ کرنے والا" now "آپ کا منکر", the
+  page's own word in row 140 (154); 255 عارضه "ان کے مخالف" now "اس کے";
+  452 "آپ کو ... خواہش کی" now "آپ سے"; 140 "اقوال میں مختلف نہیں" now
+  "اختلاف نہیں"; 146 a stray leading "کہ" dropped; typos مؤونوں (32),
+  "صبر تحمل" (116), "روشن تردلیل" (332), "پرحملہ" (337), "چکیں تھیں"
+  (371), "تقررکی" (452), جنہم (494); بلندئ written بلندیِ (407);
+  brackets dropped in 78 ([خدا]), 347 ([آپ نے فرمایا]), 378 ([یاسر]),
+  513 ([اور کامیاب افراد]); ﴿بن عبدود﴾ (299) and ﴿تحکیم﴾ (457) written
+  (…); dropped "اور" for و restored in some 25 places (39, 55, 88, 104,
+  107, 135, 150, 155, 221, 236, 288, 297, 353, 374, 446, 449, 460, ...),
+  and "یا" for او in 393.
+- **Kept as printed but loose:** 16 "سلام ہو" before the رحمة; 25
+  مشركون as "مشرک ہو گئے"; 29 محتسبا as "خیر خواہ" (also 127); 38 in
+  the third person; 49-50 address the Imam as "تو"; 75 العادل بك غيرك as
+  "who accepts another than you"; 85 فاهدنا as "قائم رکھ ہمیں"; 103
+  احتسبت ربك as "صبر کیا"; 125-126 واولى لمن عند عنك as "these [faults]
+  belong to your enemies" (our English: "he certainly perished who
+  intentionally opposed you"); 224 نهض as "رک گئے"; 318-319 كفيتهم
+  المؤنة as "نان و نفقہ کا انتظام کیا" (as our English, "arranged for
+  their provisions"); 349-351 (فيدعها رأي العين وينتهز فرصتها...); 416
+  ظلمك as "who does not recognise your right"; 425-426 leave out كما
+  اجاب; 437 جل ذكره as "واضح"; 471-475 the present tenses as past; 503
+  لعنا وبيلا as "لعنت اور انہیں عذاب دے"; 506-508 خص ... باللعن as
+  "مخصوص اظہار بیزاری کر" (our English: "mark out ... with curse"); 513
+  drops الآمنين.
+- **Merits:** our English's one sentence. "یہ زیارت معتبر اسناد کے ساتھ
+  امام علی نقی (ع) سے نقل کی گئی ہے" is the page's introduction; the
+  rest (he recited it at the tomb on Ghadir day when al-Mu'tasim had
+  summoned him to Iraq) is ours, from our English, as the page does not
+  have it. The page's narration from Imam al-Rida on visiting the tomb
+  on Ghadir day and the author's note after row 463 (it may be recited
+  any day, near or far) are not in our English and are not used.
+
+Left for a human to check, in our Arabic (not changed; the Urdu follows
+the page and our English where they agree):
+- 468 ولا يحيط (the Mafatih: ولا يُحْبِطُ, "cannot annul"); 469 is blank
+  until this is settled.
+- Apparent typos: 40 اَنْزَلْتَہٗ (page and English: أنزله, "revealed"),
+  82 التَّبَعَ (اتبع), 82 and 126 عِنْدَ (عَنَدَ), 279 یَعْلَمُوْنَ
+  (یعملون, "for what they have done"), 305 بُهَمَ (page بِهِمُ), 338
+  لِخَرْمِكَ (لحزمك), 396 اللهَ (اللهُ), 420 "اَجْرَ یَا" (أجريا), 441
+  غُرِفَ (page عُزِفَ; our English "covered"), 458 خَطَرْتَہٗ (حظرته,
+  "you warned") and "وَاَبَاحُوَاذَنْبَهُمُ" (two words run together).
+- 27 has no فی الله, 177 السيف without ب, 357 no فلما (the page has
+  each; our English has "Then when" at 357, so 357's Urdu keeps "جب").
+
+### Urdu for AL6 (2026-12-04, PM)
+
+The verses of the Samarra ziyarat of Imam al-Hasan al-Askari, whose
+labels and instructions already had Urdu, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic, a row divided at the Arabic
+clause boundary in order). ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah, one
+(ع) after a whole nasab (the page's "حسنؑ ابن علیؑ" is "حسن ابن علی
+(ع)"); ولئ/وصئ written ولیِ/وصیِ; "کیلئے"/"لئے" written "کے لیے"/"لیے".
+`web_source.py` found every row on the three pages (150, 11 and 9),
+numbered without gaps (each page's highest number is its row count).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL6 | Ziyarat of Imam al-Hasan al-Askari (a.s.) — Samarra | https://mafatih.duas.co/ziarat-imam-askari (rows 1-67, the ziyarat and the salawat after it; rows 68-150, the dua after the prayer), https://mafatih.duas.co/thursday-ziarat (rows 1-11, the Thursday ziyarat), https://mafatih.duas.co/salawat-imam-askari (rows 1-9, the salawat tab) | 236 of the 239 verses; with the 5 lines already done, 241 of 244 segments |
+
+- The pages' Arabic matches ours row for row (ours is the old English
+  Mafatih's, unhamzated: ابا, اوليائه, ٱلائمة).
+- AL6 has no merits note in English. The ziyarat page's introduction
+  (the Shaykh's narration from Imam al-Askari that his grave in Samarra is
+  a safety for both sides, with al-Majlisi I's gloss) and the salawat
+  page's (Abu Muhammad al-Yamani asking the Imam for his own salawat) are
+  there for one.
+- Blank:
+  - 72 (اللهم فكما اناب بحسن الاخلاص في توحيدك): "پس اے معبود جیسے وہ
+    دنیا سے گئے تیری توحید میں خلوص کے ساتھ" reads اناب (he turned to
+    You) as departing this world. 73-74 and 75's "اسی طرح" read on
+    without it.
+  - 189 (واتحفنا بولايته): "ان کی سلطنت دکھانا" (show us his kingdom)
+    for "grant us, as a gift, loyalty to him".
+  - 220 (ومشاويه الفطرة): the page makes it a second object, "اور فطری
+    بدیاں بھی ان کے سروں پر ڈال دے" (cast the natural evils too on their
+    heads), where it is a second place the curses are kept (in the evil
+    parts of creation and the deformities of nature); 221 keeps the
+    row's "ان کے سروں پر ڈال دے" for دائرة عليهم.
+- Divided at the Arabic boundary, in order: 1-3 (rows 1-2: "اے ابو محمد"
+  goes to 2 with its name), 35-36, 37-38, 39-40, 41-42, 44-45, 47-49
+  (rows 41-42: "اور مجھے قرار دے حق کے مددگاروں،" / "پیروکاروں، حق کے
+  ساتھیوں،" / "دوستوں اور چاہنے والوں میں"), 53-54, 55-56, 57-58,
+  59-60, 61-62, 64-65, 75-76, 77-78, 80-81, 89-90, 91-92, 93-94, 102-103,
+  104-105, 106-107, 110-111, 114-115, 118-119, 123-124, 125-126, 128-130
+  (rows 85-86), 134-135, 137-139, 141-142, 146-147, 148-150, 151-152,
+  153-154, 155-156, 161-162, 171-172, 173-174, 175-176, 177-178,
+  179-180, 181-182, 183-184, 188-189, 191-192, 195-196 (rows 130-131:
+  row 131's "تو تُو نے [مہلت] دی" goes to 195 with فامهلته, without the
+  brackets), 197-198, 202-203, 204-205, 210-211, 212-213, 216-217,
+  218-219, 220-222, 225-226, 227-228; in the salawat 231-232, 233-234,
+  235-236, 237-238, 240-242 (rows 7-8).
+- Rebuilt from the rows' own words, where Urdu order put them across our
+  boundary: 83-84 ("کہ بے شک تو بڑے فضل و احسان والا ہے" now "کہ بے شک
+  تو بڑے فضل والا" / "اور احسان والا ہے"); 121-122 ("وہ رحمت جو ہمیشہ
+  ہمیشہ رہے جب تک ..." now "... وہ رحمت جو ہمیشہ رہے" / "ہمیشہ ہمیشہ جب
+  تک زمانہ قائم و باقی ہے"); 168-169 (the row's "کے مساوی و برابر" is
+  كفاء ... وإزاء, so "... صبر کرنے والوں کے اجر کے مساوی" / "اور کامیاب
+  ہونے والوں کے ثواب کے برابر"); 214-215 ("اور ابلیس اور اس کے دوستوں کے
+  مقبوضہ شہر اپنے دوستوں کو دلا" now "اور ابلیس کے مقبوضہ شہر" / "اور
+  اس کے دوستوں کے شہر اپنے دوستوں کو دلا"); 223-224 (the verb "ان پر
+  پھٹکاریں پڑتی رہیں", جارية فيهم, moves to 223; 224 "اور ہر چاشت و ظہر
+  میں"); 241-242 ("بہترین رحمت جو تو نے کسی پر کی ہے" / "اپنے برگزیدوں،
+  اپنی حجتوں اور اپنے نبیوں کی اولاد میں سے").
+- Kept as printed but loose: 3 الهادي as "الہادی"; 14 الراشدين as
+  "ہدایت کرنے والے" (as 13's الهادين); 21 الداعي بحكم الله as "حکم خدا
+  سے تبلیغ کرنے والے"; 22 الناطق بكتاب الله as "قرآن کریم کی تشریح کرنے
+  والے"; 25 ولي النعم as "نعمتوں کے وسیلے"; 27 سفينة الحلم as "بردباری
+  کے جامع"; 30 "یقین والوں کو ان کی معرفت حاصل ہے"; 33 الانطماس as
+  "فراموش ہونے"; 45 يشكر سعيي as "حاضری کو پسند کرے"; 54 adds "سیدھے";
+  78 جده as "نانا"; 80 drops من لدنك; 82 مغفرة as "نجات"; 89 المرسلين
+  as "انبیاء"; 94 adds the titles "عسکری" and "نقی"; 95 مولى as
+  "غلام"; 113 الطلائع as "پیش گوئیوں"; 115 يشهد بها as "اپنی آنکھوں سے
+  دیکھیں"; 128 الخيرين as "پسند کردہ"; 136 المحجوب as "گوشہ نشین"; 141
+  مفتاحي as "ذریعہ"; 152 الكافيين as "پوری طرح رہبری کرنے والے"; 153
+  ملك as "فرشتے" (plural); 167 الاحن المائلة as "مصیبتوں"; 172 محقق
+  زماننا as "ہمارے آج کے زمانے میں حق نما"; 173 اليوم الموعود as "وعدہ
+  شدہ" (without "day"); 177 المنصور بالرعب as "رعب و دبدبہ والے"; 181
+  المدر as "ریت"; 182 الوبر as "پروں"; 188 احرسنا بدولته as "ان کی حکومت
+  آنے تک باقی رکھنا" (keep us until his rule, not guard us by it); 194
+  استنظرك/انظرته as "زندگی مانگی"/"زندگی دی"; 197 adds "یہاں"; 201
+  حرفوا الكلم عن مواضعه as "کلام و احکام کو تبدیل کیا"; 204 نقض بنيانه as
+  "جڑ سے اکھاڑے گا", و as "لیکن"; 207 "ان کی" for his; 209 اجعل دائرة
+  السوء عليهم as "شیطانوں کا گھیرا تنگ کر"; 219 المستودعة في مناحس
+  الخلقة as "مخلوق میں سے نجس چیزوں کے لیے قرار دے رکھی ہیں"; 221-222
+  دائرة/موكلة as "سروں پر ڈال دے"/"چھائی رہیں"; 224 غدو ورواح as "چاشت و
+  ظہر"; 235 المذكر as "اعلان کرنے والے"; 242 رسلك as "نبیوں".
+- Fixes: a dropped "اور" for و restored at the head of 30, 33, 37, 39,
+  45, 46, 77, 97, 110, 117, 123, 134, 145, 157, 163, 195, 198; 148 "کو" added (the row
+  has "وسیلہ بناتا ہوں موسٰیؑ بن جعفرؑ جو"); 21 "ہوکہ" spaced; 34 "ہو نے"
+  and 99 "د یتا" joined; 98 "بہتر ین" now "بہترین"; 159 a comma between
+  "دونوں پاک ہیں" and "دونوں پاک اصل ہیں"; 162 "تیرے جنت" now "تیری
+  جنت"; 233 "چمکتا ہوں نور" (typo) now "چمکتا ہوا نور"; 240 پرودگار now
+  پروردگار; موسٰی written موسیٰ (148, 157). The ؐ/ؑ the page puts after a
+  plural or dual (19 "نبیوںؑ", 140 "امامؑ") or after آپ (86-95) is
+  dropped; 9 and 78 keep (ص) after خاتم الانبیاء, the Prophet.
+
+Left for a human to check: nothing in our Arabic; AL6's Persian (from
+Ansarian, above) has 225-226 blank, while here the page's row 149 divides
+cleanly at "فلاح" / "اور آخرت میں کامیابی دے".
+
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- No changes: no misaligned, mistranslated or mistyped segment found; the
+  three blanks and the loose renderings above stand.
+
+### Urdu for G30 (2026-12-04, PM)
+
+The comprehensive ziyarat of the Imams from Misbah al-Za'ir, which had no
+translation in any language, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, `deck_source.py align`, each segment
+read against our Arabic, a row divided at the Arabic clause boundary in
+order; ؐ/ؑ written (ص)/(ع); ﴿…﴾ written (…); ئ izafat written یِ;
+"کیلئے" written "کے لیے"). `web_source.py` found all 250 rows, numbered
+1-250 without gaps. Its instructions and merits come from the page's prose
+between the rows.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| G30 | The Comprehensive Ziyarat of the Imams (a.s.) | https://mafatih.duas.co/ziarat-jamia-mulhiqat (زیارت جامعہ ائمہ معصومینؑ, in the Mafatih's appendix: rows 1-250, the instructions between them, its introduction for the merits) | 239 of the 249 verses, 10 of the 18 labels and instructions (249 of 267 segments), and the merits |
+
+- The other `ziarat-jamia*` pages are other texts: jamia-3 (the eighth
+  Jamia of Tuhfat al-Za'irin, from the Arafah duas), jamia-4 (a pointer to
+  Aminullah), jamia-5 (a pointer to the Rajabiyya), jamia-saghira, and
+  jamia-kabira (G13).
+- Blank:
+  - 44 (وآمنها من عوارض الغفلة وصفاها من سوء الفترة): "فطری برائی سے
+    پاک کر دیا" reads الفترة (languor) as فطرة, innate evil.
+  - 97 (وانكروا منزلتكم ...): "آپ کے مقام پر حسد کیا", envied your
+    position, for denied it.
+  - 103 (وقمع الآثام) and 138 (وزرعت في قلوب اهلها الآثام): the page has
+    "بتوں" (idols) for الآثام, sins, both times ("بتوں کو توڑنے", "بتوں
+    کی محبت"); 119's بالآثام is "گناہوں".
+  - 114 (اختطفوا الغرة وانتهزوا الفرصة): "تو دھوکے باز جمع ہو گئے"
+    (the deceivers gathered) for seizing the unguarded moment.
+  - 163 (قد رضت بالحديد اعضاؤه): "اعضاء بند لوہے کی زہر سے زخم زخم ہیں",
+    wounded by the "poison" of iron, for limbs crushed by iron.
+  - 194 (ولا لوحشة دخلت عليك اذ لا غيرك): "بوجہ خوف", out of fear, for
+    the loneliness that "since there was none but You" explains.
+  - 226 (وطهرني للموت وما بعده): "اور اس کے بعد پاک رکھ" (keep me pure
+    after it) leaves out للموت, purify me for death.
+  - 244 (وانعم العيش عيشي): the row has only "اور میری زندگی", the
+    most pleasant living left out ("اور میری زندگی اور میری ہدایت کو
+    بہترین ہدایت"; 245 takes the second half).
+  - 265 (والسلام عليك ورحمة الله وبركاته): "اور تجھ پر سلام ہو" says it
+    in the تو of the dua before it, as a greeting to God; it is the
+    closing greeting to the Imam.
+  - Not on the page: the tab labels 9, 19, 66, 91, 172, 187 and 210, and
+    266 (the pointer to Dua Aliyat al-Madhamin, E3). 0 is the page's
+    "غسل".
+- Instructions: 1, 2, 10, 20, 67, 92, 173, 188 and 211 are the page's own
+  lines before each step ("جب زیارت کیلئے غسل کرے تو کہے:", ...). 1 is the
+  first sentence of the page's introduction; our English's second
+  sentence (the steps follow the tabs) is not on the page and is left out.
+- Divided at the Arabic boundary, in order: 37-38 (row 31), 48-50 (rows
+  42-43; "اس کے فرشتوں" goes to 49 with ملائكته), 73-74, 75-76, 89-90
+  (rows 81-82; "اور آپ تعریف والے ہیں" goes to 89 with وانت حميد),
+  117-118 (rows 107-108; "تو انہوں نے اسے اٹھانے سے انکار کیا" goes to
+  117 with وابت ان تحملها), 122-123 (rows 112-113), 145-146, 182-183
+  (rows 170-171), 197-198 (rows 185-186; "کہ تو اس مخلوق سے جدا و الگ
+  ہے" goes to 197), 246-247 (the verb "بنا دے" in 247, as 243 takes
+  242's), 252-253. Joined: 45 (rows 38-39), 57 (50-51), 71 (63-64, with
+  "اور" restored), 83 (74-75), 136 (126-127), 185 (173-174), 191
+  (178-179), 238 (225-226).
+- Moved between rows: row 23's last word "میں" opens 30 ("میں گواہ ہوں"),
+  so 29 is "آپ پر سلام، خدا کی رحمت اور اس کی برکات ہوں"; row 213's
+  closing "اے معبود!" opens 227, for its اللهم; rows 215-216 break a word
+  ("بارونق ک" / "ر مجھ کو"), so 228 ends "کر".
+- The salawat after the Prophet's name, which the page writes out at 89
+  and 113 ("ان پر اور ان کی آل (ع) پر خدا رحمت کرے"), takes the name
+  before it without its ؐ ("حضرت رسول", as AI3); 184's عليه السلام is the
+  page's "ان پر ہمارا سلام ہو", so حسین drops its ؑ; 139 "سلمانِ محمدی"
+  drops the page's ؐ (Salman's epithet, not the Prophet's name).
+- Kept as printed but loose: 10 "جب حرم مبارک کے قریب پہنچے" (our English:
+  at the gate of the shrine); 17 "جو میں لے کے آیا تھا"; 18 عافيته as
+  "لباسِ امن"; 29 adds "آپ پر سلام"; 35 and 39 ودائع as "علوم"; 48 drops
+  خالقي; 50 موالي as "سردار"; 62 حملتم as "باخبر کیا"; 69 "نور اسلام کے
+  بدلے آپ کی دودھ بڑھائی ہوئی"; 101 سد الخلل as "تفرقہ مٹانے"; 104 drops
+  نقع; 107 الساخرين as "ظالم افراد"; 112 اضبوا على النفاق as "نفاق میں
+  محفوظ"; 115 "آپ (ص) کی میت چھوڑ کے چل دیے" for leaving him on his
+  deathbed; 121 بقايا الاحزاب as "دیگر قبائل"; 123 مستقر سلطان الولاية as
+  "حکومت اسلامی کے مرکز"; 124 names Imam Ali for معدن الوصية ("کے حامل علی
+  (ع) پر حملہ آور ہوئے"); 125 "اپنے بھائی"; 132 اخوته as "مومن بھائی";
+  137 عم شؤمها as "جگ ہنسائی"; 139 عقت as "نظر انداز کیا"; 140 فتقت بطن as
+  "پیٹ پر لاتیں ماریں"; 142 غيرت المقام as "خلافت غیروں نے لے لی" (our
+  English: changed the place of al-Maqam); 143 drops الدماء; 149 اهل
+  الشبهة as "منافق افراد"; 158 ابناء العواهر as "زنازادوں کے بدکار بیٹے";
+  160 فلق as "زخمی کیا"; 164 امعاؤه as "دل و جگر"; 179 شيعتكم as "محبوں";
+  183 القاسطين as "تفرقہ ڈالنے والوں"; 184 drops يوم كربلاء and has
+  "بدلہ لینے"; 190; 193 على شيء as "کے بعد"; 213 فجاءة as "حادثاتی"; 220
+  الايناس as "قوت"; 234 اوثق الاشياء as "ذریعہ اعتماد"; 251 توفيقي as
+  "مددگار"; 252 حولي as "محرک".
+- Fixes: 76 شریعیت now شریعت; 121 "بّدو"; 124 "جانشینئ" written
+  "جانشینیِ", "پرحملہ" spaced; 125 "کے بارے" now "کے بارے میں"; 208 "ور"
+  now "اور"; 231 a leading "کہ" dropped; 248 پرودگار, and "اور" restored for
+  و; 251 "پنا،ہ" now "پناہ"; 262 "مجھے" restored for لي ("اور بخش دے مجھے،
+  میرے ماں باپ کو ..."); 106 ﴿خمس﴾ written (خمس); spacing in 3-4
+  ("خداکی", "خداکے"), 26, 36, 58 ("سفیدپر"), 101-102, 118, 150, 186
+  ("ہماراسلام"), 202; commas between clauses in 128, 130-133, 136, 251.
+- Merits: our English's one paragraph is the page's introduction ("یہ وہ
+  زیارت جامعہ ہے ... تحریر فرمائے ہیں۔"); where our English has
+  "supplications and a prayer" at setting out, the page has the dua at
+  setting out and the ghusl.
+
+Left for a human to check, in our text (not changed):
+- G30's bracketed variants: 44 [شَوَاغِلِ‏], 60 [اشْتَرَطَهٗ‏], 135
+  مُقْذِعَةً [مُشْرِعَةً], 139 [وَعَنَّفَتْ‏], 147 [وَالسَّوْءَةِ]; the page
+  prints the first reading in each, except 135 (مشرعة only) and 44 (سوء
+  الفترة, without شواغل).
+- G30 142 غيرت المقام: the Urdu Mafatih reads it as the caliphate taken
+  by others, our English as moving al-Maqam; the Urdu is kept as printed.
+
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- No changes. Two more loose renderings, kept as printed: 182 المتقدمين
+  as "جنگ آزما" (battle-tried, for those who came before), and 201
+  "تعلقِ حرمت" (the page's, for حرمة التعلق, the sanctity of holding to).
+
+### Urdu for AE19 (2026-12-04, PM)
+
+The verses of the other forms of Imam al-Reza's ziyarat, whose labels and
+instructions already had Urdu, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, each segment read against our
+Arabic, a row divided or trimmed at the Arabic clause boundary; ؐ/ؑ written
+(ص)/(ع), (س) for Lady Fatimah; ولئ written ولیِ, "لئے" "لیے"). AE19's
+forms all come from al-Sahifa al-Radawiyya, not the Mafatih, so the
+candidate pages (ziarat-imam-reza-2, dua-ziarat-imam-reza,
+ziarat-wida-imam-reza) are other forms; every page in the sitemap (697)
+was scraped and AE19's verses matched against all 23,860 rows. Only where
+one of our forms runs, verse after verse, through a passage the Mafatih
+also prints is its Urdu used; a lone stock phrase (يا ارحم الراحمين,
+اللهم صل على محمد وآل محمد, the shahadah) found on an unrelated page is
+not used in a form that is otherwise not on the site. Every page used
+numbers its rows without gaps (web_source.py skipped none).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AE19 | Ziyarat of Imam Ali al-Reza (a.s.) — Other Forms | From Rawdat al-Adhkar: https://mafatih.duas.co/ziarat-imam-reza (rows 30-34 and 100-146, the Mafatih's first ziyarat, which this form follows), https://mafatih.duas.co/ziarat-imam-reza-2 (rows 7-8, 21-25), https://mafatih.duas.co/ziarat-ashoora (rows 76-86, the Imam Husayn passage), and for single verses of the same passage ziarat-imam-hussain-3 (11), ziarat-imam-hussain-adaab (14), ziarat-rajab15 (37), ziarat-imam-ali-6 (145), munajat-kufa (71). From Tuhfat al-Za'ir: https://mafatih.duas.co/namaz-ziarat-imam9 (rows 24-42, the dua after Imam al-Jawad's ziyarat prayer), https://mafatih.duas.co/dua-after-ziarat-imams-2 (rows 1-24) | 80 of the 416 verses; with the 31 lines already done, 111 of 447 segments. No merits (the note is about al-Sahifa al-Radawiyya's sources, which the site does not have) |
+
+- **Not on the site, left empty:** the forms from al-Kitab al-Atiq
+  al-Gharawi (2-53), Ziyarat-e Haft Hadith (169-251) and Imam al-Zaman in
+  the shrine (440-446); of Rawdat al-Adhkar, the greeting on seeing the
+  dome (56-63, Jamia-Kabira-like but worded differently) and the asking
+  of permission (65-81); of Tuhfat al-Za'ir, everything but 390-419 (the
+  greetings 255-373, the opening names of God 375-389, and the farewell
+  423-437). Pieces of them are on the site (the four tasbihat, single
+  greetings of Ziyarat Jamia and of Imam Ali's ziyarats, names from
+  Jawshan Kabir and Dua Mashlool), but not as these passages.
+- **Blank in the filled passages** (our Arabic differs from the page's):
+  - 92 نجي الله ("confidant"): the page has نبي الله, "جو نبئ خدا ہیں".
+  - 99 (وارث سيدة نساء العالمين فاطمة الزهراء), 103 (... الامين), 104
+    (... الكاظم), 105 (الغريب المسموم المقتول), 106 (اشهد بالله): the
+    page's rows lack سيدة نساء العالمين, الامين, الكاظم, the last three
+    epithets, and بالله.
+  - 110 and 135 (عليك سلام الله يا مولاي ...), 130 (صلى الله عليك يا ابن
+    رسول الله), 146 (ولعنة الله على قاتل الحسين), 152-154, 157-160, 163:
+    on no page.
+  - 118 (فان لك عند الله مقاما محمودا وجاها وجيها في الدنيا والآخرة):
+    the page's فلك عند الله مقام محمود وانت عنده وجيه.
+  - 119 (وصلى الله على محمد وآله اجمعين): only Dua Mashlool has it, with
+    "آلؑ محمدؐ" for its آله.
+  - 121 (... واتوسل اليك بولايتهم): the page has بحبهم وبولايتهم, without
+    the second verb.
+  - 132 (روحك الطيب وبدنك الزكي), 133 (صبرت واحتسبت), 134 (ولعن الله من
+    ظلمك): the page's rows lack الطيب/الزكي, واحتسبت, and the second
+    curse.
+  - 144 (السلام على الحسن والحسين ...): Ziyarat Ashura's row has only
+    الحسين.
+  - 420 (وترزقني توبة نصوحا ...): the page's وأسألك يا رب توبة نصوحا;
+    its Urdu ("اور تجھ سے سوال کرتا ہوں ... سچی توبہ کا") does not read
+    without the verb.
+- **Small differences kept:** 90 عماد الدين (the page عمود الدين, both
+  "pillar"); 91 صفي الله (صفوة الله); 113 حوائجي (حاجتي, "میری حاجت
+  روائی"); 136 امام الهدى and 161 الامام الهادي both take the page's "امام،
+  رہبر، سرپرست، رہنما" (reza-2 row 22, الامام الهادي); 137 and 162
+  بموالاتك take the page's "آپ کی ولایت سے" (بولايتك); 143 has no مني
+  ("میرے لیے" kept, as our English "my last visit"); 390 وان ترحم takes
+  the page's imperative وارحم ("اور رحم کر"); 398 حاسدا ولا عدوا (the
+  page's عدوا ولا حاسدا ابدا); 409 اولى حاجاتي (اول حاجتي).
+- **Trimmed or joined** (the rows' own words, at our boundaries): 83
+  rows 30-31 without the "اور" our على lacks; 85 rows 33-34, "اور"
+  restored for و; 98 rows 109-110 without علی and "اور رب کائنات کے رسولؐ
+  کے جانشین" (our verse has neither); 102, 112, 116, 124-125 (rows 138-139
+  divided at واتهموا نبيك / وجحدوا), 127 (rows 141-142 without the row's
+  يا رحمن, since our 128 is يا ارحم الراحمين, taken from
+  ziarat-imam-ali-6), 147, 148; 115 row 130 without يا مولاي; 141
+  ziarat-imam-hussain-3 row 11 without its السلام عليك (our verse
+  continues 140); 151 ziarat-rajab15 row 37 and reza-2 row 21's ورحمة
+  الله وبركاته; 390-400 namaz-ziarat-imam9 rows 24-42 (يا كريم, which the
+  page leaves untranslated at the end of row 25, is its "اے داتا و سخی" at
+  the head of row 26, our 391; rows 37-39 are not in ours); 405 rows 5-6
+  without راجيا رحمتك ("امید رکھتا ہوں تیری رحمت کی"), which ours lacks;
+  419 rows 24-25 without والمواظبة عليها وتنشطني لها and ومحارمك وتدفعني
+  عنها.
+- **Kept as printed but loose:** 108 مخلصا as "خلوص سے" (restored, as AE3
+  181 has it) and اليقين as "شہید ہو گئے"; 116 drops وافدا; 124 بدلوا
+  نعمتك as "نعمت کو اس کی جگہ سے ہٹایا"; 127 عليهم as "ظالموں پر"; 141
+  اناخت برحلك as "یہاں اپنی سواریاں کھڑی کرتی ہیں"; 145 begins "سلام ہو"
+  (its row continues Ashura's السلام على الحسين); 147 العن as "محروم کر
+  اپنی رحمت سے" and على ذلك dropped; 148 شايعت وبايعت وتابعت as "شریک
+  اور ہم رائے"; 394 تغفر as "پردہ پوشی کر دے"; 395 "فرمانبرداری دے"; 405
+  ركنك as "رحمت کے ستون"; 417 drops برهم; 418 ذلك as "میری یہ دعا".
+- **Fixes:** 396 "اس کا بدلے" now "اس کے بدلے"; 398 "مو قع", 148 "پربھی",
+  140 "آپ پراے" spaced; 416 "دوستی ومحبت" spaced; 418 پرودگار now
+  پروردگار; 117 "لئے" now "لیے"; 87 ولئ written ولیِ; 126 آلِ محمدؑ
+  written "آل محمد (ص)" as AE3 206; 95-96 موسٰیؑ/عیسٰیؑ written موسیٰ
+  (ع)/عیسیٰ (ع), as AE3.
+
+Left for a human to check, in our text (not changed):
+- AE19 92 نَجِيِّ اللّٰهِ: the Mafatih's parallel (Ziyarat Warith, the
+  first Mashhad ziyarat) has نبي الله; our English follows نجي.
+
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- 98: "امیر المؤمنین (ع)" - the page's ؑ sat on علی, which was cut with it,
+  leaving the title bare; AE3 215 and AL6 11 write it with (ع).
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
