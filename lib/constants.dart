@@ -37,6 +37,7 @@ import 'package:shia_companion/utils/timezone_database.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:shia_companion/utils/prayer_time_entries.dart';
 import 'package:shia_companion/utils/prayer_times.dart';
+import 'package:shia_companion/utils/calendar_tradition.dart';
 import 'package:shia_companion/utils/prayer_calculation_method.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
@@ -476,6 +477,7 @@ void restoreDayPreferences() {
   lat = SP.prefs.getDouble('lat');
   long = SP.prefs.getDouble('long');
   restorePrayerCalculationMethod();
+  restoreCalendarTradition();
   applyHijriSighting();
 }
 
@@ -906,6 +908,7 @@ Future<void> applyChosenPrayerLocation({
   final methodChanged = await setPrayerLocationCountry(
     countryCode ?? await countryForPrayerLocation(latitude, longitude),
   );
+  if (updateCalendarTradition()) unawaited(applyCalendarTraditionChange());
   final locationChanged = hasPrayerScheduleLocationMoved() || methodChanged;
   if (locationChanged || city != label) needToSchedule = true;
   city = label;
@@ -938,6 +941,19 @@ Future<void> reschedulePrayerTimeNotifications() async {
   // be rebuilt at the next app open anyway; this does it now.
   await setUpNotifications();
   await ZikrReminderService.instance.rescheduleAll();
+  await EventNotificationService.instance.rescheduleAll();
+}
+
+/// Brings the widgets and event notifications up to date after the
+/// [calendarTradition] in effect changed: some events now fall on other days.
+/// The Calendar page and Home's Coming up listen to it themselves.
+Future<void> applyCalendarTraditionChange() async {
+  try {
+    await HomeScreenWidgetService.instance.publishCalendar();
+  } catch (e) {
+    debugPrint('Calendar tradition changed, but publishing it failed: $e');
+  }
+  if (flutterLocalNotificationsPlugin == null || kIsWeb) return;
   await EventNotificationService.instance.rescheduleAll();
 }
 
@@ -980,6 +996,7 @@ Future<void> refreshPrayerLocationCountry({bool announce = false}) async {
   final changed = await setPrayerLocationCountry(
     await countryForPrayerLocation(latitude, longitude),
   );
+  if (updateCalendarTradition()) unawaited(applyCalendarTraditionChange());
   if (!changed) return;
   if (announce && prayerCalculationMethodChoice == null) {
     await notePrayerMethodChangedOnUpdate();
