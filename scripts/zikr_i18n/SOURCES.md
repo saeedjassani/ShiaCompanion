@@ -1973,6 +1973,11 @@ Left for a human to check: nothing in our Arabic; AL6's Persian (from
 Ansarian, above) has 225-226 blank, while here the page's row 149 divides
 cleanly at "فلاح" / "اور آخرت میں کامیابی دے".
 
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- No changes: no misaligned, mistranslated or mistyped segment found; the
+  three blanks and the loose renderings above stand.
+
 ### Urdu for G30 (2026-12-04, PM)
 
 The comprehensive ziyarat of the Imams from Misbah al-Za'ir, which had no
@@ -2079,6 +2084,12 @@ Left for a human to check, in our text (not changed):
 - G30 142 غيرت المقام: the Urdu Mafatih reads it as the caliphate taken
   by others, our English as moving al-Maqam; the Urdu is kept as printed.
 
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- No changes. Two more loose renderings, kept as printed: 182 المتقدمين
+  as "جنگ آزما" (battle-tried, for those who came before), and 201
+  "تعلقِ حرمت" (the page's, for حرمة التعلق, the sanctity of holding to).
+
 ### Urdu for AE19 (2026-12-04, PM)
 
 The verses of the other forms of Imam al-Reza's ziyarat, whose labels and
@@ -2172,6 +2183,11 @@ numbers its rows without gaps (web_source.py skipped none).
 Left for a human to check, in our text (not changed):
 - AE19 92 نَجِيِّ اللّٰهِ: the Mafatih's parallel (Ziyarat Warith, the
   first Mashhad ziyarat) has نبي الله; our English follows نجي.
+
+Independent review (another agent, every new segment read against our
+Arabic and the page's rows):
+- 98: "امیر المؤمنین (ع)" - the page's ؑ sat on علی, which was cut with it,
+  leaving the title bare; AE3 215 and AL6 11 write it with (ع).
 
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
