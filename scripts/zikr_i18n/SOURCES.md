@@ -1876,6 +1876,100 @@ the page and our English where they agree):
 - 27 has no فی الله, 177 السيف without ب, 357 no فلما (the page has
   each; our English has "Then when" at 357, so 357's Urdu keeps "جب").
 
+### Urdu for AE19 (2026-12-04, PM)
+
+The verses of the other forms of Imam al-Reza's ziyarat, whose labels and
+instructions already had Urdu, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, each segment read against our
+Arabic, a row divided or trimmed at the Arabic clause boundary; ؐ/ؑ written
+(ص)/(ع), (س) for Lady Fatimah; ولئ written ولیِ, "لئے" "لیے"). AE19's
+forms all come from al-Sahifa al-Radawiyya, not the Mafatih, so the
+candidate pages (ziarat-imam-reza-2, dua-ziarat-imam-reza,
+ziarat-wida-imam-reza) are other forms; every page in the sitemap (697)
+was scraped and AE19's verses matched against all 23,860 rows. Only where
+one of our forms runs, verse after verse, through a passage the Mafatih
+also prints is its Urdu used; a lone stock phrase (يا ارحم الراحمين,
+اللهم صل على محمد وآل محمد, the shahadah) found on an unrelated page is
+not used in a form that is otherwise not on the site. Every page used
+numbers its rows without gaps (web_source.py skipped none).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AE19 | Ziyarat of Imam Ali al-Reza (a.s.) — Other Forms | From Rawdat al-Adhkar: https://mafatih.duas.co/ziarat-imam-reza (rows 30-34 and 100-146, the Mafatih's first ziyarat, which this form follows), https://mafatih.duas.co/ziarat-imam-reza-2 (rows 7-8, 21-25), https://mafatih.duas.co/ziarat-ashoora (rows 76-86, the Imam Husayn passage), and for single verses of the same passage ziarat-imam-hussain-3 (11), ziarat-imam-hussain-adaab (14), ziarat-rajab15 (37), ziarat-imam-ali-6 (145), munajat-kufa (71). From Tuhfat al-Za'ir: https://mafatih.duas.co/namaz-ziarat-imam9 (rows 24-42, the dua after Imam al-Jawad's ziyarat prayer), https://mafatih.duas.co/dua-after-ziarat-imams-2 (rows 1-24) | 80 of the 416 verses; with the 31 lines already done, 111 of 447 segments. No merits (the note is about al-Sahifa al-Radawiyya's sources, which the site does not have) |
+
+- **Not on the site, left empty:** the forms from al-Kitab al-Atiq
+  al-Gharawi (2-53), Ziyarat-e Haft Hadith (169-251) and Imam al-Zaman in
+  the shrine (440-446); of Rawdat al-Adhkar, the greeting on seeing the
+  dome (56-63, Jamia-Kabira-like but worded differently) and the asking
+  of permission (65-81); of Tuhfat al-Za'ir, everything but 390-419 (the
+  greetings 255-373, the opening names of God 375-389, and the farewell
+  423-437). Pieces of them are on the site (the four tasbihat, single
+  greetings of Ziyarat Jamia and of Imam Ali's ziyarats, names from
+  Jawshan Kabir and Dua Mashlool), but not as these passages.
+- **Blank in the filled passages** (our Arabic differs from the page's):
+  - 92 نجي الله ("confidant"): the page has نبي الله, "جو نبئ خدا ہیں".
+  - 99 (وارث سيدة نساء العالمين فاطمة الزهراء), 103 (... الامين), 104
+    (... الكاظم), 105 (الغريب المسموم المقتول), 106 (اشهد بالله): the
+    page's rows lack سيدة نساء العالمين, الامين, الكاظم, the last three
+    epithets, and بالله.
+  - 110 and 135 (عليك سلام الله يا مولاي ...), 130 (صلى الله عليك يا ابن
+    رسول الله), 146 (ولعنة الله على قاتل الحسين), 152-154, 157-160, 163:
+    on no page.
+  - 118 (فان لك عند الله مقاما محمودا وجاها وجيها في الدنيا والآخرة):
+    the page's فلك عند الله مقام محمود وانت عنده وجيه.
+  - 119 (وصلى الله على محمد وآله اجمعين): only Dua Mashlool has it, with
+    "آلؑ محمدؐ" for its آله.
+  - 121 (... واتوسل اليك بولايتهم): the page has بحبهم وبولايتهم, without
+    the second verb.
+  - 132 (روحك الطيب وبدنك الزكي), 133 (صبرت واحتسبت), 134 (ولعن الله من
+    ظلمك): the page's rows lack الطيب/الزكي, واحتسبت, and the second
+    curse.
+  - 144 (السلام على الحسن والحسين ...): Ziyarat Ashura's row has only
+    الحسين.
+  - 420 (وترزقني توبة نصوحا ...): the page's وأسألك يا رب توبة نصوحا;
+    its Urdu ("اور تجھ سے سوال کرتا ہوں ... سچی توبہ کا") does not read
+    without the verb.
+- **Small differences kept:** 90 عماد الدين (the page عمود الدين, both
+  "pillar"); 91 صفي الله (صفوة الله); 113 حوائجي (حاجتي, "میری حاجت
+  روائی"); 136 امام الهدى and 161 الامام الهادي both take the page's "امام،
+  رہبر، سرپرست، رہنما" (reza-2 row 22, الامام الهادي); 137 and 162
+  بموالاتك take the page's "آپ کی ولایت سے" (بولايتك); 143 has no مني
+  ("میرے لیے" kept, as our English "my last visit"); 390 وان ترحم takes
+  the page's imperative وارحم ("اور رحم کر"); 398 حاسدا ولا عدوا (the
+  page's عدوا ولا حاسدا ابدا); 409 اولى حاجاتي (اول حاجتي).
+- **Trimmed or joined** (the rows' own words, at our boundaries): 83
+  rows 30-31 without the "اور" our على lacks; 85 rows 33-34, "اور"
+  restored for و; 98 rows 109-110 without علی and "اور رب کائنات کے رسولؐ
+  کے جانشین" (our verse has neither); 102, 112, 116, 124-125 (rows 138-139
+  divided at واتهموا نبيك / وجحدوا), 127 (rows 141-142 without the row's
+  يا رحمن, since our 128 is يا ارحم الراحمين, taken from
+  ziarat-imam-ali-6), 147, 148; 115 row 130 without يا مولاي; 141
+  ziarat-imam-hussain-3 row 11 without its السلام عليك (our verse
+  continues 140); 151 ziarat-rajab15 row 37 and reza-2 row 21's ورحمة
+  الله وبركاته; 390-400 namaz-ziarat-imam9 rows 24-42 (يا كريم, which the
+  page leaves untranslated at the end of row 25, is its "اے داتا و سخی" at
+  the head of row 26, our 391; rows 37-39 are not in ours); 405 rows 5-6
+  without راجيا رحمتك ("امید رکھتا ہوں تیری رحمت کی"), which ours lacks;
+  419 rows 24-25 without والمواظبة عليها وتنشطني لها and ومحارمك وتدفعني
+  عنها.
+- **Kept as printed but loose:** 108 مخلصا as "خلوص سے" (restored, as AE3
+  181 has it) and اليقين as "شہید ہو گئے"; 116 drops وافدا; 124 بدلوا
+  نعمتك as "نعمت کو اس کی جگہ سے ہٹایا"; 127 عليهم as "ظالموں پر"; 141
+  اناخت برحلك as "یہاں اپنی سواریاں کھڑی کرتی ہیں"; 145 begins "سلام ہو"
+  (its row continues Ashura's السلام على الحسين); 147 العن as "محروم کر
+  اپنی رحمت سے" and على ذلك dropped; 148 شايعت وبايعت وتابعت as "شریک
+  اور ہم رائے"; 394 تغفر as "پردہ پوشی کر دے"; 395 "فرمانبرداری دے"; 405
+  ركنك as "رحمت کے ستون"; 417 drops برهم; 418 ذلك as "میری یہ دعا".
+- **Fixes:** 396 "اس کا بدلے" now "اس کے بدلے"; 398 "مو قع", 148 "پربھی",
+  140 "آپ پراے" spaced; 416 "دوستی ومحبت" spaced; 418 پرودگار now
+  پروردگار; 117 "لئے" now "لیے"; 87 ولئ written ولیِ; 126 آلِ محمدؑ
+  written "آل محمد (ص)" as AE3 206; 95-96 موسٰیؑ/عیسٰیؑ written موسیٰ
+  (ع)/عیسیٰ (ع), as AE3.
+
+Left for a human to check, in our text (not changed):
+- AE19 92 نَجِيِّ اللّٰهِ: the Mafatih's parallel (Ziyarat Warith, the
+  first Mashhad ziyarat) has نبي الله; our English follows نجي.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
