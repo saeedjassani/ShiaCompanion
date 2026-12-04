@@ -4213,6 +4213,47 @@
   "@settingsPrayerMethodIraq": {
     "description": "A Shia prayer time method: the times the holy shrines of Najaf and Karbala announce. Also beside Calculation method in Settings when chosen."
   },
+  "settingsEventDates": "Event dates",
+  "@settingsEventDates": {
+    "description": "Settings, Prayer times (beside Adjust Hijri date): whose dates the Islamic calendar's events follow, where communities remember an event on different days (e.g. Imam Reza's martyrdom)."
+  },
+  "settingsEventDatesBody": "Some events are remembered on different dates in different places: Imam Reza's martyrdom, for one, is on 17 Safar in the Indian subcontinent and at the end of Safar in Iran and Iraq. Choose whose dates the calendar, the widgets and event notifications follow.",
+  "@settingsEventDatesBody": {
+    "description": "Under the title of the Event dates sheet. 'Event notifications' as in eventNotificationsTitle."
+  },
+  "settingsEventDatesAutomaticHint": "By your location: {tradition}",
+  "@settingsEventDatesAutomaticHint": {
+    "description": "Under Automatic in the Event dates sheet: the dates it uses at the reader's location, e.g. 'By your location: Indian subcontinent'.",
+    "placeholders": {
+      "tradition": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsEventDatesAutomaticNoLocation": "Every date until your location is known",
+  "@settingsEventDatesAutomaticNoLocation": {
+    "description": "Under Automatic in the Event dates sheet before the reader's location is known: until then the calendar shows every date (settingsEventDatesAll)."
+  },
+  "settingsEventDatesSubcontinent": "Indian subcontinent",
+  "@settingsEventDatesSubcontinent": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: the dates Shia communities of India, Pakistan and Bangladesh keep."
+  },
+  "settingsEventDatesSubcontinentHint": "India, Pakistan and Bangladesh",
+  "@settingsEventDatesSubcontinentHint": {
+    "description": "Under Indian subcontinent in the Event dates sheet."
+  },
+  "settingsEventDatesIranIraq": "Iran and Iraq",
+  "@settingsEventDatesIranIraq": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: the dates of Iran's official calendar and Iraq's shrines."
+  },
+  "settingsEventDatesAll": "Every date",
+  "@settingsEventDatesAll": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: every date any community gives, so an event can show on more than one day."
+  },
+  "settingsEventDatesAllHint": "Each event on every date it is remembered on",
+  "@settingsEventDatesAllHint": {
+    "description": "Under Every date in the Event dates sheet."
+  },
   "prayerMethodNoticeIraqTitle": "Prayer times now match the holy shrines",
   "@prayerMethodNoticeIraqTitle": {
     "description": "Shown once on Home's prayer times card, to a reader in Iraq whose times an update moved onto the holy shrines' method."
