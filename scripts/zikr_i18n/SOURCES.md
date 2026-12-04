@@ -1225,6 +1225,88 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AC1 (2026-12-04)
+
+The verses and merits of the Ghadir ziyarat, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic). ؐ/ؑ written (ص)/(ع), (س)
+for Lady Fatimah; ﴿…﴾ glosses written (…); ئ izafat written یِ; "کیلئے"
+written "کے لیے".
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AC1 | Ziyarat on the Day of Ghadir | https://mafatih.duas.co/ziarat-ghadeer (the second ziyarat, rows 1-463, all scraped: 494 rows numbered 1-494; rows 464-494 are the page's third, short ziyarat, not ours); its introduction for the merits | 509 of the 513 untranslated (1, 3-189, 191-468, 470-482, 485-514), so 511 of 515; and the merits |
+
+- **Blank:** 190 (من عدل بك من فرض الله عليه ولايتك: the page's "جو ...
+  آپ کی ولایت سے منہ موڑے رہا" reads عدل عن, "turned away from your
+  wilayah", for "equated with you one on whom your wilayah was made
+  obligatory", as our English has it); 469 (our 468 has ولا يحيط, "nor
+  can the maligner comprehend", as our English; the page's Arabic and
+  Urdu have يحبط, "چھپا نہیں سکتا"); 483-484 (ولما رأيت ان قتلت
+  الناكثين...: the page has "آپ سے لڑتے ہیں", "they fight you", for "you
+  had killed / fought them"; 485 takes the next row).
+- **Divided:** our lines are the old English Mafatih's wrapped lines,
+  which break mid-clause (امين الله / على وحيه, آل / محمد), so nearly
+  every row is divided at our line breaks, in order. A row whose phrase
+  straddles a break sits whole in the segment that holds most of its
+  Arabic (e.g. 6 takes "اس کی وحی اور محکم امر کے امانت دار" for امين
+  الله على وحيه; 29, 43, 57, 63, 72, 124, 133, 206, 289, 329); where Urdu
+  word order allowed, a row is cut into its own phrases instead (98-99
+  "آپ نے اپنی رضا مندی کا اظہار نہیں کیا / رضائے الہی کے خلاف سہل
+  پسندی سے"; 147-148; 401-402 "اور سب سے عجیب اور بڑی مصیبت / آپ کے
+  حق کا انکار کیے جانے کے بعد یہ ہے"; 486-487; 490-492; 506-508).
+- **Left out of a row** (the rest of it kept): 85, the gloss ﴿علیؑ﴾
+  after صراط مستقیم; 101, "دیکھنے، سننے" for مراقبا, so مراقبا has no
+  Urdu; 360, "ان کا عذر و بہانہ سن کر" (بعد الاعذار misread as "on
+  hearing their excuses"; our English: "after completing the argument");
+  455, "اور نافرمانی کی" (والجور عن القصد read as a second act; our
+  English: "their mistakes and tyranny").
+- **Fixes:** 161 جحدك "آپ سے جنگ کرنے والا" now "آپ کا منکر", the
+  page's own word in row 140 (154); 255 عارضه "ان کے مخالف" now "اس کے";
+  452 "آپ کو ... خواہش کی" now "آپ سے"; 140 "اقوال میں مختلف نہیں" now
+  "اختلاف نہیں"; 146 a stray leading "کہ" dropped; typos مؤونوں (32),
+  "صبر تحمل" (116), "روشن تردلیل" (332), "پرحملہ" (337), "چکیں تھیں"
+  (371), "تقررکی" (452), جنہم (494); بلندئ written بلندیِ (407);
+  brackets dropped in 78 ([خدا]), 347 ([آپ نے فرمایا]), 378 ([یاسر]),
+  513 ([اور کامیاب افراد]); ﴿بن عبدود﴾ (299) and ﴿تحکیم﴾ (457) written
+  (…); dropped "اور" for و restored in some 25 places (39, 55, 88, 104,
+  107, 135, 150, 155, 221, 236, 288, 297, 353, 374, 446, 449, 460, ...),
+  and "یا" for او in 393.
+- **Kept as printed but loose:** 16 "سلام ہو" before the رحمة; 25
+  مشركون as "مشرک ہو گئے"; 29 محتسبا as "خیر خواہ" (also 127); 38 in
+  the third person; 49-50 address the Imam as "تو"; 75 العادل بك غيرك as
+  "who accepts another than you"; 85 فاهدنا as "قائم رکھ ہمیں"; 103
+  احتسبت ربك as "صبر کیا"; 125-126 واولى لمن عند عنك as "these [faults]
+  belong to your enemies" (our English: "he certainly perished who
+  intentionally opposed you"); 224 نهض as "رک گئے"; 318-319 كفيتهم
+  المؤنة as "نان و نفقہ کا انتظام کیا" (as our English, "arranged for
+  their provisions"); 349-351 (فيدعها رأي العين وينتهز فرصتها...); 416
+  ظلمك as "who does not recognise your right"; 425-426 leave out كما
+  اجاب; 437 جل ذكره as "واضح"; 471-475 the present tenses as past; 503
+  لعنا وبيلا as "لعنت اور انہیں عذاب دے"; 506-508 خص ... باللعن as
+  "مخصوص اظہار بیزاری کر" (our English: "mark out ... with curse"); 513
+  drops الآمنين.
+- **Merits:** our English's one sentence. "یہ زیارت معتبر اسناد کے ساتھ
+  امام علی نقی (ع) سے نقل کی گئی ہے" is the page's introduction; the
+  rest (he recited it at the tomb on Ghadir day when al-Mu'tasim had
+  summoned him to Iraq) is ours, from our English, as the page does not
+  have it. The page's narration from Imam al-Rida on visiting the tomb
+  on Ghadir day and the author's note after row 463 (it may be recited
+  any day, near or far) are not in our English and are not used.
+
+Left for a human to check, in our Arabic (not changed; the Urdu follows
+the page and our English where they agree):
+- 468 ولا يحيط (the Mafatih: ولا يُحْبِطُ, "cannot annul"); 469 is blank
+  until this is settled.
+- Apparent typos: 40 اَنْزَلْتَہٗ (page and English: أنزله, "revealed"),
+  82 التَّبَعَ (اتبع), 82 and 126 عِنْدَ (عَنَدَ), 279 یَعْلَمُوْنَ
+  (یعملون, "for what they have done"), 305 بُهَمَ (page بِهِمُ), 338
+  لِخَرْمِكَ (لحزمك), 396 اللهَ (اللهُ), 420 "اَجْرَ یَا" (أجريا), 441
+  غُرِفَ (page عُزِفَ; our English "covered"), 458 خَطَرْتَہٗ (حظرته,
+  "you warned") and "وَاَبَاحُوَاذَنْبَهُمُ" (two words run together).
+- 27 has no فی الله, 177 السيف without ب, 357 no فلما (the page has
+  each; our English has "Then when" at 357, so 357's Urdu keeps "جب").
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
