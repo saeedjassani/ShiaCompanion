@@ -1876,6 +1876,103 @@ the page and our English where they agree):
 - 27 has no فی الله, 177 السيف without ب, 357 no فلما (the page has
   each; our English has "Then when" at 357, so 357's Urdu keeps "جب").
 
+### Urdu for AL6 (2026-12-04, PM)
+
+The verses of the Samarra ziyarat of Imam al-Hasan al-Askari, whose
+labels and instructions already had Urdu, by the same workflow and
+conventions as the batches above (`web_source.py duasco`, `deck_source.py
+align`, each segment read against our Arabic, a row divided at the Arabic
+clause boundary in order). ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah, one
+(ع) after a whole nasab (the page's "حسنؑ ابن علیؑ" is "حسن ابن علی
+(ع)"); ولئ/وصئ written ولیِ/وصیِ; "کیلئے"/"لئے" written "کے لیے"/"لیے".
+`web_source.py` found every row on the three pages (150, 11 and 9),
+numbered without gaps (each page's highest number is its row count).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AL6 | Ziyarat of Imam al-Hasan al-Askari (a.s.) — Samarra | https://mafatih.duas.co/ziarat-imam-askari (rows 1-67, the ziyarat and the salawat after it; rows 68-150, the dua after the prayer), https://mafatih.duas.co/thursday-ziarat (rows 1-11, the Thursday ziyarat), https://mafatih.duas.co/salawat-imam-askari (rows 1-9, the salawat tab) | 236 of the 239 verses; with the 5 lines already done, 241 of 244 segments |
+
+- The pages' Arabic matches ours row for row (ours is the old English
+  Mafatih's, unhamzated: ابا, اوليائه, ٱلائمة).
+- AL6 has no merits note in English. The ziyarat page's introduction
+  (the Shaykh's narration from Imam al-Askari that his grave in Samarra is
+  a safety for both sides, with al-Majlisi I's gloss) and the salawat
+  page's (Abu Muhammad al-Yamani asking the Imam for his own salawat) are
+  there for one.
+- Blank:
+  - 72 (اللهم فكما اناب بحسن الاخلاص في توحيدك): "پس اے معبود جیسے وہ
+    دنیا سے گئے تیری توحید میں خلوص کے ساتھ" reads اناب (he turned to
+    You) as departing this world. 73-74 and 75's "اسی طرح" read on
+    without it.
+  - 189 (واتحفنا بولايته): "ان کی سلطنت دکھانا" (show us his kingdom)
+    for "grant us, as a gift, loyalty to him".
+  - 220 (ومشاويه الفطرة): the page makes it a second object, "اور فطری
+    بدیاں بھی ان کے سروں پر ڈال دے" (cast the natural evils too on their
+    heads), where it is a second place the curses are kept (in the evil
+    parts of creation and the deformities of nature); 221 keeps the
+    row's "ان کے سروں پر ڈال دے" for دائرة عليهم.
+- Divided at the Arabic boundary, in order: 1-3 (rows 1-2: "اے ابو محمد"
+  goes to 2 with its name), 35-36, 37-38, 39-40, 41-42, 44-45, 47-49
+  (rows 41-42: "اور مجھے قرار دے حق کے مددگاروں،" / "پیروکاروں، حق کے
+  ساتھیوں،" / "دوستوں اور چاہنے والوں میں"), 53-54, 55-56, 57-58,
+  59-60, 61-62, 64-65, 75-76, 77-78, 80-81, 89-90, 91-92, 93-94, 102-103,
+  104-105, 106-107, 110-111, 114-115, 118-119, 123-124, 125-126, 128-130
+  (rows 85-86), 134-135, 137-139, 141-142, 146-147, 148-150, 151-152,
+  153-154, 155-156, 161-162, 171-172, 173-174, 175-176, 177-178,
+  179-180, 181-182, 183-184, 188-189, 191-192, 195-196 (rows 130-131:
+  row 131's "تو تُو نے [مہلت] دی" goes to 195 with فامهلته, without the
+  brackets), 197-198, 202-203, 204-205, 210-211, 212-213, 216-217,
+  218-219, 220-222, 225-226, 227-228; in the salawat 231-232, 233-234,
+  235-236, 237-238, 240-242 (rows 7-8).
+- Rebuilt from the rows' own words, where Urdu order put them across our
+  boundary: 83-84 ("کہ بے شک تو بڑے فضل و احسان والا ہے" now "کہ بے شک
+  تو بڑے فضل والا" / "اور احسان والا ہے"); 121-122 ("وہ رحمت جو ہمیشہ
+  ہمیشہ رہے جب تک ..." now "... وہ رحمت جو ہمیشہ رہے" / "ہمیشہ ہمیشہ جب
+  تک زمانہ قائم و باقی ہے"); 168-169 (the row's "کے مساوی و برابر" is
+  كفاء ... وإزاء, so "... صبر کرنے والوں کے اجر کے مساوی" / "اور کامیاب
+  ہونے والوں کے ثواب کے برابر"); 214-215 ("اور ابلیس اور اس کے دوستوں کے
+  مقبوضہ شہر اپنے دوستوں کو دلا" now "اور ابلیس کے مقبوضہ شہر" / "اور
+  اس کے دوستوں کے شہر اپنے دوستوں کو دلا"); 223-224 (the verb "ان پر
+  پھٹکاریں پڑتی رہیں", جارية فيهم, moves to 223; 224 "اور ہر چاشت و ظہر
+  میں"); 241-242 ("بہترین رحمت جو تو نے کسی پر کی ہے" / "اپنے برگزیدوں،
+  اپنی حجتوں اور اپنے نبیوں کی اولاد میں سے").
+- Kept as printed but loose: 3 الهادي as "الہادی"; 14 الراشدين as
+  "ہدایت کرنے والے" (as 13's الهادين); 21 الداعي بحكم الله as "حکم خدا
+  سے تبلیغ کرنے والے"; 22 الناطق بكتاب الله as "قرآن کریم کی تشریح کرنے
+  والے"; 25 ولي النعم as "نعمتوں کے وسیلے"; 27 سفينة الحلم as "بردباری
+  کے جامع"; 30 "یقین والوں کو ان کی معرفت حاصل ہے"; 33 الانطماس as
+  "فراموش ہونے"; 45 يشكر سعيي as "حاضری کو پسند کرے"; 54 adds "سیدھے";
+  78 جده as "نانا"; 80 drops من لدنك; 82 مغفرة as "نجات"; 89 المرسلين
+  as "انبیاء"; 94 adds the titles "عسکری" and "نقی"; 95 مولى as
+  "غلام"; 113 الطلائع as "پیش گوئیوں"; 115 يشهد بها as "اپنی آنکھوں سے
+  دیکھیں"; 128 الخيرين as "پسند کردہ"; 136 المحجوب as "گوشہ نشین"; 141
+  مفتاحي as "ذریعہ"; 152 الكافيين as "پوری طرح رہبری کرنے والے"; 153
+  ملك as "فرشتے" (plural); 167 الاحن المائلة as "مصیبتوں"; 172 محقق
+  زماننا as "ہمارے آج کے زمانے میں حق نما"; 173 اليوم الموعود as "وعدہ
+  شدہ" (without "day"); 177 المنصور بالرعب as "رعب و دبدبہ والے"; 181
+  المدر as "ریت"; 182 الوبر as "پروں"; 188 احرسنا بدولته as "ان کی حکومت
+  آنے تک باقی رکھنا" (keep us until his rule, not guard us by it); 194
+  استنظرك/انظرته as "زندگی مانگی"/"زندگی دی"; 197 adds "یہاں"; 201
+  حرفوا الكلم عن مواضعه as "کلام و احکام کو تبدیل کیا"; 204 نقض بنيانه as
+  "جڑ سے اکھاڑے گا", و as "لیکن"; 207 "ان کی" for his; 209 اجعل دائرة
+  السوء عليهم as "شیطانوں کا گھیرا تنگ کر"; 219 المستودعة في مناحس
+  الخلقة as "مخلوق میں سے نجس چیزوں کے لیے قرار دے رکھی ہیں"; 221-222
+  دائرة/موكلة as "سروں پر ڈال دے"/"چھائی رہیں"; 224 غدو ورواح as "چاشت و
+  ظہر"; 235 المذكر as "اعلان کرنے والے"; 242 رسلك as "نبیوں".
+- Fixes: a dropped "اور" for و restored at the head of 30, 33, 37, 39,
+  45, 46, 77, 97, 110, 117, 123, 134, 145, 157, 163, 195, 198; 148 "کو" added (the row
+  has "وسیلہ بناتا ہوں موسٰیؑ بن جعفرؑ جو"); 21 "ہوکہ" spaced; 34 "ہو نے"
+  and 99 "د یتا" joined; 98 "بہتر ین" now "بہترین"; 159 a comma between
+  "دونوں پاک ہیں" and "دونوں پاک اصل ہیں"; 162 "تیرے جنت" now "تیری
+  جنت"; 233 "چمکتا ہوں نور" (typo) now "چمکتا ہوا نور"; 240 پرودگار now
+  پروردگار; موسٰی written موسیٰ (148, 157). The ؐ/ؑ the page puts after a
+  plural or dual (19 "نبیوںؑ", 140 "امامؑ") or after آپ (86-95) is
+  dropped; 9 and 78 keep (ص) after خاتم الانبیاء, the Prophet.
+
+Left for a human to check: nothing in our Arabic; AL6's Persian (from
+Ansarian, above) has 225-226 blank, while here the page's row 149 divides
+cleanly at "فلاح" / "اور آخرت میں کامیابی دے".
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
