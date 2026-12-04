@@ -1120,6 +1120,25 @@ In our text (not changed):
 
 - [ ] **Session-26 reviewer (fixed AL1 24's spelling only)**: AJ2 24 صاحب العاشرة as "ایمان کے دس درجوں کے مالک" (our English "the tenth rank"); AL11 468 the page's gloss "امام العصر (ع)" for به; AL11 513 the odd "تو بھی"; AH4 26 سيدة النساء as "سیدہ زہرا (س)"; AH4 9-10 both start "کہ". All the page's wording: keep, or blank?
 
+### Session 27, Urdu from the Urdu Mafatih: AC1, AI3, AP5, AI15 (notes: SOURCES.md, the four "(2026-12-04)" sections). Read by two independent Urdu reviewers (fixes applied: AC1 7, AI3/AP5/AI15 36).
+- [ ] **AC1 468 / 469**: our Arabic وَلَا يُحِيطُ (our English "comprehend"); the Mafatih ولا يُحْبِطُ ("cannot annul"). 469 is empty until settled. Change our text?
+- [ ] **AC1 190 (and 191)** left empty: the page reads عدل بك as عدل عن. An own rendering needs a translator; 191's الله عليه ولايتك has no Urdu either.
+- [ ] **AC1 483-484** left empty: the page's "they fight you" for قتلت (you fought them). Keep empty?
+- [ ] **AC1, our Arabic (apparent typos)**: 40 اَنْزَلْتَہٗ (page and English: أنزله), 82 التبع, 82/126 عِنْدَ for عَنَدَ, 279 یعلمون for یعملون, 305 بُهَمَ, 338 لخرمك for لحزمك, 396 اللهَ, 420 "اَجْرَ یَا", 441 غُرِفَ (page عُزِفَ), 458 خطرته for حظرته and "وَاَبَاحُوَاذَنْبَهُمُ" run together; missing words the page has: 27 في الله, 177 ب before السيف, 357 فلما. Fix?
+- [ ] **AC1 merits**: the opening clause is the page's; the al-Mu'tasim summons is the translator's Urdu from our English (not on the page). Keep?
+- [ ] **AC1, loose renderings kept from the page**: 506-508 خص باللعن as "اظہار بیزاری"; 224 نهض as "رک گئے"; 125-126 واولى read "more fitting" (our English "perished"); 345-346 بقولك attached to doubt; 152 القائل لك "آپ کے لیے فرمایا"; 207 مقيم and 386 اجمعين untranslated; 273-275 one phrase sits a line late. A native reader's check.
+- [ ] **AI3 413**: our Arabic ولا حائف (unjust), the Urdu Mafatih ولا خائف (afraid); 413 empty until settled. Which?
+- [ ] **AI3 216, 390, 461** left empty (page mistranslates: Yunus praying for punishment; "bound to Your oneness"; "پہچان والی ڈھال"). Keep empty?
+- [ ] **AI3 merits**: Abu Hamza's story - our English "sixth column, a shirt and a jubbah", the Urdu Mafatih "seventh column, a coat of mail (زرہ)"; the Imam Ali narration - our English "one could hardly pass" (the book: "a goat"), and it leaves out the angels of the next night. Paragraphs 2 (Bab al-Thu'ban) and 6 (Gabriel's visit) have no Urdu (not on the site); 1 and 5 are the translator's sentences in the page's words. Fix our English?
+- [ ] **AI3 100**: "حلال و احرام" for حِلّي وإحرامي (outside/inside ihram?); our English "legal or illegal". **AI3 199, 324**: الذنوب التي بيني وبينك as "حائل" (stand between) where it usually means private sins. Keep the book's wording?
+- [ ] **AP5 46, 58, 201, 203, 267, 294** left empty (the page mistranslates each; see SOURCES.md). 46 needs another Urdu source. Keep empty?
+- [ ] **AP5 65**: our Arabic and the page read فَبَلَغَ, our English follows فَبَلَّغَ (as AP2 8). Fix our Arabic?
+- [ ] **AP5, religious wording from the book**: 75-76 ("better than" a prophet's reward), 261 السيدة الكبرى named as Lady Khadijah (our English "grand lady"), 265 الخلف glossed "قائم (ع)", 105 القيم بامرك "تیرے حکم پر قائم رہنے والے" (our English "the custodian by Your order" is odd too), 47 the greeting تسليم missing. A scholar's look?
+- [ ] **AI15 6, 178** left empty (page mistranslates: "by God's best name"; الواقي "پہچان والی"). Keep empty? **AI15 8** omits "Allah" as the page does.
+- [ ] **AI15, our Arabic**: typos 14 مَقْبُولَهً, 115-116 حيِنَ, 102 يَا ا رْحَمَ, and many hamzas/vowels missing that the page has. A proofreading pass?
+- [ ] **AI15 1**: our English instruction ends with a stray "All Audio together", and its reviewed Urdu carries it ("تمام آڈیو ایک ساتھ"). Remove from both?
+- [ ] **AI15 merits**: none in English; the page's introduction (Imam al-Sadiq to Abu Basir on the mosque's merits) could supply them. Add?
+
 ## Tooling
 
 - [ ] **`translit.py`** gives "LAHUBI-RA" for «لَهٗ بِئْرَ» (fixed by hand in

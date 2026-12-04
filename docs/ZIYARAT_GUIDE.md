@@ -1156,13 +1156,31 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
   (opus). Review items: "Session 26" under "Translations" in the
   review file.
 
+**Session 27 (2026-12-04): Urdu for AC1, AI3, AP5 and AI15.**
+
+- PR #495 (sessions 25-26) was still open with CI green but a cancelled
+  iOS build; this session's permission check refused to merge a PR it had
+  not opened, so this run is stacked on its branch (its PR includes #495).
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AC1 509 of 513 (`ziarat-ghadeer` rows 1-463; 190, 469,
+  483, 484 left empty) and merits; AI3 452 of 456 (seven `masjid-kufa-*`
+  pages and `dua-amn`; 216, 390, 413, 461 empty) and 13 of 15 merits
+  paragraphs; AP5 283 of 289 (`ziarat-rasoolullah-distance`, `-juma`,
+  `salawat-rasool-by-imam-ali`; 46, 58, 201, 203, 267, 294 empty) and
+  merits; AI15 179 of 181 (`masjid-sahla`, and `masjid-kufa-maqam-nuh`
+  for the Maqam Nuh prayer; 6, 178 empty). Read by two independent Urdu
+  reviewers (opus), fixes applied (AC1 7, the others 36). Notes in the
+  four "(2026-12-04)" sections of SOURCES.md; review items "Session 27"
+  in the review file.
+- AK5 (664) was skipped: open PR #498 machine-translates it.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (314 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (331 items). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1173,19 +1191,21 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    an Urdu of unstated origin on fzic.org; AG5 tab 7 has none found).
    **Next run, in order:**
    Session 26 did AJ2 (but 37), AL1, AL5, AL11 (but 555, 647), AG14
-   (but 142), AK15, AH4 and AH7. **Next run:** the guide-linked
+   (but 142), AK15, AH4 and AH7; session 27 AC1, AI3, AP5 and AI15
+   (blanks listed in the review file). If PR #495 is still open, merge
+   it (or this run's PR, which contains it) first. **Next run:** the guide-linked
    entries below still lack Urdu verses (counts from session 26's
    survey; pages matched by sitemap slug only, so open each page and
    check it holds the text before aligning). Take the largest first,
    about 3 sets of 300-500 segments per run, one opus agent per set,
    then one independent Urdu reviewer over all of them:
-   - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`), AC1
-     513 (`ziarat-ghadeer`), AI3 456 (the 11 `masjid-kufa-*` pages),
-     AE19 416 (`ziarat-imam-reza-2`, `dua-ziarat-imam-reza`,
+   - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`; only
+     once PR #498, its machine translation, is merged or closed - then
+     the published Urdu replaces the MT segment by segment), AE19 416 (`ziarat-imam-reza-2`, `dua-ziarat-imam-reza`,
      `ziarat-wida-imam-reza`; the Sahifa Radawiyya forms may not be
-     there), AP5 289 (`ziarat-rasoolullah-distance`), G30 249
+     there), G30 249
      (`ziarat-jamia-3`..`-5`?), AL6 239 (`ziarat-imam-askari`), AH5 234
-     (`ziarat-imam-taqi`, `-2`..`-4`), AI15 181 (`masjid-sahla`);
+     (`ziarat-imam-taqi`, `-2`..`-4`);
    - medium: AG5 175 (not tab 7), G83 163 (`ziarat-ashoora-2`), AG8 160
      (`ziarat-imam-hussain-1`..`-6`), G75 152 (`ziarat-arafa`), AG6 139,
      AC3 135 (`ziarat-eids`), E12 106, AK6 104, AL7 80 (its dua needs a
