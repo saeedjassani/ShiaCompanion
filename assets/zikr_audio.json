@@ -1382,5 +1382,35 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AS37": [
+    {
+      "file": "dua_giving_thanks_sahifa37_96k.mp3",
+      "label": "Sahifa Sajjadiya 37: Giving Thanks"
+    }
+  ],
+  "AS38": [
+    {
+      "file": "dua_asking_pardon_wronging_others_sahifa38_96k.mp3",
+      "label": "Sahifa Sajjadiya 38: Asking Pardon for Wronging Others"
+    }
+  ],
+  "AS39": [
+    {
+      "file": "dua_seeking_pardon_mercy_sahifa39_96k.mp3",
+      "label": "Sahifa Sajjadiya 39: Seeking Pardon and Mercy"
+    }
+  ],
+  "AS40": [
+    {
+      "file": "dua_when_death_mentioned_sahifa40_96k.mp3",
+      "label": "Sahifa Sajjadiya 40: When Death Is Mentioned"
+    }
+  ],
+  "AS41": [
+    {
+      "file": "dua_covering_protection_sahifa41_96k.mp3",
+      "label": "Sahifa Sajjadiya 41: Asking for Covering and Protection"
+    }
   ]
 }
