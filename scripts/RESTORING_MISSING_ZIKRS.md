@@ -761,6 +761,9 @@ below):
 8. **Tooling:** `silah.py` skips words ending in اله (`وَاٰلِهٖ`, `مَالِهِ`),
    marks a root hā (`تَتَشَابَهٗ`), and `apply_to_text` marks every copy of a
    word once one copy qualifies (E42's بِهِ before hamzat al-wasl).
+   On 2026-12-01 the Ziyarat Guide review fixed «وَاٰلِهِ» -> «وَاٰلِهٖ» by hand
+   in AE3, AE17, AQ2, AK17 and AK19; 87 more cases sit in other
+   entries (scanner: `scripts/zikr_arabic/silah_ale.py`).
 
 **Next:** 7 is ordinary restoration work with `source_check.py` (it is a
 test now - see "The check" above) and can be done in a cloud session; then

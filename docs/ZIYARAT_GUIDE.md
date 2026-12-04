@@ -1197,13 +1197,51 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
   (from an audio/MT batch, not this guide's work). Full `flutter test`:
   two page tests flaked under load and passed alone.
 
+**Session 29 (2026-12-01, on its own branch; merged 2026-12-04): the review
+list, re-checked against sources.**
+
+- Done on 2026-12-01 but left unmerged until 2026-12-04, so sessions 23-28
+  above did not see it. The merge renumbered the Urdu those sessions added
+  to AG18, AH9, AL1 and AL11 (this pass changed their segments; one AG18
+  line it removed lost its new Urdu) and moved their review items under
+  "Added after the 2026-12-01 pass" in the review file, with the new
+  numbers. Their session notes above keep the old numbers.
+
+- A Baghdad site for Uthman ibn Sa'id's tomb (`uthman_ibn_said_tomb`,
+  links AM6 and AM3); `translit.py`'s «بِئْرَ» and `zikr_i18n.py
+  check`'s Quran reciter fixed.
+- The owner chose to close the source-backed review items. Six opus
+  agents re-checked all 206 open items in `docs/ZIYARAT_GUIDE_REVIEW.md`
+  against mafatih.duas.co, duas.org, the Arabic Mafatih and Bihar
+  (OpenITI, fetched raw from GitHub), alkafeel and fzic: 156 closed, 69
+  fixed, 35 left as real decisions, each with a recommendation. The
+  file now lists only those, then a log of what was closed or fixed.
+- Fixes, in brief: readings settled by the sources (AE3 izn «لِذٰلِكَ»,
+  G68 «تامة … مترادفة», AL5's fathas, AJ3 «تَحُلُّ», AM6, AE19, AH2/AH5
+  «شُكْرًا شُكْرًا»), English slips (AH2/AH5 "showing enmity towards your
+  enemies", AL9/G78, AP5, B6, AP2), structure (AL7 two tabs, AL1's repeated
+  title, AG14's headings, AH9's narration lines to merits), new links and
+  merits (AG21 from AD3/R1, G30 -> G31, G1, G51, H17), "Aqeel" -> "Aqil",
+  silah «وَاٰلِهٖ» in this list's entries; translations: Urdu خاک شفا and
+  نماز تحیت مسجد, Arabic «كما أورده» and مئة, Urdu سو مرتبہ, Persian
+  آیت‌الکرسی, Gujarati ઇમામ, ફાતેહા, મુબાહલા, માથા તરફ (the published
+  Gujarati Quran keeps its own spellings; only decode typos were fixed
+  there), honorifics in ur AE17. Each changed translation was read by a
+  fresh reviewer per language.
+- Found, not done: `silah.py` misses «وَاٰلِهِ» about 80 more times outside
+  this list's entries (item 8 in `scripts/RESTORING_MISSING_ZIKRS.md`);
+  AL11 tab 1's lost Sardab ziyarat and AG5 tab 6's cut qunoot (both in
+  Bihar, now open review items).
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (343 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
+   each with a recommendation, plus four lists of native-reader notes and
+   the 135 items sessions 23-28 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
