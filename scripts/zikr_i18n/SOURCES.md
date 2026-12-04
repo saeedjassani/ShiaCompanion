@@ -1225,6 +1225,118 @@ Left for a human to check (not changed):
 
 - Tooling: `web_source.py duasco` silently skips rows whose Arabic has too few vowel marks; this batch checked its row counts with a parser of its own.
 
+### Urdu for AI3 (2026-12-04)
+
+The verses and merits of the acts of Masjid al-Kufa, whose labels and
+instructions already had Urdu, by the same workflow and conventions as the
+batches above (`web_source.py duasco`, each row read against our Arabic, a
+row divided at the Arabic clause boundary in order). Every page's row
+count matched its own numbering (none skipped). ؐ/ؑ written (ص)/(ع), (س)
+for Lady Fatimah and Hawwa; نبئ written نبیِ; "کیلئے"/"لئے" written "کے
+لیے"/"لیے". The salawat صلى الله عليه وآله, which the pages fold into a
+ؐ, takes the pages' own words for it elsewhere ("خدا رحمت کرے ان پر اور ان
+کی آل (ع) پر", as AK4 52), and the name before it drops its (ص) (5, 46,
+61, 123).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AI3 | Recommended Acts (Aamal) of Masjid al-Kufah | https://mafatih.duas.co/masjid-kufa-entry (2-63), https://mafatih.duas.co/masjid-kufa-pillar4 (68-117), https://mafatih.duas.co/masjid-kufa-pillar7 (121-244, and 366, 368, 370), https://mafatih.duas.co/dua-amn (236, row 2), https://mafatih.duas.co/masjid-kufa-pillar5 (248-280), https://mafatih.duas.co/masjid-kufa-pillar3 (286-364), https://mafatih.duas.co/masjid-kufa-maqam-nuh (376-500), https://mafatih.duas.co/masjid-kufa-mehrab (506-519); merits from the pillar7, pillar5 and pillar3 pages' prose | 452 of 456 verses, and the merits |
+
+- The other Kufa pages in the sitemap are other entries: dakka-qada (AI4),
+  center (AI5), maqam-imam6 (Imam al-Sadiq's seat), namaz-hajat and merits
+  (prose only, not in AI3's English); kufa is the index.
+- Blank:
+  - 216 (وهو يريد ان يعذبهم, "while He intended to punish them"): the
+    page has "کہ وہ ان پر عذاب کی دعا کر چکے تھے", Yunus having prayed
+    for their punishment.
+  - 390 (لعلمي بوحدانيتك وصمدانيتك, "because I know Your oneness"): the
+    page has "تاکہ تیری یکتائی ... کے ساتھ وابستہ ہو جاؤں", "so that I may
+    be bound to Your oneness".
+  - 413: our Arabic is ولا حائف في عدلك ("nor unjust"); the page's is
+    خائف, and its Urdu "اور نہ عدل کرنے میں خائف ہے" (afraid) follows it.
+  - 461 (واسترني بسترك الواقي): the page's "اپنی پہچان والی ڈھال" (a
+    recognising shield) for الواقي, perhaps a typo.
+- Divided at the Arabic clause boundary, in order: 2-3, 13-14, 15-16 (row
+  9 joins 16), 17-19 (rows 10-11: "اور ان کی حکمت کے مقام پر، سلام ہو
+  ان کے بزرگوں" / "آدم (ع) و نوح (ع) ..."), 24-25, 28-29, 30-31, 32-34
+  (rows 21-22), 38-39, 40-41, 45-46, 47-49 (rows 31-32), 50-51, 55-56,
+  58-59, 60-61, 70-71, 79-80, 81-82, 83-85, 86-87, 88-89, 91-92, 95-97,
+  102-104, 105-106, 110-111, 121-123, 124-125, 129-130, 134-135, 139-140,
+  144-145, 150-151, 153-154, 159-160, 162-163, 171-174, 175-178 (rows
+  88-92), 187-194, 201-202, 205-206, 213-214, 222-223, 227-230, 232-233,
+  239-240, 243-244, 250-251, 275-278, 292-294 (the page's "اے میرے
+  مالک", يا سيدي, opens its next row and goes back to 294), 296-299,
+  300-301, 311-318, 322-323, 325-326, 327-328, 331-333 (the page's
+  "مالک" for the third يا سيدي opens its next row), 343-344, 350-351,
+  353-354, 361-362, 377-379 (the page's "اے اللہ" for يا الله opens its
+  next row), 383-384, 392-393, 395-396, 401-403, 406-409, 412, 415-416,
+  418-419, 422-423, 425-427, 429-433, 436-450, 465-467 (يا شفيق يا رفيق
+  falls across two rows), 470-476, 483-484, 486-490, 506-517.
+- 83-85 (صلى الله عليه وآله وعليك وعلى جميع المرسلين...): the page has
+  "ہم ایمان رکھتے ہیں آپ پر، تمام رسولوں، پیغمبروں اور صادقین پر" ("we
+  believe in you ..."), a misreading of the blessing. Rebuilt from the
+  page's words: 83 the salawat as above, 84 "اور آپ پر اور تمام رسولوں،",
+  85 "پیغمبروں اور صادقین پر".
+- 235-236 (Sahifa 7's first two lines, which the pillar7 page stops after
+  one): 235 is the pillar7 page's (without its اللهم, which our text does
+  not have), 236 the Dua Amn page's row 2. 364, 366, 368 and 370 (the
+  lines the Abu Hamza story points to, which the pillar3 page names in
+  Arabic only) take the page's own rows 80+82 and the pillar7 page's rows
+  for the same words, so 225/370 and 208/366 read alike.
+- 416 (عليه السلام, which the page folds into a ؑ after Yunus) is "ان پر
+  سلام ہو", the page's words at 62.
+- Kept as printed but loose: 6 مباركا as "بہترین"; 18 drops آثار; 29
+  خاصة نفس المنتجبين as "پاک اصل لوگوں کی روحانی خاصیت"; 37 مهيمن
+  القاضي الاعلى as "تسلط رکھنے والے منصف"; 39 زلفى as "بلند تر"; 79-80
+  (المرسلين والصديقين as one group, "خدا کے مامور کیے ہوئے حق گو"); 98-99
+  (اولياء وموالي and قسمي dropped); 102-104 (فصل المقام وفصل الخطاب as
+  places, اعين الحي الذي لا ينام as "کھلی آنکھیں ... جو سوتی نہیں");
+  109; 113 وليا as "مالک"; 128 على مواهب الله as "خدا کی بخششوں ...
+  والے"; 135; 152 and 342 احب الاشياء as "پسندیدہ چیزوں"; 160 drops
+  البيان; 164 رجاء عفوك as "پردہ پوشی"; 219 مكاني as "کھڑے"; 231-232;
+  250-251 (four names as two); 261 كفيته as "مدد"; 397-400 وضعته as
+  "نازل کیا"; 401-403 عند as "کی خاطر"; 459; 460 درع as "قلعے"; 462-463
+  (يكفي من كل شيء ولا يكفي منه شيء as "help"); 482 احصيت as "جانتا ہے";
+  484, 494, 500 يا كريم as "اے بخشنے والے"; 493 فليحسن العفو as "تو
+  بہترین پردہ پوشی کرنے والا ہے".
+- Fixes: 21 "ان ائمہؑ" (plural, for الامام) now "امام (ع)"; 10 "کہ خدا
+  پاک تر ہے" now "اور"; 14 adds "پاکیزہ" (الطاهرين, which the row drops);
+  72, 152, 351, 353 a dropped "اور"; 95 drops a stray "اور" (علي is
+  وصيه); 105 "حکمائے الٰہی میں" now "ہیں"; 124 adds "اور" (ولا اله);
+  175, 301 "خزانہ" now "خزانے"; 198, 323 add "تک" (منتهى رضاك); 203
+  "اس بارے میں"; 240 "چھپی باتوں کا جانتا ہے" now "کو جانتا ہے"; 443
+  "پیمانہ کو" now "پیمانے کو"; 477 يا كريم as "اے بلند" now "اے کریم",
+  the page's word at 427; typos پرودگار (227), مبعود (469), "تا لے"
+  (409), "توبہت" (487), "بے چار گی" (497), "برلانے" (474), "مانگتاہوں"
+  (291, 359), "والاہوں" (299); 87 نبئ written نبیِ.
+- Merits: our English's paragraphs 1, 3-5 and 7-15 (of 15). Left out,
+  not on the site: 2 (Bab al-Thu'ban, where the serpent came to Imam
+  Ali) and 6 (Gabriel's visit to Imam Ali at the fifth column). 1 and 5
+  are ours in the pages' words (the entry page's "مصباح الزائر وغیرہ میں
+  ہے", the pillar5 page's "حضرت جبرئیل علیہ السلام کا مقام نماز" and "سید
+  بن طاؤس نے فرمایا ہے"); 3 the pillar7 page's opening line; 4 its closing
+  paragraph; 7-12 the pillar5 page's introduction and its note after row
+  29; 13-15 the pillar3 page's last two paragraphs, linking AK5 by its
+  Urdu title. Where the page and our English differ the English is
+  followed: 4 "one could hardly pass" (page: "بمشکل بکری گذر سکتی تھی",
+  a goat), the angels' second night left out, al-Kafi's "صحیح سند" left
+  out, "this is the place where Imam Ali used to be" without "where he
+  prayed", and Imam al-Hasan's taking his place "at the seventh column"
+  (page: "وہاں"); 10 attributed to Imam al-Sadiq (page: "ایک حدیث میں");
+  13 without the tasbih; 14 "a turban, a shirt and a jubbah" (page: "سر
+  پر عمامہ، جسم پر زرہ", a coat of mail) and the sixth column (page:
+  seventh); the page's closing sentences (the Amir's seventh ziyarat, and
+  Abu Hamza going on with the Imam) are our pointer to AK5.
+
+Left for a human to check, in our text (not changed):
+- AI3 413: our ولا حائف في عدلك against the Urdu Mafatih's خائف.
+- AI3 merits, Abu Hamza's story: our English has the Imam stop at the
+  sixth column and wear "a shirt and a jubbah"; the Urdu Mafatih (the
+  book) has the seventh column and a coat of mail (زرہ).
+- AI3 merits: the Imam Ali narration's "one could hardly pass" is the
+  book's "a goat could hardly pass"; our English also leaves out the
+  angels who come the next night.
+
 ### Dua Sanamay Quraish — ShianeAli.com booklet (2026-11-16)
 
 | uid | Zikr | Source | Segments |
