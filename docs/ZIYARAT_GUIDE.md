@@ -1252,7 +1252,7 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    - **next run:** E12 106, AL7 80 (its dua needs a page besides
      `ziarat-samara-wida`), AN1 73, E3 69 (`dua-after-ziarat-imams`),
      G74 68, AL15 65, G7 49 (vs AG18), AI16 39 (`masjid-zaid`), AI4 32,
-     B1 27, AC2 27, I9 25 - about three sets of 200-250; then AH5 and
+     B1 27 (also rewritten by #509), AC2 27, I9 25 - about three sets of 200-250; then AH5 and
      AG5 if #509 is in;
    - (done in session 29: G83, G75, AG8, AC3, AK6; AG6 partly)
    - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
