@@ -45,12 +45,19 @@ cd android/wear
 ```
 
 **Round screens.** Every item in a `TransformingLazyColumn` applies
-`rememberTransformationSpec()`, so it shrinks and fades near the top and
-bottom edges instead of running past the bezel: Material components through
-`transformation = SurfaceTransformation(spec)`, the app's own rows through
-`transformingSurface`/`transforming` (`ui/ListItems.kt`), each after
-`Modifier.transformedHeight(this, spec)`. Play rejected 100146 for full-width
-rows cut off at the edges; a new list item needs the same.
+`rememberRoundScreenTransformationSpec()` (`ui/RoundScreenFit.kt`): Material
+components through `transformation = SurfaceTransformation(spec)`, the app's
+own rows through `transformingSurface`/`transforming` (`ui/ListItems.kt`),
+each after `Modifier.transformedHeight(this, spec)`. It is Wear's
+`rememberTransformationSpec()` plus a fit: each item is scaled down as far as
+it takes for its rounded box to stay inside the circle, and fades out where
+it would have to shrink below 30%. Wear's spec alone shrinks rows only deep
+in the edge zone, and Play rejected both 100146 and 100147 ("Watch shapes")
+for rows and text cut off just inside it. Items must fill the list's width.
+`RoundScreenFitTest` draws each list screen unmasked, scrolls it top to
+bottom in 4% steps, and fails on any pixel outside the circle (failing
+frames are kept in `app/build/outputs/round-fit/`); a new screen or list
+item belongs in it.
 
 Library versions are the newest that build with the phone app's toolchain (AGP
 8.13, compileSdk 36). Wear Compose 1.7 needs AGP 9.1 and compileSdk 37; move
