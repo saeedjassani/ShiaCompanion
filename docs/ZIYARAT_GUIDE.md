@@ -1255,10 +1255,6 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
      B1 27, AC2 27, I9 25 - about three sets of 200-250; then AH5 and
      AG5 if #509 is in;
    - (done in session 29: G83, G75, AG8, AC3, AK6; AG6 partly)
-   - medium, older list: AL7 80 (its dua needs a
-     page besides `ziarat-samara-wida`), AN1 73, E3 69
-     (`dua-after-ziarat-imams`), G74 68, AL15 65, G7 49 (vs AG18), AI16
-     39 (`masjid-zaid`), AI4 32, B1 27, AC2 27, I9 25;
    - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
      G78, B3, and the short non-Mafatih forms G50-G82, which have no
      page.
