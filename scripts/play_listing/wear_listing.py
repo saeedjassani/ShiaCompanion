@@ -185,11 +185,6 @@ class Edit:
             params={'uploadType': 'media'}, data=path.read_bytes(),
             headers={'Content-Type': 'image/png'})['image']
 
-    def validate(self):
-        # Needs the same flag as commit, or Play answers 400 "Changes cannot be
-        # sent for review automatically".
-        self._call('POST', self.url(':validate'), params={'changesNotSentForReview': 'true'})
-
     def commit(self):
         # changesNotSentForReview: Play has rejected a Wear OS build, so it
         # refuses to send changes for review from the API anyway, and the
@@ -288,7 +283,8 @@ def main():
             if len(after) != len(shots):
                 raise RuntimeError(f'{code} has {len(after)} Wear OS screenshots after upload, '
                                    f'expected {len(shots)}')
-        edit.validate()
+        # No edits:validate: once Play has rejected a build it answers 400 to
+        # validate with or without changesNotSentForReview. Commit validates.
         result = edit.commit()
         committed = True
         print(f'Committed edit {result.get("id", edit.id)} with changesNotSentForReview=true. '
