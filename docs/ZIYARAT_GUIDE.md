@@ -1197,11 +1197,47 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
   (from an audio/MT batch, not this guide's work). Full `flutter test`:
   two page tests flaked under load and passed alone.
 
-**Session 29 (2026-12-04, night): Urdu for G83, G75, AG8, AG6, AC3, AK6.**
+**Session 29 (2026-12-01, on its own branch; merged 2026-12-04): the review
+list, re-checked against sources.**
+
+- Done on 2026-12-01 but left unmerged until 2026-12-04, so sessions 23-28
+  above did not see it. The merge renumbered the Urdu those sessions added
+  to AG18, AH9, AL1 and AL11 (this pass changed their segments; one AG18
+  line it removed lost its new Urdu) and moved their review items under
+  "Added after the 2026-12-01 pass" in the review file, with the new
+  numbers. Their session notes above keep the old numbers.
+
+- A Baghdad site for Uthman ibn Sa'id's tomb (`uthman_ibn_said_tomb`,
+  links AM6 and AM3); `translit.py`'s «بِئْرَ» and `zikr_i18n.py
+  check`'s Quran reciter fixed.
+- The owner chose to close the source-backed review items. Six opus
+  agents re-checked all 206 open items in `docs/ZIYARAT_GUIDE_REVIEW.md`
+  against mafatih.duas.co, duas.org, the Arabic Mafatih and Bihar
+  (OpenITI, fetched raw from GitHub), alkafeel and fzic: 156 closed, 69
+  fixed, 35 left as real decisions, each with a recommendation. The
+  file now lists only those, then a log of what was closed or fixed.
+- Fixes, in brief: readings settled by the sources (AE3 izn «لِذٰلِكَ»,
+  G68 «تامة … مترادفة», AL5's fathas, AJ3 «تَحُلُّ», AM6, AE19, AH2/AH5
+  «شُكْرًا شُكْرًا»), English slips (AH2/AH5 "showing enmity towards your
+  enemies", AL9/G78, AP5, B6, AP2), structure (AL7 two tabs, AL1's repeated
+  title, AG14's headings, AH9's narration lines to merits), new links and
+  merits (AG21 from AD3/R1, G30 -> G31, G1, G51, H17), "Aqeel" -> "Aqil",
+  silah «وَاٰلِهٖ» in this list's entries; translations: Urdu خاک شفا and
+  نماز تحیت مسجد, Arabic «كما أورده» and مئة, Urdu سو مرتبہ, Persian
+  آیت‌الکرسی, Gujarati ઇમામ, ફાતેહા, મુબાહલા, માથા તરફ (the published
+  Gujarati Quran keeps its own spellings; only decode typos were fixed
+  there), honorifics in ur AE17. Each changed translation was read by a
+  fresh reviewer per language.
+- Found, not done: `silah.py` misses «وَاٰلِهِ» about 80 more times outside
+  this list's entries (item 8 in `scripts/RESTORING_MISSING_ZIKRS.md`);
+  AL11 tab 1's lost Sardab ziyarat and AG5 tab 6's cut qunoot (both in
+  Bihar, now open review items).
+
+**Session 30 (2026-12-04, night): Urdu for G83, G75, AG8, AG6, AC3, AK6.**
 
 - PR #507 (sessions 25-28) is merged; this run starts from master.
-  AH5 and AG5 were skipped: open PR #509 (the owner's review-list pass)
-  rewrites both.
+  AH5 and AG5 were skipped: PR #509 (the review-list pass, session 29) was
+  still open and rewrites both; it merged during this run.
 - Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
   in parallel: G83 all 163 verses and merits (`ziarat-ashoora-2`); G75
   151 of 152 and merits (`ziarat-arafa`); AG8 157 of 160 and merits
@@ -1213,7 +1249,7 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
   `haram-najaf-after-namaz`; 50, 61, 75, 103 empty). Read by two
   independent Urdu reviewers (opus), fixes applied (about 60 segments).
   Notes in the six "(2026-12-04, night)" sections of SOURCES.md and the
-  review note after them; review items "Session 29" in the review file.
+  review note after them; review items "Session 30" in the review file.
 
 **What's left (start here):**
 
@@ -1221,7 +1257,9 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (351 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
+   each with a recommendation, plus four lists of native-reader notes and
+   the items sessions 23-28 and 30 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1234,7 +1272,7 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    Session 26 did AJ2 (but 37), AL1, AL5, AL11 (but 555, 647), AG14
    (but 142), AK15, AH4 and AH7; session 27 AC1, AI3, AP5 and AI15
    (blanks listed in the review file); session 28 AL6, G30 and AE19
-   (AE19 only partly: its forms are mostly not on the site); session 29
+   (AE19 only partly: its forms are mostly not on the site); session 30
    G83, G75, AG8, AC3, AK6 and AG6 (partly). If an autopilot PR is still
    open, stack on the newest autopilot branch (merging was refused to
    these sessions). **Next run:** the guide-linked
@@ -1246,15 +1284,13 @@ next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
    - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`; only
      once PR #498, its machine translation, is merged or closed - then
      the published Urdu replaces the MT segment by segment), AH5 234
-     (`ziarat-imam-taqi`, `-2`..`-4`) and AG5 175 (not tab 7) - both
-     only once PR #509 (the owner's review pass, which rewrites them) is
-     merged or closed, so the segments do not shift under the Urdu;
-   - **next run:** E12 106, AL7 80 (its dua needs a page besides
-     `ziarat-samara-wida`), AN1 73, E3 69 (`dua-after-ziarat-imams`),
-     G74 68, AL15 65, G7 49 (vs AG18), AI16 39 (`masjid-zaid`), AI4 32,
-     B1 27 (also rewritten by #509), AC2 27, I9 25 - about three sets of 200-250; then AH5 and
-     AG5 if #509 is in;
-   - (done in session 29: G83, G75, AG8, AC3, AK6; AG6 partly)
+     (`ziarat-imam-taqi`, `-2`..`-4`) and AG5 175 (not tab 7) - PR #509
+     (session 29) is merged, so both can be done now against its text;
+   - **next run:** AH5 and AG5 (one set each), then E12 106; after
+     that AL7 80 (its dua needs a page besides `ziarat-samara-wida`),
+     AN1 73, E3 69 (`dua-after-ziarat-imams`), G74 68, AL15 65, G7 49
+     (vs AG18), AI16 39 (`masjid-zaid`), AI4 32, B1 27, AC2 27, I9 25;
+   - (done in session 30: G83, G75, AG8, AC3, AK6; AG6 partly)
    - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
      G78, B3, and the short non-Mafatih forms G50-G82, which have no
      page.

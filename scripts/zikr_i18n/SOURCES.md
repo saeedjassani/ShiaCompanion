@@ -3694,4 +3694,4 @@ owner's review list), 5, 9, 24, 52, 58, 60, 70, 79, 84, 94, 98-99, 108,
 paragraphs 2, 5, 9; AG8 43, 50, 57, 71, 91 and the merits; AC3 8, 42,
 62, 100, 102, 103, 118; AK6 18, 77, 84. AG6 unchanged. The blanks stand;
 the reviewers' suggested wording for them is on the owner's review list
-(`docs/ZIYARAT_GUIDE_REVIEW.md`, "Session 29").
+(`docs/ZIYARAT_GUIDE_REVIEW.md`, "Session 30").
