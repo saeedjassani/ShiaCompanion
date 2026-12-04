@@ -3269,3 +3269,144 @@ The errors MT is most likely to repeat elsewhere:
   «[Commencer] par le Nom de DIEU...» stays Fakhri's Quran wording only.
   E33 and E85 keep «Au Nom de Dieu», because the litany that follows repeats
   it.
+
+### Urdu for G83 (2026-12-04, night)
+
+The verses and merits of the second (lesser-known) Ziyarat Ashura, whose
+instructions already had Urdu, by the same workflow and conventions as the
+Urdu batches above (`web_source.py duasco`, `deck_source.py align`, each
+segment read against our Arabic, a row divided at the Arabic clause
+boundary in order; ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah; "کیلئے"
+written "کے لیے"). `web_source.py` found all 143 rows, numbered 1-143
+without gaps (each number twice on the page, none skipped).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| G83 | Ziyarat Ashura Ghair Maroofa | https://mafatih.duas.co/ziarat-ashoora-2 (زیارت عاشورا غیر معروف: rows 1-127, the ziyarat; rows 128-143, the prostration; its introduction for the merits) | all 163 verses; with the 5 lines already done, 168 of 168 segments; and the merits |
+
+- Blank: none.
+- Divided at the Arabic boundary, in order: 5-6, 7-8, 14-15, 16-17, 22-23
+  (rows 15-16), 33-34 (rows 26-27: "ان (ظالموں) سے" goes to 33 with
+  منهم), 37-38 (rows 30-31), 39-40 (rows 32-33), 46-47 (rows 39-40: the
+  row's "بہترین اجر دے" goes to 47 with افضل), 49-50 (rows 42-43), 63-64,
+  68-70 (rows 59-60), 73-74, 75-77 (rows 64-65), 79-81 (rows 67-68),
+  83-84, 85-86, 88-89, 94-96 (rows 78-79), 97-98 (rows 80-81), 103-104
+  (rows 86-87), 108-109, 111-112, 115-117 (rows 96-97), 135-136, 152-153
+  (rows 130-131), 156-158 (rows 134-135), 159-160 (rows 136-137), 164-165,
+  166-167. Joined: 163 (rows 140-141).
+- Rebuilt from the rows' own words, where Urdu order put them across our
+  boundary: 22-23 ("خدا کی رحمتیں اور اس کی برکتیں ہوں" / "اور سلام ہوں
+  آپ پر اے ابا عبد اللہ حسین" now "... اور سلام ہوں آپ پر" / "اے ابا عبد
+  اللہ حسین (ع)"); 55-56 ("اور مجھے قرار دے اپنے حضور باعزت اور مقربین
+  میں سے دنیا اور آخرت میں" now "... باعزت دنیا اور آخرت میں" / "اور
+  مقربین میں سے"); 159-160 ("جو حسن و حسین کے اصحاب کے ہمراہ وہم رکاب ہو"
+  now "... جو حسین (ع) کے ہمراہ" / "اور حسین (ع) کے اصحاب کے ہمراہ و ہم
+  رکاب ہو").
+- Kept as printed but loose: 10 ثار الله as "قربان خدا" (as the famous
+  Ziyarat Ashura's Urdu); 13 حلت as "اترتی ہیں"; 24 آبائك as "بزرگوں";
+  30 تحيفكم as "بے گھر کرنے"; 32 عز وجل as "تعالیٰ"; 39 البر الرحيم as
+  one "بڑا مہربان"; 43 عند الله as "جو اس نے آپ کے لیے خاص کیا ہے"; 47
+  مصابا بمصيبة as "آپ کے کسی عزادار" (any mourner of yours, for anyone
+  afflicted); 54 صلوات as "سلامتی"; 59 present-tense اتوسل واتوجه as
+  past; 75 اوجب عليهم as "ضرور لعنت کر ان پر"; 78 adds "اپنی ہر لعنت کا
+  راستہ" and has ذلك as "ان کے ظلم"; 91 اول ظالم as "ان پہلے ظالموں"
+  (plural, where 87 has the singular "اس پہلے ظالم"); 98 سلبوا حريمه as
+  "خیمے تاراج کرنے"; 108 لقهم as "ملاقات کر ان سے"; 117 تحية as "درود",
+  with "بہت بہت" added; 131-145 احسن الله لك العزاء as "بہترین اجر دے"
+  (reward, for consolation); 150 جميع ما ناب من خطب as "اس بڑی مصیبت";
+  153 بخيرتك واوليائك as one "برگزیدہ دوستوں"; 157 المقام المشهود as
+  "مقام معین"; 159 قدم صدق as "بہترین آمد"; 162 مهجهم as "گردنیں"; 165
+  وعيدك as "سخت گیری".
+- Fixes: a dropped "اور" for و restored at the head of 14, 27, 31, 36, 71
+  (second clause), 73, 74, 78, 96, 106, 112, 113, 116, 137, 140, 144,
+  151, 158, 164; 157 "پر" added ("مقام معین پر"); 57 a stray "کہ" dropped ("چاہتا ہوں کہ محمد ... کے صدقے"); 70
+  "زیاد" now "اولاد زیاد" for آل زياد, as the row's own "اولاد یزید" for
+  آل يزيد; 97 "پر" added ("لوٹنے والوں پر"); 136 پرودگار now پروردگار;
+  154 فضلیت now فضیلت; 160 the row's "حسنؑ" (a typo; the Arabic is
+  الحسين) now "حسین (ع)"; spacing in 10 ("پراے"), 29 ("پرستم"), 42
+  ("دنیا وآخرت"), 46 ("عزا داری"), 69 ("ولعنتی"), 133 ("پرسلام"); 98
+  "(امامؑ)" written "(امام)"; the ؐ/ؑ after آپ (130) and after اہل بیت
+  (88) dropped; trailing commas dropped (28, 29, 166).
+- Merits: the second paragraph is the page's introduction ("یہ زیارت
+  عاشورا غیر معروف ہے ... جو اہم کاموں میں مشغول رہتے ہیں۔"), with its
+  "زیارت مشہورہ" as our English's link to [Ziyarat Ashura](G4) and its
+  last clause following our English (those whom a more important matter
+  keeps from G4). The first is the page's "مزار قدیم میں اس کا جو طریقہ
+  درج ہے"; our English's "without the explanatory introduction" is not on
+  the page and is left out.
+
+Left for a human to check, in our text (not changed):
+- G83 21 reads فَاِنَّ لِلّٰهِ وَاِنَّ اِلَيْهِ رَاجِعُوْنَ (no alif after
+  each نّ); the page, our English and 48/51 have فَاِنَّا ... وَاِنَّا.
+
+### Urdu for G75 (2026-12-04, night)
+
+The verses and merits of Imam al-Husayn's ziyarat on the Day of Arafah,
+whose instructions already had Urdu, by the same workflow and conventions
+as G83 above (ؐ/ؑ written (ص)/(ع), (س) for Lady Fatimah and Lady
+Khadijah, one (ع) after a whole nasab as AL6; ولئ/وصئ/نبئ written
+ولیِ/وصیِ/نبیِ; "کیلئے"/"لئے" written "کے لیے"/"لیے"). `web_source.py`
+found all 154 rows, numbered 1-154 without gaps (none skipped).
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| G75 | Ziyarat of Imam Husayn (a.s.) on the Day of Arafah | https://mafatih.duas.co/ziarat-arafa (زیارت روز عرفہ: rows 1-87, the ziyarat; 88-99, the dua after the prayer; 100-128, Ali al-Akbar and the martyrs; 129-154, al-Abbas; its introduction for the merits) | 151 of the 152 verses; with the 13 lines already done, 164 of 165 segments; and the merits |
+
+- Blank:
+  - 3 (اللّٰهُ اَكْبَرُ, at the shrine's gate): the page prints it
+    ("ﷲُ ٲَكْبَر۔") as an unnumbered line with no Urdu.
+- Divided at the Arabic boundary, in order: 44-46 (rows 39-41), 49-52
+  (rows 45-49), 53-55 (rows 50-51), 75-77 (rows 74-75), 83-85 (rows
+  81-82), 92-93 (rows 88-89), 94-96 (rows 90-91), 100-102 (rows 95-96),
+  103-106 (rows 97-99), 118-119, 122-123, 131-132 (rows 121-122), 134-136
+  (rows 125-128), 142-144 (rows 131-132), 151-153 (rows 142-145), 155-157
+  (rows 146-148), 159-163 (rows 150-154). Joined: 47 (rows 42-43), 61
+  (57-58), 62 (59-60), 64 (62-63), 114 (106-107), 133 (123-124), 145
+  (133-134), 146 (135-136), 150 (140-141). 79 and 80 are rows 77 and 78
+  (`align` put both on row 78, the words being the same).
+- Rebuilt from the rows' own words, where Urdu order put them across our
+  boundary: 50-51 (the row's "میں آپ پر اور آپ کی رجعت پر ایمان رکھتا" /
+  "اور یقین رکھتا ہوں احکام دین پر" now "... کہ میں آپ پر ایمان رکھتا
+  ہوں" / "اور آپ کی رجعت پر، اور یقین رکھتا ہوں احکام دین پر", as our
+  English pairs the return with belief); 76-77 ("اور آپ کے حبداروں کی
+  دعاؤں کی قبولیت کے لیے آمین کہتے ہیں": "آمین کہتے ہیں", المؤمّنين, goes
+  to 76); 92-93 ("تیرے لیے" goes to 93 with سجدت لك); 155-157 ("چل کے
+  آیا ہوں", قصدت, opens 156); 162-163 (the row's "کسی کو لوٹایا" goes to
+  163 after "ان کی طرف آنے والوں میں سے").
+- Kept as printed but loose: 5 drops كثيرا; 9 adds "سبھی"; 27 بمشهدك as
+  "روضہ"; 46 حتى اتاك اليقين as "حتیٰ کہ شہید ہو گئے"; 52 خواتيم عملي as
+  "اپنے عمل کی جزا"; 58 قائد ... الى جنات النعيم as "... کے پیشوا ...
+  نعمتوں والی جنت میں داخلے تک"; 60 امام التقى as "پرہیزگاروں کے امام";
+  62 ثدي as "سرچشمہ"; 64 النفس as "یہ دل"; 70 رسول الله as "رسول عربی"
+  and بك موتورا as "آپ کے خون کا بدلہ لینے کے دعویدار" (our English:
+  "became cut off"); 77 شيعتك as "حبداروں"; 84 تهيأت as "گھوڑے تیار
+  کیے"; 94 لان as "یہی وجہ ہے کہ"; 98 التحية as "دعا"; 120 المؤمنين as
+  "مسلمانوں"; 122 منهم as "ان کے اس عمل پر"; 135 فافوز as "پہنچتا" and
+  مع الشهداء والصالحين as "جو شہیدوں اور نیک لوگوں کا مقام ہے"; 146 the
+  second امة as "اس"; 149 third person "وہ"; 152 آبائك as "اپنے بزرگوں";
+  157 جزيل احسانك as "مہربانی".
+- Fixes: a dropped "اور" for و restored at the head of 6, 29, 46, 47
+  (second clause), 57, 58, 62 (second clause), 75, 134, 143, 155 (second clause);
+  56 the row's opening "رحمتیں ہوں" (the end of row 50's salawat) dropped;
+  58 a trailing "سلام" dropped (it would make الى جنات النعيم a greeting);
+  50 "سولوں" now "رسولوں", and "ایمان رکھتا" given its "ہوں"; 78 "برکات
+  ہو" now "برکات ہوں"; 143 "ہے" dropped before the row's "تھا" in 144;
+  34 (ع) added after موسیٰ, as the page has for the other prophets; موسٰی
+  written موسیٰ; spacing in 53 ("آپ پر ،آپ"), 57 ("پرہیز گاروں"), 114
+  ("پرجس"), 119 ("لیےناقابل"), 140 ("اباالفضل"); the ؐ/ؑ after a plural
+  (9 "رسولؐ", 73 "ائمہؑ") dropped; 14-21 and 102 one (ع) after the nasab.
+- Merits: our English's ten paragraphs are the page's introduction, in its
+  words, split as our English is. Left out, as our English has them not:
+  the page's "لیکن یہاں ہم زائرین کا شوق بڑھانے کے لیے ..." after the first
+  paragraph, and in Bashir's narration the reward of a visit on the day of
+  Eid (a hundred hajj, umrah and campaigns).
+
+Left for a human (or the owner) to check:
+- G75 76 is vowelled الْمُؤْمِنِيْنَ (believers; transliteration
+  "MOMENEENA"), while our English ("praying for the acceptance") and the
+  page (الْمُؤَمِّنِیْنَ, "آمین کہتے ہیں") read al-mu'ammineen, those who
+  say amen; the Urdu follows the English.
+- G75 merits, paragraph 3: our English has Bashir ask "What shall I be
+  awarded if I present myself at Mount 'Arafat on that day?"; the page has
+  "مجھ کو وقوف عرفات کا ثواب کہاں مل سکتا ہے؟" (how can I get the reward
+  of standing at Arafat?), which is the Urdu kept.
