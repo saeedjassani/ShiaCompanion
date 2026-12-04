@@ -3682,3 +3682,16 @@ numbered without gaps; the farewell is its section 8, rows 108-121.
   ("سید بن طاؤس نے فرمایا: مستحب ہے ..."), with "امام حسین (ع)" and "حرم
   مبارک سے" from our English, and "اور یہ کلمات کہے۔" for the page's
   "اور کہے:".
+
+### Review of the (2026-12-04, night) sections
+
+The six sections above were read by two independent Urdu reviewers
+(opus). Their fixes supersede the "kept as printed but loose" lists
+there: G83 47, 49, 54, 91, 93, 94, 108-109, 150, 153, 157, 159-160 and
+the merits' first paragraph; G75 3 (filled "خدا بزرگ تر ہے", on the
+owner's review list), 5, 9, 24, 52, 58, 60, 70, 79, 84, 94, 98-99, 108,
+109, 118, 120, 122, 125, 130, 135, 146, 149-152, 156-157 and merits
+paragraphs 2, 5, 9; AG8 43, 50, 57, 71, 91 and the merits; AC3 8, 42,
+62, 100, 102, 103, 118; AK6 18, 77, 84. AG6 unchanged. The blanks stand;
+the reviewers' suggested wording for them is on the owner's review list
+(`docs/ZIYARAT_GUIDE_REVIEW.md`, "Session 29").
