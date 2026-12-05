@@ -368,6 +368,286 @@ In our text (not changed):
 - [ ] AL7 84: "حجت قائم (ع)"; the Urdu overlays use both (ع) and (عج) after قائم/حجت (8 vs 3); recommendation: "(عج)", as 41 has it in this same zikr.
 - [ ] AL7 10: اجمع شملي kept as "مجھے سکون بخش" (our English: re-unify me); recommendation: "اور میری پراگندگی کو یکجا کر".
 
+#### Session 33, Urdu from the Urdu Mafatih: E3, G74, AN1 (merits), AL15, G7, AI16, AI4, B1, AC2, I9, G12, AI11, E136, AI5, AP12, AG2 (notes: SOURCES.md, the sixteen "(2026-12-05, night)" sections). Read by two independent Urdu reviewers (fixes applied: E3 1, G7 1, AI16 2, AI4 1, B1 1, AC2 2, AI11 1, E136 1, AI5 1, AP12 1, AG2 merits 2).
+
+##### E3 (Dua Aliyat al-Madhamin; source dua-after-ziarat-imams-2)
+
+- [ ] 70 is blank. Page row 123: "اور یہ سب اوصاف مجھ کو عنایت کر اور مجھ پر تکلیف نہ آنے دے" reads ولا تجعله علي as "let no hardship come upon me". Suggested: "اور یہ سب میرے حق میں قرار دے اور میرے خلاف قرار نہ دے، اپنی رحمت سے اے سب سے زیادہ رحم کرنے والے" (row 124 supplies the last clause).
+- [ ] 17 (ومواساتهم): the page's "ان کے ہمدردوں کے ساتھ" (with their sympathisers) was rebuilt as "اور ان سے ہمدردی کروں" (and console them). Confirm.
+- [ ] 37 (وبما أوجبت لهم): the page's "جو تو نے ان پر واجب کیا" (what You made due from them) changed to "ان کے لیے" (due to them, as our English). Confirm.
+- [ ] 54 (عماتي): the page's "چچیوں" (uncles' wives) changed to "پھوپھیوں" (father's sisters). Confirm.
+- [ ] 48 (وما قصرت عنه مسألتي...): kept the page's reading, "جو حاجات میں نے طلب کیں وہ اس سے بہت کمتر ہیں، میری قوتِ طلب اس سے عاجز ہے" (what I asked falls far short of it). Our English: "as regards the needs that my requests have not included...". Acceptable, or rebuild as "اور جو کچھ میرے سوال سے رہ گیا، جس سے میری قوت عاجز رہی اور جہاں تک میری عقل نہ پہنچی..."?
+- [ ] 66 (ولي حق موالاتي وتأميلي): kept the page's "اور مجھے آپ کی محبت میں آرزو کا حق پہنچتا ہے", which merges loyalty and hope into one right. Suggested: "اور مجھے اپنی دوستی اور امید کا حق پہنچتا ہے".
+- [ ] 63, our instruction (no Urdu on the page): "یہاں اس امام (ع) کا نام لیں جن کی زیارت کر رہے ہیں۔"
+
+##### G74 (Ziyarat of Imam Husayn, 1 Rajab / 15 Rajab / 15 Sha'ban; source ziarat-rajab)
+
+- [ ] 30 (وعلى جميع أهل الإسلام): the page's "تمام انسانوں کے ہاں" (all people) changed to "تمام اہل اسلام کے ہاں". Confirm.
+- [ ] 66 (وأسعدكم كما أسعد بكم): the page's "جیسی آپ کو یہاں سعادت بخشی" (as He made you happy here) rebuilt as "جیسی آپ کے ذریعے سعادت بخشی" (as He made others happy through you, our English). Confirm, or blank 66.
+- [ ] 27 (يا ثار الله وابن ثاره): kept the page's "اے قربان خدا اور قربان خدا کے فرزند" (O sacrifice of God); 45 renders ثار الله as "آپ کا ہی خون ہے جس کا بدلہ خدا لے". Keep, or align 27 with 45?
+- [ ] 58 (من شهيد محتسب): kept the page's "اے شہید خیر اندیش" (well-wishing martyr). محتسب is one who bears it seeking God's reward. Suggested: "اے وہ شہید جس نے خدا سے اجر کی امید رکھی".
+- [ ] Lines 2, 55, 68 are ours, built on the page's prose: 2 adds Lady Fatimah, Imam al-Hasan, Imam al-Husayn, the Imams and the asking of permission from our English (the page names only the Prophet and Amir al-Mu'minin); 55 "حضرت علی اکبر (ع)", 68 "شہداء" are the tab labels.
+- [ ] Merits paragraph 5's first sentence, "یہ دونوں زیارتیں شیخ مفید نے بڑھائی ہیں", is ours (from our English; the page only says "شیخ مفیدؒ فرماتے ہیں کہ اس کے بعد ..."). Our English's "Abu-Nasr" is the page's "ابن ابی نصر" (al-Bazanti): fix our English?
+
+##### AN1 (Ziyarat of Sayyid Muhammad, Balad; source ziarat-syed-muhammad-merits)
+
+- [ ] All 73 verses are blank: the Urdu Mafatih has no text of this ziyarat (its page says no particular ziyarat is narrated for him) and no page of the site carries any of it. Needs another Urdu source, or machine translation.
+- [ ] Merits: only our English's paragraphs 3-6 (the Mafatih's) are translated; 1-2 (the WikiShia biography: kunya, 228-252 AH, "Sabu' al-Dujayl", Balad 50 km south of Samarra) are not on the page and are left out. Ship like this?
+- [ ] Merits, the inscription: the page's "جب نو فرسخ چل کر کربلا پہنچے تو بیمار ہوئے" changed to "جب نو فرسخ چلے تو بیمار ہوئے" (he died at Balad, nine farsakhs from Samarra; Karbala is a slip for بلد). Confirm.
+
+##### AL15 (Salawat upon Imam al-Mahdi — Sardab, salawat-imam-zamaan)
+
+- [ ] 11 (وَٱكْشِفْ عَنْ بَأْسِهِ حِجَابَ ٱلْغَيْبَةِ), blank. The page: "ان
+  کی سختی دور کر، غیبت کا پردہ ہٹا دے" (adds "remove his hardship").
+  Suggested: "اور ان کی قوت سے غیبت کا پردہ ہٹا دے".
+- [ ] 19 (وَلاَ هَاماً إِلاَّ قَدَّهُ), blank. The page: "ان کے شر کو دبا
+  دیں" (their evil, for heads). Suggested: "اور کوئی سر نہ چھوڑیں مگر یہ
+  کہ اسے چیر دیں", or in the rows' short style "اور ان کے سروں کو چیر
+  دیں".
+- [ ] 37 (وَلاَ مَسْكَناً إِلاَّ فَتَّشَهُ), blank. The page: "ان کے مورچے
+  توڑ دیں" (trenches broken, for dwellings searched). Suggested: "اور ان
+  کے گھروں کی تلاشی لیں".
+- [ ] 47 (اَلسَّلاَمُ عَلَىٰ ٱلْحَقِّ ٱلْجَدِيدِ), kept as printed: "سلام ہو
+  اس پر جو امام بر حق اور مجدد ہے زندہ" - the trailing "زندہ" reads
+  oddly; perhaps "سلام ہو اس پر جو زندہ امام برحق اور مجدد ہے".
+- [ ] 12 (وَأَظْهِرْ بِظُهُورِهِ صَحَائِفَ ٱلْمِحْنَةِ), kept loose: "اور ان
+  کے ظہور سے مشکلوں کا دور ختم کر دے" (ends the ordeal, where the Arabic
+  makes its pages manifest). Check it is acceptable.
+- [ ] 52-53, 55-56, 68 take Dua Faraj's page (whose Arabic is ours there:
+  إِلٰهِي, مُنِعَتِ, كَافِيَانِ); the rest of the dua is the salawat page.
+  Decide whether one page's voice should run through (e.g. 53 would be
+  the salawat page's "اور رسوائی ہوچکی ہے").
+- [ ] 43-44 filled from `masjid-kufa-entry` row 4's wording (the page
+  prints the Arabic with no Urdu): "خدا بزرگ تر ہے، ..." and "اللہ کے
+  سوا کوئی معبود نہیں…". Confirm.
+- [ ] 70 الْغَوْثَ ×3 kept as "اے دادرس، دادرس، دادرس" (vocative); Dua
+  Faraj's page has "فریاد کو پہنچیں" ×3, closer to "(I seek) help!".
+
+##### G7 (Ziyarat of Hazrat Abbas, via AG18 / ziarat-abbas)
+
+- [ ] 49 (وَاَوْلِيَآئِهٖ فِى مَنَازِلِ الْمُحْسِنِيْنَ), blank. The page's
+  Arabic is المخبتين and its Urdu "اہل حق کی منزلوں میں". Suggested:
+  "اور اپنے ولیوں کے ساتھ، نیکوکاروں کی منزلوں میں" - or, if G7's
+  المحسنين is a slip for the books' المخبتين, correct the Arabic and use
+  the page's "اور اپنے ولیوں کے ساتھ، اہل حق کی منزلوں میں".
+- [ ] G7's Arabic against the book: 29 has no وَرِضْوَانُهٗ (the page and
+  AG18 have it, and our English says "pleasure"); 35 reads وَاَوْفَرَ
+  الْجَزَآءِ اَحَدٍ where the page has وأكثر الجزاء وأوفر الجزاء وأوفى
+  جزاء أحد (our English has four epithets: "vast, continuous, exemplary
+  and conclusive"); 30 مَضٰى without بِهِ; 27 عليهم السلام where the page
+  has صلى الله عليهم وسلم. The Urdu follows G7's Arabic (29 "اور اس کی
+  بخشش ہو آپ کی روح اور بدن پر"; 35 "اور فراواں تر جزا دے جو ...").
+- [ ] 45-46, divided inside AG18 66: "... اور بے شک آپ شعور رکھتے ہوئے
+  گامزن رہے" / "اپنے عمل کا، اس میں آپ نیکوکاروں کی پیروی" (G7 breaks
+  between بَصِيْرَةٍ and مِنْ اَمْرِكَ). Read it in the app.
+- [ ] 27 uses "ان پر سلام ہو" for عليهم السلام (the Urdu Mafatih's words
+  at AI3 416), not on this page.
+
+##### AI16 (Masjid Zayd, masjid-zaid + masjid-saasa)
+
+- [ ] 19 (وَبَحَبْلِ مَنْ اعْتَصِمُ إِنْ قَطَعْتَ حَبْلَكَ عَنِّي؟), blank.
+  The page: "جس رسی کو میں پکڑے ہوئے ہوں اگر تو اس رسی کو کاٹ دے" (no
+  question; it runs on into 20). Suggested: "اور اگر تو نے اپنی رسی مجھ
+  سے کاٹ دی تو میں کس کی رسی تھاموں گا؟". 20's "تو ہائے افسوس" was made
+  "پس ہائے افسوس" to stand without it.
+- [ ] 13 (وَلاَ لِعُقُوبَتِكَ مُتَعَرِّضٌ), kept: "اور نہ ہی اس لیے تھی کہ
+  میں تیری سزا کو روک لوں گا" ("that I would stop Your punishment", for
+  "nor was I courting Your punishment"). Perhaps "اور نہ اس لیے کہ میں
+  تیری سزا کا سامنا کرنا چاہتا تھا".
+- [ ] 9 (وَرَفَعَ إِلَيْكَ طَرْفَهُ حَذِراً رَاجِياً), kept: "اور تیری طرف
+  نیچی نظروں سے دیکھتا ہے امید کے ساتھ" - "lowered eyes" for a raised
+  gaze (حذرا, warily, read as downcast).
+- [ ] 40 (فَلْيَحْسُنِ ٱلْعَفْوُ مِنْ عِنْدِكَ), kept: "تو تیری بخشش بھی
+  حسین ہے" - a statement for the plea "let Your pardon be fine". Perhaps
+  "تو تیری طرف سے بخشش بھی اچھی ہونی چاہیے" (cf. AH5 68).
+- [ ] 41 the row's second vocative "اے بخشنے والے" (not in the Arabic)
+  dropped; 41 is "اے کرم کرنے والے خدا".
+- [ ] Merits paragraphs 2-6 come from the Sa'sa'a mosque page
+  (`masjid-saasa`), as our English covers that mosque; paragraph 1's
+  "ان کو ابدال تصور کیا جاتا ہے" stands for "regarded as one of the
+  loftiest personalities". Confirm.
+- [ ] Our Arabic 11: وَعِزَّ تِكَ (stray space) for وَعِزَّتِكَ.
+
+##### AI4 (Dikkat al-Qadha & Bayt al-Tasht, masjid-kufa-dakka-qada)
+
+- [ ] 8-9 (وَجْهِي خَاضِعٌ لِمَا تَعْلُوهُ ٱلاقْدَامُ / لِجَلاَلِ وَجْهِكَ
+  ٱلْكَرِيمِ), blank. The page: "میرا چہرا جھکا ہوا ہے چونکہ تیرے با
+  عزت اور با برکت جلوے نے اسے زیر کیا ہے" (leaves out لما تعلوه
+  الاقدام). Suggested: 8 "میرا چہرہ، جسے قدم روندتے ہیں، جھکا ہوا ہے",
+  9 "تیرے باعزت چہرے کے جلال کے آگے".
+- [ ] 22-25, blank. The page reads ذخرت ("I have stored up") as "اقرار
+  کیا"/"تسلیم کیا": rows 13-16 "اے معبود میں نے تیری وحدانیت کا اقرار
+  کیا، تیری ذات کو پہچانا" / "تجھ پرخلوص کے ساتھ ایمان لایا، اپنا خالص
+  ایمان اور تیری ربوبیت اور پروردگاری کا اعتقاد رکھا" / "میں نے اس
+  ولایت کو تسلیم کیا جو تو نے مجھے عطا کی" / "بوجہ ان کی شناخت کے جو
+  تیری مخلوق میں سے ہیں ...". Suggested: 22 "اے معبود! میں نے تیری
+  توحید کا اقرار ذخیرہ کر رکھا ہے", 23 "اور تیری معرفت اور تیرے لیے
+  اپنا اخلاص", 24 "اور تیری ربوبیت کا اقرار", 25 "اور میں نے ان کی
+  ولایت ذخیرہ کر رکھی ہے جن کی معرفت سے تو نے اپنی مخلوق میں سے مجھے
+  نوازا ہے".
+- [ ] 27 (لِيَوْمِ فَزَعِي إِلَيْكَ عَاجِلاً وَآجِلاً), blank. The page:
+  "جس دن تیرے سامنے خوفزدہ ہوں گا دنیا و آخرت میں". Suggested: "اس دن
+  کے لیے جب میں تیری پناہ میں آؤں گا، دنیا میں بھی اور آخرت میں بھی".
+- [ ] 2 (16:90) is our Urdu Quran's (A20 segment 90); the page prints
+  only the verse's opening. Confirm the choice.
+- [ ] 31 (وَإِزَاحَةَ مَا اخْشَاهُ مِنْ نِقْمَتِكَ), kept: the page makes it
+  a plea ("وہ مجھ سے دور کر دے") where the Arabic continues سألتك's list
+  (30-35); 30 ما زكا من نعمتك as "حصہ".
+- [ ] Merits: "شیخ حضرمی" (the page's "شیخ حضرمیؒ") where our English has
+  "Shaykh Khazir"; check the name in the book. The page has the well-known
+  order (مشہور ترتیب) where our English says "according to the opinion
+  of some scholars".
+- [ ] Our Arabic 2: وَٱلْبَغْيِيَعِظُكُمْ (missing space) for
+  وَٱلْبَغْيِ يَعِظُكُمْ.
+
+##### AC2 — Another Ziyarat on the Day of Ghadir
+
+- [ ] 19 (وَالْقَاسِطِيْنَ وَالْمَارِقِيْنَ عَنْ اَمْرِكَ) is blank. The page
+  has "تفرقہ ڈالنے والوں اور تیرے حکم کو نہ سمجھنے والوں کے ساتھ" (those
+  who sow division and those who do not understand Your command).
+  Suggested: "اور ظلم کرنے والوں اور تیرے حکم سے نکل جانے والوں کے ساتھ".
+- [ ] 13-14 rebuilt across our boundary: "اے اللہ! میں گواہی دیتا ہوں کہ
+  انہوں نے تیرے نبی (ص) کی طرف سے لوگوں تک پہنچائے" / "وہ احکام جو انہوں
+  نے حاصل کیے، اور وہ یاد رکھا جو یاد رکھنا چاہیے تھا". ما حُمِّل ("what
+  he was charged with") is the page's "جو ... حاصل کیے"; "جو ان کے سپرد
+  کیے گئے" would be closer.
+- [ ] 20 محتسبا as "خیر خواہی" (the page); "اجر کی امید میں" would be
+  closer. 23 مجتهدا is not rendered by the page ("پوری کوشش سے").
+
+##### E136 — Salawat upon Imam al-Reza (a.s.)
+
+- [ ] 1 (الَّذِي ارْتَضَيْتَهٗ وَرَضَّيْتَ بِهٖ مَنْ شِئْتَ مِنْ خَلْقِكَ) is
+  blank. The page has "کہ جن کو تو نے پسند فرمایا، تو اپنی مخلوق میں سے جس
+  کو چاہے پسند کر لیتا ہے" (You choose whom You will). Suggested: "جنہیں
+  تو نے پسند فرمایا اور ان کے ذریعے اپنی مخلوق میں سے جسے چاہا راضی کیا".
+- [ ] E136 is a new translation file and is not pinned yet: run
+  `zikr_i18n.py rebase` before committing.
+
+##### G12 — Ziyarat Jamia Saghira
+
+- [ ] 10-11 fixed: the page has "جو ان سے محبت کرے تو خدا اس سے محبت کرتا
+  ہے" / "جو ان سے دشمنی رکھے خدا اس سے دشمنی رکھتا ہے" (God befriends /
+  opposes him), for من والاهم فقد والى الله ("has befriended Allah"); now
+  "وہ خدا سے محبت رکھتا ہے" / "وہ خدا سے دشمنی رکھتا ہے", in the form of
+  rows 13-16. Confirm.
+- [ ] 3 محال معرفة الله as "خدا کی معرفت کے نشانوں" (the page); "خدا کی
+  معرفت کے مقامات" would be closer.
+
+##### AI5 — Centre of Masjid al-Kufah
+
+- [ ] 6 حَيِّنَا رَبَّنَا مِنْكَ بِالسَّلَامِ: the page reads حيّنا as "keep us
+  alive" ("ہمیں ... سلامتی کے ساتھ زندہ رکھ"); our English has "greet us
+  with peace". Kept, with "اپنی طرف سے" restored for منك. If "greet" is
+  wanted: "اے ہمارے پروردگار! ہمیں اپنی طرف سے سلامتی کا تحفہ عطا فرما".
+
+##### AI11 — Imam al-Sadiq's Bench, Masjid al-Kufah
+
+- [ ] 14 القائم على كل نفس بما كسبت as "ہر نفس کو اس کے کردار کے ساتھ
+  باقی رکھنے والے" (the page; namaz-imam-sadiq has "ہر نفس کو اس کے کیے کا
+  بدلہ دینے والے"). Suggested: "اے ہر نفس کے اعمال پر نگران".
+
+##### B1 — Etiquettes of Travel
+
+- [ ] 41 (اَللّٰهُ الْمَلِكُ) is ours, "اللہ بادشاہ ہے": the page prints the
+  engraving with no Urdu. 43 is from the app's Urdu Quran at 40:16.
+- [ ] 19 نفسي as "میری خواہش" (the page); "میرے نفس" would be closer. 8
+  احفظنا بحفظ الإيمان as "ہماری حفاظت فرما کر ہمارا ایمان اور ہماری جان
+  محفوظ رکھ" (the page).
+- [ ] Merits: the opening paragraph, the days-to-avoid line and part of
+  the prayer paragraph are rendered from our English (the page prints the
+  Persian couplets, and speaks of "گاڑی و موٹر" where our English has
+  riding or litters).
+
+##### I9 — General Taqibaat - 1
+
+- [ ] 13 is built from two pages: taqibat-common-2 rows 6-9 (its dua ends
+  يحيي ويميت وهو على كل شيء قدير) and taqibat-after-salam rows 9-10 for
+  our ويميت ويحيي وهو حي لا يموت بيده الخير.
+- [ ] Merits, the Fatihah/Kursi/Shahadah/Mulk narration: our English
+  names Imam al-Sadiq, the page Imam al-Baqir. Kept as our English.
+- [ ] Merits, the takbir narration: our English names "Ali ibn Tawus and
+  Ibn Baabwayh", the page "علی بن ابراہیم، سید ابن طاؤس اور ابن بابویہ";
+  the page's three names are used. Our English probably dropped "Ibrahim"
+  too.
+- [ ] Merits, Shaybah: our English has "blindness, lunacy, leprosy,
+  poverty and senility", the page "اندھے پن، دیوانگی، برص، جذام، پریشانی
+  اور فضول گوئی". Our English is followed ("... جذام، فقر اور بڑھاپے کی
+  ناتوانی").
+
+##### AP12 — Madinah and Its Mosques
+
+- [ ] 20 كفيته هول عدوه as "دشمن سے خوف میں ان کا مددگار ہوا" (the page);
+  suggested "اور انہیں دشمن کے خوف سے بچائے رکھا".
+- [ ] Merits: "ایک روپیہ" written "ایک درہم", as our English has it; the
+  note that Shaykh Abbas al-Qummi leaves the long Quba dua out for brevity
+  is rendered from our English.
+
+##### AG2 — Etiquettes of the Journey to Imam Husayn (a.s.)
+
+- [ ] 46 fixed: the page ends "اور ان نعمتوں میں اضافہ کر جو مجھے دی ہیں"
+  (an increase, not in the Arabic); now "اور ان سب نعمتوں کے لیے جو تو نے
+  مجھے دی ہیں", continuing صلاح ما أؤمل في ... وجميع ما أنعمت به علي.
+  Confirm.
+- [ ] Merits, the sweat narration: our English says seventy thousand
+  angels, the page a thousand. Our English is followed.
+- [ ] Merits, Mufaddal: our English "to visit is better than not to
+  visit; and not to visit is better than to visit"; the page has the two
+  in the other order. Our English is followed.
+- [ ] Merits, the rich and businessmen paragraph is rendered from our
+  English (the page's item 4 speaks of trains and aeroplanes instead).
+- [ ] Merits, Muhammad ibn Muslim: our English "your father" (Imam
+  al-Baqir to Muhammad ibn Muslim about Imam al-Husayn, his grandfather);
+  written "آپ کے جد بزرگوار امام حسین (ع)", as the page has it.
+
+##### The independent reviewers' questions
+
+New (not already on the drafters' review lists):
+
+- [ ] E3 12 (وَبِرَّهُمْ): the page, as AE19 417, leaves out the last of
+  the list ("and my acting kindly towards them"). Suggested ending: "... ان
+  کے دوستوں سے دوستی اور ان سے نیکی سے".
+- [ ] G74 48 (فَجَزَاكَ اللّٰهُ خَيْرَ جَزَاۤءِ السَّابِقِيْنَ): "پس خدا آپ کو
+  جزا دے اس سے بڑھ کر جو پہلے والوں کو دی" says "more than He gave the
+  earlier ones"; the Arabic is "the best reward of the forerunners".
+  Suggested: "پس خدا آپ کو سبقت کرنے والوں کی بہترین جزا دے".
+- [ ] G74 39 (اِنْ كَانَ وَعْدُ رَبِّنَا لَمَفْعُوْلًا): "کیونکہ" (because) for
+  the emphatic إن; E34 119 has "کہ ہمارے رب کا وعدہ پورا ہو کر رہتا ہے".
+  Align with E34?
+- [ ] E3 5 / AE19 408: the doubled "اپنی رحمت" fixed in E3 5 is still in
+  AE19 408 (the same row of the same page); fix it there too?
+
+Still open from the drafters' lists, which this review agrees need a
+human (no change made): E3 70 (blank), 17, 37, 54, 48, 66; G74 30, 66,
+27, 58; AN1 the 73 blank verses, the left-out paragraphs 1-2 and the
+Karbala fix (the page indeed reads "کربلا پہنچے"); AL15 11, 19, 37
+(blank), 47, 12, 70; G7 49 (blank) and its Arabic at 29/35/49; AI16 19
+(blank), 13, 9; AI4 8-9, 22-25, 27 (blank), 31, the merits' "شیخ حضرمی"
+and "مشہور ترتیب", and the missing space in our Arabic 2 (also AI16 11's
+stray space).
+
+- [ ] AG5 merits paragraph 1 (Abu Sa'id al-Mada'ini, already shipped, not in
+  this batch) has the same Urdu as AG2's paragraph 25 had: it drops the three
+  epithets our English has. AG2 25 now has them; AG5 should get the same
+  words.
+- [ ] AI5 6: confirm "سلامتی کا تحفہ عطا فرما" for حيّنا (greet). Many Urdu
+  books print "زندہ رکھ"; our English and the Arabic form say greet.
+- [ ] AI11 14: confirm "ہر نفس کے اعمال کے نگران" (from the Urdu Quran,
+  13:33) in place of the page's "ہر نفس کو اس کے کردار کے ساتھ باقی رکھنے
+  والے".
+- [ ] B1 8 and AG2 3 (احفظنا بحفظ الإيمان): both pages read it as "protect
+  our faith" ("ہمارا ایمان ... محفوظ رکھ" / "اپنی نگہبانی سے ہمارے ایمان
+  کی"); our English "protect us with the protection of faith". A defensible
+  reading, so it was kept. B1 8 also adds "ہماری جان" for احفظ علينا.
+- [ ] B1 21 (اشتريت بهذه الصدقة سلامتي): "حاصل کرنا چاہتا ہوں" ("I wish to
+  obtain") for "I buy" (past tense in the Arabic). Kept as printed.
+- [ ] I9 merits, the takbir narration: agrees with the writing agent. The
+  Urdu names "علی بن ابراہیم، سید ابن طاؤس اور ابن بابویہ"; our English
+  "Ali ibn Tawus and Ibn Baabwayh" looks like a dropped "Ibrahim", so the
+  English may be what needs correcting.
+- [ ] AC2 19 and E136 1 are still blank (the writing agent's questions
+  stand; its suggested wording reads correctly).
+
+
 ## Closed or fixed on 2026-12-01 (log)
 
 
