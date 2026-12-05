@@ -1270,6 +1270,15 @@ list, re-checked against sources.**
   SOURCES.md and the review note after them; review items "Session 31"
   in the review file (41).
 
+**Session 32 (2026-12-05, PM): stopped at the usage warning
+(seven-day) before any work.** Preflight passed (push, Flutter 3.50.2,
+mafatih.duas.co; no autopilot PR open). The three sets it had planned
+for the next run, all still without Urdu verses: (A) AN1, E3, G74; (B)
+AL15, G7, AI16, AI4; (C) B1, AC2, I9, G12, AI11, E136, AI5, AP12, AG2
+(AP4 is in open MT PR #473, so leave it out). The push check left a
+branch `scratch-push-check-478` the session could not delete (the proxy
+refuses branch deletes). The owner can delete it.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
