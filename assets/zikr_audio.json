@@ -1382,5 +1382,35 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AS2": [
+    {
+      "file": "dua_salawat_sahifa2_96k.mp3",
+      "label": "Sahifa Sajjadiya 2: Blessings upon Muhammad and His Household"
+    }
+  ],
+  "AS3": [
+    {
+      "file": "dua_throne_bearers_sahifa3_96k.mp3",
+      "label": "Sahifa Sajjadiya 3: Blessings upon the Bearers of the Throne"
+    }
+  ],
+  "AS5": [
+    {
+      "file": "dua_for_himself_sahifa5_96k.mp3",
+      "label": "Sahifa Sajjadiya 5: For Himself and Those in His Care"
+    }
+  ],
+  "AS6": [
+    {
+      "file": "dua_morning_evening_sahifa6_96k.mp3",
+      "label": "Sahifa Sajjadiya 6: Morning and Evening"
+    }
+  ],
+  "AS31": [
+    {
+      "file": "dua_tawbah_sahifa31_96k.mp3",
+      "label": "Sahifa Sajjadiya 31: Repentance (Dua al-Tawbah)"
+    }
   ]
 }
