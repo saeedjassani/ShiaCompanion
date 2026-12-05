@@ -4071,3 +4071,13 @@ without gaps.
   "حضرتؑ", from our English, and "جو اوپر ذکر ہوئی ہے" left out.
 
 Left for a human to check: the blank 16, and 29's restored negation.
+
+### Review of the (2026-12-05) sections
+
+The four sections above were read by two independent Urdu reviewers
+(opus). Their fixes supersede the "kept as printed but loose" lists
+there: AH5 135, 172, 177, 188, 231; E12 7, 31, 44, 75, 82, 83, 87; AG5
+4, 25, 47, 48, 75, 87, 94, 95, 98, 99, 105, 106, 134-137, 141, 150 and
+merits paragraph 3; AL7 46, 52, 57, 58. The blanks stand; the reviewers'
+suggested wording for them is on the owner's review list
+(`docs/ZIYARAT_GUIDE_REVIEW.md`, "Session 31").

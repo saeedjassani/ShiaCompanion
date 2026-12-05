@@ -1251,6 +1251,25 @@ list, re-checked against sources.**
   Notes in the six "(2026-12-04, night)" sections of SOURCES.md and the
   review note after them; review items "Session 30" in the review file.
 
+**Session 31 (2026-12-05): Urdu for AH5, AG5, E12 and AL7.**
+
+- PR #510 (session 30) was open with CI green; merging and auto-merge
+  were refused to this session again, so this run is stacked on its
+  branch (its PR contains #510). **The owner should merge this run's PR.**
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AH5 233 of 234 verses (`ziarat-imam-kazim` for the
+  entrance, `ziarat-imam-taqi`, `-2`..`-4`, and the dua after the prayer
+  from `namaz-ziarat-imam9`; 223 empty: the page reads تهدي for our
+  تُهَدِّئُ); AG5 146 of 176 verses, line 107 and all merits
+  (`karbala-haram-amaal`, `ziarat-imam-hussain-adaab`; tab 6's Bihar dua
+  is on no page, tab 7 skipped, 119, 146, 157 empty); E12 104 of 107 and
+  merits (`dua-hujjat-imam-reza`; 40, 91, 92 empty); AL7 85 of 86 and
+  merits (its dua closes Ibn Tawus's ziyarat on `ziarat-imam-naqi`; 16
+  empty). Read by two independent Urdu reviewers (opus), fixes applied
+  (35 segments). Notes in the four "(2026-12-05)" sections of
+  SOURCES.md and the review note after them; review items "Session 31"
+  in the review file (41).
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
@@ -1259,7 +1278,7 @@ list, re-checked against sources.**
 2. **Reviews waiting on the owner or a native reader:** all in
    `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
    each with a recommendation, plus four lists of native-reader notes and
-   the items sessions 23-28 and 30 added). Apply any the owner has
+   the items sessions 23-28, 30 and 31 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1273,7 +1292,8 @@ list, re-checked against sources.**
    (but 142), AK15, AH4 and AH7; session 27 AC1, AI3, AP5 and AI15
    (blanks listed in the review file); session 28 AL6, G30 and AE19
    (AE19 only partly: its forms are mostly not on the site); session 30
-   G83, G75, AG8, AC3, AK6 and AG6 (partly). If an autopilot PR is still
+   G83, G75, AG8, AC3, AK6 and AG6 (partly); session 31 AH5, AG5,
+   E12 and AL7. If an autopilot PR is still
    open, stack on the newest autopilot branch (merging was refused to
    these sessions). **Next run:** the guide-linked
    entries below still lack Urdu verses (counts from session 26's
@@ -1283,13 +1303,11 @@ list, re-checked against sources.**
    then one independent Urdu reviewer over all of them:
    - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`; only
      once PR #498, its machine translation, is merged or closed - then
-     the published Urdu replaces the MT segment by segment), AH5 234
-     (`ziarat-imam-taqi`, `-2`..`-4`) and AG5 175 (not tab 7) - PR #509
-     (session 29) is merged, so both can be done now against its text;
-   - **next run:** AH5 and AG5 (one set each), then E12 106; after
-     that AL7 80 (its dua needs a page besides `ziarat-samara-wida`),
-     AN1 73, E3 69 (`dua-after-ziarat-imams`), G74 68, AL15 65, G7 49
-     (vs AG18), AI16 39 (`masjid-zaid`), AI4 32, B1 27, AC2 27, I9 25;
+     the published Urdu replaces the MT segment by segment);
+   - (done in session 31: AH5, AG5 (but tab 6), E12, AL7)
+   - **next run:** AN1 73, E3 69 (`dua-after-ziarat-imams`), G74 68,
+     AL15 65, G7 49 (vs AG18), AI16 39 (`masjid-zaid`), AI4 32, B1 27,
+     AC2 27, I9 25 - about three sets of these, one opus agent each;
    - (done in session 30: G83, G75, AG8, AC3, AK6; AG6 partly)
    - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
      G78, B3, and the short non-Mafatih forms G50-G82, which have no
