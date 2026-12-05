@@ -4920,3 +4920,13 @@ Left for a human to check: the merits' points where the page and our
 English differ (above).
 
 No page: none. Every entry's text is on mafatih.duas.co.
+
+### Review of the (2026-12-05, night) sections
+
+The sixteen sections above were read by two independent Urdu reviewers
+(opus), who found no shifted alignment. Their fixes supersede the "kept
+as printed but loose" lists there: E3 5 (a doubled "اپنی رحمت"), G7 46,
+AI16 2, 40, AI4 15, B1 19, AC2 20, 23, AI11 14, E136 11, AI5 6, AP12 21
+and AG2's merits paragraphs 8 and 25. The blanks stand; the reviewers'
+questions are on the owner's review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
+"Session 33").
