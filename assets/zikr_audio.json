@@ -1382,5 +1382,35 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AG8": [
+    {
+      "file": "ziyarat_imam_husayn_first_karbala_96k.mp3",
+      "label": "First Ziyarah"
+    },
+    {
+      "file": "ziyarat_imam_husayn_second_karbala_96k.mp3",
+      "label": "Second Ziyarah (by Imam Ali al-Naqi)"
+    },
+    {
+      "file": "ziyarat_imam_husayn_fourth_karbala_96k.mp3",
+      "label": "Fourth Ziyarat"
+    },
+    {
+      "file": "ziyarat_imam_husayn_fifth_karbala_96k.mp3",
+      "label": "Fifth Ziyarat"
+    }
+  ],
+  "AG5": [
+    {
+      "file": "dua_short_head_side_karbala_96k.mp3",
+      "label": "Short Dua at the Head Side"
+    }
+  ],
+  "AK5": [
+    {
+      "file": "ziyarat_imam_ali_fifth_najaf_96k.mp3",
+      "label": "Fifth Ziyarat (by Imam Ali al-Naqi)"
+    }
   ]
 }
