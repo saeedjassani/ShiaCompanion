@@ -4930,3 +4930,767 @@ AI16 2, 40, AI4 15, B1 19, AC2 20, 23, AI11 14, E136 11, AI5 6, AP12 21
 and AG2's merits paragraphs 8 and 25. The blanks stand; the reviewers'
 questions are on the owner's review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
 "Session 33").
+
+### mafatihuljinan.org's pilgrims' Gujarati Mafatih (2026-12-07)
+
+Besides the duas used above, the site has two sections of ziyarats in
+Gujarati written in Gujarati: `ziyarat-gujarati/` (34 pages: the short
+forms for each Imam and many companions and ladies) and
+`travelzgujarati/` (106 pages, a pilgrims' Mafatih: Makkah, Madinah,
+Karbala, Kazimayn, Samarra, Najaf, Kufa, Mashhad, Qom). Both load from a
+cloud session and `web_source.py mafatihuljinan` reads them; the URLs are
+in the sitemaps `wp-sitemap-posts-ziyarat-gujarati-1.xml` and
+`wp-sitemap-posts-travelzgujarati-1.xml`. The Ziyarat Guide's entries
+take their Gujarati from these from guide session 34 on. Pages were
+matched to entries by their Arabic; every row was read against ours.
+
+Note: `deck_source.py apply` writes the translation file with only the
+draft's segments, so it drops an entry's existing instructions, labels
+and merits. For an entry that already has a file, merge the new segments
+into it instead (or restore the old ones from git afterwards).
+
+### Gujarati for twelve Makkah and Madinah ziyarats (2026-12-07)
+
+Pages saved earlier and parsed by `web_source.py mafatihuljinan`; every row
+read against our Arabic. All pages are Gujarati written in Gujarati (not
+Urdu in Gujarati letters). For the whole batch:
+- the rows' closing commas and full stops were dropped, because the
+  corpus's Gujarati verses have none;
+- the page's `સ.અ.વ.વ.` / `સ.અ.વ.` / `સલા.` were written `(સ.અ.વ.)` /
+  `(સ.અ.)`, with a space before them;
+- `ઈમામ` was written `ઇમામ`, and `કા'બા` was written `કાઅબા` (the
+  corpus's most common spelling);
+- existing lines (the instructions, the tab labels, G52's merits) were
+  kept as they were. `deck_source.py apply` dropped them, so they were
+  merged back by hand. Nothing else in these files changed.
+- G79 and G80 are new files: they need `zikr_i18n.py rebase` to be pinned.
+
+| uid | Zikr | Source | Segments |
+| --- | --- | --- | --- |
+| AQ5 | Ziyarat of Lady Khadijah al-Kubra (s.a.) | https://mafatihuljinan.org/travelzgujarati/ઝિયારતે-ખદીજતલુ-કુબરા-સ-અ/ (rows 2-17) | 21 of 26 verses |
+| AQ7 | Ziyarat of Qasim, Son of the Holy Prophet | https://mafatihuljinan.org/travelzgujarati/જનાબે-કાસિમ-ઈબ્ને-મોહમ્મ/ (rows 2-9) | all 8 |
+| G79 | Ziyarat of Hazrat Abu Talib (a.s.) | https://mafatihuljinan.org/travelzgujarati/ઝિયારતે-હ-અબુ-તાલીબ-અ-સ/ (rows 2-18); one phrase from https://mafatihuljinan.org/ziyarat-gujarati/ઝિયારતે-જનાબે-અબુ-તાલિબ-અ/ row 5 | all 29 |
+| G80 | Ziyarat of Hazrat Abdul Muttalib (a.s.) | https://mafatihuljinan.org/travelzgujarati/649-2/ (rows 1-13) | 15 of 16 |
+| AQ6 | Ziyarat of Abd Manaf | https://mafatihuljinan.org/travelzgujarati/652-2/ (rows 1-10) | all 10 |
+| AP16 | Ziyarat of Aqil and Abdullah ibn Ja'far | https://mafatihuljinan.org/travelzgujarati/જનાબે-અકીલ-અને-અબ્દુલ્લા/ (rows 3-13) | all 11 |
+| AP23 | Ziyarat of the Martyrs of al-Harrah | https://mafatihuljinan.org/travelzgujarati/ઓહદમાં-ઝખ્મી-થયેલા-શહીદો/ (rows 3-8) | 5 of 6 |
+| AP20 | Ziyarat of Isma'il ibn al-Sadiq | https://mafatihuljinan.org/travelzgujarati/જનાબે-ઈસ્માઈલ-ઈબ્ને-જઅફર/ (rows 3-16) | 15 of 16 |
+| AP21 | Ziyarat of Halimah al-Sa'diyyah | https://mafatihuljinan.org/travelzgujarati/જનાબે-હલીમા-ખાતુન-સ-અ-ની-ઝિ/ (rows 3-10) | all 8 |
+| AP19 | Ziyarat of Safiyyah and Atikah | https://mafatihuljinan.org/travelzgujarati/જનાબે-સફિયા-સ-અ-અને-આતેકા-સ/ (rows 3-8) | all 6 |
+| AP22 | Ziyarat of Abdullah, the Prophet's father | https://mafatihuljinan.org/travelzgujarati/જનાબે-અબ્દુલ્લાહ-અ-સ-ની-ઝિ/ (rows 3-20) | 19 of 38 (the first form, 19 of 20) |
+| G52 | Ziyarat of Lady Fatimah al-Zahra (s.a.) | https://mafatihuljinan.org/travelzgujarati/ઝિયારતે-ફાતેમા-ઝહેરા-સ-અ/ (rows 3-43); 13-23 from https://mafatihuljinan.org/ziyarat-gujarati/ziyaratejanabefatemazehra/ (rows 2-11) | 56 of 61 |
+
+- **AQ5:**
+  - Blank:
+    - 1-4: the page starts at "umm al-a'imma"; it has no "wife of the
+      Messenger" or "mother of Fatimah / al-Hasan and al-Husayn" lines.
+    - 15: the page has "સલામ થાય આપ પર અય અલ્લાહના વલીની પુત્રી" for
+      يابنة إبراهيم الخليل. It adds a salam and drops Ibrahim's name.
+  - 6-7 were rebuilt from row 3's own words. Row 3 (أم المؤمنين) says
+    "mother of all believing men and women" ("મોઅમીનો અને મોઅમેનાતની
+    માતા"). Row 4 renders أم المؤمنات as "O first believing woman" and
+    was not used.
+  - Divided at the Arabic, in order: 11-12 (row 8), 13-14 (row 9),
+    16-17 (row 10), 20-21 (row 13), 24-26 (row 16, with row 17 for the
+    end of 26).
+  - Rebuilt: 22-23. Row 15's "આપ ઉમ્મતમાંથી ચુંટાયેલા છો" (خيرة أمته)
+    was moved back to 22.
+  - Fixes:
+    - 9: "બન્હા" written "બત્હા";
+    - 13: "પત્નિ" written "પત્ની";
+    - 16: "અય જેણે જીબ્રઇલ સલામ કરતાં હતા" written "જેમને", the row's
+      own later word.
+  - Loose, kept:
+    - 9 الملكة as "માલીકા";
+    - 11 "ઈબાદતોના હક્કોના હક્કને" (a doubled word);
+    - 13 إله السماء as "ખુદા";
+    - 14 "અને" where the Arabic has no و;
+    - 21 "છોડી દીધો";
+    - 23 "in Allah's mercy" for "placed you in the abode of His mercy";
+    - 24 "યાકુતથી બનેલ જગ્યાએ": no palace, no gold;
+    - 26 صلى الله عليك as "અલ્લાહનો દુરૂદ થાય", without "upon you".
+- **AQ7:**
+  - 7 joins the end of row 7 and row 8. Row 7 renders منزلكم as "ઊંચો
+    દરજ્જો" (a high rank in Paradise); loose.
+  - Loose: 5 adds "દફન થયેલા" (buried); 6 renders أرضاكم as "be
+    pleased (with you) in the best way".
+  - Fixes in 7: "જન્તમાં" written "જન્નતમાં", "દરજજો" written
+    "દરજ્જો".
+- **G79:**
+  - The travel page has our long text. The ziyarat-gujarati page (p9) is
+    the shorter Mafatih ziyarat (بيضة البلد, الذاب عن الدين), a different
+    text. Only its row 5 phrase "અમીરૂલ મોઅમેનીનના માનવંત પિતાજી" was
+    used, for 5 (أبا المرتضى): the travel page's row 7 has the
+    Gujarati for 6 ("father of the rightly-guided Imams") under 5's
+    Arabic and never renders 5. 6 is row 8's own "અય રહનુમાઓના પિતા".
+    Human check.
+  - Divided at the Arabic: 7-8; 13-14 (rebuilt: "પવિત્ર, શુદ્ધ પુત્ર" to
+    13, "ઉચ્ચ" and the name clause to 14); 15-17; 19-20; 21-23; 24-26;
+    27-28.
+  - Fixes:
+    - 7: "લિધે" written "લીધે";
+    - 8: "તેને" written "તેણે";
+    - 15: "તમારાના" written "તમારા";
+    - 17: "ફાતેમાં" written "ફાતેમા";
+    - 20: "હોરૂન" written "હારૂન";
+    - 25: "લોગો" (Urdu) written "લોકો";
+    - commas spaced.
+  - Loose, kept:
+    - 8 drops حسبا;
+    - 9 شرف الوجود as "અઝીમતરીન હસ્તી";
+    - 11 drops الموعود;
+    - 13 خُصِّص as "નિયુક્ત કરવામાં આવ્યો" and 14 "drops" المطهر;
+    - 15 and 18 render the repeated هنيئا only once;
+    - 16 المرتضى من رسول as "રિસાલતથી મુતમઇન" (human check);
+    - 17 "દોરેલ તલવાર" for السيف المسلول ("drawn" in the sense of
+      sketched; human check);
+    - 27 "and on all the Imams", for "on him and on them all".
+- **G80:**
+  - Blank: 3. The page's "અય પ્રથમ અને શરૂઆતની પહેલ કરનાર" does not
+    render al-Bada'.
+  - Divided: 9-11 (row 10); 14-15 (row 13).
+  - Rebuilt: 12-13. Row 12 begins with the digger of Zamzam, who is in
+    12's Arabic. It moved to 12 with its "અય", and 13 is row 12's salam
+    with the circuits.
+  - Loose, kept:
+    - 1 المهابة as "શાહી ઠાઠ";
+    - 4 "raised with the prophets", for "bearing their mark";
+    - 11 adds the pebbles;
+    - 15 صلى الله عليك as "આપ પર સલામ".
+  - Fix: 13 "કા' બાની" respaced.
+- **AQ6:**
+  - Fixes:
+    - 2: "ઈબ્રાહીમ વૃક્ષની" written "ઈબ્રાહીમના વૃક્ષની";
+    - 8: "અયમહાન બયતુલ્લાહના (કા'બા)ના" written "અય મહાન બયતુલ્લાહ
+      (કાઅબા)ના".
+  - Loose: 9 drops "upon you" and الطاهرين ("on your forefathers and on
+    your offspring").
+- **AP16:**
+  - 8: row 10's leading "સલામ થાય આપ પર" (its في الجنان belongs to 7)
+    was dropped. 9-10 were divided at وجعل (rows 11-12).
+  - The page's "અ.સ." after Aqil and Abdullah ibn Ja'far was left out:
+    our title gives them (r.a.). Human check.
+  - Fixes:
+    - "પિત્રાઈ" written "પિતરાઈ";
+    - 6: "મુરર્તઝા" written "મુર્તઝા";
+    - 1: "અબિ તાલિબ" written "અબી તાલિબ", "ઈબ્ને" written "ઇબ્ને" (as
+      AP16 0);
+    - 9: "ઘણા ખૂશી રાખે" written "ઘણા ખુશ રાખે".
+  - Loose: 7 drops في الجنان; 10 condenses the four nouns to
+    "your place in Paradise".
+- **AP23:**
+  - The page is titled for the martyrs wounded at Uhud. Its Arabic is
+    ours word for word.
+  - Blank: 2. The page renders يا نقباء as "નકીબના અસહાબ" (companions
+    of the chief).
+  - Fix: 1 "અય નજીબ" written "અય નજીબો" (plural, as the others).
+  - Loose: 4 بما صبرتم فنعم عقبى الدار as "O patient ones and dwellers of
+    Paradise".
+- **AP20:**
+  - Blank: 15 (نعلم ذلك علم اليقين). The page leaves it untranslated.
+  - Divided: 4-5 (row 6; 5 kept as the appositive "જનાબે ફાતેમા ઝહરા
+    (સ.અ.)ની મા"); 12-13 (rows 13-14, at وأن عليا).
+  - Rebuilt, 7-8: row 8 puts "our intercessors in the Hereafter" into
+    7's line. 7 is "સલામ થાય પાક ઝાતો અને જ્ઞાનસાગર પર". 8 is
+    "આખેરતમાં અમારી શફાઅત કરનાર અને વલીઓ, તે વખતે પણ જયારે મારી
+    રૂહને": row 9's repeated "સલામ થાય ... પર" was dropped, and
+    "કરનારી" was written "કરનાર". Human check.
+  - The page's Arabic for 9 reads ولاة الخلق; its Gujarati "હકના વલીઓ"
+    matches our الحق.
+  - 2: the page has no "પર"; it was added, as in row 3.
+  - 11: the page's "(અ.સ.)" after Isma'il was left out (none in our
+    title). Human check.
+  - Spellings: "ઝેહરા" written "ઝહરા", "મુરતઝા" written "મુર્તઝા".
+  - Loose, kept:
+    - 2 أبيك as "દાદા"; الرضا not rendered;
+    - 3 adds "of Paradise";
+    - 5 names Fatimah, for "mistress of the women of the worlds";
+    - 7 النفوس الفاخرة as "પાક ઝાતો";
+    - 8 "our" for "my";
+    - 11 "નેક" for الطاهر الكريم; بن محمد dropped;
+    - 12 مصطفاه carried only by the name "મુસ્તફા".
+- **AP21:**
+  - 6: row 8 gives only "અય હલીમા ખાતુન". Row 9's "અય ખૂશનસીબ" renders
+    السعدية as "fortunate" and was not used, so السعدية is unrendered.
+  - The page's "(સ.અ.)" after Halimah was left out (our title has
+    (r.a.)). Human check.
+  - 7 is row 9. Row 8's tail "અલ્લાહ તમારા થી ખુશ થાય" was dropped: it
+    repeats row 9's رضي.
+  - Fix: 5 "દુધ" written "દૂધ".
+  - Loose: 1 أم as "દૂધ માતા" (foster mother); 7 أرضاك as "ખુશ થાય";
+    مأواك not rendered.
+- **AP19:**
+  - The page's "ફુઈઓ" was written "ફોઈઓ", as AP19 0 has it.
+  - Loose: 5 "your place in Paradise".
+- **AP22:**
+  - The page has only the first form. The second form (23-40) is blank:
+    no saved page has it (searched for الأثيل and يوسف آل عبد مناف).
+  - Blank: 18 (صلى الله عليه وآله). The page renders it only as the
+    honorific inside 17.
+  - Divided:
+    - 8-9: Gujarati word order puts "અમાનત રાખ્યું" (أودع) at the end of
+      9.
+    - 14-16: row 15 ends with Ibrahim al-Khalil, who is in 15's Arabic;
+      Gujarati order keeps him in 14. 15-16 were divided at "ખુદાનો".
+    - 17-20: "આપે ઈકરાર કર્યો" (أقررت, 17) falls in 20 by Gujarati word
+      order.
+  - Loose, kept:
+    - 3 drops "of Allah";
+    - 4 "અલ્લાહના સલામ";
+    - 7 drops الوديعة;
+    - 9 الطيب الطاهر المكين not rendered;
+    - 12 رب العالمين as "બન્ને જગતના માલિક";
+    - 13 "આપ યકીનન સાચા દીન પર કાયમ હતા";
+    - 15-16 "earned Allah's pleasure through your life and death";
+      في رسوله not rendered;
+    - 20 الأئمة الطاهرين as "બધા ઇમામોની અમાનતો" (trusts; human
+      check); صدقت not rendered;
+    - 21 ميتا as "પછી".
+- **G52:**
+  - The travel page has the whole ziyarat. The ziyarat-gujarati page
+    (p29) is a different, shorter ziyarat (والدة الحجج, the prayer
+    after it) whose first ten salams are ours. The travel page's 13-24
+    are corrupt:
+    - row 11 ends "અને કહો :";
+    - 14, 15, 18 and 19 are figurative ("જીગરના ટૂકડા", "આંખોના નૂર");
+    - rows 19-20 repeat row 18's Gujarati.
+    So 13-23 are from p29 rows 2-11 ("દુખ્તર" throughout).
+  - Blank:
+    - 24 (من الأولين والآخرين): the travel page repeats row 18; p29
+      lacks it.
+    - 33: "પરહેઝગાર, પરહેઝગાર" does not render النقية.
+    - 40: "આપ પરવરદિગાર તરફથી દિવ્ય નીશાની દલીલ હતા" for مضيت على
+      بينة.
+    - 45 (آذاك): row 36, on its Arabic, translates وصلك; its Gujarati
+      was used for 47. Row 37 ("whoever honoured you") was not used.
+    - 59: مبغض as "અદેખાઈ" (envy), and "those who envy you" for "whom
+      you hate".
+  - The salawat segments 7, 42, 44, 46, 48 and 50 use row 7's own
+    rendering of the same Arabic, "સલ્લલ્લાહો અલયહે વ આલેહી". The
+    honorific was dropped from 41, 43, 47 and 49, which the salawat now
+    follows.
+  - Rebuilt from the rows' own words:
+    - 2-3: row 3 put back into the Arabic's order.
+    - 5-8: row 8's "સાક્ષી આપીએ છીએ" (مصدقون) moved to 5, and its "અમે
+      સબર કરવા વાળા છીએ" (صابرون) to 6; "તેની" was dropped. Read in
+      sequence, 5-8 give row 5-8's sentence.
+    - 25-26: row 21's "અમારા સલામ કબૂલ ફરમાવો" moved to the head of 25.
+    - 27-28: Imam Hasan and Imam Husayn go to 27 and "જન્નતના જવાનોના
+      સરદાર" to 28. The row has no salam, so 27 has "સલામ થાય આપ પર",
+      the page's formula for the neighbouring rows.
+  - Divided: 9-10, 20-21, 37-38, 51-52, 53-54, 55-57, 58/60, 61-62.
+  - Fixes:
+    - 3: spacing "પયદા(દુનીયાવી જીવનમાટે)", and "દુનીયાવી" written
+      "દુનિયાવી";
+    - 11, 41: "ખૂશ" written "ખુશ";
+    - 19, 22 (p29): "મમ્બ્લક"/"મલ્લૂક" written "મખ્લૂક";
+    - 23: "અય" restored;
+    - 26: "પત્નિ" written "પત્ની";
+    - 27: "ઇમામે હસન", "હુસેન" written "ઇમામ હસન", "હુસૈન";
+    - 29: "સીદ્દીકા" written "સિદ્દીકા";
+    - 32: "ઈન્સાની" written "ઇન્સાની";
+    - 36: "ઝૂલ્મ" written "ઝુલ્મ";
+    - 37: "ઝેહરા સલા." written "ઝહરા (સ.અ.)";
+    - 39: "દરૂદો" written "દુરૂદો";
+    - 51: "ટૂકડા" written "ટુકડા";
+    - 53: the stray comma in "હું, અલ્લાહ" dropped.
+  - Loose, kept:
+    - 2 "deemed worthy of the test", for "tested you"; الذي خلقك not
+      rendered;
+    - 11 ولايتك as "મહોબ્બત";
+    - 29-31 the epithets transliterated ("સિદ્દીકા, શહીદા", "રઝીય્યા,
+      મરઝિય્યા", "ફાઝિલા, ઝકીય્યા");
+    - 39 drops "upon you";
+    - 43 جفاك as "તકલીફ આપી" (fits آذاك better; human check);
+    - 52 "between his sides" as "with which he lives";
+    - 53 رسله as singular "રસૂલ";
+    - 56 تبرأ as "નફરત";
+    - 57, 58, 60 "your friends' friend" / "those who love you";
+    - 61 "Allah suffices for my witness".
+
+### Gujarati for AP2, AP4, AQ2 and AP8 (2026-12-07)
+
+Pages under https://mafatihuljinan.org/ (travelzgujarati), parsed rows from
+`web_source.py mafatihuljinan`. Every segment was read against our Arabic.
+All new segments were merged by hand. `deck_source.py apply` rewrites the
+`segments` map and would have dropped the existing lines. No existing line
+was changed. Only `gu/AP2`, `gu/AP4`, `gu/AQ2` and `gu/AP8.json` were touched,
+and only by additions.
+
+| uid | Zikr | Source page(s) and rows | Verses |
+| --- | --- | --- | --- |
+| AP2 | Method of Ziyarat of the Holy Prophet (s.a.w.a.) in Madinah | travelzgujarati/રસુલે-ખુદા-સ-અ-વ-વ-ની-ઝિયારત/ (rows 3-34) | 7 of 15 (6 new) |
+| AP4 | Ziyarat of Lady Fatimah al-Zahra (s.a.) | travelzgujarati/ઝિયારતે-ફાતેમા-ઝહેરા-સ-અ/ (rows 3-10) | 1 of 3 (1 new) |
+| AQ2 | Ziyarat of Hamzah (a.s.) and the Martyrs of Uhud | travelzgujarati/જનાબે-હમઝા-અ-સ-ની-ઝિયારત/ (rows 3-30) + travelzgujarati/ઓહદના-શહીદોની-ઝિયારત/ (rows 3-34) | 76 of 136 (69 new) |
+| AP8 | Ziyarat of the Imams of al-Baqi (a.s.) | travelzgujarati/ઇઝને-દુખૂલ/ (rows 3-8), .../ઝિયરતે-આઇમ્મતુલ-બકીઅ-અ-સ/ (rows 2-41), .../વિદાઅ-ઈમામો-અ-સ-જન્નતુલ-બક/ (rows 3-6), .../જનાબે-ઈબ્રાહીમ-ઈબ્ને-મોહ/ (rows 3-52), .../જનાબે-ફાતેમા-બિન્તે-અસદ-સ/ (rows 3-41) | 144 of 178 (138 new) |
+
+All pages are Gujarati written in Gujarati («છે», «અને»). None of them is
+Urdu in Gujarati script. In every case the page's text is the same ziyarat
+as ours. Each page's opening salawat/bismillah rows and closing salawat row
+are the site's own additions and were not used. The instructions the page
+appends to verse rows were dropped: AP2 rows 28, 29, 31 and 33; AP8 t12
+rows 32 and 41; AQ2 t9 row 31.
+
+Conventions applied throughout:
+- «સ.અ.વ.» / «સ.અ.વ.વ.» was written as «(સ.અ.વ.)», «અ.સ.» as «(અ.સ.)» and
+  «સ.અ.» as «(સ.અ.)».
+- ઈમામ was written as ઇમામ, and ઈબ્ને as ઇબ્ને.
+- Trailing commas were dropped. AQ2's new verses also have no trailing full
+  stop, like its existing salawat lines (3, 9, 46, 90). AP2 and AP8 keep the
+  page's full stops, like their existing verses (AP2 4; AP8 121, 134, 150,
+  181).
+
+- **AP2:**
+  - Where the text is: 6 is rows 3-10; 8 is rows 11-27; 11 is rows 29-30;
+    13 is rows 31-32; 22 is rows 33-34; 25 is row 3.
+  - Segment 25, the farewell's «اَلسَّلَامُ عَلَيْكَ يَا رَسُوْلَ اللّٰهِ», takes
+    row 3's Gujarati, because the Arabic is identical.
+  - Blank: 26-32 and 34. The farewell is not on this page, and no other
+    travelzgujarati page has it. t7 is a different, untitled ziyarat.
+  - Repairs in 8. The page's Gujarati drops two clauses, and I supplied them:
+    - «આપ અલ્લાહના રસૂલ છો અને» for «اَنَّكَ رَسُوْلُ اللّٰهِ» (row 13);
+    - «તારા મોકલેલા નબીઓ» for «اَنْبِيَاۤئِكَ الْمُرْسَلِيْنَ» (row 20).
+  - Also in 8, rows 20-22 were rebuilt in the Arabic's order into one
+    request, so the page's doubled «...સલવાત તેમના પર મોકલ» ... «પર મોકલ»
+    became one «... સલવાતો ... મોહમ્મદ મુસ્તફા (સ.અ.વ.) પર મોકલ».
+  - Fixes:
+    - રસુલે → રસૂલે, મોહંમદ → મોહમ્મદ, નૈક → નેક, શ્ર્વાસ → શ્વાસ;
+    - એહલેબયત → એહલેબૈત, મલ્લૂક → મખ્લૂક (twice), પાલણહાર → પાલનહાર;
+    - અખેરીન → આખેરીન, પ્રસંશનીય → પ્રશંસનીય, ઈત્તેજા → ઈલ્તેજા, દુરવાળા → દૂરવાળા;
+    - in 11, «કે» was added before the closing clause.
+  - Loose renderings kept:
+    - «વસીલો બનાવ» for «اٰتِهِ الْوَسِيْلَةَ» (8);
+    - 13's «દુરૂદ અને સલવાત મોકલો» for «صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًا»;
+    - 22's «નેઅમતોને વરસાવ» for «تَرُدَّ عَلَيَّ نِعْمَتَكَ» ("restore");
+    - 11's «નિયુક્ત કર્યાં» for «اخْتَارَكَ».
+- **AP4:**
+  - Where the text is: 1 is rows 3-10. The page's Gujarati runs one clause
+    behind the Arabic in rows 5-9, but all of it sits within this one segment.
+  - Blank: 3 and 7.
+    - Segment 3 is Tusi's long salam, rows 11-43, and the page's Gujarati is
+      defective. Rows 19 and 20 (خير البرية, سيدة نساء العالمين) repeat
+      row 18. Row 27 reads «પરહેઝગાર,પરહેઝગાર». Rows 36-37 mistranslate
+      آذاك and وصلك ("joined", "honoured").
+    - Segment 7 is the second, longer form, which is not on the page.
+  - Fixes: દુનીયાવી જીવનમાટે → દુનિયાવી જીવન માટે, ખૂશખબરી → ખુશખબરી,
+    (અ.સ.).
+  - Loose: «કસોટીને લાયક જાણ્યા» for «امْتَحَنَكِ» (the page drops «الَّذِيْ
+    خَلَقَكِ»); «મહોબ્બત» for «وِلَايَة».
+- **AQ2:**
+  - Where the text is: 2-41 are t9 rows 3-30; 97-139 are t10 rows 3-34.
+  - Blank:
+    - 10, 11, 12 and 24. Row 8 renders «كُنْتَ فِيْمَا عِنْدَ اللّٰهِ رَاغِبًا»
+      as "carried out Allah's commands" and leaves out «بِاَبِيْۤ اَنْتَ
+      وَاُمِّيْۤ». Row 9 says nearness "to the Messenger", not to Allah.
+      Row 18 reads "laden with sins against Allah".
+    - 26 and 29. Rows 19 and 20 sit whole on 25 and 28. Row 19 also drops
+      «اَهْلَ بَيْتِ الرَّحْمَةِ».
+    - 40. «مَنْ يَهْوَاكُمْ» was rendered "who bows before you".
+    - 44-95, except the 4 lines already done. The prayer after the two rak'ahs
+      is not on the Hamzah page.
+    - 105-106. Row 11 is a paraphrase without the salam or «فَنِعْمَ عُقْبَى
+      الدَّارِ».
+    - 115-116. Row 19 says "raise your ranks" for «عَرَّفَنَا وُجُوْهَكُمْ».
+  - Divided at the Arabic boundary, in order:
+    - 6/7 (row 6), 107/108 (row 12), 113/114 (rows 17-18), 117/118
+      (rows 20-21);
+    - 122/123 (row 24), 124/125 (rows 25-26), 129/130 (row 29),
+      133/134 (row 32);
+    - 32/33 (row 23), whose verb sits in 33.
+  - Rebuilt from the rows' own words:
+    - 8 «અને રસૂલે ખુદાનો નિખાલસ ભાવે સાથ આપ્યો». Row 8's Gujarati renders
+      نصحت. Row 7's «મદદ કરી» was not used.
+    - 13-15. Row 9's «કુરબત» clause goes to 13, row 10's salawat to 14, and
+      row 11 to 15, where «આપની ઝિયારતથી» carries «بِذٰلِكَ».
+    - 17/18 («...નજાત માગું છું, જેને હું લાયક છું» / «કેમકે મેં મારા નફસ
+      પર ઝુલ્મ કર્યો છે»).
+    - 19-21 (row 14 with row 15's first sentence).
+    - 27 (rows 20-21: «આપથી ઉમ્મીદ રાખું છું કે ... શફાઅત કરજો»).
+    - 30/31 (row 22's two sentences swapped into the Arabic's order).
+    - 125 (row 26 with «તમામ લોકોની લાનત થાય» from row 27).
+    - 126-128 (rows 27-28).
+    - 117 «નબીઓ અને સિદ્દીકો» and 118 «...સાથે». The page's «જયાં આપ ... છો»
+      frame belongs to its mistranslated row 19.
+    - 135-137 (rows 33-34; «ખુદાયા !» left out).
+  - Fixes:
+    - ઝુલમ → ઝુલ્મ, સદ્દબુદ્ધિ → સદ્બુદ્ધિ;
+    - «ઈશારો કર્યાં» → «કર્યો», «રસૂલ ખુદા» → «રસૂલે ખુદા», પાફ → પાક;
+    - ઓળ ખીને → ઓળખીને, પાલણહાર → પાલનહાર;
+    - 99 gained «પર», which the page left out;
+    - 101 «એહલેબયતના ખાનદાનના» was dropped. It is not in «اَيُّهَا الشُّهَدَاۤءُ
+      الْمُؤْمِنُوْنَ».
+  - Loose renderings kept:
+    - 20 («ખુદાની રહેમત અને આશા સાથે આપને આશરે»);
+    - 27 («ભૂખ અને પ્યાસ (કયામત)ના દિવસે» for يوم فقري وحاجتي);
+    - 30 («આંસુથી તરબોળ»), 33 («સદ્બુદ્ધિ આપી» for حثني);
+    - 38 («અય નબુવ્વતના ખાનદાન»), 102 («અય તવહીદના માનવાવાળા» for
+      «يَاۤ اَهْلَ بَيْتِ الْاِيْمَانِ وَالتَّوْحِيْدِ»);
+    - 111 («દુશ્મનો સામે ... જાન પર ખેલી ગયા»), 120 («લશ્કરમાં» for
+      «حِزْبُ اللّٰهِ»);
+    - 133 («મારા માલિક !» for اللهم), 135.
+- **AP8:**
+  - Where the text is:
+    - 16-26 are t11 rows 3-8;
+    - 28-86 are t12 rows 2-41;
+    - 91-95 are t13 rows 3-6;
+    - 99-147 are t16 rows 3-50;
+    - 154-192 are t20 rows 3-41.
+  - Blank:
+    - 2-14. The «ઇઝને દુખૂલ» page has no izn. It starts at «اللّٰهُ اَكْبَرُ
+      كَبِيْرًا» (16), and nowhere in its HTML does «يَا مَوَالِيَّ» appear.
+    - 22. «الْحَنَّانِ» is missing.
+    - 45-46. Row 17 has "pure wombs" twice and no loins.
+    - 50. Row 21 puts the verb in the future, "will favour on Qiyamah".
+    - 52. Row 22 reads "elevate your name".
+    - 60-64. Rows 27-29 are a different sentence, run on: "this is the place
+      where every sinner comes...". 64 «فَكُوْنُوْا لِيْ شُفَعَاۤءَ» is rendered
+      "you are our intercessors".
+    - 74. Row 34 sits whole on 73.
+    - 81-82. Row 38 reads "so I worship You alone".
+    - 93-94. Row 5 leaves out «بِاللّٰهِ» and garbles «بِمَا جِئْتُمْ بِهٖ».
+    - 106. The page's Arabic and Gujarati lack «عَلَيْنَا».
+    - 117. «الْمُرْسَلِ اِلَى الْاِنْسِ وَالْجَآنِّ» is rendered "chief of men and
+      jinn".
+    - 144-145. Rows 47-48 are garbled, with «ઈમાન» for «اَمَانَكَ».
+    - 149. «الْبَاقِيَاتِ الصَّالِحَاتِ» is rendered "immortal things".
+    - 178. «رَاضِيَةً مَرْضِيَّةً» is missing, and «اَشْرَفِ الْاَدْيَانِ» is
+      rendered "a good religion".
+  - Divided at the Arabic boundary, in order:
+    - 16/17, 39/40, 41/42, 54/55 (rows 23-24, verb in 55), 51/53;
+    - 76/77, 78/79, 83/84, 102/103 (rows 8-9);
+    - 127/128, 129-131 (rows 34-35; the verb «નિર્માણ કર» ends 133);
+    - 146/147, 191/192.
+  - Rebuilt from the rows' own words:
+    - 19 («બધી તારીફ ખુદાને જ શોભે છે» moved from row 5 to the head, as
+      «وَالْحَمْدُ لِلّٰهِ» is) and 20-21;
+    - 57 (row 25 with row 26's «અમારા પર ઉપકાર કર્યો»);
+    - 70 (row 32 with row 33's first clause), 71;
+    - 124/125 («...પાક અને પાકિઝા એ ઘરમાં મોકલી આપ્યા» / «અને દરેક
+      નજાસત અને ભ્રષ્ટતાથી દૂર રાખ્યા»);
+    - 135 (row 37's «અય ખુદા !» moved to its اللهم);
+    - 137-139 (rows 40-42 at the Arabic's boundaries);
+    - 175/176 (row 26's «સેવા કરવા વાળી» moved to 175 for واقفة على
+      خدمته; row 25's «આપ તેમના જીવ પર કાયમ હતી» was not used);
+    - 189 (with row 40's «તું મને ... માફ કરી દે»; 190's existing line keeps
+      the parents and believers).
+  - Fixes:
+    - ઈમામો → ઇમામો;
+    - «શરીઅતના કે હુકમોને» → «શરીઅતના હુકમોને», જમીનન → જમીનના,
+      ફિતાઓ → ફિત્નાઓ;
+    - કફફારો → કફ્ફારો, ઉત્પતિ → ઉત્પત્તિ, «તે નેઅમતો» → «તેં નેઅમતો»
+      (80), ઉતા → ઉતાર (86);
+    - રસુલો → રસૂલો, નિયુકત → નિયુક્ત, ખૂશ/ખૂશખબરી → ખુશ/ખુશખબરી;
+    - દરજજાઓ → દરજ્જાઓ, મખલૂક → મખ્લૂક, «કામોની» → «કામોને» (139),
+      દુર → દૂર;
+    - આતા → અતા, જીસમ → જિસ્મ;
+    - 165 «વલીઓના સરદાર» → «વસીઓના સરદાર» for «سَيِّدِ الْوَصِيِّيْنَ» (as G4
+      writes it);
+    - 167 dropped the page's gloss «વહીના» on «الْاَمِيْنِ».
+  - Loose renderings kept:
+    - 29, 32 («સદ્ગુણ સંપન્નો» for اهل الصفوة), 34 («ભેદોને જાણનારાઓ» for
+      اهل النجوى);
+    - 58 («તમારૂં નામ લેનારા»), 65 (plural «અમો»), 73;
+    - 112 (drops المجتبى), 113, 122;
+    - 130 (drops «وَنَبِيِّكَ»; «પોતાના રસૂલ»), 137 («નેક» for سعيدة), 139;
+    - 158, 160 (second person), 174 («સારવાર કરનારી» for كافلة بتربيته),
+      184 («ગણત્રી કર» for احشرني);
+    - 95 («મારો» for «اكْتُبْنَا»).
+
+Things a human should check (owner's review list):
+- AP2 8: the two clauses I supplied («આપ અલ્લાહના રસૂલ છો અને», «તારા
+  મોકલેલા નબીઓ»). Keep them, or blank segment 8.
+- AQ2 13 stands while 12 is blank: «જેથી હું રસૂલે ખુદા (સ.અ.વ.)ની કુરબત
+  મેળવી શકું».
+- AP8 120 «ખાસ ચમત્કારો» for «حَبَاهُ اللّٰهُ بِالْكَرَامَةِ», which reads كرامة
+  as "miracles" rather than "honour".
+- AP8 179 «મોહાફીઝ» among «طَاهِرَةً زَكِيَّةً تَقِيَّةً نَقِيَّةً». It may be a
+  legacy-font slip.
+- AP8 165: my one-letter fix, વલી → વસી.
+- AP8 126 keeps the page's «આપના અંતિમ સ્થાન જન્નતમાં જગ્યા આપી», which is
+  awkward.
+- A source for the Prophet's farewell (AP2 26-34), the baqi izn (AP8 2-14)
+  and Hamzah's post-prayer dua (AQ2 44-95), none of which is on these pages.
+
+### Gujarati for thirteen short ziyarats (2026-12-07)
+
+All pages are Gujarati written in Gujarati ("છે", "અને"); no Urdu-in-Gujarati
+text found. Every segment was read against our Arabic. Verse lines carry no
+trailing full stop or comma (dropped from the rows throughout); "!" kept
+where the page has it. Throughout: (સ.અ.વ.), (અ.સ.), (સ.અ.) put in
+brackets with a space before them (the pages print "સ.અ.વ.વ." / "અ.સ." bare),
+ઈમામ -> ઇમામ and ઈબ્ને -> ઇબ્ને. Before applying, the existing G60, G61
+and AJ2 instruction lines were merged into the draft; `git diff` shows
+additions only (0 lines removed), and every HEAD segment is unchanged.
+G50, G51, G53, G58, G59, G65, G66, G5, G62 and G73 had no gu file: the
+files are new and still need adding to the index (that's for the lead).
+
+| uid | Zikr | Page (rows) | Verses |
+| --- | --- | --- | --- |
+| G50 | Ziyarat of the Holy Prophet | ziyarat-gujarati/ziyarathazratrasoolekhudaa-s/ (rows 2-16) | 14 of 15 |
+| G51 | Ziyarat of Amir al-Mu'minin | ziyarat-gujarati/ziyaartameerulmoamenin/ (rows 2-19, not 6) | 19 of 22 |
+| G53 | Ziyarat of Imam Hasan | ziyarat-gujarati/ziyaarthazratimamhasan/ (rows 3-9) | 10 of 11 |
+| G58 | Ziyarat of Habib ibn Mazahir | ziyarat-gujarati/ziayaratejanabehabibibnemazahira-s/ (rows 2-10) + travelzgujarati/ziyarat-e-habib-ibne-mazahir-a-s/ (rows 5, 9) | all 10 |
+| G59 | Ziyarat of Hurr | ziyarat-gujarati/ziyaratejanabehura-s/ (rows 2-14) | all 17 |
+| G65 | Ziyarat of Imam al-Baqir | ziyarat-gujarati/ziyaratimammohammadbakir/ (rows 2-10) | all 11 |
+| G66 | Ziyarat of Imam al-Sadiq | ziyarat-gujarati/ziyarateimamjafaresadiqa-s/ (rows 2-11) | all 12 |
+| G5 | Ziyarat al-Haqq al-Jadid | ziyarat-gujarati/ઝિયારતે-હક્કુલ-।-જદીદ/ (rows 2-29) | 30 of 32 |
+| G61 | Ziyarat of Hani ibn Urwah | ziyarat-gujarati/ziyaratejanabehaaniibneurwaah/ (rows 2-13) | all 18 |
+| G62 | Ziyarat of the sons of Muslim ibn Aqil | ziyarat-gujarati/ziyaratefarzandanejanabemuslima-s/ (rows 2-20) | 20 of 23 |
+| G73 | Ziyarat of Lady Zainab | travelzgujarati/ziyarat-e-bibi-zainab-s-a/ (rows 1-14, 16-22) | all 21 |
+| G60 | Ziyarat of Muslim ibn Aqil | travelzgujarati/હઝરત-મુસ્લિમ-બિન-અકીલ-અ-સ-ન/ (rows 2-100) | 107 of 111 |
+| AJ2 | Ziyarat of Salman al-Farsi | travelzgujarati/1415-2/ (rows 3-37) + ziyarat-gujarati row 6 (r22) for 8 | 55 of 72 |
+
+All URLs are https://mafatihuljinan.org/...
+
+#### G50
+- Blank: 13 (كأفضل ما صليت على إبراهيم: the page has "better than the
+  salawat You sent on Ibrahim", not "like the best of").
+- Divided: 8-9 (row 10). Its "in Allah's way" goes with the jihad in 9
+  (the page put it before the nasiha). "Your Lord" is rendered "Allah"
+  and "your ummah" as "the ummah".
+- Rebuilt: 11 (rows 12-13). The page's two "may Allah reward you" are
+  joined as one: "તેથી અય અલ્લાહના રસૂલ! અલ્લાહ આપને ... બહેતર બદલો આપે".
+- Loose, kept: 12 اللهم as "અલ્લાહ તઆલા!"; 10 اليقين as "death".
+- Fixes: 0 બકરતો -> બરકતો; 2 મલ્લૂક -> મખ્લૂક.
+
+#### G51
+- Blank:
+  - 2: the page's Arabic is الصديق الشهيد, and its Gujarati is "O truthful,
+    O martyr". Ours is الرشيد.
+  - 13: the salawat after رسوله has no Gujarati.
+  - 15: حفظت ما استودعت has no Gujarati.
+- Rebuilt across rows 14-15: 12 "...અલ્લાહ અને તેના રસૂલની તરફથી તબ્લીગ
+  કરી", with 14 starting "જે તમને સોંપવામાં આવી હતી, ...".
+- Divided: 6-7, 16-17 and 18-19. In 17 "અલ્લાહે" is repeated from 16.
+- Loose, kept:
+  - 4: "God's best creature" for "chosen over all creation".
+  - 7: "પસંદ કરેલા ઈલ્મના પાત્ર".
+  - 10: باب المقام as "O gate of Paradise" (review).
+  - 18: أقمت/أتممت as "made current".
+  - 19: "respected Allah's bounds" for "did not transgress".
+  - 20: اليقين as "martyrdom".
+- Fixes: મલ્લૂક -> મખ્લૂક (4, 9); 20 ઈમ્બ્લાસ -> ઈખ્લાસ; 21 ઈમામો -> ઇમામો.
+- Not used: row 6 (يا وصي رسول رب العالمين, which our text lacks).
+
+#### G53
+- Blank: 0. The page has بقية المؤمنين as "saviour of the believers"
+  ("મોઅમીનોના બચાવનાર").
+- Rebuilt: 1-3 (rows 3-4). 1 is "એવું કેમ ન થાય"; 2 is "કે જ્યારે તમે
+  હિદાયતના રસ્તા અને તકવાના સાથી છો"; 3 is "અને ... માંથી છો".
+- Divided: 4-5, 7-8 and 9-10.
+- Fix to check: 3 "અસ્ફાબે તત્ઝીર" -> "અસ્હાબે તત્હીર" (two letters
+  guessed). It is a loose rendering of أصحاب الكساء.
+- Loose, kept: 8 الأنفس as "people".
+
+#### G58
+- Mostly the ziyarat-gujarati page.
+- From the travel page: 1 adds "જનાબે ફાતેમા ઝેહરા (સ.અ.)", which the
+  ziyarat page drops; 5 is the travel page's row 9, which is fuller.
+- 0 الصالح is "પરહેઝગાર" (pious).
+- 2 is "અય પરદેશી, અય હમદર્દ". عليهم السلام is left to the honorific in 1.
+- Fix: 8 ઈબ્ને -> ઇબ્ને.
+
+#### G59
+- Divided:
+  - 3-4 and 8-9: one row each.
+  - 11-12: row 11. "અને" is not added to 11.
+  - 15-16: row 14, rebuilt as "સલામતી તમારા ઉપર અય શહીદ હુર રિયાહી" and
+    "અને અલ્લાહની રહેમત અને બરકત નાઝિલ થાય".
+- Loose, kept:
+  - 2: الرابحة as "complete".
+  - 13: the page reads وهوى صريعا (ours وهو صريعا). Its Gujarati fits
+    both.
+  - 14: the page reads حظي (ours خطي).
+- Fix: 1 ખુલ્લુસ -> ખુલૂસ.
+
+#### G65
+- Divided: 6-7 (row 7).
+- Rebuilt: 8-10 (rows 8-9). The verb "ન મોકલી" sits at the end of 10
+  (Gujarati word order).
+- Loose, kept: the page renders the clause as "salawat such as You have not
+  sent on any of...".
+- Fixes: 0 ઈમામે -> ઇમામે; 9 "જે તે" -> "જે તેં".
+
+#### G66
+- Rebuilt:
+  - 4-5 (row 5): "...અય સાચા, જઅફર ઇબ્ને મોહમ્મદ" and "અય અલ્લાહના ઈલ્મના
+    ખજાનેદાર, સચ્ચાઈ સાથે...".
+  - 9-10 (row 9): "તો સલવાત મોકલ એવી સલવાત, તેનાથી બહેતરીન" and "કે જે
+    તારા વસીઓ અને હુજ્જતો પર મોકલી હોય".
+- Loose: 6 has no Gujarati for اللهم and no "him".
+- Fixes: 10 હજ્જતો -> હુજ્જતો and વસી -> વસીઓ; ઈમામ -> ઇમામ.
+- For the lead: our Arabic 10 starts "َوْصِیَائِكَ", a stray fatha with
+  the alif missing (أَوْصِيَائِكَ).
+
+#### G5
+- Blank:
+  - 4: كلمة المحمود as "the praised creature".
+  - 7: العدل المشتهر as "whose justice is મસ્તૂર (hidden/written)".
+- Rebuilt:
+  - 13-15 (rows 16-17, whose order crosses ours): 14 is "જે તેના બંદા ઉપર
+    હુજ્જત છે, અંબિયાનો વારસો તેની પાસે છે", 15 "અને પસંદીદા બંદાઓના આસાર...".
+  - 20-21 (rows 21-22).
+  - 22-25 (rows 23-24): 24 "તે મારા ઇમામો છે દુનિયામાં", 25 "અને કયામતના
+    દિવસે પણ મારા સરપરસ્ત છે".
+  - 28-30 (rows 27-28): "આ બધી ચીઝો મને" (لي) goes in 30.
+- Loose, kept:
+  - 0: "who holds the (daily) new truth", with العالم not rendered.
+  - 2: جامع الكلم as "bringer of unity".
+  - 10: الأيام as "life".
+  - 11: الصمصام as "Zulfiqar".
+  - 16: الولي للأمر as "Allah's wali".
+  - 19: only the unity clause.
+  - 26: has no "I ask you, O my master", only "make a request at Allah's
+    court" (review).
+- Fixes:
+  - 1: a missing space (આપનારઅને).
+  - 8: જેનુ -> જેનું.
+  - 17: (અ.સ.) -> (અ.ત.ફ.શ.).
+  - 18: અલ્લાહ -> અલ્લાહે.
+  - 19: મતબેદો -> મતભેદો.
+  - 29: કામોમા -> કામોમાં.
+  - 30: બહેનો મળે -> બહેનોને મળે.
+- Fixes to check:
+  - 12: માઅસૂફ -> માઅસૂર (مأثور). Also, our صاحب is carried only by the
+    page's gloss.
+  - 31: "બેશક તું ... છો" -> "બેશક તે ... છે" (the Arabic is إنه).
+
+#### G61
+- Mostly the ziyarat-gujarati page (આપ throughout). The travel page agrees
+  in sense.
+- Rebuilt:
+  - 1-2 (row 2): "ખુદાએ બુઝુર્ગની સલામ અને તેની રહેમતો" and "આપ પર નાઝિલ
+    થાય, અય હાની ઇબ્ને ઉરવા". The name is spelled as in the file's existing
+    lines (the page has ઉર્વહ).
+  - 3-6 (rows 3-5).
+  - 9-10 (row 7): "...તે આપથી ખુશનૂદ થયા" and "આપના કારનામા અને ખુલૂસના
+    કારણથી".
+- Divided: 12-14 and 15-16.
+- 5 has (અ.મુ.સ.) for عليهم السلام, after the travel page's "અ.સ.".
+- Loose, kept: 13 نصحت as "did good".
+- Fixes to check: ખુસ્જીદ -> ખુશનૂદ (9, and ખુસ્જીદી 14); ખુલ્લુસ -> ખુલૂસ
+  (10).
+
+#### G62
+- Blank: 15-17. The page reads وألحقكما الله وإيانا بحقكما وبآبائكما as
+  "may Allah join you and us with your noble forefathers". Our English has
+  "by your right and by the right of". The page also leaves بحقكما and
+  الأوصياء untranslated. A defensible reading, but it is not our English
+  (review).
+- Divided: 10-11 (row 12); 12-14 (rows 13-15, in order); 20-21 (row 19).
+- Loose, kept:
+  - 10: "helping Allah" for نصرة دين الله.
+  - 13-14: superlatives as "that which is for the martyrs / the blessed".
+- Fixes: 7 ઈબ્ને -> ઇબ્ને; 8 ઝબ્ડ -> ઝબ્હ.
+
+#### G73
+- Whole entry from the travel page. Its rows match ours one to one, it uses
+  "આપ" throughout, and it renders 6 (Husayn) and 17 (captive) correctly;
+  the ziyarat-gujarati page (r12) cuts 6 off at Hasan. The page's extra
+  row 15 (مهمومة) is not in our text.
+- Fixes:
+  - "અચ" -> "અય" (2, 8, 12).
+  - 4: અલીચ્ચે -> અલીએ.
+  - 6: "ઓ" -> "અય", ઈમામ -> ઇમામ.
+  - 13: ઝૂલમ -> ઝુલ્મ.
+  - 19: (સ.અ.) added, as r12 has it.
+- Loose, kept: 9 النقية as "પરહેઝગાર".
+
+#### G60
+- One page, the whole entry. It mixes આપ and તમે, kept as printed.
+- Blank:
+  - 33: والدليل العالم read as "guide of the world".
+  - 36: جزاك الله عن رسوله has no Gujarati.
+  - 64: شاهدكم وغائبكم as "your outward and inward".
+  - 110: غائبا as "my secret matters", with أدنيته dropped.
+- Rebuilt where the rows cross ours:
+  - 18: only "જનાબે મુસ્લિમ બિન અકીલ (અ.સ.) પર". The page's repeated
+    "morning and evening pure gifts" was dropped, and ابن أبي طالب is not
+    rendered.
+  - 34: "વસીએ રસૂલ, દીનની તબ્લીગ કરનારાના" (المبلغ from row 34).
+  - 37-40.
+  - 55-56: "અને તેનો સ્વીકાર કરૂં છું" moved from row 49.
+  - 70: row 59's misplaced "તેઓ સર્વો પર સલામ" added.
+  - 78-80: the rows run a phrase late, so "ખૂબ" goes in 79 and "વિશાળ" in
+    80.
+  - 90-92: "આપને મેળવ્યા" moved to 91.
+  - 97-99.
+  - 111-113: row 99's stray leading "ન" dropped.
+- Loose, kept:
+  - 5: third person as "O Allah, send".
+  - 6: أهل البيت as "ઔલાદ".
+  - 10: "મહાન" only.
+  - 28: the page doubles the phrase.
+  - 31: خلف as "son".
+  - 35: the page's added "એલચી હતા" (envoy) closes 30-35.
+  - 48: غشك as "did not support".
+  - 50: أسلمك not rendered.
+  - 84: "so engaged in obedience".
+  - 89: رفع as "kept".
+  - 103: "for the sake of" this place.
+  - 109: شملا as "trouble".
+- Fixes:
+  - 3: કર્યા -> કર્યો.
+  - 20: stray "હું છું" dropped, તઓએ -> તમોએ.
+  - 61: હરિંગજ -> હરગિઝ.
+  - 63: ". " -> ", ".
+  - 84: પ્રવત્ત -> પ્રવૃત્ત.
+  - 90: સિદીકો -> સિદ્દીકો.
+  - 93: આપુંછું -> આપું છું.
+  - 94: ચકીન -> યકીન.
+  - 98: વાલીઓ -> વલીઓ.
+  - 69, 70, 102: honorifics bracketed.
+- Fix to check: 73 "જ઼ને" -> "જાનને" (garbled in the page, guessed).
+- Not used: rows/r25.json, an abridged version of the same ziyarat.
+
+#### AJ2
+- Blank:
+  - 61-71 (the farewell): the page has no farewell, and neither do the
+    saved pages.
+  - 20: طريق حجة الله as "you walk on the way of" (reversed sense).
+  - 44: يا صاحب رسول الله rendered "O Messenger of Allah".
+  - 45-46: the page has no salawat, and reads مولى أمير المؤمنين as "O
+    master Amir al-Mu'minin".
+  - 72: the page's row is a different salawat (اللهم صل على محمد وآل محمد).
+- From the ziyarat-gujarati page: 8 (row 6), which keeps الأمين ("કે જે
+  અમીન છે").
+- Divided or rebuilt: 1-3 (ખાતેમુન્નબી moved after the name, in Arabic
+  order), 4-5, 12-17, 22-32, 34-35, 40-42, 47-51, 54-56 and 57-59 (row
+  36's "તે સૌ હઝરત પર" goes to 58).
+- Loose, kept:
+  - 23: المختارين as "created for".
+  - 35: حط من قدرك as "did not value".
+  - 47, 53: صلى as "સલામ".
+  - 51: الميامين as "high".
+  - 52: "us" is implied.
+  - 54: the page's extra "અમીન".
+  - 57: the page's gloss naming the Prophet and his Al for العترة, and
+    "whom you befriended" where our English has "we".
+- Fixes:
+  - 8: "આ૫ ૫ર" -> "આપ પર" (the digit ૫).
+  - 10: બરકક્ત -> બરકત.
+  - 11: plural રહેનારાઓ -> રહેનાર.
+  - 19: દરવાજે છે -> દરવાજો છો.
+  - 22: છ -> છો.
+  - 36: દુ:ખ -> દુઃખ.
+  - 41: garbled gloss "(અનૂજે)" dropped.
+  - 43: અબ્દુિલ્લાહ -> અબ્દિલ્લાહ.
+  - 57: છે -> છો.
+
+
+### Review of the batch 1 (2026-12-07) Gujarati sections
+
+Two independent Gujarati reviewers (opus) read all 760 new segments.
+Fixes: G79 0-5, 12, 13 (the opener "સલામ થાય", as the rest of the entry
+and G80), 17 ("ખેંચેલી તલવાર" for المسلول; the page's "દોરેલ" is a
+drawing), 19; AP22 4 (a stray "અલ્લાહના"); AQ5 22 (આપ throughout); G60
+16, 28, 47 (missing viramas). Removed as mistranslated: G52 60 (محب لمن
+أحببت as "I love those who love you"), G79 16 (المرتضى من رسول as
+"content with the messengership"); and AP2 8, where the translator had
+supplied two clauses the page drops. Their other questions are on the
+owner's review list (`docs/ZIYARAT_GUIDE_REVIEW.md`, "Session 34").
+
+Corpus fix found on the way: G66's Arabic had «مِنْ» at the end of 9 and
+«َوْصِیَائِكَ» (the alif lost) opening 10; 10 is now «مِنْ اَوْصِیَائِكَ
+وَحُجَجِكَ», as its transliteration already had it, and 8's «عَلْمِكَ» is
+«عِلْمِكَ».

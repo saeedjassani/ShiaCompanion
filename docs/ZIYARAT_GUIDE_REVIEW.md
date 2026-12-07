@@ -648,6 +648,23 @@ stray space).
   stand; its suggested wording reads correctly).
 
 
+#### Session 34, Gujarati from mafatihuljinan.org's pilgrims' Mafatih (notes: SOURCES.md, "mafatihuljinan.org's pilgrims' Gujarati Mafatih (2026-12-07)" and the sections after it). Each batch read by two independent Gujarati reviewers (opus). Loose renderings kept as published are listed in the notes; only questions are here.
+
+##### Batch 1: Makkah and Madinah, the short forms (AQ5, AQ6, AQ7, G79, G80, AP16, AP19-AP23, G52, AP2, AP4, AQ2, AP8, G5, G50, G51, G53, G58, G59, G60, G61, G62, G65, G66, G73, AJ2)
+
+- [ ] **AP2 8 is blank.** The page drops «આપ અલ્લાહના રસૂલ છો અને» and «તારા મોકલેલા નબીઓ»; the translator supplied them, which the rules forbid. Options: ship the page's text with the two clauses added (they are in the notes), or leave 8 blank.
+- [ ] **G79 16 is blank** (the page reads المرتضى من رسول as "content with the messengership"); G79 5 takes «અમીરૂલ મોઅમેનીનના માનવંત પિતાજી» from the other G79 page, since the travel page skips 5. Confirm 5. G79 13 renders خصص as "appointed" and 14 leaves المطهر out: keep?
+- [ ] **G52 60 is blank** (محب لمن أحببت as "I love those who love you"). G52 13-23 come from the shorter ziyarat-gujarati page, because the travel page's lines there are corrupt; 43 renders جفاك as "તકલીફ"; 25 reads "O wali of Allah" before "wife" comes in 26. Confirm.
+- [ ] **AP20 7-8** rebuilt (the page put "intercessors" into 7's row); **AP22 20** «ઇમામોની અમાનતો» for the Imams' wilayah (ઇમામત/વિલાયત?). Confirm.
+- [ ] **Honorifics dropped** after names our titles mark (r.a.) or leave unmarked: Aqil and Abdullah (AP16), Isma'il ibn al-Sadiq (AP20), Halimah (AP21). Keep them dropped?
+- [ ] **AQ2 13** is filled while 12 is blank, so it reads on its own («જેથી હું રસૂલે ખુદા (સ.અ.વ.)ની કુરબત મેળવી શકું»). Fine, or blank 13 too?
+- [ ] **AP8:** 120 كرامة as "ચમત્કારો" (miracles); 165 the page's «વલીઓના» changed to «વસીઓના» for سيد الوصيين; 167 the page's extra «વહીના» dropped; 179 «મોહાફીઝ» (a font slip?); 174 «સારવાર કરનારી» (સારસંભાળ?). Confirm.
+- [ ] **Guessed font-slip fixes:** G53 3 «અસ્હાબે તત્હીર» (and it renders اصحاب الكساء), G61 9, 14 «ખુશનૂદ», G5 12 «માઅસૂર», G5 31 «તે … છે» (إنه), G60 73 «જાનને». Confirm.
+- [ ] **Loose, kept:** G66 6 leaves out اللهم; G51 10 باب المقام as "gate of Paradise"; G5 0 "(દરરોજ) નવો હક"; G5 26 drops "I ask you, O my master"; G60 35 adds "એલચી", 51 مثواهم as "બિસ્તર", 109 as "પરેશાની"; AJ2 47, 53 صلى as "સલામ", 52 addresses Allah directly. Keep, or blank?
+- [ ] **Consistency:** the pages mix રેહમત/રહેમત (G60, G73 20), આપ/તમે (G51 14, G59 15, G60), and G73 has પુત્રી, બેટી and સાહબઝાદી for "daughter". Unify?
+- [ ] **Still without Gujarati (not on the pages):** the Prophet's farewell (AP2 26-34), al-Baqi's izn (AP8 2-14), Hamzah's dua after the prayer (AQ2 44-95), AP22's second form, AJ2's farewell (61-71), AP4's longer form.
+
+
 ## Closed or fixed on 2026-12-01 (log)
 
 
