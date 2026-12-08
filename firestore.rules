@@ -63,15 +63,21 @@ service cloud.firestore {
       allow read: if _isSuperAdmin();
       allow write: if false;
     }
-    // A super admin's request to add or remove an admin, filed from the app
-    // and carried out by processAdminRequest, which writes the outcome back.
+    // A super admin's request to add or remove an admin, list who has access,
+    // or search accounts for the "Add admin" picker; filed from the app and
+    // carried out by processAdminRequest, which writes the outcome back.
     // The app only ever creates one, under its own uid, and then watches it.
     match /admin_requests/{requestId} {
       allow create: if _isSuperAdmin() &&
                        _isValidAdminRequestCreate(request.resource.data);
       allow read: if _isSuperAdmin() &&
                      resource.data.requestedBy == request.auth.uid;
-      allow update, delete: if false;
+      allow update: if false;
+      // A search's results name other people, so the app deletes the request
+      // once it has read them; grants and revokes stay as a record.
+      allow delete: if _isSuperAdmin() &&
+                       resource.data.requestedBy == request.auth.uid &&
+                       resource.data.action == 'search';
     }
     // You can add more collections here...
   }
@@ -87,7 +93,8 @@ service cloud.firestore {
 
   function _isValidAdminRequestCreate(data) {
     return data.keys().hasOnly(
-             ['action', 'email', 'uid', 'requestedBy', 'status', 'createdAt']
+             ['action', 'email', 'uid', 'query', 'requestedBy', 'status',
+              'createdAt']
            ) &&
            data.requestedBy == request.auth.uid &&
            data.status == 'pending' &&
@@ -95,11 +102,18 @@ service cloud.firestore {
            (
              (data.action == 'grant' && data.keys().hasAll(['email']) &&
               data.email is string && data.email.size() > 3 &&
-              data.email.size() <= 320 && !('uid' in data)) ||
+              data.email.size() <= 320 && !('uid' in data) &&
+              !('query' in data)) ||
              (data.action == 'revoke' && data.keys().hasAll(['uid']) &&
               data.uid is string && data.uid.size() > 0 &&
-              data.uid.size() <= 128 && !('email' in data)) ||
-             (data.action == 'sync' && !('email' in data) && !('uid' in data))
+              data.uid.size() <= 128 && !('email' in data) &&
+              !('query' in data)) ||
+             (data.action == 'sync' && !('email' in data) &&
+              !('uid' in data) && !('query' in data)) ||
+             (data.action == 'search' && data.keys().hasAll(['query']) &&
+              data.query is string && data.query.size() >= 2 &&
+              data.query.size() <= 100 && !('email' in data) &&
+              !('uid' in data))
            );
   }
 
