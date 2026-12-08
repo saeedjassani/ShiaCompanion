@@ -33,9 +33,10 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.publishCommunityStats = exports.pruneUsageCounters = void 0;
+exports.processAdminRequest = exports.publishCommunityStats = exports.pruneUsageCounters = void 0;
 const functions = __importStar(require("firebase-functions"));
 const admin = __importStar(require("firebase-admin"));
+const firestore_1 = require("firebase-functions/v2/firestore");
 admin.initializeApp();
 /** Days of per-day usage counters to keep. All-time totals are never pruned. */
 const USAGE_RETENTION_DAYS = 400;
@@ -181,5 +182,188 @@ exports.publishCommunityStats = functions.scheduler.onSchedule({ schedule: "ever
     };
     await db.ref(COMMUNITY_PATH).set(summary);
     console.log(`Published community stats: ${summary.week.o} recitations this week`);
+});
+// ---------------------------------------------------------------------------
+// Admin access, managed from the app by a super admin.
+//
+// Admin rights are Firebase Auth custom claims: `admin: true` opens the admin
+// tools and the admin-only Firestore and Realtime Database rules, and
+// `superAdmin: true` additionally opens "Manage Admins". Claims can only be
+// set with the Admin SDK, so the app never sets them itself: a super admin's
+// app files a request in `admin_requests` (firestore.rules lets only a super
+// admin create one, in a fixed shape), and processAdminRequest below carries
+// it out and writes back the outcome for the app to show.
+//
+// `admins/{uid}` mirrors who holds a claim, so the app can list them - claims
+// themselves cannot be queried. Only this file and setAdmin.js write it.
+//
+// Super admin is never granted or taken away from the app, only with
+// `node setAdmin.js <email> --super`, so no one can lock the owner out or
+// make themselves a super admin from a phone.
+// ---------------------------------------------------------------------------
+const ADMIN_REQUESTS = "admin_requests";
+const ADMIN_REGISTRY = "admins";
+class AdminRequestError extends Error {
+}
+function isSuperAdmin(claims) {
+    return claims?.superAdmin === true;
+}
+function holdsAdmin(claims) {
+    return claims?.admin === true || isSuperAdmin(claims);
+}
+/** The registry entry for [user], as `admins/{uid}` stores it. */
+function registryEntry(user) {
+    return {
+        email: user.email ?? "",
+        displayName: user.displayName ?? "",
+        superAdmin: isSuperAdmin(user.customClaims),
+    };
+}
+async function grantAdmin(email, requester) {
+    let target;
+    try {
+        target = await admin.auth().getUserByEmail(email);
+    }
+    catch (error) {
+        if (error.code === "auth/user-not-found") {
+            throw new AdminRequestError(`No one has signed in to the app as ${email} yet. Ask them to sign ` +
+                "in once, then add them again.");
+        }
+        if (error.code === "auth/invalid-email") {
+            throw new AdminRequestError(`${email} is not a valid email address.`);
+        }
+        throw error;
+    }
+    const claims = target.customClaims ?? {};
+    if (holdsAdmin(claims)) {
+        // Already an admin (perhaps from before the registry): make sure the
+        // list shows them, and say so rather than fail.
+        await admin
+            .firestore()
+            .collection(ADMIN_REGISTRY)
+            .doc(target.uid)
+            .set(registryEntry(target), { merge: true });
+        return `${email} is already an admin.`;
+    }
+    await admin.auth().setCustomUserClaims(target.uid, { ...claims, admin: true });
+    await admin
+        .firestore()
+        .collection(ADMIN_REGISTRY)
+        .doc(target.uid)
+        .set({
+        ...registryEntry(target),
+        superAdmin: false,
+        grantedBy: requester.email ?? requester.uid,
+        grantedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    return `${email} is now an admin. They get the admin tools the next time ` +
+        "they open the app.";
+}
+async function revokeAdmin(uid, requester) {
+    if (uid === requester.uid) {
+        throw new AdminRequestError("You can't remove your own access.");
+    }
+    const registryDoc = admin.firestore().collection(ADMIN_REGISTRY).doc(uid);
+    let target;
+    try {
+        target = await admin.auth().getUser(uid);
+    }
+    catch (error) {
+        if (error.code === "auth/user-not-found") {
+            // The account was deleted: only the list entry is left to clear.
+            await registryDoc.delete();
+            return "That account no longer exists; removed it from the list.";
+        }
+        throw error;
+    }
+    const claims = { ...(target.customClaims ?? {}) };
+    if (isSuperAdmin(claims)) {
+        throw new AdminRequestError("A super admin can't be removed from the app. Use setAdmin.js.");
+    }
+    delete claims.admin;
+    await admin.auth().setCustomUserClaims(target.uid, claims);
+    await registryDoc.delete();
+    const who = target.email || target.uid;
+    return `${who} is no longer an admin. Their admin access ends within an ` +
+        "hour, when their sign-in next refreshes.";
+}
+/** Rebuilds `admins` from the claims every account actually holds, so admins
+ * made before the registry existed (or by hand) show up, and anyone whose
+ * claim was removed elsewhere drops off. */
+async function syncAdminRegistry() {
+    const holders = new Map();
+    let pageToken;
+    do {
+        const page = await admin.auth().listUsers(1000, pageToken);
+        for (const user of page.users) {
+            if (holdsAdmin(user.customClaims))
+                holders.set(user.uid, user);
+        }
+        pageToken = page.pageToken;
+    } while (pageToken);
+    const registry = admin.firestore().collection(ADMIN_REGISTRY);
+    const existing = await registry.get();
+    const batch = admin.firestore().batch();
+    let removed = 0;
+    for (const doc of existing.docs) {
+        if (!holders.has(doc.id)) {
+            batch.delete(doc.ref);
+            removed++;
+        }
+    }
+    for (const [uid, user] of holders) {
+        batch.set(registry.doc(uid), registryEntry(user), { merge: true });
+    }
+    await batch.commit();
+    return `Found ${holders.size} admin${holders.size === 1 ? "" : "s"}` +
+        (removed > 0 ? `; removed ${removed} who no longer had access.` : ".");
+}
+/**
+ * Carries out one request filed from the app's "Manage Admins" screen and
+ * records the outcome on the request (`status` `done` or `error`, and a
+ * `message` the app shows).
+ *
+ * firestore.rules already lets only a super admin file a request, under
+ * their own uid; the claim is checked again here against the account itself,
+ * so a token minted before the super admin claim was removed can't be used.
+ */
+exports.processAdminRequest = (0, firestore_1.onDocumentCreated)(`${ADMIN_REQUESTS}/{requestId}`, async (event) => {
+    const snapshot = event.data;
+    if (!snapshot)
+        return;
+    const request = snapshot.data();
+    const finish = (status, message) => snapshot.ref.update({
+        status,
+        message,
+        finishedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    try {
+        const requester = await admin.auth().getUser(String(request.requestedBy ?? ""));
+        if (!isSuperAdmin(requester.customClaims)) {
+            throw new AdminRequestError("Only a super admin can manage admins.");
+        }
+        let message;
+        switch (request.action) {
+            case "grant":
+                message = await grantAdmin(String(request.email ?? "").trim().toLowerCase(), requester);
+                break;
+            case "revoke":
+                message = await revokeAdmin(String(request.uid ?? ""), requester);
+                break;
+            case "sync":
+                message = await syncAdminRegistry();
+                break;
+            default:
+                throw new AdminRequestError(`Unknown action: ${request.action}`);
+        }
+        console.log(`Admin request ${event.params.requestId} (${request.action}) by ` +
+            `${requester.email ?? requester.uid}: ${message}`);
+        await finish("done", message);
+    }
+    catch (error) {
+        const known = error instanceof AdminRequestError;
+        console.error(`Admin request ${event.params.requestId} failed`, known ? error.message : error);
+        await finish("error", known ? error.message : "Something went wrong. Try again.");
+    }
 });
 //# sourceMappingURL=index.js.map
