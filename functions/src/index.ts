@@ -243,6 +243,9 @@ async function grantAdmin(
           "in once, then add them again."
       );
     }
+    if ((error as {code?: string}).code === "auth/invalid-email") {
+      throw new AdminRequestError(`${email} is not a valid email address.`);
+    }
     throw error;
   }
   const claims = target.customClaims ?? {};

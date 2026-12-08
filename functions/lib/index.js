@@ -229,6 +229,9 @@ async function grantAdmin(email, requester) {
             throw new AdminRequestError(`No one has signed in to the app as ${email} yet. Ask them to sign ` +
                 "in once, then add them again.");
         }
+        if (error.code === "auth/invalid-email") {
+            throw new AdminRequestError(`${email} is not a valid email address.`);
+        }
         throw error;
     }
     const claims = target.customClaims ?? {};

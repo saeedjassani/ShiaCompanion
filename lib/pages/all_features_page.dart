@@ -33,9 +33,12 @@ class _AllFeaturesPageState extends State<AllFeaturesPage> {
     final colors = ShiaColors.of(context);
 
     return ListenableBuilder(
-      // adminState too: the admin tools join the list when the claim lands,
+      // The admin claims too: the admin tools join the list when the claim lands,
       // which can be after this page has opened.
-      listenable: Listenable.merge([HomeShortcutsStore.instance, adminState]),
+      listenable: Listenable.merge([
+        HomeShortcutsStore.instance,
+        adminClaimsState,
+      ]),
       builder: (context, _) {
         final onHome = {
           for (final item in homeShortcutMenuItems(
