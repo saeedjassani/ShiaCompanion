@@ -60,6 +60,14 @@ final ValueNotifier<bool> adminState = ValueNotifier(false);
 bool get isUserAdmin => adminState.value;
 set isUserAdmin(bool value) => adminState.value = value;
 
+/// Whether the signed-in user holds the super admin claim, which opens
+/// Manage Admins (adding and removing admins). Read alongside [adminState],
+/// and set before it, so a rebuild on the admin claim sees both.
+final ValueNotifier<bool> superAdminState = ValueNotifier(false);
+
+bool get isUserSuperAdmin => superAdminState.value;
+set isUserSuperAdmin(bool value) => superAdminState.value = value;
+
 final String appName = "Shia Companion";
 final Color appColor = Colors.brown;
 const IconData tasbeehCounterIcon = Icons.adjust_rounded;
