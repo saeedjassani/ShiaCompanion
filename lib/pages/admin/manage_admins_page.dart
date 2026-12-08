@@ -9,8 +9,10 @@ import '../../services/analytics_service.dart';
 import '../../widgets/responsive_content.dart';
 
 /// The super admin's list of everyone with admin access, where they add an
-/// admin by email and remove one - see [AdminAccessService]. English only,
-/// like the other admin tools.
+/// admin (searching accounts by name or email) and remove one - see
+/// [AdminAccessService]. The list is rebuilt from the accounts' claims each
+/// time the page opens, so admins made elsewhere show up. English only, like
+/// the other admin tools.
 class ManageAdminsPage extends StatefulWidget {
   const ManageAdminsPage({super.key});
 
@@ -21,9 +23,14 @@ class ManageAdminsPage extends StatefulWidget {
 class _ManageAdminsPageState extends State<ManageAdminsPage> {
   late final Stream<List<AdminAccount>> _admins;
 
-  /// While a request is out: the uid it is about ('' for add and sync), so
-  /// only that row shows it is busy and nothing else can be sent meanwhile.
+  /// While a request is out: the uid it is about ([_adding] or [_syncing]
+  /// otherwise), so only that control shows it is busy and nothing else can
+  /// be sent meanwhile - a sync that overlapped a grant could drop the new
+  /// admin from the list.
   String? _busy;
+
+  static const String _adding = '';
+  static const String _syncing = '<sync>';
 
   static final DateFormat _dateFormat = DateFormat('MMM d, y');
 
@@ -32,19 +39,28 @@ class _ManageAdminsPageState extends State<ManageAdminsPage> {
     super.initState();
     trackScreen('Manage Admins Page');
     _admins = AdminAccessService.watchAdmins();
+    // Pick up admins made with setAdmin.js or by an older build, so the list
+    // is never missing someone. Quiet unless it fails.
+    if (AdminAccessService.canSubmit) {
+      unawaited(_run(_syncing, null, AdminAccessService.sync, quiet: true));
+    }
   }
 
   Future<void> _run(
     String busyKey,
-    String analyticsId,
-    Future<AdminRequestOutcome> Function() request,
-  ) async {
+    String? analyticsId,
+    Future<AdminRequestOutcome> Function() request, {
+    bool quiet = false,
+  }) async {
     setState(() => _busy = busyKey);
-    // GA4 only: an admin's housekeeping is not a reader's choice.
-    unawaited(AnalyticsService.feature(analyticsId, countOnDashboard: false));
+    if (analyticsId != null) {
+      // GA4 only: an admin's housekeeping is not a reader's choice.
+      unawaited(AnalyticsService.feature(analyticsId, countOnDashboard: false));
+    }
     final outcome = await request();
     if (!mounted) return;
     setState(() => _busy = null);
+    if (quiet && outcome.succeeded) return;
     final colorScheme = Theme.of(context).colorScheme;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -66,7 +82,7 @@ class _ManageAdminsPageState extends State<ManageAdminsPage> {
       builder: (context) => const _AddAdminDialog(),
     );
     if (email == null || !mounted) return;
-    await _run('', 'admin_granted', () => AdminAccessService.grant(email));
+    await _run(_adding, 'admin_granted', () => AdminAccessService.grant(email));
   }
 
   Future<void> _removeAdmin(AdminAccount account) async {
@@ -99,7 +115,8 @@ class _ManageAdminsPageState extends State<ManageAdminsPage> {
     );
   }
 
-  Future<void> _sync() => _run('', 'admins_synced', AdminAccessService.sync);
+  Future<void> _sync() =>
+      _run(_syncing, 'admins_synced', AdminAccessService.sync);
 
   @override
   Widget build(BuildContext context) {
@@ -108,16 +125,25 @@ class _ManageAdminsPageState extends State<ManageAdminsPage> {
       appBar: AppBar(
         title: const Text('Manage Admins'),
         actions: [
-          IconButton(
-            tooltip: 'Find existing admins',
-            icon: const Icon(Icons.sync_rounded),
-            onPressed: busy ? null : _sync,
-          ),
+          if (_busy == _syncing)
+            const Padding(
+              padding: EdgeInsets.all(14),
+              child: SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+          else
+            IconButton(
+              tooltip: 'Find existing admins',
+              icon: const Icon(Icons.sync_rounded),
+              onPressed: busy ? null : _sync,
+            ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: busy ? null : _addAdmin,
-        icon: _busy == ''
+        icon: _busy == _adding
             ? const SizedBox.square(
                 dimension: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
@@ -301,6 +327,9 @@ class _Badge extends StatelessWidget {
   }
 }
 
+/// Finds the account to make an admin: type part of a name or email and pick
+/// from what [AdminAccessService.search] finds, or type a whole email and
+/// press Add. Pops the chosen email.
 class _AddAdminDialog extends StatefulWidget {
   const _AddAdminDialog();
 
@@ -309,59 +338,172 @@ class _AddAdminDialog extends StatefulWidget {
 }
 
 class _AddAdminDialogState extends State<_AddAdminDialog> {
-  final TextEditingController _email = TextEditingController();
+  final TextEditingController _query = TextEditingController();
+  Timer? _debounce;
+
+  /// Bumped on every edit, so the answer to a search the reader has since
+  /// typed past is dropped rather than shown.
+  int _generation = 0;
+  bool _searching = false;
+  AdminSearchOutcome? _outcome;
   String? _error;
+
+  static final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  bool get _typedEmail => _emailPattern.hasMatch(_query.text.trim());
 
   @override
   void dispose() {
-    _email.dispose();
+    _debounce?.cancel();
+    _query.dispose();
     super.dispose();
   }
 
-  void _submit() {
-    final email = _email.text.trim();
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-      setState(() => _error = 'Enter an email address.');
+  void _onChanged(String text) {
+    _debounce?.cancel();
+    final query = text.trim();
+    final generation = ++_generation;
+    if (query.length < AdminAccessService.minSearchLength) {
+      setState(() {
+        _searching = false;
+        _outcome = null;
+        _error = null;
+      });
       return;
     }
-    Navigator.pop(context, email);
+    setState(() {
+      _searching = true;
+      _error = null;
+    });
+    // Each search is a request the Cloud Function answers by walking every
+    // account, so wait for a pause in typing rather than send one per key.
+    _debounce = Timer(const Duration(milliseconds: 500), () async {
+      final outcome = await AdminAccessService.search(query);
+      if (!mounted || generation != _generation) return;
+      setState(() {
+        _searching = false;
+        _outcome = outcome;
+      });
+    });
+  }
+
+  void _submitTyped() {
+    if (!_typedEmail) {
+      setState(() => _error = 'Pick someone below, or type their whole email.');
+      return;
+    }
+    Navigator.pop(context, _query.text.trim());
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final outcome = _outcome;
     return AlertDialog(
       title: const Text('Add admin'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'The email they sign in to the app with. They must have signed '
-            'in once.',
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _email,
-            autofocus: true,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            textInputAction: TextInputAction.done,
-            onSubmitted: (_) => _submit(),
-            decoration: InputDecoration(
-              labelText: 'Email',
-              errorText: _error,
-              border: const OutlineInputBorder(),
+      content: SizedBox(
+        width: 420,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Search by name or email. They must have signed in to the app '
+              'once.',
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            TextField(
+              controller: _query,
+              autofocus: true,
+              autocorrect: false,
+              textInputAction: TextInputAction.search,
+              onChanged: _onChanged,
+              onSubmitted: (_) {
+                if (_typedEmail) _submitTyped();
+              },
+              decoration: InputDecoration(
+                labelText: 'Name or email',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _searching
+                    ? const Padding(
+                        padding: EdgeInsets.all(14),
+                        child: SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : null,
+                errorText: _error,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            if (outcome != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                outcome.message,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: outcome.succeeded
+                      ? colorScheme.onSurfaceVariant
+                      : colorScheme.error,
+                ),
+              ),
+              if (outcome.matches.isNotEmpty)
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final match in outcome.matches)
+                        _MatchTile(
+                          match: match,
+                          onPick: () => Navigator.pop(context, match.email),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
-        FilledButton(onPressed: _submit, child: const Text('Add')),
+        if (_typedEmail)
+          FilledButton(onPressed: _submitTyped, child: const Text('Add')),
       ],
+    );
+  }
+}
+
+class _MatchTile extends StatelessWidget {
+  const _MatchTile({required this.match, required this.onPick});
+
+  final UserMatch match;
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasName = match.displayName.isNotEmpty;
+    // An account with no email can't be granted by email; none should
+    // exist (sign-in is Google, Apple or email), but don't offer one.
+    final pickable = !match.isAdmin && match.email.isNotEmpty;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      enabled: pickable,
+      leading: Icon(
+        match.isAdmin ? Icons.shield_outlined : Icons.person_outline_rounded,
+      ),
+      title: Text(
+        hasName ? match.displayName : match.email,
+        overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: hasName && match.email.isNotEmpty
+          ? Text(match.email, overflow: TextOverflow.ellipsis)
+          : null,
+      trailing: match.isAdmin ? const _Badge('Admin') : null,
+      onTap: pickable ? onPick : null,
     );
   }
 }

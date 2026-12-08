@@ -38,4 +38,27 @@ void main() {
     ]..sort(AdminAccount.compare);
     expect(admins.map((a) => a.uid), ['3', '4', '2', '1']);
   });
+
+  test('search results read what the function writes back', () {
+    final matches = UserMatch.listFrom([
+      {
+        'uid': 'u1',
+        'email': 'dad@example.com',
+        'displayName': 'Dad',
+        'admin': true,
+      },
+      {'uid': 'u2', 'email': 'sis@example.com'},
+      'not a map',
+    ]);
+    expect(matches.map((m) => m.uid), ['u1', 'u2']);
+    expect(matches.first.isAdmin, isTrue);
+    expect(matches.first.displayName, 'Dad');
+    expect(matches.last.isAdmin, isFalse);
+    expect(matches.last.displayName, isEmpty);
+  });
+
+  test('missing or malformed results read as none', () {
+    expect(UserMatch.listFrom(null), isEmpty);
+    expect(UserMatch.listFrom('oops'), isEmpty);
+  });
 }

@@ -339,6 +339,61 @@ async function syncAdminRegistry(): Promise<string> {
     (removed > 0 ? `; removed ${removed} who no longer had access.` : ".");
 }
 
+/** At most this many accounts come back from one search. */
+const SEARCH_LIMIT = 20;
+
+type UserMatch = {
+  uid: string;
+  email: string;
+  displayName: string;
+  admin: boolean;
+};
+
+/**
+ * Accounts whose email or name contains [query] (any case), for the
+ * "Add admin" picker, so a super admin needn't type a whole email address.
+ * Auth has no text search, so this walks every account - a few thousand, a
+ * second or two. Best matches first: the exact email, then an email or a
+ * word of the name that starts with the query, then any other match.
+ */
+async function searchUsers(
+  query: string
+): Promise<{matches: UserMatch[]; total: number}> {
+  const needle = query.trim().toLowerCase();
+  if (needle.length < 2) {
+    throw new AdminRequestError("Type at least two letters to search.");
+  }
+  const found: {match: UserMatch; rank: number}[] = [];
+  let pageToken: string | undefined;
+  do {
+    const page = await admin.auth().listUsers(1000, pageToken);
+    for (const user of page.users) {
+      const email = (user.email ?? "").toLowerCase();
+      const name = (user.displayName ?? "").toLowerCase();
+      if (!email.includes(needle) && !name.includes(needle)) continue;
+      const rank = email === needle ? 0 :
+        email.startsWith(needle) ||
+          name.split(/\s+/).some((word) => word.startsWith(needle)) ? 1 : 2;
+      found.push({
+        rank,
+        match: {
+          uid: user.uid,
+          email: user.email ?? "",
+          displayName: user.displayName ?? "",
+          admin: holdsAdmin(user.customClaims),
+        },
+      });
+    }
+    pageToken = page.pageToken;
+  } while (pageToken);
+  found.sort((a, b) => a.rank - b.rank ||
+    a.match.email.localeCompare(b.match.email));
+  return {
+    matches: found.slice(0, SEARCH_LIMIT).map((entry) => entry.match),
+    total: found.length,
+  };
+}
+
 /**
  * Carries out one request filed from the app's "Manage Admins" screen and
  * records the outcome on the request (`status` `done` or `error`, and a
@@ -354,8 +409,13 @@ export const processAdminRequest = onDocumentCreated(
     const snapshot = event.data;
     if (!snapshot) return;
     const request = snapshot.data();
-    const finish = (status: "done" | "error", message: string) =>
+    const finish = (
+      status: "done" | "error",
+      message: string,
+      extra: Record<string, unknown> = {}
+    ) =>
       snapshot.ref.update({
+        ...extra,
         status,
         message,
         finishedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -367,6 +427,20 @@ export const processAdminRequest = onDocumentCreated(
       );
       if (!isSuperAdmin(requester.customClaims)) {
         throw new AdminRequestError("Only a super admin can manage admins.");
+      }
+      if (request.action === "search") {
+        // Not logged with the query or the results: they name other people.
+        // The app deletes the request once it has read them.
+        const {matches, total} = await searchUsers(String(request.query ?? ""));
+        await finish(
+          "done",
+          total === 0 ? "No one found." :
+            total > matches.length ?
+              `Showing ${matches.length} of ${total}; type more to narrow.` :
+              `${total} found.`,
+          {results: matches}
+        );
+        return;
       }
       let message: string;
       switch (request.action) {

@@ -13,7 +13,7 @@ Admin access is a Firebase Auth custom claim on the person's account:
 Claims can only be set with the Admin SDK, so the app never sets them:
 
 1. The app writes a request to `admin_requests` (`grant` with an email,
-   `revoke` with a uid, or `sync`). `firestore.rules` lets only a super admin
+   `revoke` with a uid, `sync`, or `search` with a query). `firestore.rules` lets only a super admin
    create one, under their own uid.
 2. The `processAdminRequest` Cloud Function (`functions/src/index.ts`) checks
    the requester really is a super admin, changes the claim, updates the
@@ -22,8 +22,16 @@ Claims can only be set with the Admin SDK, so the app never sets them:
 3. `admins/{uid}` lists who has access (claims can't be queried). Only the
    function and `setAdmin.js` write it; only a super admin can read it.
 
-"Find existing admins" (the sync button) rebuilds `admins` from the claims
-every account holds, so admins made before this existed show up.
+The screen syncs each time it opens (and on the sync button, "Find existing
+admins"): `sync` rebuilds `admins` from the claims every account holds, so
+admins made with `setAdmin.js` or before this existed show up.
+
+**Add admin** is a search: type part of a name or email and pick from the
+matches (up to 20, best first), or type a whole email and press Add. A
+`search` request walks every Auth account (a few thousand, a second or two)
+and writes the matches back as `results`; the app deletes the request once it
+has read them, so other people's emails don't pile up in Firestore. Grants
+and revokes are kept as a record and can't be deleted.
 
 Limits, on purpose:
 

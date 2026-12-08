@@ -57,6 +57,49 @@ class AdminRequestOutcome {
   final String message;
 }
 
+/// One account a search for the "Add admin" picker found.
+@immutable
+class UserMatch {
+  const UserMatch({
+    required this.uid,
+    required this.email,
+    required this.displayName,
+    required this.isAdmin,
+  });
+
+  final String uid;
+  final String email;
+  final String displayName;
+
+  /// Already holds admin access, so there is nothing to add.
+  final bool isAdmin;
+
+  /// Pure so it can be tested; tolerates a malformed entry.
+  static List<UserMatch> listFrom(Object? results) {
+    if (results is! List) return const [];
+    return [
+      for (final entry in results)
+        if (entry is Map)
+          UserMatch(
+            uid: entry['uid']?.toString() ?? '',
+            email: entry['email']?.toString() ?? '',
+            displayName: entry['displayName']?.toString() ?? '',
+            isAdmin: entry['admin'] == true,
+          ),
+    ];
+  }
+}
+
+/// What a search found, and the line to show above the matches.
+@immutable
+class AdminSearchOutcome {
+  const AdminSearchOutcome(this.succeeded, this.message, this.matches);
+
+  final bool succeeded;
+  final String message;
+  final List<UserMatch> matches;
+}
+
 /// Lets a super admin add and remove admins from the app.
 ///
 /// Admin rights are Firebase Auth custom claims, which only the Admin SDK can
@@ -75,6 +118,13 @@ class AdminAccessService {
   static bool get _isLive => Firebase.apps.isNotEmpty;
 
   static FirebaseFirestore get _db => FirebaseFirestore.instance;
+
+  /// Whether a request can be filed at all: Firebase is up and someone is
+  /// signed in. Manage Admins only syncs on opening when this holds.
+  static bool get canSubmit => _isLive && user != null;
+
+  /// The shortest query [search] sends; `firestore.rules` refuses less.
+  static const int minSearchLength = 2;
 
   /// Everyone with admin access, super admins first. Anyone else gets a
   /// permission-denied stream error from `firestore.rules`.
@@ -102,9 +152,35 @@ class AdminAccessService {
   /// admins made before this screen existed show up.
   static Future<AdminRequestOutcome> sync() => _submit({'action': 'sync'});
 
-  static Future<AdminRequestOutcome> _submit(Map<String, Object> fields) async {
+  /// Accounts whose email or name contains [query], best matches first, so
+  /// an admin can be picked without typing their whole email. The request is
+  /// deleted once read: its results name other people.
+  static Future<AdminSearchOutcome> search(String query) async {
+    List<UserMatch> matches = const [];
+    final outcome = await _submit(
+      {'action': 'search', 'query': query.trim()},
+      onDone: (ref, data) async {
+        matches = UserMatch.listFrom(data['results']);
+        try {
+          await ref.delete();
+        } catch (error) {
+          debugPrint('Unable to delete admin search request: $error');
+        }
+      },
+    );
+    return AdminSearchOutcome(outcome.succeeded, outcome.message, matches);
+  }
+
+  static Future<AdminRequestOutcome> _submit(
+    Map<String, Object> fields, {
+    Future<void> Function(
+      DocumentReference<Map<String, dynamic>> ref,
+      Map<String, dynamic> data,
+    )?
+    onDone,
+  }) async {
     final requester = user;
-    if (!_isLive || requester == null) {
+    if (!canSubmit || requester == null) {
       return const AdminRequestOutcome(false, 'Sign in first.');
     }
     final DocumentReference<Map<String, dynamic>> ref;
@@ -130,14 +206,17 @@ class AdminAccessService {
       final done = await ref
           .snapshots()
           .map((snapshot) => snapshot.data())
-          .firstWhere(
+          .where(
             (data) =>
                 data != null &&
                 (data['status'] == 'done' || data['status'] == 'error'),
           )
+          .map((data) => data!)
+          .first
           .timeout(_timeout);
+      if (onDone != null) await onDone(ref, done);
       return AdminRequestOutcome(
-        done!['status'] == 'done',
+        done['status'] == 'done',
         done['message']?.toString() ?? '',
       );
     } on TimeoutException {
