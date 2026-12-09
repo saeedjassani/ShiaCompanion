@@ -1,6 +1,14 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/shia_colors.dart';
+import '../../utils/shared_preferences.dart';
+
+/// PREVIEW ONLY (not to ship): the `home_mock_preview` preference `a` for
+/// compact Continue and Today, `b` for the two merged into one strip.
+String get homeMock => kIsWeb && SP.isInitialized
+    ? (SP.prefs.getString('home_mock_preview') ?? '')
+    : '';
 
 /// Home's breakpoint for its two-column layout (docs/DESIGN_SPEC.md,
 /// "Responsive behaviour").

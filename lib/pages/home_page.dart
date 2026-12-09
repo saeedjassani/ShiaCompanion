@@ -660,7 +660,8 @@ class _MyHomePageState extends State<MyHomePage>
           Padding(padding: pad, child: colorCard),
           // These two draw their own gutter: their cards scroll to the
           // screen's edge.
-          ContinueSection(topSpacing: gap, horizontalPadding: gutter),
+          if (homeMock != 'b')
+            ContinueSection(topSpacing: gap, horizontalPadding: gutter),
           today(horizontalPadding: gutter),
           SizedBox(height: gap),
           Padding(padding: pad, child: shortcuts),

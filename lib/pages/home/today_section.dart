@@ -16,7 +16,11 @@ import '../../widgets/home_glyph.dart';
 import '../../widgets/responsive_content.dart' show MouseDragScroll;
 import '../../widgets/zikr_list_row.dart' show splitTrailingArabic;
 import '../todays_recitation_page.dart';
+import 'continue_section.dart';
 import 'home_section.dart';
+import '../../services/library_progress_store.dart';
+import '../../services/recitation_tracker_manager.dart';
+import '../../services/zikr_bookmarks_manager.dart';
 
 /// One card of Home's Today section: a recitation and the occasion it is for.
 typedef TodayPick = ({TodaysRecitationKind kind, UidTitleData entry});
@@ -259,13 +263,27 @@ class _TodaySectionState extends State<TodaySection> {
         prayerCalculationMethod,
         // The titles, when the app language changes or they load.
         ZikrTranslations.instance,
+        // PREVIEW b: Continue's cards lead the strip.
+        RecitationTrackerManager.instance,
+        ZikrBookmarksManager.instance,
       ]),
       builder: (context, _) {
         final l10n = context.l10n;
         final today = _today();
         _shown = _signature(today);
         final rows = today.picks;
-        if (rows.isEmpty) return const SizedBox.shrink();
+        final merged = homeMock == 'b' && !widget.grid;
+        final resume = merged
+            ? continueEntries(
+                recitations: RecitationTrackerManager.instance.state,
+                bookmarks: ZikrBookmarksManager.instance.state.bookmarks.values,
+                library: LibraryProgressStore.instance.readAll(),
+                titles: items,
+                l10n: l10n,
+              )
+            : const <ContinueEntry>[];
+        if (rows.isEmpty && resume.isEmpty) return const SizedBox.shrink();
+        final compact = homeMock.isNotEmpty && !widget.grid;
         // Only when Home leaves some of today's recitations out.
         final more = today.total > rows.length;
         final gutter = EdgeInsets.symmetric(
@@ -279,13 +297,13 @@ class _TodaySectionState extends State<TodaySection> {
             Padding(
               padding: gutter,
               child: HomeSectionHeader(
-                title: l10n.homeTodayTitle,
+                title: merged ? 'For you' : l10n.homeTodayTitle,
                 actionLabel: more ? l10n.homeTodaySeeAll : null,
                 actionSemanticsLabel: l10n.homeTodaySeeAllSemantics,
                 onAction: more ? widget.onSeeAll : null,
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: compact ? 8 : 10),
             if (widget.grid)
               Padding(
                 padding: gutter,
@@ -300,12 +318,27 @@ class _TodaySectionState extends State<TodaySection> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (var i = 0; i < rows.length; i++) ...[
+                        for (var i = 0; i < resume.length; i++) ...[
                           if (i > 0) const SizedBox(width: _spacing),
                           SizedBox(
-                            width: TodaySection.cardWidth,
-                            child: _TodayCard(pick: rows[i]),
+                            width: CompactContinueCard.width,
+                            child: CompactContinueCard(
+                              entry: resume[i],
+                              onTap: () =>
+                                  openContinueEntry(context, resume[i]),
+                            ),
                           ),
+                        ],
+                        for (var i = 0; i < rows.length; i++) ...[
+                          if (i > 0 || resume.isNotEmpty)
+                            const SizedBox(width: _spacing),
+                          if (compact)
+                            _TodayChip(pick: rows[i], twoLine: merged)
+                          else
+                            SizedBox(
+                              width: TodaySection.cardWidth,
+                              child: _TodayCard(pick: rows[i]),
+                            ),
                         ],
                       ],
                     ),
@@ -473,6 +506,102 @@ class _OccasionTag extends StatelessWidget {
           fontWeight: FontWeight.w700,
           letterSpacing: 0.4,
           color: colors.onGold,
+        ),
+      ),
+    );
+  }
+}
+
+/// PREVIEW: one of today's recitations as a chip as wide as its title.
+class _TodayChip extends StatelessWidget {
+  const _TodayChip({required this.pick, this.twoLine = false});
+
+  final TodayPick pick;
+
+  /// In the merged strip, the chip says it is for today, under the title,
+  /// to stand as tall as the Continue cards beside it.
+  final bool twoLine;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final entry = pick.entry;
+    final title = splitTrailingArabic(
+      UniversalData(entry.uid, entry.title, 0).displayTitle,
+    ).text;
+    final tag = switch (pick.kind) {
+      TodaysRecitationKind.night => context.l10n.homeEventTonight,
+      TodaysRecitationKind.date => context.l10n.commonToday,
+      _ => null,
+    };
+    final titleText = Text(
+      title,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: ShiaText.cardTitle.copyWith(
+        fontSize: 15,
+        height: 20 / 15,
+        color: colors.text,
+      ),
+    );
+
+    return HomeCard(
+      radius: 14,
+      child: InkWell(
+        onTap: () => openTodaysRecitation(
+          context,
+          entry,
+          source: ZikrOpenSource.homeToday,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, maxWidth: 236),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              12,
+              twoLine ? 9 : 0,
+              14,
+              twoLine ? 10 : 0,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                HomeGlyph(
+                  type: _TodayCard._glyph(entry),
+                  size: 22,
+                  color: colors.accent,
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: twoLine
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            titleText,
+                            Text(
+                              tag ?? context.l10n.commonToday,
+                              maxLines: 1,
+                              style: ShiaText.caption.copyWith(
+                                height: 17 / 13,
+                                color: tag != null
+                                    ? colors.accent
+                                    : colors.textMuted,
+                                fontWeight: tag != null
+                                    ? FontWeight.w600
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        )
+                      : titleText,
+                ),
+                if (tag != null && !twoLine) ...[
+                  const SizedBox(width: 8),
+                  _OccasionTag(tag),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );
