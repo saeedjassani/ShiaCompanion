@@ -1382,5 +1382,12 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "E100": [
+    {
+      "file": "e100_dua_exaltation_96k.mp3",
+      "label": "Dua of Exaltation",
+      "reciter": "Ahmed"
+    }
   ]
 }
