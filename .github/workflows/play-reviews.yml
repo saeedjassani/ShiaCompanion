@@ -1,0 +1,107 @@
+name: Play reviews
+
+# Manual only: Actions -> Play reviews -> Run workflow (or the REST API's
+# workflow dispatch). Runs scripts/play_listing/reviews.py with the Play
+# credentials; see "Play reviews" in docs/CI.md.
+#
+# fetch: lists the reviews Play's API returns (written reviews created or
+# edited in the last seven days) in the log and the run summary, and keeps
+# them as the play-reviews artifact (reviews.json).
+#
+# reply: posts the replies given in `replies`, a JSON list of
+# {"reviewId", "text", "seen"?, "replace"?} objects. dry_run (the default)
+# checks them and prints what it would post, and posts nothing. Replies are
+# public on the Play listing the moment they are posted.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: fetch reviews, or reply to them
+        type: choice
+        options: [fetch, reply]
+        default: fetch
+      replies:
+        description: 'For reply: JSON list of {"reviewId", "text"} objects'
+        type: string
+        default: ''
+      dry_run:
+        description: For reply - check the replies, post nothing
+        type: boolean
+        default: true
+
+concurrency:
+  group: play-reviews
+  cancel-in-progress: false
+
+jobs:
+  reviews:
+    name: Play reviews (${{ inputs.action }})
+    environment: Prod
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS" ]; then
+            echo "::error::Missing GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS in the Prod environment. See \"Uploading test builds\" in docs/CI.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Play API client
+        run: pip install google-auth requests
+
+      - name: Fetch reviews
+        if: inputs.action == 'fetch'
+        run: |
+          set -euo pipefail
+          python3 -I scripts/play_listing/reviews.py fetch --out "$RUNNER_TEMP/reviews.json" \
+            | tee "$RUNNER_TEMP/reviews.log"
+
+      - name: Keep the reviews
+        if: inputs.action == 'fetch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-reviews
+          path: ${{ runner.temp }}/reviews.json
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Reply to reviews
+        if: inputs.action == 'reply'
+        env:
+          REPLIES: ${{ inputs.replies }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REPLIES" > "$RUNNER_TEMP/replies.json"
+          args=(--replies "$RUNNER_TEMP/replies.json")
+          [ "$DRY_RUN" = "true" ] || args+=(--commit)
+          python3 -I scripts/play_listing/reviews.py reply "${args[@]}" | tee "$RUNNER_TEMP/reviews.log"
+
+      - name: Summary
+        if: always()
+        env:
+          ACTION: ${{ inputs.action }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            if [ "$ACTION" = "fetch" ]; then
+              echo "### Play reviews: last seven days"
+            elif [ "$DRY_RUN" = "true" ]; then
+              echo "### Play review replies: dry run, nothing posted"
+            else
+              echo "### Play review replies posted"
+            fi
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/reviews.log" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

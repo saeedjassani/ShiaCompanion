@@ -12,6 +12,7 @@
 | `android-widgets.yml` | PRs and pushes touching the Android home-screen widgets, manual | Robolectric renders and places every widget on SDK 29-36, then an emulator per API level 29-36 hosts each one in a real `AppWidgetHost`. See "Android home-screen widgets" below |
 | `wear.yml` | PRs and pushes touching the Wear OS app, manual | Tests, lint, screenshots and an unsigned release build of `android/wear`. Uploads nothing; see `docs/WEAR_OS.md` |
 | `rules-deployed.yml` | push to `master`, PRs touching the rules, daily, manual | Fails when the live Firestore rules differ from `firestore.rules`. Read-only, never deploys. |
+| `play-reviews.yml` | manual only | Lists the last seven days of Google Play reviews, or posts replies to them (dry run by default). See "Play reviews" below |
 
 `ci.yml` runs analysis and tests first, on Ubuntu, and only starts the slow
 platform builds once they pass. A failing test is reported in about three
@@ -475,6 +476,39 @@ opened its opt-in link once (Play Console → Testing → Internal testing).
 which answers App Store Connect's export compliance question for every build.
 A build from a branch that predates it shows **Missing Compliance** in
 TestFlight until the question is answered by hand.
+
+## Play reviews
+
+`play-reviews.yml` runs `scripts/play_listing/reviews.py` with the same
+`GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS` the upload and listing workflows
+use.
+
+- **fetch** prints the reviews in the log and the run summary, and keeps them
+  as the `play-reviews` artifact (`reviews.json`, three days). Play's API
+  only returns reviews that have written text and were created or edited in
+  the last seven days. For older ones, use Play Console's monthly exports
+  (Download reports → Reviews).
+- **reply** posts the replies in `replies`, a JSON list:
+
+  ```json
+  [{"reviewId": "...", "text": "Thank you ...", "seen": 1765000000}]
+  ```
+
+  `seen` is the review's `lastModified` from fetch. If the reviewer has edited
+  the review since, the reply is skipped. A review that already has a reply
+  is skipped unless the entry has `"replace": true`. Replies are at most 350
+  characters, and the script refuses the whole list if any one is too long,
+  empty or listed twice. `dry_run` (the default) prints what it would post
+  and posts nothing. A posted reply is public on the listing straight away.
+
+Reading reviews only needs access to the app. Replying also needs the
+**Reply to reviews** permission for the service account: Play Console →
+Users and permissions → the service account → App permissions. Without it,
+a reply fails with a 403.
+
+The repository is public, so its run logs and artifacts are too. They hold
+the reviews' text, reviewer names (already public on Play), app versions and
+Android versions, and nothing else about the reviewer.
 
 ## Flutter version
 
