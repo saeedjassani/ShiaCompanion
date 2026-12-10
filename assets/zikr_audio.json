@@ -1382,5 +1382,23 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "E132": [
+    {
+      "file": "salawat_zayn_al_abidin_96k.mp3",
+      "label": "Salawat upon Imam Zayn al-Abidin"
+    }
+  ],
+  "E133": [
+    {
+      "file": "salawat_baqir_96k.mp3",
+      "label": "Salawat upon Imam al-Baqir"
+    }
+  ],
+  "E134": [
+    {
+      "file": "salawat_sadiq_96k.mp3",
+      "label": "Salawat upon Imam al-Sadiq"
+    }
   ]
 }
