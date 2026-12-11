@@ -95,7 +95,13 @@
     "Y10": "Quinzième jour de Cha‘bân",
     "Y2": "Actes généraux de Cha‘bân",
     "Y5": "Première nuit de Cha‘bân",
-    "Y6": "Premier jour de Cha‘bân"
+    "Y6": "Premier jour de Cha‘bân",
+    "G75": "Ziyarat de l’Imam al-Hussein (que la paix soit sur lui) le jour d’Arafah",
+    "AC4|G75": "Ziyarat du jour d’Arafah",
+    "AS1": "Sahîfah Sajjâdiyyah 1 : Louange à Dieu",
+    "AK4": "Rites sur le chemin du sanctuaire de l’Imam ‘Alî (que la paix soit sur lui) et permission d’entrer — Nadjaf",
+    "AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan",
+    "AS44|AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan"
   },
   "audio": {
     "labels": {
