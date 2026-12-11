@@ -5021,3 +5021,26 @@ only empty segments. Legacy-font slips were fixed throughout: મલ્લૂક
   «અમને»; G65 10 «ન મોકલી» -> «મોકલી હોય»; AE3 397 «કામિલ».
 - Small Arabic differences adapted: G79 2 drops «મદદગાર»; AQ5 3 drops the
   سيدة نساء العالمين epithet; G72 8 drops the page's extra salam.
+
+### Gujarati from mafatihuljinan.org's ziyarat pages: Iraq (2026-12-11)
+
+Pages under `ziyarat-gujarati/`, parsed with `web_source.py mafatihuljinan` and aligned with `deck_source.py align`. Every segment was read against our Arabic. Where one row covers two segments, its Gujarati is divided at the Arabic clause boundary, and Gujarati word order sometimes moves the verb into the second segment. The page's Bismillah and closing salawat rows are not used. Legacy-font slips are fixed: ખુસ્જીદ → ખુશનૂદ, ખુલ્તુદી → ખુશનૂદી, ઈમ્બ્લાસ → ઇખ્લાસ, મલ્લૂક → મખ્લૂક, હજ્જત → હુજ્જત, ઝબ્ડ → ઝબ્હ, મતબેદો → મતભેદો, ઈન્તુહાઈ → ઇન્તેહાઈ, અસ્ફાબે તત્ઝીર → અસ્હાબે કિસા. Spelling follows the gu files (ઇમામ, ઇબ્ને, ઇઝ્ઝત, રસૂલ, આપ for તમે).
+
+| uid | Page | Segments |
+| --- | --- | --- |
+| G62 | ziyaratefarzandanejanabemuslima-s/ | all 23 |
+| G61 | ziyaratejanabehaaniibneurwaah/ | 1-18 (0, 19, 20 already in the app) |
+| G60 | ziyaratehazratmuslima-s/ (the short form) | 10-18, 68-70, 93-100 |
+| G59 | ziyaratejanabehura-s/ | all 17 |
+| G58 | ziayaratejanabehabibibnemazahira-s/ | all 10 |
+| G5 | ઝિયારતે-હક્કુલ-।-જદીદ/ | all 32 |
+| AH2 | ziyarateimammusakaazima-s/ | 148-167 |
+| AH5 | ziyarateimammohammadtakia-s/ | 73-80, 84-106 |
+| AG14 | ziyarat-e-warisa/ | 67-111, 145-153, 163-175, 178 |
+| G51 | ziyaartameerulmoamenin/ | 18 of 22 |
+| G53 | ziyaarthazratimamhasan/ | all 11 |
+
+- Our own (completions or corrections): G62 15-17 (بحقكما, الأوصياء, which the page drops); G60 12 (المرسلين); G58 1 (Fatimah, which the page drops); G5 4 (كلمة المحمود; the page has «વખણાયેલ મલ્લૂક»), 7 «મસ્તૂર» → «મશહૂર» (المشتهر), 16 (our Arabic has no السلام here), 26 (the opening «I ask you, O my master»), 31 «તું» → «તે» (إنه); AH2 161 (حقا); G51 «હદોથી આગળ ન વધ્યા» (the page says «respected Allah's limits»); G53 0 بقية المؤمنين («saver of the believers» → «the believers' remnant»).
+- AG14: the page has extra Arabic (وابن الشهيد in 149, «અલ્લાહના વલી» in 73), which was dropped. Its rows 56-61 (al-Abbas) are not in AG14.
+- Blank: AH5 81-83 (the page has no سر الله or ضياء, and gives سناء as «નિશાની»); G60 19; G51 2 (the page's Arabic is الشهيد), 10 (باب المقام as «Paradise's door»), 15 (fused into 14), 18 (the page's Arabic is أقمت where ours is أتممت).
+- Not done: AK5 (open MT PR #498): the Amir al-Mu'minin page is AK5's third ziyarat, rows 2-19 = segments 232-258; usable as they stand 232, 233, 235-240, 242, 245-249, 251-258 (236 needs «રસૂલના વસી» completed, row 6 is cut off); not 234 (الشهيد for الرشيد), 243 (حجة الله على الأنام for حجة الخصام), 244 (باب المقام), 250 (fused into 249). G69 also matches the Imam al-Taqi page and is not done.
