@@ -52,8 +52,10 @@ void main() {
           expect(_contrast(c.textMuted, bg), greaterThanOrEqualTo(4.5));
           expect(_contrast(c.accent, bg), greaterThanOrEqualTo(4.5));
         }
-        expect(_contrast(c.onPrayerCardMuted, c.prayerCard),
-            greaterThanOrEqualTo(4.5));
+        expect(
+          _contrast(c.onPrayerCardMuted, c.prayerCard),
+          greaterThanOrEqualTo(4.5),
+        );
       }
     });
   });
@@ -66,33 +68,59 @@ void main() {
 
     for (final palette in AppPalette.values) {
       for (final brightness in Brightness.values) {
-        test('${palette.name} (${brightness.name}) keeps the spec\'s contrast',
-            () {
-          final c = palette.colors(brightness);
-          final brown = ShiaColors.forBrightness(brightness);
-          for (final bg in [c.ground, c.surface, c.well, c.glassSolid]) {
-            expect(_contrast(c.text, bg), greaterThanOrEqualTo(4.5));
-            expect(_contrast(c.textMuted, bg), greaterThanOrEqualTo(4.5));
-            expect(_contrast(c.accent, bg), greaterThanOrEqualTo(4.5));
-          }
-          expect(_contrast(c.translation, c.readerGround),
-              greaterThanOrEqualTo(7));
-          expect(_contrast(c.onAccent, c.accent), greaterThanOrEqualTo(4.5));
-          expect(
-              _contrast(c.onPrayerCard, c.prayerCard), greaterThanOrEqualTo(7));
-          expect(_contrast(c.onPrayerCardMuted, c.prayerCard),
-              greaterThanOrEqualTo(4.5));
-          expect(_contrast(c.onGold, c.gold), greaterThanOrEqualTo(4.5));
-          // Gold is also text and icons on the card (the current prayer).
-          expect(_contrast(c.gold, c.prayerCard), greaterThanOrEqualTo(4.5));
-          expect(_contrast(c.text, c.tintedNotice), greaterThanOrEqualTo(7));
-          expect(_contrast(c.chevron, c.surface), greaterThanOrEqualTo(3));
-          // Meanings, not decoration: the same in every color.
-          expect(c.success, brown.success);
-          expect(c.danger, brown.danger);
-        });
+        test(
+          '${palette.name} (${brightness.name}) keeps the spec\'s contrast',
+          () => _expectSpecContrast(palette.colors(brightness), brightness),
+        );
       }
     }
+
+    test(
+      'a custom color keeps the spec\'s contrast at every hue and intensity',
+      () {
+        for (var hue = 0; hue < 360; hue += 10) {
+          for (final intensity in [0, 50, 100, 150, AppPalette.maxIntensity]) {
+            final palette = AppPalette.custom(hue: hue, intensity: intensity);
+            for (final brightness in Brightness.values) {
+              _expectSpecContrast(
+                palette.colors(brightness),
+                brightness,
+                reason: '$palette, ${brightness.name}',
+              );
+            }
+          }
+        }
+      },
+    );
+
+    test('a custom color is stored and read back', () {
+      final palette = AppPalette.custom(hue: 210, intensity: 120);
+      expect(palette.storageValue, 'custom:210:120');
+      expect(AppPalette.parse(palette.storageValue), palette);
+      expect(AppPalette.parse('custom:x:1'), isNull);
+      expect(AppPalette.parse('green'), same(AppPalette.green));
+      expect(
+        AppPalette.custom(hue: 370, intensity: 999),
+        AppPalette.custom(hue: 10, intensity: AppPalette.maxIntensity),
+      );
+      expect(palette, isNot(AppPalette.custom(hue: 211, intensity: 120)));
+    });
+
+    test('a custom color starts from the one on screen', () {
+      final fromGreen = AppPalette.customFrom(AppPalette.green);
+      expect(fromGreen.hue, 148);
+      expect(fromGreen.intensity, 150);
+      final fromBrown = AppPalette.customFrom(AppPalette.brown);
+      expect(fromBrown.intensity, 100);
+      // The brown at its own hue and colourfulness is the brown again.
+      final brownAccent = AppPalette.brown.colors(Brightness.light).accent;
+      final again = fromBrown.colors(Brightness.light).accent;
+      expect(again.r, closeTo(brownAccent.r, 2 / 255));
+      expect(again.g, closeTo(brownAccent.g, 2 / 255));
+      expect(again.b, closeTo(brownAccent.b, 2 / 255));
+      final custom = AppPalette.custom(hue: 40, intensity: 80);
+      expect(AppPalette.customFrom(custom), same(custom));
+    });
 
     test('recolours: green is green, gray has no hue', () {
       final green = AppPalette.green.colors(Brightness.light).accent;
@@ -104,13 +132,17 @@ void main() {
         expect(token.g, closeTo(token.b, 1 / 255));
       }
       // White stays white rather than picking up a tint.
-      expect(AppPalette.teal.colors(Brightness.light).surface,
-          const Color(0xFFFFFFFF));
+      expect(
+        AppPalette.teal.colors(Brightness.light).surface,
+        const Color(0xFFFFFFFF),
+      );
     });
 
     test('gold follows the palette, softly; brown keeps its own', () {
-      expect(AppPalette.brown.colors(Brightness.light).gold,
-          ShiaColors.light.gold);
+      expect(
+        AppPalette.brown.colors(Brightness.light).gold,
+        ShiaColors.light.gold,
+      );
       final mint = AppPalette.green.colors(Brightness.light).gold;
       expect(mint.g, greaterThan(mint.r));
       final gray = AppPalette.gray.colors(Brightness.light).gold;
@@ -125,8 +157,10 @@ void main() {
         expect(c.onPrayerCard, c.text);
         expect(c.gold, c.accent, reason: 'its button is the accent');
       }
-      expect(AppPalette.clear.colors(Brightness.light).prayerCard,
-          const Color(0xFFFFFFFF));
+      expect(
+        AppPalette.clear.colors(Brightness.light).prayerCard,
+        const Color(0xFFFFFFFF),
+      );
     });
 
     test('a palette themes the app', () {
@@ -134,8 +168,10 @@ void main() {
       final c = AppPalette.purple.colors(Brightness.dark);
       expect(theme.extension<ShiaColors>(), same(c));
       expect(theme.colorScheme.primary, c.accent);
-      expect(theme.colorScheme.inversePrimary,
-          AppPalette.purple.colors(Brightness.light).accent);
+      expect(
+        theme.colorScheme.inversePrimary,
+        AppPalette.purple.colors(Brightness.light).accent,
+      );
       expect(theme.scaffoldBackgroundColor, c.ground);
     });
   });
@@ -165,11 +201,75 @@ void main() {
     }
   });
 
-  test('ShiaColors.of falls back to the brightness when the theme has none',
-      () {
-    expect(ShiaColors.forBrightness(Brightness.dark), same(dark));
-    expect(ShiaColors.forBrightness(Brightness.light), same(light));
-    expect(light.lerp(dark, 1).ground, dark.ground);
-    expect(light.copyWith(accent: dark.accent).accent, dark.accent);
-  });
+  test(
+    'ShiaColors.of falls back to the brightness when the theme has none',
+    () {
+      expect(ShiaColors.forBrightness(Brightness.dark), same(dark));
+      expect(ShiaColors.forBrightness(Brightness.light), same(light));
+      expect(light.lerp(dark, 1).ground, dark.ground);
+      expect(light.copyWith(accent: dark.accent).accent, dark.accent);
+    },
+  );
+}
+
+/// The contrast docs/DESIGN_SPEC.md asks of every color's tokens.
+void _expectSpecContrast(
+  ShiaColors c,
+  Brightness brightness, {
+  String? reason,
+}) {
+  final brown = ShiaColors.forBrightness(brightness);
+  for (final bg in [c.ground, c.surface, c.well, c.glassSolid]) {
+    expect(_contrast(c.text, bg), greaterThanOrEqualTo(4.5), reason: reason);
+    expect(
+      _contrast(c.textMuted, bg),
+      greaterThanOrEqualTo(4.5),
+      reason: reason,
+    );
+    expect(_contrast(c.accent, bg), greaterThanOrEqualTo(4.5), reason: reason);
+  }
+  expect(
+    _contrast(c.translation, c.readerGround),
+    greaterThanOrEqualTo(7),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.onAccent, c.accent),
+    greaterThanOrEqualTo(4.5),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.onPrayerCard, c.prayerCard),
+    greaterThanOrEqualTo(7),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.onPrayerCardMuted, c.prayerCard),
+    greaterThanOrEqualTo(4.5),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.onGold, c.gold),
+    greaterThanOrEqualTo(4.5),
+    reason: reason,
+  );
+  // Gold is also text and icons on the card (the current prayer).
+  expect(
+    _contrast(c.gold, c.prayerCard),
+    greaterThanOrEqualTo(4.5),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.text, c.tintedNotice),
+    greaterThanOrEqualTo(7),
+    reason: reason,
+  );
+  expect(
+    _contrast(c.chevron, c.surface),
+    greaterThanOrEqualTo(3),
+    reason: reason,
+  );
+  // Meanings, not decoration: the same in every color.
+  expect(c.success, brown.success, reason: reason);
+  expect(c.danger, brown.danger, reason: reason);
 }
