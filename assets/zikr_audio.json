@@ -1382,5 +1382,11 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AC2": [
+    {
+      "file": "ac2_ghadir_96k.mp3",
+      "label": "Another Ziyarat on the Day of Ghadir"
+    }
   ]
 }
