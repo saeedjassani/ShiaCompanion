@@ -4976,3 +4976,48 @@ Left for a human to check: B3 17 calls these verses al-Sakhawi's; the
 Urdu Mafatih introduces them as "یہ اشعار" and gives al-Sakhawi's as the
 next three («هَا عَبْدُكَ وَاقِفٌ ذَلِيْلٌ ...»), which B3 does not have
 (on the review list).
+
+### Gujarati from mafatihuljinan.org's ziyarat pages: Samarra, Madinah, Iran and the rest (2026-12-11)
+
+The site's 34 `ziyarat-gujarati/…` pages (listed in its
+`wp-sitemap-posts-ziyarat-gujarati-1.xml`) were not surveyed before this
+run. Read and divided the same way as "the most recited" above, filling
+only empty segments. Legacy-font slips were fixed throughout: મલ્લૂક,
+હજત/ગુજ્જનોના, બન્હા/બત્લા, અબ્દુિલ્લાહ, છું./૯. for હ., અન્ય/અથ for અય,
+હેમત, ખાનૂન, ખુત્તુદી, મહઘૂર, રફૂલો; ઈમામ/ઈબ્ને/ઈલ્મ became ઇ-.
+
+| uid | Page | Segments |
+| --- | --- | --- |
+| G70 | ziyarateimamalinaqia-s/ | all 25 |
+| AL5 | same page | 21-41 except 36 (زين الابرار is not on the page) |
+| G71 | ziyarateimamhasanaskaria-s/ | all 31 |
+| AL6 | same page | 3, 6-30 |
+| G72 | ziyarateimamzamanaa-s/ | 25 of 26 |
+| G66 | ziyarateimamjafaresadiqa-s/ | 11 of 12 |
+| G65 | ziyaratimammohammadbakir/ | all 11 |
+| G73 | ziyaratejanabezainabsa/ (row 7 from Umm Kulthum's page) | all 21 |
+| G50 | ziyarathazratrasoolekhudaa-s/ | all 15 |
+| AP8 | Fatimah bint Asad's page | 154-192 (her tab, every verse) |
+| AJ2 | ziyaratejanabesalmanefarsia-s/ | 1-13 |
+| AE3 | ziyarateimamalirezaa-s/ | 120-125, 175-183, 355, 357, 392-397, 399 |
+| G79 | Abu Talib's page (a shorter form) | 0-2, 4-5 of 29 |
+| AQ5 | Khadijah's page (a shorter form) | 3, 6, 16-17 of 26 |
+
+- Not used: Sakina's and Umm Kulthum's pages (no entry in the corpus,
+  but Umm Kulthum's row 7 completes G73 6, cut off on Zainab's page);
+  Zayn al-Abidin's (G64 already complete); Imam Reza's also matches G68,
+  already complete; the Prophet's page shares only scattered lines with
+  AP2/AP5.
+- The Askari page prints some lines as transliteration and Gujarati
+  without Arabic; read against our Arabic and placed in order.
+- Blank: G66 10 and G72 10 (fused into the row before); AL6 2 and 5, AE3
+  398 (the page's Arabic differs: متوافرة for مترادفة).
+- Our own wording: AJ2 9 «અમીરૂલ મોઅમેનીનના દોસ્ત» (the row is cut off);
+  AE3 181 and 357 «ખુલૂસ સાથે» (مخلصا); G72 16 «અને મારા મૌલા», 22 «દીનમાં»;
+  G73 9 «પરહેઝગાર».
+- Meaning fixes: G71 26 «ઈલ્મો નઝરથી» -> «યકીનમાં»; G71 16 and AL6 20 add
+  the Messenger (وصي رسول الله); G71 2 singular (حجته); G73 17 المأسورة
+  «કેદ કરવામાં આવેલી»; AP8 167 drops the page's «વહીના», 192 «મને» ->
+  «અમને»; G65 10 «ન મોકલી» -> «મોકલી હોય»; AE3 397 «કામિલ».
+- Small Arabic differences adapted: G79 2 drops «મદદગાર»; AQ5 3 drops the
+  سيدة نساء العالمين epithet; G72 8 drops the page's extra salam.
