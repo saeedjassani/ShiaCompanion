@@ -95,7 +95,11 @@
     "Y10": "Quinzième jour de Cha‘bân",
     "Y2": "Actes généraux de Cha‘bân",
     "Y5": "Première nuit de Cha‘bân",
-    "Y6": "Premier jour de Cha‘bân"
+    "Y6": "Premier jour de Cha‘bân",
+    "AC3": "Ziyarat des jours de l’Aïd al-Fitr et de l’Aïd al-Adhâ",
+    "AQ2": "Ziyarat de Hamzah (que la paix soit sur lui) et des martyrs d’Uhud",
+    "F17": "Prière de l’Imam al-Hussein (que la paix soit sur lui)",
+    "AG18": "Ziyarat de Hadrat al-‘Abbâs (que la paix soit sur lui) — Karbala"
   },
   "audio": {
     "labels": {
