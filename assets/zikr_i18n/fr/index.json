@@ -95,7 +95,15 @@
     "Y10": "Quinzième jour de Cha‘bân",
     "Y2": "Actes généraux de Cha‘bân",
     "Y5": "Première nuit de Cha‘bân",
-    "Y6": "Premier jour de Cha‘bân"
+    "Y6": "Premier jour de Cha‘bân",
+    "AC10": "Actes de la nuit d’Arafah",
+    "AA49": "Sahîfah Sajjâdiyyah 45 : Adieu au mois de Ramadan",
+    "AS45|AA49": "Sahîfah Sajjâdiyyah 45 : Adieu au mois de Ramadan",
+    "E18": "Doua ‘Ahd",
+    "AL18|E18": "Doua ‘Ahd",
+    "G1": "Ziyarat Âl Yâ-Sîn",
+    "AL12|G1": "Ziyarat Âl Yâ-Sîn",
+    "E95": "Doua Muqâtil ibn Sulaymân"
   },
   "audio": {
     "labels": {
