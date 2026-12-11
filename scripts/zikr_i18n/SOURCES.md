@@ -4930,3 +4930,47 @@ AI16 2, 40, AI4 15, B1 19, AC2 20, 23, AI11 14, E136 11, AI5 6, AP12 21
 and AG2's merits paragraphs 8 and 25. The blanks stand; the reviewers'
 questions are on the owner's review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
 "Session 33").
+
+### Urdu for G26, G29 and B3 18 (2026-12-11)
+
+The last small guide-linked entries without Urdu verses, from the Urdu
+Mafatih (`web_source.py duasco`), joined row by row into our segments:
+
+- G26 (supplications after the ziyarat): 1, 3, 5, 7 from
+  `dua-after-ziarat-imams` rows 1-18, 19-29, 30-32, 33-47; 10 (the short
+  dua for Imam al-Mahdi) from `ramadan-night23-dua` rows 23-30, without
+  its "فلان بن فلان" and row 24's doubled "اپنے ولی" (the page's own
+  pointer for this dua); 12 (an incipit ending in "...") is the opening of
+  AG2 46's reviewed Urdu. Merits from the page's prose (Ibn Tawus, al-Mufid,
+  al-Nuri's Najm al-Thaqib), divided as our English is; the al-Mufid line
+  follows our English ("added the second supplication after the farewell
+  words"; the page: after «بِالْجَمِيْلِ تُشِيْرُ»).
+- G29 (graves of the believers): 2, 5, 8, 11, 14, 19 from `ziarat-quboor`
+  rows 1-2, 3-6, 8-18 (row 7, the basmala, is not in our Arabic), 19-20,
+  21-25, 26-32. Merits: our English's ten paragraphs from the page's
+  prose, with our English's labels (the tab labels' Urdu); "امام کا ظم"
+  written "امام موسیٰ کاظم (ع)"; the Fuzayl paragraph follows our English
+  where the page differs (all horrors made easy, not "no fear will touch
+  him"); "انسانوں" for الخلق written "مخلوق", as our English has it.
+- B3 18 (the verses before entering): `ziarat-imams-adaab`'s five couplets
+  (its rows 1-5), one sentence each.
+
+Fixes to the page's wording: G26 1 "تو بھی سوال کرتا ہوں" read "تو میں
+سوال کرتا ہوں"; its second clause "اگرچہ" (the Arabic «وَاِنْ») read "اور
+اگر"; 3 «حَاشَاكَ» as "تجھ سے بعید ہے" (the page "ایسا نہ ہو"); 5 «قَالٍ»
+"بیزار" (the page "جھگڑالو"); 7 «تَلَافَنِيْ» "میری تلافی کیجیے" (the
+page "مجھے بچائیں") and «اَسْاَلِ اللّٰهَ فِيْ اَمْرِيْ» "میرے معاملے میں
+... سوال کیجیے"; G29 19 «جَافِ الْاَرْضَ عَنْ جُنُوْبِهِمْ» "زمین کو ان کے
+پہلوؤں سے کشادہ رکھ" (the page "خالی کر دے", which inverts it) and
+«تُؤْنِسُ بِهٖ وَحْشَتَهُمْ» "ان کے خوف میں انہیں ہمدم عطا کرے"; 14
+«غُرْبَتَهٗ» "غریب الوطنی" (the page "تنہائی", which it then repeats for
+«وَحْدَتَهٗ»).
+
+Kept as printed but loose: G29 11 «وَلِّهِمْ مَا تَوَلَّوْا» as "ان کے
+دوستوں کو دوست رکھ" (our English: "turn them to that to which they have
+turned").
+
+Left for a human to check: B3 17 calls these verses al-Sakhawi's; the
+Urdu Mafatih introduces them as "یہ اشعار" and gives al-Sakhawi's as the
+next three («هَا عَبْدُكَ وَاقِفٌ ذَلِيْلٌ ...»), which B3 does not have
+(on the review list).
