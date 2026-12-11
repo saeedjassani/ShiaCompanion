@@ -4991,7 +4991,7 @@ only empty segments. Legacy-font slips were fixed throughout: મલ્લૂક
 | G70 | ziyarateimamalinaqia-s/ | all 25 |
 | AL5 | same page | 21-41 except 36 (زين الابرار is not on the page) |
 | G71 | ziyarateimamhasanaskaria-s/ | all 31 |
-| AL6 | same page | 3, 6-30 |
+| AL6 | same page | 1-4, 6-30 |
 | G72 | ziyarateimamzamanaa-s/ | 25 of 26 |
 | G66 | ziyarateimamjafaresadiqa-s/ | 11 of 12 |
 | G65 | ziyaratimammohammadbakir/ | all 11 |
@@ -5010,7 +5010,7 @@ only empty segments. Legacy-font slips were fixed throughout: મલ્લૂક
   AP2/AP5.
 - The Askari page prints some lines as transliteration and Gujarati
   without Arabic; read against our Arabic and placed in order.
-- Blank: G66 10 and G72 10 (fused into the row before); AL6 2 and 5, AE3
+- Blank: G66 10 and G72 10 (fused into the row before); AL6 5, AE3
   398 (the page's Arabic differs: متوافرة for مترادفة).
 - Our own wording: AJ2 9 «અમીરૂલ મોઅમેનીનના દોસ્ત» (the row is cut off);
   AE3 181 and 357 «ખુલૂસ સાથે» (مخلصا); G72 16 «અને મારા મૌલા», 22 «દીનમાં»;
@@ -5044,3 +5044,16 @@ Pages under `ziyarat-gujarati/`, parsed with `web_source.py mafatihuljinan` and 
 - AG14: the page has extra Arabic (وابن الشهيد in 149, «અલ્લાહના વલી» in 73), which was dropped. Its rows 56-61 (al-Abbas) are not in AG14.
 - Blank: AH5 81-83 (the page has no سر الله or ضياء, and gives سناء as «નિશાની»); G60 19; G51 2 (the page's Arabic is الشهيد), 10 (باب المقام as «Paradise's door»), 15 (fused into 14), 18 (the page's Arabic is أقمت where ours is أتممت).
 - Not done: AK5 (open MT PR #498): the Amir al-Mu'minin page is AK5's third ziyarat, rows 2-19 = segments 232-258; usable as they stand 232, 233, 235-240, 242, 245-249, 251-258 (236 needs «રસૂલના વસી» completed, row 6 is cut off); not 234 (الشهيد for الرشيد), 243 (حجة الله على الأنام for حجة الخصام), 244 (باب المقام), 250 (fused into 249). G69 also matches the Imam al-Taqi page and is not done.
+
+### Review of the two (2026-12-11) Gujarati sections
+
+Each section was read by its own independent Gujarati reviewer (opus): no
+shifted alignment, no decode slips left. Their fixes supersede the lists
+above: G5 0 «હક્કે જદીદ (તાજા હક)» (the Imam is the new truth; «તમામ થનાર»
+was Urdu), 11 «તેજ તલવારના માલિક ... માથા ચીરનાર» (صمصام is any sharp
+sword), 12; G60 100; G62 1, 13-14 (the superlatives); AG14 99 أعلام
+«નિશાન»; G73 6, 9, 15 «સિદ્દીકા», 18; G70 1 and AL5 24 الثاقب «ચમકતું
+નૂર»; G71 14 and AL6 18 فرج; AE3 124; G50 9 ربك; G72 9; AP8 160 (third
+person), 164; AL6 1, 2, 4 filled from the page's row 2 (as G71 0-1). The
+reviewers' questions are on the review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
+"Session 34").

@@ -665,6 +665,36 @@ stray space).
   the house convention; E19's Urdu of the same dua writes "(ع)". Change
   E19 to match, or leave it.
 
+#### Session 34, Gujarati from mafatihuljinan.org's ziyarat pages (notes: SOURCES.md, the two "(2026-12-11)" Gujarati sections). Read by two independent Gujarati reviewers (fixes applied).
+
+- [ ] **AQ5 (4 of 26) and G79 (5 of 29) are mostly untranslated:** the
+  site's Khadijah and Abu Talib pages are shorter forms, so a Gujarati
+  reader sees mostly Arabic with the odd line translated. Options: keep
+  them partial; complete them as machine translation under the rules in
+  SOURCES.md ("Machine translation"); or remove the two files until a full
+  source turns up. The reviewer leans to MT or removal for AQ5.
+- [ ] **حتى أتاك اليقين:** AE3 181 and 357, G50 10 and AH2 render it as
+  martyrdom or death, as the page does; G67, G68 and O3 have «ત્યાં સુધી કે
+  યકીન (મૌત) આપ સુધી આવી પહોંચ્યું». Harmonise all to «યકીન (મૌત)» (the
+  reviewer's choice), or keep the page's wording.
+- [ ] **Blanks a short line of our own would fill:** G51 2, 10 (باب المقام;
+  the page's «જન્નતના દરવાજા» is an interpretation; suggested «અય બુલંદ
+  મકામના દરવાજા! મારા મા-બાપ આપ પર ફિદા થાય.»), 15, 18; G60 19; AH5
+  81-83; AL6 5; AE3 398. Fill as our own (`own`), or leave the Arabic alone.
+- [ ] **AG14 79** الوتر الموتور: the page's «એકલા જ રહી ગયા» ("left
+  alone") against the usual "unavenged" («જેના ખૂનનો બદલો હજુ લેવાયો
+  નથી»). Keep or change.
+- [ ] **AH5 93** المنزه عن المعضلات: «દુશ્વારીથી દૂર» ("far from
+  difficulties"); option «દરેક મોટી ખામીથી પાક».
+- [ ] **AP8 179** loses تقية (four adjectives as two pairs) and **AP8 163**
+  الرضية «પસંદ કરાએલા» («રાઝી રહેનાર» is closer). Keep the page's or adjust.
+- [ ] **G53 7** «આપની મોત» (feminine, as Urdu); standard Gujarati «આપનું
+  મોત». Kept, as A6 has the feminine too.
+- [ ] **AK5 and G69** have Gujarati on the site (the Amir al-Mu'minin and
+  Imam al-Taqi pages) not applied: AK5 waits on MT PR #498 (rows and
+  segments in SOURCES.md), G69 was left out of both batches - autopilot
+  work for the next run, not a decision.
+
 
 ## Closed or fixed on 2026-12-01 (log)
 
