@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shia_companion/theme/app_palette.dart';
 import 'package:shia_companion/pages/account_page.dart';
 import 'package:shia_companion/pages/settings_page.dart';
 import 'package:shia_companion/theme/app_theme.dart';
@@ -137,6 +138,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(SP.prefs.getString(ThemePaletteProvider.prefsKey), 'green');
     expect(find.text('Green'), findsOneWidget, reason: 'the row shows it');
+  });
+
+  testWidgets('Custom opens sliders that recolour the app and save', (
+    tester,
+  ) async {
+    await _pump(tester, const SettingsPage());
+    await tester.tap(find.text('Color'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Custom color'), findsOneWidget);
+    expect(find.text('Hue'), findsOneWidget);
+    expect(find.text('Intensity'), findsOneWidget);
+    expect(find.byType(Slider), findsNWidgets(2));
+
+    await tester.drag(find.byType(Slider).first, const Offset(80, 0));
+    await tester.pumpAndSettle();
+    final stored = SP.prefs.getString(ThemePaletteProvider.prefsKey);
+    expect(stored, startsWith('custom:'));
+    final palette = AppPalette.parse(stored)!;
+    expect(palette.isCustom, isTrue);
+    expect(palette.intensity, 100, reason: 'it started from the brown');
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Custom'), findsOneWidget, reason: 'the row shows it');
   });
 
   testWidgets('a short value stays on one line, never broken mid-word', (

@@ -1504,7 +1504,7 @@ class _ThemeStepState extends State<_ThemeStep> {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
-                      _ThemePreview(
+                      PaletteHomePreview(
                         colors: palette.colors(
                           choice == ThemeMode.dark
                               ? Brightness.dark
@@ -1620,78 +1620,14 @@ class _ThemeStepState extends State<_ThemeStep> {
                 selected: choice == palette,
                 onTap: () => choosePalette(context, choice, source: 'setup'),
               ),
+            PaletteDot(
+              palette: AppPalette.customFrom(palette),
+              selected: palette.isCustom,
+              onTap: () => showCustomPaletteSheet(context, source: 'setup'),
+            ),
           ],
         ),
       ],
-    );
-  }
-}
-
-/// A small drawing of Home in [colors]: the title, the prayer card, three
-/// shortcuts and two lines of text.
-class _ThemePreview extends StatelessWidget {
-  const _ThemePreview({required this.colors});
-
-  final ShiaColors colors;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget bar(double width, double height, Color color) => Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(height / 2),
-      ),
-    );
-    final faint = Color.lerp(colors.line, colors.chevron, 0.2)!;
-
-    return ExcludeSemantics(
-      child: Container(
-        width: 112,
-        height: 170,
-        padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
-        decoration: BoxDecoration(
-          color: colors.ground,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: colors.line),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            bar(60, 8, colors.text),
-            const SizedBox(height: 8),
-            Container(
-              height: 44,
-              decoration: BoxDecoration(
-                color: colors.prayerCard,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                for (var i = 0; i < 3; i++) ...[
-                  if (i > 0) const SizedBox(width: 6),
-                  Expanded(
-                    child: Container(
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: colors.well,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 8),
-            bar(80, 6, faint),
-            const SizedBox(height: 8),
-            bar(64, 6, faint),
-          ],
-        ),
-      ),
     );
   }
 }
