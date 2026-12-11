@@ -95,7 +95,11 @@
     "Y10": "Quinzième jour de Cha‘bân",
     "Y2": "Actes généraux de Cha‘bân",
     "Y5": "Première nuit de Cha‘bân",
-    "Y6": "Premier jour de Cha‘bân"
+    "Y6": "Premier jour de Cha‘bân",
+    "AC11": "Actes du jour d’‘Arafah (9 Dhû-l-Hijjah)",
+    "AI15": "Actes recommandés de Masjid al-Sahlah",
+    "AP8": "Ziyarat des Imams d’al-Baqî‘ (a)",
+    "AG6": "Adieux (Widâ‘) à l’Imam al-Hussein (a) — Karbalâ"
   },
   "audio": {
     "labels": {
