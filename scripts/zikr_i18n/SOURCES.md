@@ -4958,17 +4958,19 @@ Mafatih (`web_source.py duasco`), joined row by row into our segments:
 Fixes to the page's wording: G26 1 "تو بھی سوال کرتا ہوں" read "تو میں
 سوال کرتا ہوں"; its second clause "اگرچہ" (the Arabic «وَاِنْ») read "اور
 اگر"; 3 «حَاشَاكَ» as "تجھ سے بعید ہے" (the page "ایسا نہ ہو"); 5 «قَالٍ»
-"بیزار" (the page "جھگڑالو"); 7 «تَلَافَنِيْ» "میری تلافی کیجیے" (the
+"بیزار" (the page "جھگڑالو"); 7 «تَلَافَنِيْ» "میری دستگیری کیجیے" (the
 page "مجھے بچائیں") and «اَسْاَلِ اللّٰهَ فِيْ اَمْرِيْ» "میرے معاملے میں
 ... سوال کیجیے"; G29 19 «جَافِ الْاَرْضَ عَنْ جُنُوْبِهِمْ» "زمین کو ان کے
-پہلوؤں سے کشادہ رکھ" (the page "خالی کر دے", which inverts it) and
-«تُؤْنِسُ بِهٖ وَحْشَتَهُمْ» "ان کے خوف میں انہیں ہمدم عطا کرے"; 14
+پہلوؤں سے کشادہ رکھ" (the page "خالی کر دے", which inverts it); 14
 «غُرْبَتَهٗ» "غریب الوطنی" (the page "تنہائی", which it then repeats for
-«وَحْدَتَهٗ»).
+«وَحْدَتَهٗ»); 11 «وَلِّهِمْ مَا تَوَلَّوْا» "انہیں انہی کا ساتھی بنا جن سے
+انہوں نے دوستی رکھی" (the page "ان کے دوستوں کو دوست رکھ", another
+meaning). Imam al-Mahdi's honorific in G26 10 is "(عج)".
 
-Kept as printed but loose: G29 11 «وَلِّهِمْ مَا تَوَلَّوْا» as "ان کے
-دوستوں کو دوست رکھ" (our English: "turn them to that to which they have
-turned").
+An independent Urdu reviewer (opus) read every new segment and the merits:
+no misalignment; its fixes are in (G26 1 «بِوَجْهِكَ» "کے ساتھ", «اَوْلَاهُمْ
+بِكَ» "تجھ سے سب سے زیادہ قریب", the closing «رَحْمَةً مِنْكَ» clause; G26 7;
+G29 11, 14 and 19 «وَحْشَة» "وحشت"; B3 18 "حرم کے دیار" for "حرم سرا").
 
 Left for a human to check: B3 17 calls these verses al-Sakhawi's; the
 Urdu Mafatih introduces them as "یہ اشعار" and gives al-Sakhawi's as the

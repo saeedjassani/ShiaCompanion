@@ -647,6 +647,24 @@ stray space).
 - [ ] AC2 19 and E136 1 are still blank (the writing agent's questions
   stand; its suggested wording reads correctly).
 
+#### Session 34, Urdu from the Urdu Mafatih: G26, G29, B3 18 (notes: SOURCES.md, "Urdu for G26, G29 and B3 18 (2026-12-11)"). Read by an independent Urdu reviewer (fixes applied).
+
+- [ ] **B3 17-18, who wrote the verses.** Our English (and its Urdu) say
+  "these poetic verses of al-Sakhawi" before «قَالُوْا غَدًا نَاْتِيْ...».
+  The Urdu Mafatih (`ziarat-imams-adaab`) introduces these five couplets
+  only as "یہ اشعار" and gives al-Sakhawi's as the next three
+  («هَا عَبْدُكَ وَاقِفٌ ذَلِيْلٌ ...»), which B3 does not have. Options:
+  check the Arabic Mafatih; if it agrees with the page, drop "of
+  al-Sakhawi" from B3 17 (all five languages) and add al-Sakhawi's three
+  verses after 18; or keep as is.
+- [ ] **G29 11** «وَلِّهِمْ مَا تَوَلَّوْا»: now "انہیں انہی کا ساتھی بنا جن
+  سے انہوں نے دوستی رکھی" (the reviewer's; the page's "ان کے دوستوں کو
+  دوست رکھ" means something else). Alternative closer to our English and
+  4:115: "انہیں اسی طرف پھیر دے جدھر وہ پھرے".
+- [ ] **G26 10 and E19: Imam al-Mahdi's honorific.** G26 10 writes "(عج)",
+  the house convention; E19's Urdu of the same dua writes "(ع)". Change
+  E19 to match, or leave it.
+
 
 ## Closed or fixed on 2026-12-01 (log)
 
