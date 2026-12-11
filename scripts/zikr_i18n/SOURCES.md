@@ -4930,3 +4930,130 @@ AI16 2, 40, AI4 15, B1 19, AC2 20, 23, AI11 14, E136 11, AI5 6, AP12 21
 and AG2's merits paragraphs 8 and 25. The blanks stand; the reviewers'
 questions are on the owner's review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
 "Session 33").
+
+### Urdu for G26, G29 and B3 18 (2026-12-11)
+
+The last small guide-linked entries without Urdu verses, from the Urdu
+Mafatih (`web_source.py duasco`), joined row by row into our segments:
+
+- G26 (supplications after the ziyarat): 1, 3, 5, 7 from
+  `dua-after-ziarat-imams` rows 1-18, 19-29, 30-32, 33-47; 10 (the short
+  dua for Imam al-Mahdi) from `ramadan-night23-dua` rows 23-30, without
+  its "فلان بن فلان" and row 24's doubled "اپنے ولی" (the page's own
+  pointer for this dua); 12 (an incipit ending in "...") is the opening of
+  AG2 46's reviewed Urdu. Merits from the page's prose (Ibn Tawus, al-Mufid,
+  al-Nuri's Najm al-Thaqib), divided as our English is; the al-Mufid line
+  follows our English ("added the second supplication after the farewell
+  words"; the page: after «بِالْجَمِيْلِ تُشِيْرُ»).
+- G29 (graves of the believers): 2, 5, 8, 11, 14, 19 from `ziarat-quboor`
+  rows 1-2, 3-6, 8-18 (row 7, the basmala, is not in our Arabic), 19-20,
+  21-25, 26-32. Merits: our English's ten paragraphs from the page's
+  prose, with our English's labels (the tab labels' Urdu); "امام کا ظم"
+  written "امام موسیٰ کاظم (ع)"; the Fuzayl paragraph follows our English
+  where the page differs (all horrors made easy, not "no fear will touch
+  him"); "انسانوں" for الخلق written "مخلوق", as our English has it.
+- B3 18 (the verses before entering): `ziarat-imams-adaab`'s five couplets
+  (its rows 1-5), one sentence each.
+
+Fixes to the page's wording: G26 1 "تو بھی سوال کرتا ہوں" read "تو میں
+سوال کرتا ہوں"; its second clause "اگرچہ" (the Arabic «وَاِنْ») read "اور
+اگر"; 3 «حَاشَاكَ» as "تجھ سے بعید ہے" (the page "ایسا نہ ہو"); 5 «قَالٍ»
+"بیزار" (the page "جھگڑالو"); 7 «تَلَافَنِيْ» "میری دستگیری کیجیے" (the
+page "مجھے بچائیں") and «اَسْاَلِ اللّٰهَ فِيْ اَمْرِيْ» "میرے معاملے میں
+... سوال کیجیے"; G29 19 «جَافِ الْاَرْضَ عَنْ جُنُوْبِهِمْ» "زمین کو ان کے
+پہلوؤں سے کشادہ رکھ" (the page "خالی کر دے", which inverts it); 14
+«غُرْبَتَهٗ» "غریب الوطنی" (the page "تنہائی", which it then repeats for
+«وَحْدَتَهٗ»); 11 «وَلِّهِمْ مَا تَوَلَّوْا» "انہیں انہی کا ساتھی بنا جن سے
+انہوں نے دوستی رکھی" (the page "ان کے دوستوں کو دوست رکھ", another
+meaning). Imam al-Mahdi's honorific in G26 10 is "(عج)".
+
+An independent Urdu reviewer (opus) read every new segment and the merits:
+no misalignment; its fixes are in (G26 1 «بِوَجْهِكَ» "کے ساتھ", «اَوْلَاهُمْ
+بِكَ» "تجھ سے سب سے زیادہ قریب", the closing «رَحْمَةً مِنْكَ» clause; G26 7;
+G29 11, 14 and 19 «وَحْشَة» "وحشت"; B3 18 "حرم کے دیار" for "حرم سرا").
+
+Left for a human to check: B3 17 calls these verses al-Sakhawi's; the
+Urdu Mafatih introduces them as "یہ اشعار" and gives al-Sakhawi's as the
+next three («هَا عَبْدُكَ وَاقِفٌ ذَلِيْلٌ ...»), which B3 does not have
+(on the review list).
+
+### Gujarati from mafatihuljinan.org's ziyarat pages: Samarra, Madinah, Iran and the rest (2026-12-11)
+
+The site's 34 `ziyarat-gujarati/…` pages (listed in its
+`wp-sitemap-posts-ziyarat-gujarati-1.xml`) were not surveyed before this
+run. Read and divided the same way as "the most recited" above, filling
+only empty segments. Legacy-font slips were fixed throughout: મલ્લૂક,
+હજત/ગુજ્જનોના, બન્હા/બત્લા, અબ્દુિલ્લાહ, છું./૯. for હ., અન્ય/અથ for અય,
+હેમત, ખાનૂન, ખુત્તુદી, મહઘૂર, રફૂલો; ઈમામ/ઈબ્ને/ઈલ્મ became ઇ-.
+
+| uid | Page | Segments |
+| --- | --- | --- |
+| G70 | ziyarateimamalinaqia-s/ | all 25 |
+| AL5 | same page | 21-41 except 36 (زين الابرار is not on the page) |
+| G71 | ziyarateimamhasanaskaria-s/ | all 31 |
+| AL6 | same page | 1-4, 6-30 |
+| G72 | ziyarateimamzamanaa-s/ | 25 of 26 |
+| G66 | ziyarateimamjafaresadiqa-s/ | 11 of 12 |
+| G65 | ziyaratimammohammadbakir/ | all 11 |
+| G73 | ziyaratejanabezainabsa/ (row 7 from Umm Kulthum's page) | all 21 |
+| G50 | ziyarathazratrasoolekhudaa-s/ | all 15 |
+| AP8 | Fatimah bint Asad's page | 154-192 (her tab, every verse) |
+| AJ2 | ziyaratejanabesalmanefarsia-s/ | 1-13 |
+| AE3 | ziyarateimamalirezaa-s/ | 120-125, 175-183, 355, 357, 392-397, 399 |
+| G79 | Abu Talib's page (a shorter form) | 0-2, 4-5 of 29 |
+| AQ5 | Khadijah's page (a shorter form) | 3, 6, 16-17 of 26 |
+
+- Not used: Sakina's and Umm Kulthum's pages (no entry in the corpus,
+  but Umm Kulthum's row 7 completes G73 6, cut off on Zainab's page);
+  Zayn al-Abidin's (G64 already complete); Imam Reza's also matches G68,
+  already complete; the Prophet's page shares only scattered lines with
+  AP2/AP5.
+- The Askari page prints some lines as transliteration and Gujarati
+  without Arabic; read against our Arabic and placed in order.
+- Blank: G66 10 and G72 10 (fused into the row before); AL6 5, AE3
+  398 (the page's Arabic differs: متوافرة for مترادفة).
+- Our own wording: AJ2 9 «અમીરૂલ મોઅમેનીનના દોસ્ત» (the row is cut off);
+  AE3 181 and 357 «ખુલૂસ સાથે» (مخلصا); G72 16 «અને મારા મૌલા», 22 «દીનમાં»;
+  G73 9 «પરહેઝગાર».
+- Meaning fixes: G71 26 «ઈલ્મો નઝરથી» -> «યકીનમાં»; G71 16 and AL6 20 add
+  the Messenger (وصي رسول الله); G71 2 singular (حجته); G73 17 المأسورة
+  «કેદ કરવામાં આવેલી»; AP8 167 drops the page's «વહીના», 192 «મને» ->
+  «અમને»; G65 10 «ન મોકલી» -> «મોકલી હોય»; AE3 397 «કામિલ».
+- Small Arabic differences adapted: G79 2 drops «મદદગાર»; AQ5 3 drops the
+  سيدة نساء العالمين epithet; G72 8 drops the page's extra salam.
+
+### Gujarati from mafatihuljinan.org's ziyarat pages: Iraq (2026-12-11)
+
+Pages under `ziyarat-gujarati/`, parsed with `web_source.py mafatihuljinan` and aligned with `deck_source.py align`. Every segment was read against our Arabic. Where one row covers two segments, its Gujarati is divided at the Arabic clause boundary, and Gujarati word order sometimes moves the verb into the second segment. The page's Bismillah and closing salawat rows are not used. Legacy-font slips are fixed: ખુસ્જીદ → ખુશનૂદ, ખુલ્તુદી → ખુશનૂદી, ઈમ્બ્લાસ → ઇખ્લાસ, મલ્લૂક → મખ્લૂક, હજ્જત → હુજ્જત, ઝબ્ડ → ઝબ્હ, મતબેદો → મતભેદો, ઈન્તુહાઈ → ઇન્તેહાઈ, અસ્ફાબે તત્ઝીર → અસ્હાબે કિસા. Spelling follows the gu files (ઇમામ, ઇબ્ને, ઇઝ્ઝત, રસૂલ, આપ for તમે).
+
+| uid | Page | Segments |
+| --- | --- | --- |
+| G62 | ziyaratefarzandanejanabemuslima-s/ | all 23 |
+| G61 | ziyaratejanabehaaniibneurwaah/ | 1-18 (0, 19, 20 already in the app) |
+| G60 | ziyaratehazratmuslima-s/ (the short form) | 10-18, 68-70, 93-100 |
+| G59 | ziyaratejanabehura-s/ | all 17 |
+| G58 | ziayaratejanabehabibibnemazahira-s/ | all 10 |
+| G5 | ઝિયારતે-હક્કુલ-।-જદીદ/ | all 32 |
+| AH2 | ziyarateimammusakaazima-s/ | 148-167 |
+| AH5 | ziyarateimammohammadtakia-s/ | 73-80, 84-106 |
+| AG14 | ziyarat-e-warisa/ | 67-111, 145-153, 163-175, 178 |
+| G51 | ziyaartameerulmoamenin/ | 18 of 22 |
+| G53 | ziyaarthazratimamhasan/ | all 11 |
+
+- Our own (completions or corrections): G62 15-17 (بحقكما, الأوصياء, which the page drops); G60 12 (المرسلين); G58 1 (Fatimah, which the page drops); G5 4 (كلمة المحمود; the page has «વખણાયેલ મલ્લૂક»), 7 «મસ્તૂર» → «મશહૂર» (المشتهر), 16 (our Arabic has no السلام here), 26 (the opening «I ask you, O my master»), 31 «તું» → «તે» (إنه); AH2 161 (حقا); G51 «હદોથી આગળ ન વધ્યા» (the page says «respected Allah's limits»); G53 0 بقية المؤمنين («saver of the believers» → «the believers' remnant»).
+- AG14: the page has extra Arabic (وابن الشهيد in 149, «અલ્લાહના વલી» in 73), which was dropped. Its rows 56-61 (al-Abbas) are not in AG14.
+- Blank: AH5 81-83 (the page has no سر الله or ضياء, and gives سناء as «નિશાની»); G60 19; G51 2 (the page's Arabic is الشهيد), 10 (باب المقام as «Paradise's door»), 15 (fused into 14), 18 (the page's Arabic is أقمت where ours is أتممت).
+- Not done: AK5 (open MT PR #498): the Amir al-Mu'minin page is AK5's third ziyarat, rows 2-19 = segments 232-258; usable as they stand 232, 233, 235-240, 242, 245-249, 251-258 (236 needs «રસૂલના વસી» completed, row 6 is cut off); not 234 (الشهيد for الرشيد), 243 (حجة الله على الأنام for حجة الخصام), 244 (باب المقام), 250 (fused into 249). G69 also matches the Imam al-Taqi page and is not done.
+
+### Review of the two (2026-12-11) Gujarati sections
+
+Each section was read by its own independent Gujarati reviewer (opus): no
+shifted alignment, no decode slips left. Their fixes supersede the lists
+above: G5 0 «હક્કે જદીદ (તાજા હક)» (the Imam is the new truth; «તમામ થનાર»
+was Urdu), 11 «તેજ તલવારના માલિક ... માથા ચીરનાર» (صمصام is any sharp
+sword), 12; G60 100; G62 1, 13-14 (the superlatives); AG14 99 أعلام
+«નિશાન»; G73 6, 9, 15 «સિદ્દીકા», 18; G70 1 and AL5 24 الثاقب «ચમકતું
+નૂર»; G71 14 and AL6 18 فرج; AE3 124; G50 9 ربك; G72 9; AP8 160 (third
+person), 164; AL6 1, 2, 4 filled from the page's row 2 (as G71 0-1). The
+reviewers' questions are on the review list (`docs/ZIYARAT_GUIDE_REVIEW.md`,
+"Session 34").
