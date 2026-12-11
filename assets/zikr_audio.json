@@ -1382,5 +1382,16 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AE3": [
+    {
+      "file": "ziyarat_imam_reza_other_forms_96k.mp3",
+      "label": "Other Forms (Ibn Qulawayh, al-Mufid)",
+      "reciter": "Waleed al-Darraji"
+    },
+    {
+      "file": "ziyarat_imam_reza_farewell_96k.mp3",
+      "label": "Farewell"
+    }
   ]
 }
