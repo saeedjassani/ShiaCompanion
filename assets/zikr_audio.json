@@ -1377,6 +1377,61 @@
       "label": "Ziyarat Nahiya"
     }
   ],
+  "E17": [
+    {
+      "file": "dua_ghaybat_96k.mp3",
+      "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
+    }
+  ],
+  "X2": [
+    {
+      "file": "dua_ya_man_yamliku_96k.mp3",
+      "label": "General Aamal in Rajab"
+    }
+  ],
+  "X15": [
+    {
+      "file": "dua_mabath_27rajab_96k.mp3",
+      "label": "Aamal of Laylat al-Mab'ath (27th Night)"
+    }
+  ],
+  "Y11": [
+    {
+      "file": "ziyarat_15shaban_husayn_96k.mp3",
+      "label": "Ziyarat on the 15th of Shaban"
+    }
+  ],
+  "Y9": [
+    {
+      "file": "dua_bihaqqi_laylatina_15shaban_96k.mp3",
+      "label": "Fifteenth Night of Shaban"
+    }
+  ],
+  "Y7": [
+    {
+      "file": "dua_3rd_shaban_96k.mp3",
+      "label": "Third of Shaban"
+    }
+  ],
+  "X7": [
+    {
+      "file": "dua_jawad_first_night_rajab_96k.mp3",
+      "label": "Dua of Imam al-Jawad (a.s.) after Isha"
+    }
+  ],
+  "E13": [
+    {
+      "file": "dua_qamoos_96k.mp3",
+      "label": "Dua Saifi Saghir (Dua Qamoos)"
+    }
+  ],
+  "E9": [
+    {
+      "file": "dua_amaan_96k.mp3",
+      "label": "Dua Amaan (The Supplication for Security)",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
   "G66": [
     {
       "file": "ziyarat_imam_sadiq_96k.mp3",

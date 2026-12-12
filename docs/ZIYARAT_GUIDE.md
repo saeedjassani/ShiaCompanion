@@ -1075,41 +1075,284 @@ Kazimayn and Karbala restorations.**
   merits. Notes in `scripts/zikr_i18n/SOURCES.md` (the two 2026-11-30
   sections); read by an independent Urdu reviewer.
 
+**Session 22 (2026-11-30): Urdu for Samarra, Qom/Rey and Mashhad.**
+
+- Urdu from the Urdu Mafatih (mafatih.duas.co, `web_source.py duasco`),
+  two opus agents in parallel: AL8 (67 of 69 verses; 13-14 left empty,
+  the page mistranslates them; merits not on the page), AL9 (all 50 and
+  merits), AE17 (all 49 and merits, Imamzadeh Hamzah's page too), G78
+  (31 of 34; the three counts have no Urdu) and AE3 (354 of 408: every
+  tab but al-Jawadiyya, which the site lacks; and the whole merits).
+  Notes in `scripts/zikr_i18n/SOURCES.md` ("Samarra and Qom/Rey",
+  "Mashhad"); read by an independent Urdu reviewer (opus), fixes applied.
+  Review items: "Session 22" under "Translations" in the review file.
+
+**Session 23 (2026-11-30): Urdu for Najaf, Kufa, Madinah and Baghdad.**
+
+- Urdu from the Urdu Mafatih (mafatih.duas.co, `web_source.py duasco`),
+  two opus agents in parallel: AK4 (138 of 141 verses), AK17 (191 of
+  194), AK19 (226 of 227), G60 (all 111; the dua after the prayer from
+  the al-Abbas page), G61 (all 18), AK7 (all 35: the head ziyarat and
+  the Hannanah dua), AP8 (all 178), AQ2 (135 of 136), AM3 (16 of 31: the
+  page gives the opening salutations only as prose), each with merits
+  (G60's without the biography paragraph, not on the site). AQ5 (Lady
+  Khadijah) is not in the Urdu Mafatih. Notes in
+  `scripts/zikr_i18n/SOURCES.md` ("Najaf and Kufa", "Madinah and
+  Baghdad"); read by an independent Urdu reviewer (opus). Review items:
+  "Session 23" under "Translations" in the review file.
+
+**Session 24 (2026-12-02): the rest of the Urdu on mafatih.duas.co
+for Kazimayn, B6 and AG18.**
+
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), two opus agents
+  in parallel: B6's Majlisi izn (26, from `izn-dukhool-common`; all of B6
+  now has Urdu), AG18 76-87 (the dua after the prayer, G60 102-113's
+  Urdu), AH9's verses 1-30 and 34-42 (`ziarat-kazmain-common`; all of AH9
+  now has Urdu) and merits, and AH2's merits. Read by an independent
+  Urdu reviewer (opus), fixes applied (AH9 29 and two merits clauses).
+  Notes in `scripts/zikr_i18n/SOURCES.md` (the two 2026-12-02 sections);
+  review items: "Session 24" under "Translations" in the review file.
+- AQ6, AQ7, AQ8 and AP15-AP21 are not on mafatih.duas.co (its Madinah
+  section's 14 pages were read).
+- Then, at the owner's word ("do a few more batches"), three more sets
+  in parallel (one opus agent each): AJ3's Imam's words (8-10) and the
+  merits of AJ3, AJ2, AL1, AL5 and AL11; AP2 (every segment, the
+  farewell tab and the merits); AG18 (all 141 segments and merits, from
+  `ziarat-abbas`, not G60's wording), AG1 (the greeting from afar and
+  the merits) and AG14's merits. Notes in SOURCES.md (three more
+  2026-12-02 sections); review items under "Session 24, second set" and
+  "third set".
+- **Stopped at the usage warning (seven-day) before the independent
+  Urdu review of those three sets**: the next run does it first.
+
+**Session 25 (2026-12-02, 3am run): the review of session 24's last
+sets and AL11 tab 2; stopped at the usage warning (seven-day).**
+
+- Session 24's second and third sets (AP2, AJ2, AJ3, AL1, AL5, AL11,
+  AG1, AG14, AG18) read by an independent Urdu reviewer (opus): fixes
+  applied (AJ3 10, AG18 101, 104, 128, the merits of AG1, AG14, AL11 and
+  AP2); its questions in the review file, "Session 25".
+- AL11 tab 2 (Ibn Tawus's Sardab ziyarat, 574-663): Urdu for 88 of 89
+  verses from `ziarat-hujjat-3` (647 left empty). Notes in SOURCES.md.
+  **Not yet read by an independent reviewer.**
+- The usage warning showed after the first two agents finished; the
+  three other batch agents were stopped. The owner then asked for the
+  next run in the same session (session 26).
+
+**Session 26 (2026-12-02, same session, at the owner's word "do the
+next run"): Urdu for AJ2, AL1, AL5, AL11 tab 1, AG14, AK15, AH4, AH7.**
+
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel (the AL11 and AG14 agents resumed from their stopped
+  worktrees): AJ2 73 of 74 (37 left: our Arabic differs from the
+  page's), AL1 all 62 (the farewell from `ziarat-samara-wida`), AL5 all
+  156 (the salawat from `salawat-imam-naqi`), AL11 tab 1 231 of 232
+  (`ziarat-hujjat-2`; 555 left, mistranslated), AG14 178 of 179 (G6's
+  reviewed Urdu where the Arabic is G6's, else `ziarat-warisa`; 142
+  left, mistranslated), and from the survey AK15 (all 37,
+  `ziarat-najaf-wida`), AH4 (all 60) and AH7 (all 15). Notes in the
+  five "(2026-12-02, later)" sections of SOURCES.md. Every new segment
+  (and session 25's AL11 tab 2) read by one independent Urdu reviewer
+  (opus). Review items: "Session 26" under "Translations" in the
+  review file.
+
+**Session 27 (2026-12-04): Urdu for AC1, AI3, AP5 and AI15.**
+
+- PR #495 (sessions 25-26) was still open with CI green but a cancelled
+  iOS build; this session's permission check refused to merge a PR it had
+  not opened, so this run is stacked on its branch (its PR includes #495).
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AC1 509 of 513 (`ziarat-ghadeer` rows 1-463; 190, 469,
+  483, 484 left empty) and merits; AI3 452 of 456 (seven `masjid-kufa-*`
+  pages and `dua-amn`; 216, 390, 413, 461 empty) and 13 of 15 merits
+  paragraphs; AP5 283 of 289 (`ziarat-rasoolullah-distance`, `-juma`,
+  `salawat-rasool-by-imam-ali`; 46, 58, 201, 203, 267, 294 empty) and
+  merits; AI15 179 of 181 (`masjid-sahla`, and `masjid-kufa-maqam-nuh`
+  for the Maqam Nuh prayer; 6, 178 empty). Read by two independent Urdu
+  reviewers (opus), fixes applied (AC1 7, the others 36). Notes in the
+  four "(2026-12-04)" sections of SOURCES.md; review items "Session 27"
+  in the review file.
+- AK5 (664) was skipped: open PR #498 machine-translates it.
+
+**Session 28 (2026-12-04, PM): Urdu for AL6, G30 and AE19.**
+
+- PRs #495 and #500 (sessions 25-27; #500 contains #495) were still
+  open with CI green; this session's permission check refused both a
+  merge and enabling auto-merge, so this run is stacked on #500's branch
+  again (its PR contains both). **The owner should merge this run's PR**
+  (or #500 first).
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AL6 236 of 239 verses (`ziarat-imam-askari`,
+  `thursday-ziarat`, `salawat-imam-askari`; 72, 189, 220 empty; no
+  English merits); G30 239 of 249 verses plus 10 labels/instructions and
+  the merits, from `ziarat-jamia-mulhiqat` (the `ziarat-jamia-3..5`
+  slugs are other texts); AE19 only 80 of 416 (its Sahifa Radawiyya
+  forms are mostly not on the site: the agent matched all 697 pages and
+  filled only runs the Mafatih also prints). Read by one independent
+  Urdu reviewer (opus): one fix (AE19 98). Notes in the three
+  "(2026-12-04, PM)" sections of SOURCES.md; review items "Session 28"
+  in the review file.
+- `zikr_i18n.py check ur` reports one error on master too: "unknown
+  reciter 'Shahriar Parhizkar'" in `assets/zikr_i18n/ur/index.json`
+  (from an audio/MT batch, not this guide's work). Full `flutter test`:
+  two page tests flaked under load and passed alone.
+
+**Session 29 (2026-12-01, on its own branch; merged 2026-12-04): the review
+list, re-checked against sources.**
+
+- Done on 2026-12-01 but left unmerged until 2026-12-04, so sessions 23-28
+  above did not see it. The merge renumbered the Urdu those sessions added
+  to AG18, AH9, AL1 and AL11 (this pass changed their segments; one AG18
+  line it removed lost its new Urdu) and moved their review items under
+  "Added after the 2026-12-01 pass" in the review file, with the new
+  numbers. Their session notes above keep the old numbers.
+
+- A Baghdad site for Uthman ibn Sa'id's tomb (`uthman_ibn_said_tomb`,
+  links AM6 and AM3); `translit.py`'s «بِئْرَ» and `zikr_i18n.py
+  check`'s Quran reciter fixed.
+- The owner chose to close the source-backed review items. Six opus
+  agents re-checked all 206 open items in `docs/ZIYARAT_GUIDE_REVIEW.md`
+  against mafatih.duas.co, duas.org, the Arabic Mafatih and Bihar
+  (OpenITI, fetched raw from GitHub), alkafeel and fzic: 156 closed, 69
+  fixed, 35 left as real decisions, each with a recommendation. The
+  file now lists only those, then a log of what was closed or fixed.
+- Fixes, in brief: readings settled by the sources (AE3 izn «لِذٰلِكَ»,
+  G68 «تامة … مترادفة», AL5's fathas, AJ3 «تَحُلُّ», AM6, AE19, AH2/AH5
+  «شُكْرًا شُكْرًا»), English slips (AH2/AH5 "showing enmity towards your
+  enemies", AL9/G78, AP5, B6, AP2), structure (AL7 two tabs, AL1's repeated
+  title, AG14's headings, AH9's narration lines to merits), new links and
+  merits (AG21 from AD3/R1, G30 -> G31, G1, G51, H17), "Aqeel" -> "Aqil",
+  silah «وَاٰلِهٖ» in this list's entries; translations: Urdu خاک شفا and
+  نماز تحیت مسجد, Arabic «كما أورده» and مئة, Urdu سو مرتبہ, Persian
+  آیت‌الکرسی, Gujarati ઇમામ, ફાતેહા, મુબાહલા, માથા તરફ (the published
+  Gujarati Quran keeps its own spellings; only decode typos were fixed
+  there), honorifics in ur AE17. Each changed translation was read by a
+  fresh reviewer per language.
+- Found, not done: `silah.py` misses «وَاٰلِهِ» about 80 more times outside
+  this list's entries (item 8 in `scripts/RESTORING_MISSING_ZIKRS.md`);
+  AL11 tab 1's lost Sardab ziyarat and AG5 tab 6's cut qunoot (both in
+  Bihar, now open review items).
+
+**Session 30 (2026-12-04, night): Urdu for G83, G75, AG8, AG6, AC3, AK6.**
+
+- PR #507 (sessions 25-28) is merged; this run starts from master.
+  AH5 and AG5 were skipped: PR #509 (the review-list pass, session 29) was
+  still open and rewrites both; it merged during this run.
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: G83 all 163 verses and merits (`ziarat-ashoora-2`); G75
+  151 of 152 and merits (`ziarat-arafa`); AG8 157 of 160 and merits
+  (`ziarat-imam-hussain-1`..`-6`; 41, 137, 183 empty); AG6 only 16 of
+  139 (the Ibn Tawus farewell from `karbala-haram-amaal`; its Nibras
+  al-Za'ir farewells are on no page); AC3 133 of 135 and merits
+  (`ziarat-eids`, G6's reviewed Urdu where the text is Warith's; 101,
+  133 empty); AK6 100 of 104 (`ziarat-adam-nuh`,
+  `haram-najaf-after-namaz`; 50, 61, 75, 103 empty). Read by two
+  independent Urdu reviewers (opus), fixes applied (about 60 segments).
+  Notes in the six "(2026-12-04, night)" sections of SOURCES.md and the
+  review note after them; review items "Session 30" in the review file.
+
+**Session 31 (2026-12-05): Urdu for AH5, AG5, E12 and AL7.**
+
+- PR #510 (session 30) was open with CI green; merging and auto-merge
+  were refused to this session again, so this run is stacked on its
+  branch (its PR contains #510). **The owner should merge this run's PR.**
+- Urdu from the Urdu Mafatih (`web_source.py duasco`), three opus agents
+  in parallel: AH5 233 of 234 verses (`ziarat-imam-kazim` for the
+  entrance, `ziarat-imam-taqi`, `-2`..`-4`, and the dua after the prayer
+  from `namaz-ziarat-imam9`; 223 empty: the page reads تهدي for our
+  تُهَدِّئُ); AG5 146 of 176 verses, line 107 and all merits
+  (`karbala-haram-amaal`, `ziarat-imam-hussain-adaab`; tab 6's Bihar dua
+  is on no page, tab 7 skipped, 119, 146, 157 empty); E12 104 of 107 and
+  merits (`dua-hujjat-imam-reza`; 40, 91, 92 empty); AL7 85 of 86 and
+  merits (its dua closes Ibn Tawus's ziyarat on `ziarat-imam-naqi`; 16
+  empty). Read by two independent Urdu reviewers (opus), fixes applied
+  (35 segments). Notes in the four "(2026-12-05)" sections of
+  SOURCES.md and the review note after them; review items "Session 31"
+  in the review file (41).
+
+**Session 32 (2026-12-05, PM): stopped at the usage warning
+(seven-day) before any work.** Preflight passed (push, Flutter 3.50.2,
+mafatih.duas.co; no autopilot PR open). The three sets it had planned
+for the next run, all still without Urdu verses: (A) AN1, E3, G74; (B)
+AL15, G7, AI16, AI4; (C) B1, AC2, I9, G12, AI11, E136, AI5, AP12, AG2
+(AP4 is in open MT PR #473, so leave it out). The push check left a
+branch `scratch-push-check-478` the session could not delete (the proxy
+refuses branch deletes). The owner can delete it.
+
+**Session 33 (2026-12-05, night): Urdu for sixteen entries.**
+
+- No autopilot PR was open; this run starts from master. Three opus
+  agents in parallel filled Urdu from the Urdu Mafatih (`web_source.py
+  duasco`): E3 70 of 71 (`dua-after-ziarat-imams-2`, not
+  `dua-after-ziarat-imams`), G74 all 80 (`ziarat-rajab`), AN1 merits
+  only (its ziyarat is on no page); AL15 62 of 65, G7 48 of 49 (AG18's
+  reviewed Urdu), AI16 38 of 39 and merits, AI4 25 of 32 and merits;
+  B1, I9, G12, AI11, AI5, AP12, AG2 all, AC2 26 of 27, E136 12 of 13,
+  with merits where the pages have them. Read by two independent Urdu
+  reviewers (opus): no misalignment, 14 fixes. Notes in the sixteen
+  "(2026-12-05, night)" sections of SOURCES.md and the review note after
+  them; review items "Session 33" in the review file (76).
+- The usage status showed a yellow seven-day warning throughout; not a
+  stop.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (207 items). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
+   each with a recommendation, plus four lists of native-reader notes and
+   the items sessions 23-28, 30, 31 and 33 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
-3. **Translations still missing** (batch 19's were reviewed in session
-   21). Done in Urdu in session 21: AH2's verses, AH9's farewell, AG21,
-   G31, B6's Kaf'ami tab. Still missing: merits and verses of AE3, AP8,
-   AQ2, AQ5, AM3, AE17, AK4, AK17, AK19, G60, G61, AJ3 (its Quran lines
-   are done; the Imam's words are not), AL8, AL9, AJ2's new merits and
-   AM3's al-Kulayni paragraph (and AK7's Hannanah dua), the new merits of
-   AL1, AL5, AL11 and AH9, AH9's verses 1-30 and 34-42, AH2's merits,
-   B6's Majlisi tab (Urdu on `izn-dukhool-common` rows 27-75, not done),
-   AG1's new merits and greeting, AG14's new merits paragraph, AQ6's,
-   AQ7's, AI18's, AQ8's and AP15-AP21's verses and merits, AG5 tab 7's
-   lines and new merits (no published Urdu, Persian or Gujarati found;
-   fzic.org has an Urdu rendering of AI18 of unstated origin), G78's
-   merits in fa/ar/gu and AE17's whole merits (`ziarat-shah-abdul-azeem`
-   and `ziarat-imamzadah-hamza` have the Urdu), AE3's whole merits (the
-   four Mashhad prose pages and `ziarat-imam-reza` have the Urdu), and
-   AP2's Arabic lines; and in fa/ar/gu everything above. **Next run:**
-   the next Urdu set from mafatih.duas.co - Samarra's AL8/AL9
-   (`ziarat-bibi-narjis`, `ziarat-bibi-hakima`), then Mashhad (AE3, AE17,
-   G78), then the session-6 Najaf/Kufa entries (in "Najaf"/"Kufa" there),
-   two opus agents in parallel, then one independent Urdu reviewer.
-   Scrape with `scripts/zikr_i18n/web_source.py duasco` and align with
-   `deck_source.py align` (verses need a published source,
-   `scripts/zikr_i18n/SOURCES.md`). Any guide key added later needs all
-   four (`python3 -I scripts/ziyarat_maps/guide_keys.py check <code>`);
-   any entry restored later needs its labels and instructions in
-   `assets/zikr_i18n/<code>/`, segment-keyed (`docs/TRANSLATIONS.md`),
-   each language read by an independent agent.
+3. **Translations still missing.** Done in Urdu in sessions 21-24:
+   AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
+   G78's verses, AE3 (but al-Jawadiyya), AK4, AK17, AK19, G60, G61, AK7,
+   AP8, AQ2, AM3 (but its opening salutations 1-15), AG18, AG1, AP2;
+   merits of AJ2, AJ3, AL1, AL5, AL11, AG14. Not on mafatih.duas.co: AQ5,
+   AQ6, AQ7, AQ8, AP15-AP21, AE3's al-Jawadiyya, AL8's merits (AI18 has
+   an Urdu of unstated origin on fzic.org; AG5 tab 7 has none found).
+   **Next run, in order:**
+   Session 26 did AJ2 (but 37), AL1, AL5, AL11 (but 555, 647), AG14
+   (but 142), AK15, AH4 and AH7; session 27 AC1, AI3, AP5 and AI15
+   (blanks listed in the review file); session 28 AL6, G30 and AE19
+   (AE19 only partly: its forms are mostly not on the site); session 30
+   G83, G75, AG8, AC3, AK6 and AG6 (partly); session 31 AH5, AG5,
+   E12 and AL7. If an autopilot PR is still
+   open, stack on the newest autopilot branch (merging was refused to
+   these sessions). **Next run:** the guide-linked
+   entries below still lack Urdu verses (counts from session 26's
+   survey; pages matched by sitemap slug only, so open each page and
+   check it holds the text before aligning). Take the largest first,
+   about 3 sets of 300-500 segments per run, one opus agent per set,
+   then one independent Urdu reviewer over all of them:
+   - big: AK5 664 (`ziarat-imam-ali`, `ziarat-imam-ali-3`..`-7`; only
+     once PR #498, its machine translation, is merged or closed - then
+     the published Urdu replaces the MT segment by segment);
+   - (done in session 31: AH5, AG5 (but tab 6), E12, AL7)
+   - (done in session 33: E3, G74, AL15, G7, AI16, AI4, B1, AC2, I9,
+     G12, AI11, E136, AI5, AP12, AG2, and AN1's merits; AN1's ziyarat
+     is on no page of the site - Balad's page says none is narrated)
+   - (done in session 30: G83, G75, AG8, AC3, AK6; AG6 partly)
+   - **next run** (the last Urdu left, small, <25 each): G26, G29, AP4
+     (only once MT PR #473 is merged or closed),
+     G78, B3, and the short non-Mafatih forms G50-G82, which have no
+     page.
+   - G13 (Jamia Kabira, 414) is on `ziarat-jamia-kabira`, but CLAUDE.md
+     holds its Urdu for a trustworthy source: an owner question (review
+     file), not autopilot work.
+   After that, Persian, Arabic and Gujarati have no published source
+   found for these entries (see SOURCES.md): when that Urdu is done and
+   nothing else owner-free is left, the autopilot should stop (disable
+   its scheduled task). Scrape with `scripts/zikr_i18n/web_source.py
+   duasco` (it silently skips rows whose Arabic has few vowel marks:
+   check row counts) and align with `deck_source.py align` (verses need
+   a published source, `scripts/zikr_i18n/SOURCES.md`). Any guide key
+   added later needs all four (`python3 -I
+   scripts/ziyarat_maps/guide_keys.py check <code>`); any entry restored
+   later needs its labels and instructions in `assets/zikr_i18n/<code>/`,
+   segment-keyed (`docs/TRANSLATIONS.md`), each language read by an
+   independent agent.
 4. **Phase 3, the rest of "Missing ziyarats"** (Najaf and Kufa done in
    session 6, but for Hud and Salih and Maytham, which the corpus never
    had; Mada'in in session 7; Samarra in session 8; Kazimayn in session

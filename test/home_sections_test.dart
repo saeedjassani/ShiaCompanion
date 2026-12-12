@@ -604,6 +604,26 @@ void main() {
       expect(find.text('Usage'), findsOneWidget);
     });
 
+    testWidgets('Manage Admins appears when an admin is made super admin', (
+      tester,
+    ) async {
+      addTearDown(() {
+        superAdminState.value = false;
+        adminState.value = false;
+      });
+      adminState.value = true;
+      await HomeShortcutsStore.instance.save(['duas', 'manage_admins']);
+      await tester.pumpWidget(
+        _app(ShortcutsSection(onOpen: (_) {}, onOpenAllFeatures: () {})),
+      );
+      expect(find.text('Manage Admins'), findsNothing);
+
+      // Only the super admin claim changes: they were an admin already.
+      superAdminState.value = true;
+      await tester.pump();
+      expect(find.text('Manage Admins'), findsOneWidget);
+    });
+
     testWidgets('the editor keeps a shortcut it cannot show', (tester) async {
       // An admin tool, saved while the claim had not yet landed.
       await HomeShortcutsStore.instance.save(['duas', 'usage']);

@@ -87,7 +87,10 @@
 
 - **Zikr translations: Urdu has the first famous duas; Persian and
   Gujarati have none yet.** See `scripts/zikr_i18n/SOURCES.md` for what is
-  done, which sources were turned down and why, and what's next. The rest:
+  done, which sources were turned down and why, and what's next. Since
+  2026-11-27 many more zikrs ship as machine translation in all four
+  languages; "Machine translation" in `SOURCES.md` lists them and the rules
+  each MT batch follows (also in `docs/TRANSLATIONS.md`). The rest:
   - Urdu for Jamia Kabira (no trustworthy deck), and for Abu Hamza, Arafah
     and Jawshan Kabir (decks exist). The Urdu Mafatih on mafatih.duas.co
     supplied Dua Ahad, Ziyarat Warith, Istighatha, Adeela, Arbaeen,

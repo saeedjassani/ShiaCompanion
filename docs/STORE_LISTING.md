@@ -17,7 +17,7 @@ the religious terms.
 | English | en-US (primary) | en-US (primary) |
 | Arabic | ar-SA | ar |
 | Urdu | ur | ur |
-| Persian | **not offered** - Persian-speaking iPhones see the English page | fa-IR |
+| Persian | **not offered** - Persian-speaking iPhones see the English page | fa |
 | Gujarati | gu | gu |
 
 The App Store added Urdu and Gujarati in 2026; it has no Persian. Play has all

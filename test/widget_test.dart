@@ -73,6 +73,7 @@ void main() {
         'My Stats': 'my_stats',
         'Mistake Reports': 'mistake_reports',
         'Content Requests': 'content_requests',
+        'Manage Admins': 'manage_admins',
       },
     );
   });
@@ -156,6 +157,17 @@ void main() {
       final shown = visibleHomeMenuItems.map((item) => item.label).toList();
       expect(shown.indexOf('Ziyarat Guide'), shown.indexOf('Ziyarats') + 1);
       isUserAdmin = false;
+    });
+
+    test('only a super admin sees Manage Admins, after the admin tools', () {
+      addTearDown(() => isUserSuperAdmin = false);
+      isUserAdmin = true;
+      expect(visibleHomeMenuItems, isNot(contains(manageAdminsMenuItem)));
+      isUserSuperAdmin = true;
+      expect(visibleHomeMenuItems.last, same(manageAdminsMenuItem));
+      expect(homeShortcutMenuItems(['manage_admins']), [manageAdminsMenuItem]);
+      isUserSuperAdmin = false;
+      expect(homeShortcutMenuItems(['manage_admins']), isEmpty);
     });
 
     test('everyone gets the Quran screen in place of Surahs', () {
