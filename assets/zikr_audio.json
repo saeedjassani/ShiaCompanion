@@ -1418,5 +1418,18 @@
       "file": "dua_jawad_first_night_rajab_96k.mp3",
       "label": "Dua of Imam al-Jawad (a.s.) after Isha"
     }
+  ],
+  "E13": [
+    {
+      "file": "dua_qamoos_96k.mp3",
+      "label": "Dua Saifi Saghir (Dua Qamoos)"
+    }
+  ],
+  "E9": [
+    {
+      "file": "dua_amaan_96k.mp3",
+      "label": "Dua Amaan (The Supplication for Security)",
+      "reciter": "AbdulHai Qambar"
+    }
   ]
 }
