@@ -21,6 +21,7 @@ class FakeCalendarBackend implements PrayerCalendarBackend {
 
   final Map<String, ({String calendar, String title, DateTime start})> events =
       {};
+  final Map<String, String?> descriptions = {};
   int created = 0;
   int deleted = 0;
   int _next = 0;
@@ -53,6 +54,7 @@ class FakeCalendarBackend implements PrayerCalendarBackend {
     expect(end.difference(start), prayerCalendarEventLength);
     final id = 'e${_next++}';
     events[id] = (calendar: calendarId, title: title, start: start);
+    descriptions[id] = description;
     created++;
     return id;
   }
@@ -60,6 +62,7 @@ class FakeCalendarBackend implements PrayerCalendarBackend {
   @override
   Future<void> deleteEvent(String id) async {
     events.remove(id);
+    descriptions.remove(id);
     deleted++;
   }
 }
@@ -177,6 +180,13 @@ void main() {
         'Maghrib',
         'Isha',
       });
+      expect(
+        backend.events.entries
+            .where((event) => event.value.title == 'Fajr')
+            .map((event) => backend.descriptions[event.key])
+            .toSet(),
+        {'Fajr time for London, from Shia Companion'},
+      );
       expect(service.filledThrough, DateTime(2026, 12, 30));
     });
 

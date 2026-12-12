@@ -126,6 +126,8 @@ class _DeepLinkLaunchPageState extends State<DeepLinkLaunchPage> {
 
   Future<Widget?> _resolveLibraryDestination() async {
     if (widget.target.segments.isEmpty) return LibraryPage();
+    final authorSlug = libraryAuthorSlugOf(widget.target);
+    if (authorSlug != null) return LibraryPage(authorSlug: authorSlug);
 
     // A retired duplicate's slug still resolves, to the copy that survived, so
     // old links and saved positions do not dead-end.

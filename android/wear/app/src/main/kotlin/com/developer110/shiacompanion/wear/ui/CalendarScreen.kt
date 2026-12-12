@@ -26,7 +26,9 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.transformedHeight
 import com.developer110.shiacompanion.wear.R
 import com.developer110.shiacompanion.wear.data.IslamicEvent
 import com.developer110.shiacompanion.wear.data.WatchSnapshot
@@ -51,11 +53,17 @@ fun CalendarScreen(snapshot: WatchSnapshot) {
     val day = snapshot.hijriDay(now)
     val events = snapshot.upcomingEvents(now, zone, UPCOMING_EVENT_LIMIT)
     val listState = rememberTransformingLazyColumnState()
+    // Every item shrinks and fades as it nears the round screen's top or
+    // bottom edge, and never past the circle (see RoundScreenFit.kt).
+    val spec = rememberRoundScreenTransformationSpec()
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             item {
-                ListHeader {
+                ListHeader(
+                    modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                    transformation = SurfaceTransformation(spec),
+                ) {
                     Text(stringResource(R.string.islamic_calendar), style = MaterialTheme.typography.titleSmall)
                 }
             }
@@ -63,7 +71,8 @@ fun CalendarScreen(snapshot: WatchSnapshot) {
                 item {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec)
+                            .transforming(SurfaceTransformation(spec)),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
@@ -106,12 +115,17 @@ fun CalendarScreen(snapshot: WatchSnapshot) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec)
+                            .transforming(SurfaceTransformation(spec))
+                            .padding(horizontal = 8.dp),
                     )
                 }
             } else {
                 item {
-                    ListHeader {
+                    ListHeader(
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                        transformation = SurfaceTransformation(spec),
+                    ) {
                         Text(
                             stringResource(R.string.upcoming),
                             style = MaterialTheme.typography.labelSmall,
@@ -119,7 +133,16 @@ fun CalendarScreen(snapshot: WatchSnapshot) {
                         )
                     }
                 }
-                events.forEach { event -> item { UpcomingEventRow(event, now) } }
+                events.forEach { event ->
+                    item {
+                        UpcomingEventRow(
+                            event,
+                            now,
+                            SurfaceTransformation(spec),
+                            Modifier.fillMaxWidth().transformedHeight(this, spec),
+                        )
+                    }
+                }
             }
         }
     }
@@ -155,13 +178,17 @@ private fun EventLine(title: String, color: Int, centered: Boolean = false) {
 }
 
 @Composable
-private fun UpcomingEventRow(event: IslamicEvent, now: Instant) {
+private fun UpcomingEventRow(
+    event: IslamicEvent,
+    now: Instant,
+    transformation: SurfaceTransformation,
+    modifier: Modifier,
+) {
     val time = whenText(event.start, now)
     val meta = if (event.kind.isEmpty()) time else stringResource(R.string.event_kind_when, event.kind, time)
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(18.dp))
+        modifier = modifier
+            .transformingSurface(transformation, MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(18.dp))
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         EventLine(event.title, event.color)

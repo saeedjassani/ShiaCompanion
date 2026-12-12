@@ -14,6 +14,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:shia_companion/utils/library_authors.dart';
 import 'package:yaml/yaml.dart';
 
 const _bookFields = [
@@ -44,7 +45,8 @@ String _yamlPayload(String body) {
 void main(List<String> args) {
   if (args.length != 2) {
     stderr.writeln(
-        'Usage: dart run scripts/library_seo_index.dart <library-checkout> <out.json>');
+      'Usage: dart run scripts/library_seo_index.dart <library-checkout> <out.json>',
+    );
     exit(64);
   }
 
@@ -86,6 +88,34 @@ void main(List<String> args) {
     books[slug] = book;
   }
 
+  _addAuthors(books);
+
   File(args[1]).writeAsStringSync(jsonEncode(books));
   stdout.writeln('Wrote ${books.length} books to ${args[1]}');
+}
+
+/// Adds `author_slug` and `author_name` to every book whose author the app's
+/// list names (assets/books.json, the author the web pages credit), computed
+/// by the same lib/utils/library_authors.dart the app's author filter uses.
+void _addAuthors(Map<String, Map<String, Object>> books) {
+  final repoRoot = File.fromUri(Platform.script).parent.parent.path;
+  final listed = jsonDecode(
+    File('$repoRoot/assets/books.json').readAsStringSync(),
+  );
+  final authorBySlug = <String, String?>{
+    for (final entry in (listed as List).whereType<Map>())
+      '${entry['slug']}'.trim(): entry['author']?.toString(),
+  };
+  final allAuthors = authorBySlug.values.toList();
+  final nameCache = <String, String?>{};
+  for (final MapEntry(key: bookSlug, value: book) in books.entries) {
+    final authorSlug = libraryAuthorSlug(authorBySlug[bookSlug]);
+    if (authorSlug == null) continue;
+    final name = nameCache.putIfAbsent(
+      authorSlug,
+      () => libraryAuthorName(authorSlug, allAuthors),
+    );
+    book['author_slug'] = authorSlug;
+    if (name != null) book['author_name'] = name;
+  }
 }

@@ -6,6 +6,7 @@ import 'package:shia_companion/services/library_service.dart';
 import 'package:shia_companion/theme/shia_colors.dart';
 import 'package:shia_companion/utils/data_search_filter.dart';
 import 'package:shia_companion/utils/deep_links.dart';
+import 'package:shia_companion/utils/library_authors.dart';
 import 'package:shia_companion/utils/web_route_sync.dart';
 import 'package:shia_companion/widgets/find_field.dart';
 import 'package:shia_companion/widgets/home_glyph.dart';
@@ -28,7 +29,16 @@ import '../widgets/app_toast.dart';
 /// title with how many books there are, where the reader left off, then
 /// every book with its author and the heart, narrowed by the "Find a book
 /// or author" field at the bottom.
+///
+/// [authorSlug] (from a `/library/author/<slug>` link, the web build's
+/// author pages) opens it on that author's books alone, under their name,
+/// with "All books" to go back to the whole library. A slug no book has
+/// opens the whole library.
 class LibraryPage extends StatefulWidget {
+  LibraryPage({this.authorSlug});
+
+  final String? authorSlug;
+
   @override
   _LibraryPageState createState() => _LibraryPageState();
 }
@@ -36,7 +46,19 @@ class LibraryPage extends StatefulWidget {
 class _LibraryPageState extends State<LibraryPage>
     with WebRoutePathSync<LibraryPage> {
   @override
-  String get webRoutePath => libraryDeepLinkPath;
+  String get webRoutePath {
+    final authorSlug = _authorSlug;
+    return authorSlug == null
+        ? libraryDeepLinkPath
+        : buildLibraryAuthorDeepLinkPath(authorSlug);
+  }
+
+  late String? _authorSlug = widget.authorSlug;
+
+  void _showAllBooks() {
+    setState(() => _authorSlug = null);
+    syncWebRoutePath(webRoutePath, replace: true);
+  }
 
   late Future<List<UidTitleData>> _booksFuture;
   List<LibraryProgress> _recentProgress = const [];
@@ -108,9 +130,23 @@ class _LibraryPageState extends State<LibraryPage>
         final books = snapshot.data ?? const <UidTitleData>[];
         final loaded = snapshot.connectionState != ConnectionState.waiting;
         final query = _find.text.trim();
+        final authorSlug = _authorSlug;
+        final authorBooks = authorSlug == null
+            ? const <UidTitleData>[]
+            : [
+                for (final book in books)
+                  if (libraryAuthorSlug(book.author) == authorSlug) book,
+              ];
+        final authorName = authorBooks.isEmpty
+            ? null
+            : libraryAuthorName(
+                authorSlug!,
+                authorBooks.map((book) => book.author),
+              );
+        final listed = authorName == null ? books : authorBooks;
         final shown = query.isEmpty
-            ? books
-            : filterDataSearchResults(books, query, matchUid: isUserAdmin);
+            ? listed
+            : filterDataSearchResults(listed, query, matchUid: isUserAdmin);
 
         final List<Widget> content;
         if (!loaded) {
@@ -154,7 +190,7 @@ class _LibraryPageState extends State<LibraryPage>
           content = [
             // Where the reader left off belongs to the whole library, not
             // to a search through it.
-            if (query.isEmpty)
+            if (query.isEmpty && authorName == null)
               for (final progress in _recentProgress)
                 SliverPadding(
                   padding: gutter.copyWith(bottom: 14),
@@ -171,11 +207,19 @@ class _LibraryPageState extends State<LibraryPage>
               sliver: SliverToBoxAdapter(
                 child: Row(
                   children: [
-                    Expanded(child: GroupLabel(l10n.libraryAllBooks)),
-                    PageTextAction(
-                      label: l10n.libraryRequestBook,
-                      onPressed: _requestBook,
+                    Expanded(
+                      child: GroupLabel(authorName ?? l10n.libraryAllBooks),
                     ),
+                    if (authorName != null)
+                      PageTextAction(
+                        label: l10n.libraryAllBooks,
+                        onPressed: _showAllBooks,
+                      )
+                    else
+                      PageTextAction(
+                        label: l10n.libraryRequestBook,
+                        onPressed: _requestBook,
+                      ),
                   ],
                 ),
               ),

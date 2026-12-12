@@ -17,7 +17,7 @@ the religious terms.
 | English | en-US (primary) | en-US (primary) |
 | Arabic | ar-SA | ar |
 | Urdu | ur | ur |
-| Persian | **not offered** - Persian-speaking iPhones see the English page | fa-IR |
+| Persian | **not offered** - Persian-speaking iPhones see the English page | fa |
 | Gujarati | gu | gu |
 
 The App Store added Urdu and Gujarati in 2026; it has no Persian. Play has all
@@ -139,8 +139,42 @@ Shia Companion: Duas & Quran
 Prayer times, duas, ziyarats & Quran - now in Urdu, Persian, Arabic, Gujarati
 ```
 
-**Full description** (4000): the App Store description above, with "Home
-screen widgets and Apple Watch" changed to "Home screen widgets".
+**Full description** (4000): the App Store description with the Apple Watch
+line swapped for the Wear OS app. Play rejects a Wear OS build whose listing
+does not name its tile and its complications (2026-11-28), so keep both words.
+```
+Everything a follower of the Ahlul Bayt (a.s.) reaches for each day, in one calm, ad-free app.
+
+PRAYER TIMES AND AZAN
+• Accurate prayer times for where you are, worked out on your phone, even offline
+• Azan at each prayer time, with your choice of reciter
+• Prayer times in flight, for every prayer along your route
+• Qibla finder with a live compass
+
+DUAS, ZIYARATS AND THE QURAN
+• Hundreds of duas, ziyarats, munajaat and taqibaat, with Arabic, translation and transliteration
+• Listen to recitations, play a whole playlist, or download them for offline
+• The Quran with translations in English, Urdu, Persian and Gujarati
+• Keep a Khatm, add notes to any verse, and pick up where you left off
+• Bookmark the line you stopped at; auto-scroll reads with you
+
+NEW IN 4.0
+• A fresh design, in light and dark
+• The whole app in Urdu, Persian, Arabic and Gujarati
+• Famous duas translated into Urdu, and Dua Kumayl into Gujarati - missing one? Request it in the app
+• My Stats: your daily streak, zikrs, verses and qaza made up
+• Hijri months that start from the crescent as seen where you live
+
+EVERY DAY
+• Today's duas and ziyarat, and the hadith of the day
+• Hijri calendar with the Islamic events of each month
+• Tasbeeh counter, rakaat counter and qaza tracker
+• A library of over a thousand books
+• Home screen widgets
+• Wear OS app: prayer times, the Hijri calendar and a tasbeeh counter on your watch, a prayer times tile, and watch face complications for the next prayer, the Hijri date and your tasbeeh count
+
+Free, with no ads. Spotted a mistake in a text? Select it to report it.
+```
 
 **Release notes** (500)
 ```
@@ -249,8 +283,39 @@ Shia Companion: أدعية وقرآن
 مواقيت الصلاة والأدعية والزيارات والقرآن، بالعربية والأردية والفارسية
 ```
 
-**Full description**: the App Store description above, with "أدوات للشاشة
-الرئيسية وساعة Apple" changed to "أدوات للشاشة الرئيسية".
+**Full description**: as English, the App Store description with the Wear OS
+app in place of Apple Watch.
+```
+كل ما يحتاجه محبّو أهل البيت (ع) كل يوم، في تطبيق واحد هادئ وبلا إعلانات.
+
+مواقيت الصلاة والأذان
+• مواقيت صلاة دقيقة لمكانك، تُحسب على هاتفك حتى دون اتصال
+• الأذان في وقت كل صلاة، بصوت القارئ الذي تختاره
+• مواقيت الصلاة في الطائرة على طول مسار رحلتك
+• تحديد القبلة ببوصلة حيّة
+
+الأدعية والزيارات والقرآن
+• مئات الأدعية والزيارات والمناجاة والتعقيبات
+• استمع إلى التلاوات، أو شغّل قائمة كاملة، أو نزّلها للاستماع دون اتصال
+• القرآن الكريم مع إمكان متابعة الختمة وإضافة ملاحظة على أي آية
+• ضع إشارة على السطر الذي توقفت عنده، والتمرير التلقائي يقرأ معك
+
+الجديد في 4.0
+• تصميم جديد بالوضعين الفاتح والداكن
+• التطبيق كاملاً بالعربية والأردية والفارسية والغوجاراتية
+• إحصائياتي: أيام المواظبة، والأذكار، والآيات، والقضاء
+• بداية الأشهر الهجرية من رؤية الهلال حيث تعيش
+
+كل يوم
+• أدعية اليوم وزيارته، وحديث اليوم
+• التقويم الهجري مع مناسبات كل شهر
+• عدّاد التسبيح، وعدّاد الركعات، ومتابعة صلوات القضاء
+• مكتبة تضم أكثر من ألف كتاب (بالإنجليزية)
+• أدوات للشاشة الرئيسية
+• تطبيق لساعات Wear OS: مواقيت الصلاة والتقويم الهجري وعدّاد التسبيح على ساعتك، وبطاقة (Tile) لمواقيت الصلاة، وإضافات (Complications) لواجهة الساعة تعرض الصلاة القادمة والتاريخ الهجري وعدد التسبيح
+
+مجاني وبلا إعلانات. وجدت خطأ في نص؟ حدّده للإبلاغ عنه.
+```
 
 **Release notes**: the What's New above.
 
@@ -351,8 +416,41 @@ Shia Companion: دعا اور قرآن
 نماز کے اوقات، دعائیں، زیارات اور قرآن - اب اردو ترجمے کے ساتھ
 ```
 
-**Full description**: the App Store description above, with "ہوم اسکرین
-ویجیٹس اور Apple Watch" changed to "ہوم اسکرین ویجیٹس".
+**Full description**: as English, the App Store description with the Wear OS
+app in place of Apple Watch.
+```
+محبانِ اہلِ بیت (ع) کی روزمرہ ضرورت کی ہر چیز، ایک پُرسکون اور اشتہارات سے پاک ایپ میں۔
+
+نماز کے اوقات اور اذان
+• آپ کے مقام کے مطابق نماز کے درست اوقات، فون پر ہی حساب، انٹرنیٹ کے بغیر بھی
+• ہر نماز کے وقت اذان، اپنے پسندیدہ مؤذن کی آواز میں
+• پرواز میں نماز: سفر کے راستے پر ہر نماز کا وقت
+• زندہ قطب نما کے ساتھ قبلہ
+
+دعائیں، زیارات اور قرآن
+• سیکڑوں دعائیں، زیارات، مناجات اور تعقیبات، عربی متن، ترجمہ کے ساتھ
+• تلاوت سنیں، پوری پلے لسٹ چلائیں، یا آف لائن کے لیے ڈاؤن لوڈ کریں
+• قرآن مجید کا اردو ترجمہ
+• ختم کا حساب رکھیں، کسی بھی آیت پر نوٹ لکھیں، اور وہیں سے پڑھیں جہاں چھوڑا تھا
+• جس سطر پر رکے اسے بک مارک کریں؛ خودکار اسکرول آپ کے ساتھ پڑھتا ہے
+
+ورژن 4.0 میں نیا
+• نیا ڈیزائن، روشن اور تاریک دونوں انداز میں
+• پوری ایپ اردو، فارسی، عربی اور گجراتی میں
+• مشہور دعاؤں کا اردو ترجمہ: کمیل، ندبہ، توسل، زیارت عاشورہ، حدیث کساء اور مزید - کوئی دعا نہیں ملی؟ ایپ میں ترجمے کی درخواست کریں
+• میرے اعداد و شمار: روزانہ کا تسلسل، اذکار، آیات اور ادا شدہ قضا
+• ہجری مہینے آپ کے شہر سے چاند دیکھنے کے مطابق
+
+ہر روز
+• آج کی دعائیں اور زیارت، اور آج کی حدیث
+• ہجری کیلنڈر، ہر مہینے کی مناسبتوں کے ساتھ
+• تسبیح، رکعات کا شمار اور قضا نمازوں کا حساب
+• ایک ہزار سے زیادہ کتابوں کی لائبریری (انگریزی میں)
+• ہوم اسکرین ویجیٹس
+• Wear OS گھڑی کی ایپ: گھڑی پر نماز کے اوقات، ہجری کیلنڈر اور تسبیح، نماز کے اوقات کا ٹائل (Tile)، اور گھڑی کے ڈائل پر اگلی نماز، ہجری تاریخ اور تسبیح کی گنتی کے لیے کمپلیکیشنز (Complications)
+
+مفت، بغیر اشتہارات کے۔ کسی متن میں غلطی نظر آئی؟ اسے منتخب کر کے اطلاع دیں۔
+```
 
 **Release notes**: the What's New above.
 
@@ -411,6 +509,7 @@ Shia Companion: دعا و قرآن
 • تسبیح‌شمار، شمارندهٔ رکعات و حساب نمازهای قضا
 • کتابخانه‌ای با بیش از هزار کتاب (به انگلیسی)
 • ویجت‌های صفحهٔ اصلی
+• برنامهٔ ساعت Wear OS: اوقات شرعی، تقویم قمری و تسبیح‌شمار روی ساعت، کاشی (Tile) اوقات شرعی، و کامپلیکیشن‌های (Complications) صفحهٔ ساعت برای نماز بعدی، تاریخ قمری و شمار تسبیح
 
 رایگان و بدون تبلیغات. اشتباهی در متنی دیدید؟ آن را انتخاب کنید و گزارش دهید.
 ```
@@ -519,8 +618,40 @@ Shia Companion: દુઆ અને કુરઆન
 નમાઝના સમય, દુઆઓ, ઝિયારતો અને કુરઆન - હવે ગુજરાતીમાં
 ```
 
-**Full description**: the App Store description above, with "હોમ સ્ક્રીન
-વિજેટ્સ અને Apple Watch" changed to "હોમ સ્ક્રીન વિજેટ્સ".
+**Full description**: as English, the App Store description with the Wear OS
+app in place of Apple Watch.
+```
+અહલેબૈત (અ.સ.)ને ચાહનારાઓને રોજ જે જોઈએ તે બધું, એક શાંત અને જાહેરાત વગરની એપમાં.
+
+નમાઝના સમય અને અઝાન
+• તમારા સ્થાન માટે નમાઝના સાચા સમય, ફોન પર જ ગણતરી, ઇન્ટરનેટ વગર પણ
+• દરેક નમાઝના સમયે અઝાન, તમે પસંદ કરેલા અવાજમાં
+• ફ્લાઇટમાં નમાઝ: મુસાફરીના રસ્તે દરેક નમાઝનો સમય
+• જીવંત હોકાયંત્ર સાથે કિબલા
+
+દુઆઓ, ઝિયારતો અને કુરઆન
+• સેંકડો દુઆઓ, ઝિયારતો, મુનાજાત અને તઅકીબાત
+• તિલાવત સાંભળો, આખી પ્લેલિસ્ટ ચલાવો, અથવા ઑફલાઇન માટે ડાઉનલોડ કરો
+• કુરઆનનો ગુજરાતી અનુવાદ
+• ખત્મનો હિસાબ રાખો, કોઈ પણ આયત પર નોંધ લખો, અને જ્યાં અટક્યા ત્યાંથી આગળ વાંચો
+• દુઆએ કુમૈલ ગુજરાતી અનુવાદ સાથે - કોઈ દુઆ ન મળી? એપમાં અનુવાદની વિનંતી કરો
+
+4.0 માં નવું
+• નવી ડિઝાઇન, લાઇટ અને ડાર્ક બંનેમાં
+• આખી એપ ગુજરાતી, ઉર્દૂ, ફારસી અને અરબીમાં
+• મારા આંકડા: રોજનો સિલસિલો, ઝિક્ર, આયતો અને અદા કરેલી કઝા
+• હિજરી મહિના તમારા શહેરમાં ચાંદ દેખાવાના આધારે
+
+દરરોજ
+• આજની દુઆઓ અને ઝિયારત, અને આજની હદીસ
+• હિજરી કેલેન્ડર, દરેક મહિનાના પ્રસંગો સાથે
+• તસ્બીહ, રકાતની ગણતરી અને કઝા નમાઝનો હિસાબ
+• હજારથી વધુ પુસ્તકોની લાઇબ્રેરી (અંગ્રેજીમાં)
+• હોમ સ્ક્રીન વિજેટ્સ
+• Wear OS ઘડિયાળ માટે એપ: ઘડિયાળ પર નમાઝના સમય, હિજરી કેલેન્ડર અને તસ્બીહ, નમાઝના સમયની ટાઇલ (Tile), અને ઘડિયાળના ડાયલ પર આગલી નમાઝ, હિજરી તારીખ અને તસ્બીહની ગણતરી માટે કોમ્પ્લિકેશન્સ (Complications)
+
+મફત, જાહેરાત વગર. કોઈ લખાણમાં ભૂલ દેખાઈ? તેને પસંદ કરીને જણાવો.
+```
 
 **Release notes**: the What's New above.
 
