@@ -1406,5 +1406,17 @@
       "file": "dua_bihaqqi_laylatina_15shaban_96k.mp3",
       "label": "Fifteenth Night of Shaban"
     }
+  ],
+  "Y7": [
+    {
+      "file": "dua_3rd_shaban_96k.mp3",
+      "label": "Third of Shaban"
+    }
+  ],
+  "X7": [
+    {
+      "file": "dua_jawad_first_night_rajab_96k.mp3",
+      "label": "Dua of Imam al-Jawad (a.s.) after Isha"
+    }
   ]
 }
