@@ -23,6 +23,7 @@ import '../theme/shia_colors.dart';
 import '../utils/app_text_scale.dart';
 import '../utils/external_launch.dart';
 import '../utils/font_preferences.dart';
+import '../utils/calendar_tradition.dart';
 import '../utils/prayer_calculation_method.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/sign_in_flow.dart';
@@ -35,6 +36,7 @@ import '../services/zikr_translations.dart';
 import '../widgets/language_settings.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
+import '../widgets/calendar_tradition_sheet.dart';
 import '../widgets/prayer_method_sheet.dart';
 import '../widgets/reader_text_sheet.dart';
 import '../widgets/theme_mode_picker.dart';
@@ -309,6 +311,22 @@ class _SettingsPageState extends State<SettingsPage> {
                       title: l10n.settingsAdjustHijriDate,
                       value: _hijriChoiceLabel(_savedHijriChoice()),
                       onTap: _pickHijriAdjustment,
+                    ),
+                    _SettingsRow(
+                      icon: const _RowGlyph(OutlineGlyph.calendar),
+                      title: l10n.settingsEventDates,
+                      value: calendarTraditionChoice == null
+                          ? l10n.settingsPrayerMethodAutomatic
+                          : calendarTraditionLabel(
+                              l10n,
+                              calendarTradition.value,
+                            ),
+                      onTap: () async {
+                        final changed = await showCalendarTraditionSheet(
+                          context,
+                        );
+                        if (changed && mounted) setState(() {});
+                      },
                     ),
                     _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.eye),

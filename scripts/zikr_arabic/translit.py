@@ -231,7 +231,9 @@ class Word:
             self.prefix = 'WA'
             cl = cl[1:]
         # (fa/bi/li/ka) + hamza or (bi/li) + 'ayn: فَاِنَّ بِاَنَّ لِاٰدَمَ بِعَظَمَةِ
+        # (not بِئْرَ / بِئْسَ: a hamza on a yaa seat with sukun is the root's)
         if len(cl) > 2 and cl[0][0] in 'فبلك' and vowel(cl[0][1]) in ('A', 'I') \
+                and not (cl[1][0] == 'ئ' and SUKUN in cl[1][1]) \
                 and (cl[1][0] in HAMZA_SEATS or cl[1][0] == 'آ' or (cl[1][0] == 'ا' and (vowel(cl[1][1]) or DAGGER in cl[1][1]))
                      or (cl[1][0] == 'ع' and cl[0][0] in 'بل' and vowel(cl[0][1]) == 'I' and vowel(cl[1][1]))):
             self.inner = {'ف': 'FA', 'ب': 'BI', 'ل': 'LI', 'ك': 'KA'}[cl[0][0]] + '-'

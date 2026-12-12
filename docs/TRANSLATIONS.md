@@ -354,8 +354,24 @@ python3 scripts/zikr_i18n/zikr_i18n.py rebase
 python3 scripts/zikr_i18n/zikr_i18n.py migrate ur fa
 ```
 
-Translations come from published sources, never machine translation; which
-source each zikr's came from is in `scripts/zikr_i18n/SOURCES.md`.
+Translations come from published sources wherever one exists; which
+source each zikr's came from is in `scripts/zikr_i18n/SOURCES.md`. Since
+2026-11-27 the owner also ships machine translation (MT) for zikrs no
+published source covers, translated from the Arabic by an LLM. Its rules
+("Machine translation" in `SOURCES.md`, which also lists every zikr that is
+wholly or partly MT, so a published source can replace it later):
+
+- Each MT batch adds its zikrs to that list in the same PR.
+- A published translation is not replaced by MT. MT may correct a
+  sourced line only where it is shifted into the next segment or misreads the
+  Arabic, and the PR names each such line.
+- An independent reviewer that did not write the batch (another model, or a
+  native reader) reads a sample in each language against the Arabic before
+  it merges. Grading its own output is not enough: on 2026-12-01 an
+  independent read still found 1-4% of the sampled segments wrong in meaning
+  in batches whose own audit had come back clean.
+- Translation memory (`template`) pre-fills MT lines too, so a mistake in
+  one spreads to the next batch: check pre-filled lines like any other.
 `scripts/zikr_i18n/deck_source.py` drafts one from a source that pairs each
 Arabic phrase with its translation (duas.org's slide decks): it aligns the
 source to our segments through the Arabic and writes a worksheet, then

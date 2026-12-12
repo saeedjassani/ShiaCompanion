@@ -471,6 +471,16 @@ class _MyHomePageState extends State<MyHomePage>
       return;
     }
 
+    final authorSlug = libraryAuthorSlugOf(target);
+    if (authorSlug != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final route = LibraryPage(authorSlug: authorSlug);
+        pushRootPageRoute(route) ?? pushPageRoute(context, route);
+      });
+      return;
+    }
+
     // A retired duplicate's slug still resolves, to the copy that survived, so
     // old links and saved positions do not dead-end.
     final bookSlug = await LibraryService.resolveBookSlug(

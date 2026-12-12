@@ -981,14 +981,16 @@
       "s1_safar-daily-dua.mp3": "دعای هر روز ماه صفر",
       "y3_shaban-daily-salawat.mp3": "شعبان - صلوات هر روز",
       "munajat_shabaniyah_96k.mp3": "مناجات شعبانیه",
-      "taqibaat_fajr_abather_96k.mp3": "تعقیبات نماز صبح"
+      "taqibaat_fajr_abather_96k.mp3": "تعقیبات نماز صبح",
+      "dua_mashlool_husayn_ghareeb_96k.mp3": "دعای مشلول"
     },
     "reciters": {
       "Shahriar Parhizkar": "شهریار پرهیزگار",
       "Hamed Shakernejad": "حامد شاکرنژاد",
       "Mahdi Sahwan": "مهدی سهوان",
       "Ali Fani": "علی فانی",
-      "Abather Alhalwachi": "اباذر الحلواچی"
+      "Abather Alhalwachi": "اباذر الحلواچی",
+      "Husayn Ghareeb": "حسین غریب"
     }
   }
 }

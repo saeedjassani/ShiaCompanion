@@ -130,6 +130,28 @@ String buildLibraryDeepLinkPath({
   return '/library/$encodedSegments';
 }
 
+/// The path segment that marks an author's page under `/library`:
+/// `/library/author/<slug>`. No book has this slug (the web build refuses one).
+const String libraryAuthorSegment = 'author';
+
+/// `/library/author/<slug>`: the library filtered to one author's books. The
+/// web build writes an indexed page at each (scripts/generate_zikr_seo_pages.js);
+/// [authorSlug] comes from `libraryAuthorSlug`.
+String buildLibraryAuthorDeepLinkPath(String authorSlug) =>
+    '$libraryDeepLinkPath/$libraryAuthorSegment/${Uri.encodeComponent(authorSlug)}';
+
+/// The author slug a library link names, or null when it names a book (or
+/// the library itself).
+String? libraryAuthorSlugOf(DeepLinkTarget target) {
+  if (target.type != libraryDeepLinkType) return null;
+  final segments = target.segments;
+  if (segments.length != 2 || segments.first != libraryAuthorSegment) {
+    return null;
+  }
+  final slug = segments[1].trim();
+  return slug.isEmpty ? null : slug;
+}
+
 /// The canonical path for a verse: `/quran/23/56`, or `/quran/23` for a whole
 /// surah. The other separators are accepted on the way in, never written out.
 String buildQuranDeepLinkPath({required int surah, int? ayah}) {

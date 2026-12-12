@@ -37,7 +37,8 @@
   before resuming. Start the session with this repo selected (best in
   the "Shia Companion" cloud environment): without it there is no push
   and no Flutter. Check push, Flutter and mafatih.duas.co first ("Before
-  a batch" there). Next batch: Makkah (Abd Manaf, Qasim), then Iran.
+  a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
+  translations (Urdu from mafatih.duas.co, a set per run).
 
 - **Missing-zikr restoration is mid-way.** 70 unfavorited uids are still
   missing from the corpus. Before resuming, read the "Resume here" section at
@@ -86,7 +87,10 @@
 
 - **Zikr translations: Urdu has the first famous duas; Persian and
   Gujarati have none yet.** See `scripts/zikr_i18n/SOURCES.md` for what is
-  done, which sources were turned down and why, and what's next. The rest:
+  done, which sources were turned down and why, and what's next. Since
+  2026-11-27 many more zikrs ship as machine translation in all four
+  languages; "Machine translation" in `SOURCES.md` lists them and the rules
+  each MT batch follows (also in `docs/TRANSLATIONS.md`). The rest:
   - Urdu for Jamia Kabira (no trustworthy deck), and for Abu Hamza, Arafah
     and Jawshan Kabir (decks exist). The Urdu Mafatih on mafatih.duas.co
     supplied Dua Ahad, Ziyarat Warith, Istighatha, Adeela, Arbaeen,
