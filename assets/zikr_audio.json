@@ -1462,5 +1462,29 @@
       "file": "dua_when_sick_sahifa15_96k.mp3",
       "label": "Sahifa Sajjadiya 15: When Sick"
     }
+  ],
+  "AS33": [
+    {
+      "file": "dua_istikhara_sahifa33_96k.mp3",
+      "label": "Sahifa Sajjadiya 33: Asking for the Best (Istikhara)"
+    }
+  ],
+  "AS34": [
+    {
+      "file": "dua_when_afflicted_sahifa34_96k.mp3",
+      "label": "Sahifa Sajjadiya 34: When Afflicted"
+    }
+  ],
+  "AS35": [
+    {
+      "file": "dua_contentment_sahifa35_96k.mp3",
+      "label": "Sahifa Sajjadiya 35: Contentment with the Decree"
+    }
+  ],
+  "AS36": [
+    {
+      "file": "dua_upon_hearing_thunder_sahifa36_96k.mp3",
+      "label": "Sahifa Sajjadiya 36: Upon Hearing Thunder"
+    }
   ]
 }
