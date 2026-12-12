@@ -22,9 +22,18 @@ import 'shia_colors.dart';
 /// [clear] is the exception to "recoloured": its prayer card is a white
 /// card like any other, with the page's text on it and the accent for its
 /// button, so nothing on the page is dark or strongly coloured.
-enum AppPalette {
-  brown(null),
-  clear(
+///
+/// [AppPalette.custom] is the brown recoloured to any hue at any intensity
+/// the reader picks, the same way the presets are, so its contrast holds
+/// too. Presets compare by identity; a custom palette by its hue and
+/// intensity.
+@immutable
+class AppPalette {
+  const AppPalette._(this.name, this._tint) : _hue = null, _intensity = null;
+
+  static const brown = AppPalette._('brown', null);
+  static const clear = AppPalette._(
+    'clear',
     _Tint(
       neutralHue: 250,
       neutral: 0,
@@ -32,29 +41,152 @@ enum AppPalette {
       accent: 0.5,
       plainCard: true,
     ),
-  ),
-  gray(_Tint(neutralHue: 0, neutral: 0, accentHue: 0, accent: 0)),
-  green(_Tint(neutralHue: 150, neutral: 0.7, accentHue: 148, accent: 1.5)),
-  teal(_Tint(neutralHue: 195, neutral: 0.7, accentHue: 195, accent: 1.3)),
-  blue(_Tint(neutralHue: 266, neutral: 0.9, accentHue: 266, accent: 1.6)),
-  purple(_Tint(neutralHue: 305, neutral: 0.8, accentHue: 305, accent: 1.4)),
-  maroon(_Tint(neutralHue: 5, neutral: 0.7, accentHue: 5, accent: 1.4));
+  );
+  static const gray = AppPalette._(
+    'gray',
+    _Tint(neutralHue: 0, neutral: 0, accentHue: 0, accent: 0),
+  );
+  static const green = AppPalette._(
+    'green',
+    _Tint(neutralHue: 150, neutral: 0.7, accentHue: 148, accent: 1.5),
+  );
+  static const teal = AppPalette._(
+    'teal',
+    _Tint(neutralHue: 195, neutral: 0.7, accentHue: 195, accent: 1.3),
+  );
+  static const blue = AppPalette._(
+    'blue',
+    _Tint(neutralHue: 266, neutral: 0.9, accentHue: 266, accent: 1.6),
+  );
+  static const purple = AppPalette._(
+    'purple',
+    _Tint(neutralHue: 305, neutral: 0.8, accentHue: 305, accent: 1.4),
+  );
+  static const maroon = AppPalette._(
+    'maroon',
+    _Tint(neutralHue: 5, neutral: 0.7, accentHue: 5, accent: 1.4),
+  );
 
-  const AppPalette(this._tint);
+  /// The preset palettes, in the order the setting lists them.
+  static const List<AppPalette> values = [
+    brown,
+    clear,
+    gray,
+    green,
+    teal,
+    blue,
+    purple,
+    maroon,
+  ];
 
+  /// [name] of every [AppPalette.custom], and the start of its stored value.
+  static const String customName = 'custom';
+
+  /// The most colourful [AppPalette.custom] (its [intensity]): a little past
+  /// the most colourful preset (blue, 160).
+  static const int maxIntensity = 200;
+
+  /// The brown recoloured to [hue] (OKLCH degrees, 0-359) at [intensity]
+  /// (percent of the brown's colourfulness, 0-[maxIntensity]). The page's
+  /// greys take the hue at about half the accent's colourfulness, as the
+  /// presets do.
+  factory AppPalette.custom({required int hue, required int intensity}) {
+    final h = hue % 360;
+    final i = intensity.clamp(0, maxIntensity);
+    final accent = i / 100;
+    return AppPalette._custom(
+      h,
+      i,
+      _Tint(
+        neutralHue: h.toDouble(),
+        neutral: math.min(0.9, accent * 0.55),
+        accentHue: h.toDouble(),
+        accent: accent,
+      ),
+    );
+  }
+
+  const AppPalette._custom(this._hue, this._intensity, _Tint tint)
+    : name = customName,
+      _tint = tint;
+
+  /// The custom palette to start from when [from] is on screen: [from]
+  /// itself when it is custom, otherwise a custom one of its hue and
+  /// intensity - the brown's for brown, the accent's for the others.
+  factory AppPalette.customFrom(AppPalette from) {
+    if (from.isCustom) return from;
+    final tint = from._tint;
+    if (tint == null || tint.plainCard) {
+      return AppPalette.custom(hue: brownHue, intensity: 100);
+    }
+    return AppPalette.custom(
+      hue: tint.accentHue.round(),
+      intensity: (tint.accent * 100).round(),
+    );
+  }
+
+  /// The accent of `AppPalette.custom(hue: hue, intensity: intensity)` in
+  /// [brightness], worked out alone and not cached: for the custom color's
+  /// slider tracks, which sample many hues at once.
+  static Color customAccent(int hue, int intensity, Brightness brightness) =>
+      _recolour(
+        ShiaColors.forBrightness(brightness).accent,
+        (hue % 360).toDouble(),
+        intensity.clamp(0, maxIntensity) / 100,
+      );
+
+  /// The brown accent's own hue, where a custom palette starts.
+  static final int brownHue = _toOklch(ShiaColors.light.accent).$3.round();
+
+  /// The palette's key: its preset's name, or [customName].
+  final String name;
   final _Tint? _tint;
+  final int? _hue;
+  final int? _intensity;
+
+  bool get isCustom => _hue != null;
+
+  /// A custom palette's hue (OKLCH degrees); null for a preset.
+  int? get hue => _hue;
+
+  /// A custom palette's intensity (percent); null for a preset.
+  int? get intensity => _intensity;
+
+  /// What the Color setting stores: the preset's [name], or
+  /// `custom:<hue>:<intensity>`.
+  String get storageValue => isCustom ? '$customName:$_hue:$_intensity' : name;
 
   static final Map<(AppPalette, Brightness), ShiaColors> _cache = {};
 
   /// This palette's tokens for [brightness].
-  ShiaColors colors(Brightness brightness) =>
-      _cache[(this, brightness)] ??= _tint == null
-      ? ShiaColors.forBrightness(brightness)
-      : _tint.apply(ShiaColors.forBrightness(brightness));
+  ShiaColors colors(Brightness brightness) {
+    final cached = _cache[(this, brightness)];
+    if (cached != null) return cached;
+    // A slider drag makes a new custom palette every frame: keep only the
+    // latest custom one rather than every hue it passed through.
+    if (isCustom) {
+      _cache.removeWhere((key, _) => key.$1.isCustom && key.$1 != this);
+    }
+    final tint = _tint;
+    return _cache[(this, brightness)] = tint == null
+        ? ShiaColors.forBrightness(brightness)
+        : tint.apply(ShiaColors.forBrightness(brightness));
+  }
 
+  /// The palette [value] (a [storageValue]) names, or null when it names
+  /// none.
   static AppPalette? parse(String? value) {
+    if (value == null) return null;
     for (final palette in values) {
       if (palette.name == value) return palette;
+    }
+    final parts = value.split(':');
+    if (parts.length == 3 && parts[0] == customName) {
+      final hue = int.tryParse(parts[1]);
+      final intensity = int.tryParse(parts[2]);
+      if (hue != null && intensity != null) {
+        return AppPalette.custom(hue: hue, intensity: intensity);
+      }
     }
     return null;
   }
@@ -62,17 +194,34 @@ enum AppPalette {
   /// The palette's name in the setting.
   String label([AppLocalizations? l10n]) {
     final s = l10n ?? L10n.current;
-    return switch (this) {
-      brown => s.paletteBrown,
-      clear => s.paletteClear,
-      gray => s.paletteGray,
-      green => s.paletteGreen,
-      teal => s.paletteTeal,
-      blue => s.paletteBlue,
-      purple => s.palettePurple,
-      maroon => s.paletteMaroon,
+    if (isCustom) return s.paletteCustom;
+    return switch (name) {
+      'clear' => s.paletteClear,
+      'gray' => s.paletteGray,
+      'green' => s.paletteGreen,
+      'teal' => s.paletteTeal,
+      'blue' => s.paletteBlue,
+      'purple' => s.palettePurple,
+      'maroon' => s.paletteMaroon,
+      _ => s.paletteBrown,
     };
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppPalette &&
+          isCustom &&
+          other.isCustom &&
+          other._hue == _hue &&
+          other._intensity == _intensity);
+
+  @override
+  int get hashCode =>
+      isCustom ? Object.hash(name, _hue, _intensity) : name.hashCode;
+
+  @override
+  String toString() => 'AppPalette($storageValue)';
 }
 
 /// How a palette recolours the brown one. The accent tokens (the accent,

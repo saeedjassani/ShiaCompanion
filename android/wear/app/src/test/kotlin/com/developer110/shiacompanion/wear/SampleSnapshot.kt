@@ -41,7 +41,15 @@ object SampleSnapshot {
         names.isha to "18:37" to "6:37 PM",
     )
 
-    fun values(names: Names = Names(), location: String = "Karbala"): Map<String, String> {
+    /**
+     * [firstMonth] names the hijri month of today's date line; Play's reviewer saw
+     * a long one ("24 Jumada al-Thani") run past the round screen's edge.
+     */
+    fun values(
+        names: Names = Names(),
+        location: String = "Karbala",
+        firstMonth: String = "Jumada al-Awwal",
+    ): Map<String, String> {
         val schedule = (0 until 8).flatMap { offset ->
             val date = today.plusDays(offset.toLong())
             val label = when (offset) {
@@ -63,7 +71,7 @@ object SampleSnapshot {
         val days = JSONArray().apply {
             (0 until 30).forEach { offset ->
                 val day = 13 + offset
-                val (month, short, dayOfMonth) = if (day <= 30) Triple("Jumada al-Awwal", "Jum I", day)
+                val (month, short, dayOfMonth) = if (day <= 30) Triple(firstMonth, "Jum I", day)
                 else Triple("Jumada al-Akhirah", "Jum II", day - 30)
                 put(
                     JSONObject()
@@ -85,6 +93,8 @@ object SampleSnapshot {
                 Triple(20, "Hazrat Fatima Zahra (s.a.)", Triple(3, "Jum II", "Martyrdom") to 0),
                 Triple(37, "Hazrat Fatima Zahra (s.a.)", Triple(20, "Jum II", "Birth") to 1),
                 Triple(66, "Imam Ali (a.s.)", Triple(13, "Raj", "Birth") to 1),
+                // A title long enough to wrap to three lines, as in Play's rejection.
+                Triple(77, "Victory of Battle of Khaibar by Imam Ali (a.s.)", Triple(24, "Raj", "") to 1),
             ).forEach { (offset, title, meta) ->
                 val (details, color) = meta
                 put(
@@ -109,8 +119,8 @@ object SampleSnapshot {
         )
     }
 
-    fun snapshot(names: Names = Names()): WatchSnapshot =
-        WatchSnapshot(values(names), now.minusSeconds(5 * 60))
+    fun snapshot(names: Names = Names(), firstMonth: String = "Jumada al-Awwal"): WatchSnapshot =
+        WatchSnapshot(values(names, firstMonth = firstMonth), now.minusSeconds(5 * 60))
 
     /** What the phone sends before a location is chosen: placeholders and no schedule. */
     val noLocation = WatchSnapshot(

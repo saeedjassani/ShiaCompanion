@@ -1,1410 +1,1490 @@
 {
- "A4": [
-  {
-   "file": "ayat_al-kursi_shakernejad_96k.mp3",
-   "label": "Ayat al-Kursi",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A5": [
-  {
-   "file": "quran/shakernejad/surah-001.mp3",
-   "label": "Surah Al-Fatihah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A6": [
-  {
-   "file": "quran/shakernejad/surah-002.mp3",
-   "label": "Surah Al-Baqarah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A7": [
-  {
-   "file": "quran/shakernejad/surah-003.mp3",
-   "label": "Surah Aal-e-Imran",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A8": [
-  {
-   "file": "quran/shakernejad/surah-004.mp3",
-   "label": "Surah An-Nisa",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A9": [
-  {
-   "file": "quran/shakernejad/surah-005.mp3",
-   "label": "Surah Al-Ma'idah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A10": [
-  {
-   "file": "quran/shakernejad/surah-006.mp3",
-   "label": "Surah Al-An'am",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A11": [
-  {
-   "file": "quran/shakernejad/surah-007.mp3",
-   "label": "Surah Al-A'raf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A12": [
-  {
-   "file": "quran/shakernejad/surah-008.mp3",
-   "label": "Surah Al-Anfal",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A13": [
-  {
-   "file": "quran/shakernejad/surah-009.mp3",
-   "label": "Surah At-Tawbah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A14": [
-  {
-   "file": "quran/shakernejad/surah-010.mp3",
-   "label": "Surah Yunus",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A15": [
-  {
-   "file": "quran/shakernejad/surah-011.mp3",
-   "label": "Surah Hud",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A16": [
-  {
-   "file": "quran/shakernejad/surah-012.mp3",
-   "label": "Surah Yusuf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A17": [
-  {
-   "file": "quran/shakernejad/surah-013.mp3",
-   "label": "Surah Ar-Ra'd",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A18": [
-  {
-   "file": "quran/shakernejad/surah-014.mp3",
-   "label": "Surah Ibrahim",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A19": [
-  {
-   "file": "quran/shakernejad/surah-015.mp3",
-   "label": "Surah Al-Hijr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A20": [
-  {
-   "file": "quran/shakernejad/surah-016.mp3",
-   "label": "Surah An-Nahl",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A21": [
-  {
-   "file": "quran/shakernejad/surah-017.mp3",
-   "label": "Surah Al-Isra",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A22": [
-  {
-   "file": "quran/shakernejad/surah-018.mp3",
-   "label": "Surah Al-Kahf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A23": [
-  {
-   "file": "quran/shakernejad/surah-019.mp3",
-   "label": "Surah Maryam",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A24": [
-  {
-   "file": "quran/shakernejad/surah-020.mp3",
-   "label": "Surah Ta-Ha",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A25": [
-  {
-   "file": "quran/shakernejad/surah-021.mp3",
-   "label": "Surah Al-Anbiya",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A26": [
-  {
-   "file": "quran/shakernejad/surah-022.mp3",
-   "label": "Surah Al-Hajj",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A27": [
-  {
-   "file": "quran/shakernejad/surah-023.mp3",
-   "label": "Surah Al-Mu'minun",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A28": [
-  {
-   "file": "quran/shakernejad/surah-024.mp3",
-   "label": "Surah An-Nur",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A29": [
-  {
-   "file": "quran/shakernejad/surah-025.mp3",
-   "label": "Surah Al-Furqan",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A30": [
-  {
-   "file": "quran/shakernejad/surah-026.mp3",
-   "label": "Surah Ash-Shu'ara",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A31": [
-  {
-   "file": "quran/shakernejad/surah-027.mp3",
-   "label": "Surah An-Naml",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A32": [
-  {
-   "file": "quran/shakernejad/surah-028.mp3",
-   "label": "Surah Al-Qasas",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A33": [
-  {
-   "file": "quran/shakernejad/surah-029.mp3",
-   "label": "Surah Al-'Ankabut",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A34": [
-  {
-   "file": "quran/shakernejad/surah-030.mp3",
-   "label": "Surah Ar-Rum",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A35": [
-  {
-   "file": "quran/shakernejad/surah-031.mp3",
-   "label": "Surah Luqman",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A36": [
-  {
-   "file": "quran/shakernejad/surah-032.mp3",
-   "label": "Surah As-Sajdah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A37": [
-  {
-   "file": "quran/shakernejad/surah-033.mp3",
-   "label": "Surah Al-Ahzab",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A38": [
-  {
-   "file": "quran/shakernejad/surah-034.mp3",
-   "label": "Surah Saba",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A39": [
-  {
-   "file": "quran/shakernejad/surah-035.mp3",
-   "label": "Surah Fatir",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A40": [
-  {
-   "file": "quran/shakernejad/surah-036.mp3",
-   "label": "Surah Ya-Sin",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A41": [
-  {
-   "file": "quran/shakernejad/surah-037.mp3",
-   "label": "Surah As-Saffat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A42": [
-  {
-   "file": "quran/shakernejad/surah-038.mp3",
-   "label": "Surah Sad",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A43": [
-  {
-   "file": "quran/shakernejad/surah-039.mp3",
-   "label": "Surah Az-Zumar",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A44": [
-  {
-   "file": "quran/shakernejad/surah-040.mp3",
-   "label": "Surah Ghafir",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A45": [
-  {
-   "file": "quran/shakernejad/surah-041.mp3",
-   "label": "Surah Fussilat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A46": [
-  {
-   "file": "quran/shakernejad/surah-042.mp3",
-   "label": "Surah Ash-Shura",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A47": [
-  {
-   "file": "quran/shakernejad/surah-043.mp3",
-   "label": "Surah Az-Zukhruf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A48": [
-  {
-   "file": "quran/shakernejad/surah-044.mp3",
-   "label": "Surah Ad-Dukhan",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A49": [
-  {
-   "file": "quran/shakernejad/surah-045.mp3",
-   "label": "Surah Al-Jathiyah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A50": [
-  {
-   "file": "quran/shakernejad/surah-046.mp3",
-   "label": "Surah Al-Ahqaf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A51": [
-  {
-   "file": "quran/shakernejad/surah-047.mp3",
-   "label": "Surah Muhammad",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A52": [
-  {
-   "file": "quran/shakernejad/surah-048.mp3",
-   "label": "Surah Al-Fath",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A53": [
-  {
-   "file": "quran/shakernejad/surah-049.mp3",
-   "label": "Surah Al-Hujurat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A54": [
-  {
-   "file": "quran/shakernejad/surah-050.mp3",
-   "label": "Surah Qaf",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A55": [
-  {
-   "file": "quran/shakernejad/surah-051.mp3",
-   "label": "Surah Adh-Dhariyat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A56": [
-  {
-   "file": "quran/shakernejad/surah-052.mp3",
-   "label": "Surah At-Tur",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A57": [
-  {
-   "file": "quran/shakernejad/surah-053.mp3",
-   "label": "Surah An-Najm",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A58": [
-  {
-   "file": "quran/shakernejad/surah-054.mp3",
-   "label": "Surah Al-Qamar",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A59": [
-  {
-   "file": "quran/shakernejad/surah-055.mp3",
-   "label": "Surah Ar-Rahman",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A60": [
-  {
-   "file": "quran/shakernejad/surah-056.mp3",
-   "label": "Surah Al-Waqi'ah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A61": [
-  {
-   "file": "quran/shakernejad/surah-057.mp3",
-   "label": "Surah Al-Hadid",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A62": [
-  {
-   "file": "quran/shakernejad/surah-058.mp3",
-   "label": "Surah Al-Mujadilah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A63": [
-  {
-   "file": "quran/shakernejad/surah-059.mp3",
-   "label": "Surah Al-Hashr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A64": [
-  {
-   "file": "quran/shakernejad/surah-060.mp3",
-   "label": "Surah Al-Mumtahanah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A65": [
-  {
-   "file": "quran/shakernejad/surah-061.mp3",
-   "label": "Surah As-Saff",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A66": [
-  {
-   "file": "quran/shakernejad/surah-062.mp3",
-   "label": "Surah Al-Jumu'ah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A67": [
-  {
-   "file": "quran/shakernejad/surah-063.mp3",
-   "label": "Surah Al-Munafiqun",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A68": [
-  {
-   "file": "quran/shakernejad/surah-064.mp3",
-   "label": "Surah At-Taghabun",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A69": [
-  {
-   "file": "quran/shakernejad/surah-065.mp3",
-   "label": "Surah At-Talaq",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A70": [
-  {
-   "file": "quran/shakernejad/surah-066.mp3",
-   "label": "Surah At-Tahrim",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A71": [
-  {
-   "file": "quran/shakernejad/surah-067.mp3",
-   "label": "Surah Al-Mulk",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A72": [
-  {
-   "file": "quran/shakernejad/surah-068.mp3",
-   "label": "Surah Al-Qalam",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A73": [
-  {
-   "file": "quran/shakernejad/surah-069.mp3",
-   "label": "Surah Al-Haqqah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A74": [
-  {
-   "file": "quran/shakernejad/surah-070.mp3",
-   "label": "Surah Al-Ma'arij",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A75": [
-  {
-   "file": "quran/shakernejad/surah-071.mp3",
-   "label": "Surah Nuh",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A76": [
-  {
-   "file": "quran/shakernejad/surah-072.mp3",
-   "label": "Surah Al-Jinn",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A77": [
-  {
-   "file": "quran/shakernejad/surah-073.mp3",
-   "label": "Surah Al-Muzzammil",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A78": [
-  {
-   "file": "quran/shakernejad/surah-074.mp3",
-   "label": "Surah Al-Muddaththir",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A79": [
-  {
-   "file": "quran/shakernejad/surah-075.mp3",
-   "label": "Surah Al-Qiyamah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A80": [
-  {
-   "file": "quran/shakernejad/surah-076.mp3",
-   "label": "Surah Al-Insan",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A81": [
-  {
-   "file": "quran/shakernejad/surah-077.mp3",
-   "label": "Surah Al-Mursalat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A82": [
-  {
-   "file": "quran/shakernejad/surah-078.mp3",
-   "label": "Surah An-Naba",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A83": [
-  {
-   "file": "quran/shakernejad/surah-079.mp3",
-   "label": "Surah An-Nazi'at",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A84": [
-  {
-   "file": "quran/shakernejad/surah-080.mp3",
-   "label": "Surah 'Abasa",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A85": [
-  {
-   "file": "quran/shakernejad/surah-081.mp3",
-   "label": "Surah At-Takwir",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A86": [
-  {
-   "file": "quran/shakernejad/surah-082.mp3",
-   "label": "Surah Al-Infitar",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A87": [
-  {
-   "file": "quran/shakernejad/surah-083.mp3",
-   "label": "Surah Al-Mutaffifin",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A88": [
-  {
-   "file": "quran/shakernejad/surah-084.mp3",
-   "label": "Surah Al-Inshiqaq",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A89": [
-  {
-   "file": "quran/shakernejad/surah-085.mp3",
-   "label": "Surah Al-Buruj",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A90": [
-  {
-   "file": "quran/shakernejad/surah-086.mp3",
-   "label": "Surah At-Tariq",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A91": [
-  {
-   "file": "quran/shakernejad/surah-087.mp3",
-   "label": "Surah Al-A'la",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A92": [
-  {
-   "file": "quran/shakernejad/surah-088.mp3",
-   "label": "Surah Al-Ghashiyah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A93": [
-  {
-   "file": "quran/shakernejad/surah-089.mp3",
-   "label": "Surah Al-Fajr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A94": [
-  {
-   "file": "quran/shakernejad/surah-090.mp3",
-   "label": "Surah Al-Balad",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A95": [
-  {
-   "file": "quran/shakernejad/surah-091.mp3",
-   "label": "Surah Ash-Shams",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A96": [
-  {
-   "file": "quran/shakernejad/surah-092.mp3",
-   "label": "Surah Al-Layl",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A97": [
-  {
-   "file": "quran/shakernejad/surah-093.mp3",
-   "label": "Surah Ad-Duha",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A98": [
-  {
-   "file": "quran/shakernejad/surah-094.mp3",
-   "label": "Surah Ash-Sharh",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A99": [
-  {
-   "file": "quran/shakernejad/surah-095.mp3",
-   "label": "Surah At-Tin",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A100": [
-  {
-   "file": "quran/shakernejad/surah-096.mp3",
-   "label": "Surah Al-'Alaq",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A101": [
-  {
-   "file": "quran/shakernejad/surah-097.mp3",
-   "label": "Surah Al-Qadr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A102": [
-  {
-   "file": "quran/shakernejad/surah-098.mp3",
-   "label": "Surah Al-Bayyinah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A103": [
-  {
-   "file": "quran/shakernejad/surah-099.mp3",
-   "label": "Surah Az-Zalzalah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A104": [
-  {
-   "file": "quran/shakernejad/surah-100.mp3",
-   "label": "Surah Al-'Adiyat",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A105": [
-  {
-   "file": "quran/shakernejad/surah-101.mp3",
-   "label": "Surah Al-Qari'ah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A106": [
-  {
-   "file": "quran/shakernejad/surah-102.mp3",
-   "label": "Surah At-Takathur",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A107": [
-  {
-   "file": "quran/shakernejad/surah-103.mp3",
-   "label": "Surah Al-'Asr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A108": [
-  {
-   "file": "quran/shakernejad/surah-104.mp3",
-   "label": "Surah Al-Humazah",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A109": [
-  {
-   "file": "quran/shakernejad/surah-105.mp3",
-   "label": "Surah Al-Fil",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A110": [
-  {
-   "file": "quran/shakernejad/surah-106.mp3",
-   "label": "Surah Quraysh",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A111": [
-  {
-   "file": "quran/shakernejad/surah-107.mp3",
-   "label": "Surah Al-Ma'un",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A112": [
-  {
-   "file": "quran/shakernejad/surah-108.mp3",
-   "label": "Surah Al-Kawthar",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A113": [
-  {
-   "file": "quran/shakernejad/surah-109.mp3",
-   "label": "Surah Al-Kafirun",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A114": [
-  {
-   "file": "quran/shakernejad/surah-110.mp3",
-   "label": "Surah An-Nasr",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A115": [
-  {
-   "file": "quran/shakernejad/surah-111.mp3",
-   "label": "Surah Al-Masad",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A116": [
-  {
-   "file": "quran/shakernejad/surah-112.mp3",
-   "label": "Surah Al-Ikhlas",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A117": [
-  {
-   "file": "quran/shakernejad/surah-113.mp3",
-   "label": "Surah Al-Falaq",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "A118": [
-  {
-   "file": "quran/shakernejad/surah-114.mp3",
-   "label": "Surah An-Nas",
-   "reciter": "Hamed Shakernejad"
-  }
- ],
- "AA10": [
-  {
-   "file": "dua_iftitah_96k.mp3",
-   "label": "Dua Iftitah"
-  }
- ],
- "AA11": [
-  {
-   "file": "dua_baha_96k.mp3",
-   "label": "Dua Baha - Dua e sahar (commencing the fast)"
-  }
- ],
- "AA12": [
-  {
-   "file": "dua_abu_hamza_thumali_96k.mp3",
-   "label": "Dua Abu Hamza Thumali"
-  }
- ],
- "AA13": [
-  {
-   "file": "aa13_sahar-3ya-uddate.mp3",
-   "label": "Dua Ya Uddati - Dua-e-Sahar"
-  }
- ],
- "AA14": [
-  {
-   "file": "aa16_ya-mafzai.mp3",
-   "label": "Ya Mafzai - Dua e Sahar"
-  }
- ],
- "AA5": [
-  {
-   "file": "aa5_ya-aliyo-ya-azeem_96k.mp3",
-   "label": "Ya Aliyo Ya Azeem - Ramadan, after every prayer"
-  },
-  {
-   "file": "aa5_allahumma-adhkil_96k.mp3",
-   "label": "Allahumma Adhkil 'Ala - Ramadan, after every prayer"
-  },
-  {
-   "file": "aa5_allahumma-arzukni_96k.mp3",
-   "label": "Allahumma Arzukni - Ramadan, after every prayer"
-  },
-  {
-   "file": "aa5_dua-hajj.mp3",
-   "label": "Dua Hajj - Ramadan, after every prayer"
-  },
-  {
-   "file": "aa5_ramadan-last10.mp3",
-   "label": "Last 10 days of Ramadan - after every prayer"
-  }
- ],
- "AC10": [
-  {
-   "file": "ac10_ac11_arafat-tasbih-short.mp3",
-   "label": "Tasbih to be recited on the Eve of Arafah"
-  }
- ],
- "AC11": [
-  {
-   "file": "ac10_ac11_arafat-tasbih-short.mp3",
-   "label": "Tasbeeh of the Holy Prophet (sawa) - Day of Arafah"
-  },
-  {
-   "file": "ac11_four-tasbihat.mp3",
-   "label": "Four Tasbeeh - Day of Arafah"
-  },
-  {
-   "file": "ac11_dua-holy-prophet.mp3",
-   "label": "Dua of the Holy Prophet (sawa) - Day of Arafah"
-  },
-  {
-   "file": "ac11_dua-imam-ridha.mp3",
-   "label": "Dua of Imam Ridha (as) - Day of Arafah"
-  },
-  {
-   "file": "ac11_dua-last-hour-1.mp3",
-   "label": "Dua 1 - Last hour of the Day of Arafah"
-  },
-  {
-   "file": "ac11_dua-last-hour-2.mp3",
-   "label": "Dua 2 - Last hour of the Day of Arafah"
-  },
-  {
-   "file": "ac11_dua-last-hour-3.mp3",
-   "label": "Dua 3 - Last hour of the Day of Arafah"
-  }
- ],
- "AC12": [
-  {
-   "file": "dua_arafah_imam_husain_96k.mp3",
-   "label": "Dua Arafah of Imam Husain (as)"
-  }
- ],
- "AC5": [
-  {
-   "file": "ac5_zilhajj-salat-ayat.mp3",
-   "label": "Salaat between Maghrib and Isha - First 10 days of Zilhajj"
-  },
-  {
-   "file": "ac5_zilhajj-dua-after-fajr.mp3",
-   "label": "Dua after Fajr and before Maghrib - First 10 days of Zilhajj"
-  },
-  {
-   "file": "ac5_zilhajj-five-tasbih.mp3",
-   "label": "Five Tasbih - First 10 days of Zilhajj"
-  },
-  {
-   "file": "ac5_zilhajj-tahlil.mp3",
-   "label": "Tahlilaat (hymns of God's unity) - First 10 days of Zilhajj"
-  }
- ],
- "D1": [
-  {
-   "file": "taqibaat_general_abather_96k.mp3",
-   "label": "General Taqibaat",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "D2": [
-  {
-   "file": "dua_after_fajr_ali_alizadeh_96k.mp3",
-   "label": "Dua to be Recited after Namaz-e-Fajr",
-   "reciter": "Ali Alizadeh"
-  }
- ],
- "D3": [
-  {
-   "file": "taqibaat_fajr_abather_96k.mp3",
-   "label": "Taqibaat of Namaz-e-Fajr",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "D5": [
-  {
-   "file": "taqibaat_zuhr_abather_96k.mp3",
-   "label": "Taqibaat of Namaz-e-Zuhr",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "D7": [
-  {
-   "file": "taqibaat_asr_abather_96k.mp3",
-   "label": "Taqibaat of Namaz-e-Asr",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "D9": [
-  {
-   "file": "taqibaat_maghrib_abather_96k.mp3",
-   "label": "Taqibaat of Namaz-e-Maghrib",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "D10": [
-  {
-   "file": "taqibaat_isha_abather_96k.mp3",
-   "label": "Taqibaat of Namaz-e-Isha",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "E1": [
-  {
-   "file": "e1_isteghatha.mp3",
-   "label": "Isteghasa (seeking aid) - Imam Mahdi (atfs)"
-  }
- ],
- "E5": [
-  {
-   "file": "dua_al_hujjah_samira_arbid_96k.mp3",
-   "label": "Dua al-Hujjah اِلٰهِيْ بِحَقِّ مَنْ نَاجَاكَ",
-   "reciter": "Samira Arbid"
-  }
- ],
- "E11": [
-  {
-   "file": "dua_yastasheer_96k.mp3",
-   "label": "Dua Yastasheer"
-  }
- ],
- "E14": [
-  {
-   "file": "hadees_e_kisa_96k.mp3",
-   "label": "Hadith Kisa",
-   "reciter": "Ali Fani"
-  },
-  {
-   "file": "hadees_e_kisa_muhammad-wasi_96k.mp3",
-   "label": "Hadith Kisa",
-   "reciter": "Muhammad Wasi"
-  }
- ],
- "E144": [
-  {
-   "file": "e144_salawat-abul-hasan-zarrab.mp3",
-   "label": "Salawat Abul Hasan al-Zarrab al-Isfahani"
-  }
- ],
- "E15": [
-  {
-   "file": "dua_hazeen_96k.mp3",
-   "label": "Dua e Hazeen",
-   "reciter": "Mahdi Sahwan"
-  }
- ],
- "E18": [
-  {
-   "file": "dua_ahad_ali_fani_96k.mp3",
-   "label": "Dua Ahad",
-   "reciter": "Ali Fani"
-  }
- ],
- "E19": [
-  {
-   "file": "dua_faraj_abather_96k.mp3",
-   "label": "Dua Faraj",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "E20": [
-  {
-   "file": "dua_faraj_azomal_bala_96k.mp3",
-   "label": "Dua Faraj - Azumal Bala - Imam Mahdi (ATFS) - (Alternate version)"
-  }
- ],
- "E24": [
-  {
-   "file": "dua_tawassul_96k.mp3",
-   "label": "Dua Tawassul"
-  }
- ],
- "E26": [
-  {
-   "file": "e26_dua-simaat.mp3",
-   "label": "Dua Simaat"
-  }
- ],
- "E28": [
-  {
-   "file": "dua_mujeer_96k.mp3",
-   "label": "Dua Mujeer"
-  }
- ],
- "E29": [
-  {
-   "file": "dua_jawshan_kabeer_96k.mp3",
-   "label": "Dua Jawshan Kabeer"
-  }
- ],
- "E31": [
-  {
-   "file": "dua_kumayl_96k.mp3",
-   "label": "Dua Kumayl"
-  }
- ],
- "E33": [
-  {
-   "file": "dua_noor_abather_96k.mp3",
-   "label": "Dua Noor",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "E34": [
-  {
-   "file": "dua_nudbah_96k.mp3",
-   "label": "Dua Nudba"
-  }
- ],
- "E35": [
-  {
-   "file": "dua_sabah_abather_96k.mp3",
-   "label": "Dua Sabah",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "E8": [
-  {
-   "file": "dua_alqamah_96k.mp3",
-   "label": "Dua Alqama (Safwan)"
-  }
- ],
- "E37": [
-  {
-   "file": "dua_sanamay_quraish_mohsen_farahmand_96k.mp3",
-   "label": "Dua Sanamay Quraish",
-   "reciter": "Mohsen Farahmand"
-  }
- ],
- "F11": [
-  {
-   "file": "f11_salate-jafar-last-sajda.mp3",
-   "label": "Salat Jafar e Tayyar"
-  },
-  {
-   "file": "f11_salate-jafar-after-salat.mp3",
-   "label": "Dua after Salat Jafar e Tayyar"
-  }
- ],
- "G1": [
-  {
-   "file": "g1_ziyarat-aal-e-yasin.mp3",
-   "label": "Ziyarat Aal e Yasin"
-  },
-  {
-   "file": "g1_ziyarat-aal-e-yasin-with-dua.mp3",
-   "label": "Ziyarat Aal e Yasin with Dua"
-  }
- ],
- "G13": [
-  {
-   "file": "ziyarat_jamia_kabeerah_96k.mp3",
-   "label": "Ziyarat Jamia - Kabeera"
-  }
- ],
- "G14": [
-  {
-   "file": "ziyarat_imam_husain_qadr_eid_96k.mp3",
-   "label": "Ziyarat Imam Husain (as) at Qadr Nights"
-  }
- ],
- "G2": [
-  {
-   "file": "ziyarat_ameenallah_96k.mp3",
-   "label": "Ziyarat Ameenallah"
-  }
- ],
- "G4": [
-  {
-   "file": "ziyarat_ashura_ali_fani_96k.mp3",
-   "label": "Ziyarat Ashura",
-   "reciter": "Ali Fani"
-  }
- ],
- "G52": [
-  {
-   "file": "ziyarat_fatimah_zahra_96k.mp3",
-   "label": "Ziyarat of Lady Fatimah al-Zahra (s.a.)"
-  }
- ],
- "G54": [
-  {
-   "file": "g54_dua-after-ziyarat-warith.mp3",
-   "label": "Dua after Ziyarat Warith"
-  }
- ],
- "G55": [
-  {
-   "file": "ziyarat_ali_akbar_abather_96k.mp3",
-   "label": "Ziyarat of Hazrat Ali Akbar (a.s.)",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "G56": [
-  {
-   "file": "ziyarat_martyrs_karbala_96k.mp3",
-   "label": "Ziyarat of the Martyrs of Karbala (a.s.)"
-  }
- ],
- "G6": [
-  {
-   "file": "ziyarat_warith_96k.mp3",
-   "label": "Ziyarat Warith of Imam Husain (as)"
-  }
- ],
- "G75": [
-  {
-   "file": "g75_arafah-ziyarah-imam-husain.mp3",
-   "label": "Ziyarat of Imam Husain(as) on the Day of Arafah"
-  }
- ],
- "G81": [
-  {
-   "file": "ziyarat_umm_al_baneen_abather_96k.mp3",
-   "label": "Ziyarat of Lady Umm al-Baneen (s.a.)",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "G83": [
-  {
-   "file": "ziyarat_ashura_ghair_maroofah_96k.mp3",
-   "label": "Ghair Maroof - Ziyarat Ashura"
-  }
- ],
- "H17": [
-  {
-   "file": "munajat_imam_ali_murtada_quraish_96k.mp3",
-   "label": "The Whispered Prayer (Munajat) of Amir al-Mu'minin (a.s.)",
-   "reciter": "Murtada Quraish"
-  }
- ],
- "J3": [
-  {
-   "file": "ziyarat_imam_mahdi_friday_96k.mp3",
-   "label": "Ziarat of Imam Mahdi (ajtfs)"
-  }
- ],
- "J4": [
-  {
-   "file": "dua_friday_abather_96k.mp3",
-   "label": "The Supplication of Friday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "K1": [
-  {
-   "file": "dua_saturday_abather_96k.mp3",
-   "label": "The Supplication of Saturday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "K3": [
-  {
-   "file": "ziyarat_saturday_ali_fani_96k.mp3",
-   "label": "Ziyarat on Saturday",
-   "reciter": "Ali Fani"
-  }
- ],
- "L1": [
-  {
-   "file": "dua_sunday_abather_96k.mp3",
-   "label": "The Supplication of Sunday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "L3": [
-  {
-   "file": "ziyarat_sunday_abather_96k.mp3",
-   "label": "Ziyarat on Sunday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "M1": [
-  {
-   "file": "dua_monday_abather_96k.mp3",
-   "label": "The Supplication of Monday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "M3": [
-  {
-   "file": "ziyarat_monday_abather_96k.mp3",
-   "label": "Ziyarat on Monday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "N1": [
-  {
-   "file": "dua_tuesday_abather_96k.mp3",
-   "label": "The Supplication of Tuesday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "N3": [
-  {
-   "file": "ziyarat_tuesday_abather_96k.mp3",
-   "label": "Ziyarat on Tuesday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "O3": [
-  {
-   "file": "ziyarat_wednesday_abather_96k.mp3",
-   "label": "Ziyarat on Wednesday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "Q1": [
-  {
-   "file": "dua_thursday_abather_96k.mp3",
-   "label": "The Supplication of Thursday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "Q3": [
-  {
-   "file": "ziyarat_thursday_abather_96k.mp3",
-   "label": "Ziyarat on Thursday",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "R1": [
-  {
-   "file": "r1_muharram-dua-salaat.mp3",
-   "label": "Dua and Salaat by Imam Reza (as)"
-  }
- ],
- "S1": [
-  {
-   "file": "s1_safar-daily-dua.mp3",
-   "label": "Daily Dua for the Month of Safar"
-  }
- ],
- "Y3": [
-  {
-   "file": "y3_shaban-daily-salawat.mp3",
-   "label": "Sha'aban - Daily Salawat"
-  }
- ],
- "Y4": [
-  {
-   "file": "munajat_shabaniyah_96k.mp3",
-   "label": "Munajat Shabaniyah"
-  }
- ],
- "G67": [
-  {
-   "file": "ziyarat-imam-musa-al-kazim_amer-al-kadhimi_96k.mp3",
-   "label": "Ziyarat of Imam Musa al-Kazim (a.s.)",
-   "reciter": "Amer al-Kadhimi"
-  }
- ],
- "X4": [
-  {
-   "file": "ziyarat_rajabiyah_saleh_sheikh_96k.mp3",
-   "label": "Ziyarat Rajabiyah",
-   "reciter": "Mullah Saleh Sheikh"
-  }
- ],
- "E27": [
-  {
-   "file": "dua_mashlool_husayn_ghareeb_96k.mp3",
-   "label": "Dua Mashlool",
-   "reciter": "Husayn Ghareeb"
-  }
- ],
- "X14": [
-  {
-   "file": "dua_umm_dawood_ali_hammadi_96k.mp3",
-   "label": "Aamal & Dua of Umm Dawood",
-   "reciter": "Ali Hammadi"
-  }
- ],
- "AL17": [
-  {
-   "file": "al17_adel_elsheaf_96k.mp3",
-   "label": "Ziyarat of Imam al-Mahdi (a.t.f.s.) after the Fajr Prayer (Allahumma Balligh)",
-   "reciter": "Adel Elsheaf"
-  }
- ],
- "X3": [
-  {
-   "file": "rajab_dua_khaab_alwafidun_musawi_96k.mp3",
-   "label": "Daily Supplications of Rajab",
-   "reciter": "Sayyid Mustafa Al-Musawi"
-  }
- ],
- "X5": [
-  {
-   "file": "rajab_dua_ya_man_arjuhu_abather_96k.mp3",
-   "label": "Miscellaneous Aamal for the Month of Rajab",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "G79": [
-  {
-   "file": "ziyarat-abu-talib_mirza-jafar-abbas_96k.mp3",
-   "label": "Ziyarat of Hazrat Abu Talib (a.s.)",
-   "reciter": "Maulana Mirza Jafar Abbas"
-  }
- ],
- "G3": [
-  {
-   "file": "ziyarat_arbaeen_abather_96k.mp3",
-   "label": "Ziyarat Arbaeen",
-   "reciter": "Abather Alhalwachi"
-  }
- ],
- "G11": [
-  {
-   "file": "ziyarat_nahiya_duasorg_96k.mp3",
-   "label": "Ziyarat Nahiya"
-  }
- ],
- "E17": [
-  {
-   "file": "dua_ghaybat_96k.mp3",
-   "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
-  }
- ],
- "AS33": [
-  {
-   "file": "dua_istikhara_sahifa33_96k.mp3",
-   "label": "Sahifa Sajjadiya 33: Asking for the Best (Istikhara)"
-  }
- ],
- "AS34": [
-  {
-   "file": "dua_when_afflicted_sahifa34_96k.mp3",
-   "label": "Sahifa Sajjadiya 34: When Afflicted"
-  }
- ],
- "AS35": [
-  {
-   "file": "dua_contentment_sahifa35_96k.mp3",
-   "label": "Sahifa Sajjadiya 35: Contentment with the Decree"
-  }
- ],
- "AS36": [
-  {
-   "file": "dua_upon_hearing_thunder_sahifa36_96k.mp3",
-   "label": "Sahifa Sajjadiya 36: Upon Hearing Thunder"
-  }
- ]
+  "A4": [
+    {
+      "file": "ayat_al-kursi_shakernejad_96k.mp3",
+      "label": "Ayat al-Kursi",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A5": [
+    {
+      "file": "quran/shakernejad/surah-001.mp3",
+      "label": "Surah Al-Fatihah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A6": [
+    {
+      "file": "quran/shakernejad/surah-002.mp3",
+      "label": "Surah Al-Baqarah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A7": [
+    {
+      "file": "quran/shakernejad/surah-003.mp3",
+      "label": "Surah Aal-e-Imran",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A8": [
+    {
+      "file": "quran/shakernejad/surah-004.mp3",
+      "label": "Surah An-Nisa",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A9": [
+    {
+      "file": "quran/shakernejad/surah-005.mp3",
+      "label": "Surah Al-Ma'idah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A10": [
+    {
+      "file": "quran/shakernejad/surah-006.mp3",
+      "label": "Surah Al-An'am",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A11": [
+    {
+      "file": "quran/shakernejad/surah-007.mp3",
+      "label": "Surah Al-A'raf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A12": [
+    {
+      "file": "quran/shakernejad/surah-008.mp3",
+      "label": "Surah Al-Anfal",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A13": [
+    {
+      "file": "quran/shakernejad/surah-009.mp3",
+      "label": "Surah At-Tawbah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A14": [
+    {
+      "file": "quran/shakernejad/surah-010.mp3",
+      "label": "Surah Yunus",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A15": [
+    {
+      "file": "quran/shakernejad/surah-011.mp3",
+      "label": "Surah Hud",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A16": [
+    {
+      "file": "quran/shakernejad/surah-012.mp3",
+      "label": "Surah Yusuf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A17": [
+    {
+      "file": "quran/shakernejad/surah-013.mp3",
+      "label": "Surah Ar-Ra'd",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A18": [
+    {
+      "file": "quran/shakernejad/surah-014.mp3",
+      "label": "Surah Ibrahim",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A19": [
+    {
+      "file": "quran/shakernejad/surah-015.mp3",
+      "label": "Surah Al-Hijr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A20": [
+    {
+      "file": "quran/shakernejad/surah-016.mp3",
+      "label": "Surah An-Nahl",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A21": [
+    {
+      "file": "quran/shakernejad/surah-017.mp3",
+      "label": "Surah Al-Isra",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A22": [
+    {
+      "file": "quran/shakernejad/surah-018.mp3",
+      "label": "Surah Al-Kahf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A23": [
+    {
+      "file": "quran/shakernejad/surah-019.mp3",
+      "label": "Surah Maryam",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A24": [
+    {
+      "file": "quran/shakernejad/surah-020.mp3",
+      "label": "Surah Ta-Ha",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A25": [
+    {
+      "file": "quran/shakernejad/surah-021.mp3",
+      "label": "Surah Al-Anbiya",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A26": [
+    {
+      "file": "quran/shakernejad/surah-022.mp3",
+      "label": "Surah Al-Hajj",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A27": [
+    {
+      "file": "quran/shakernejad/surah-023.mp3",
+      "label": "Surah Al-Mu'minun",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A28": [
+    {
+      "file": "quran/shakernejad/surah-024.mp3",
+      "label": "Surah An-Nur",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A29": [
+    {
+      "file": "quran/shakernejad/surah-025.mp3",
+      "label": "Surah Al-Furqan",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A30": [
+    {
+      "file": "quran/shakernejad/surah-026.mp3",
+      "label": "Surah Ash-Shu'ara",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A31": [
+    {
+      "file": "quran/shakernejad/surah-027.mp3",
+      "label": "Surah An-Naml",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A32": [
+    {
+      "file": "quran/shakernejad/surah-028.mp3",
+      "label": "Surah Al-Qasas",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A33": [
+    {
+      "file": "quran/shakernejad/surah-029.mp3",
+      "label": "Surah Al-'Ankabut",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A34": [
+    {
+      "file": "quran/shakernejad/surah-030.mp3",
+      "label": "Surah Ar-Rum",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A35": [
+    {
+      "file": "quran/shakernejad/surah-031.mp3",
+      "label": "Surah Luqman",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A36": [
+    {
+      "file": "quran/shakernejad/surah-032.mp3",
+      "label": "Surah As-Sajdah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A37": [
+    {
+      "file": "quran/shakernejad/surah-033.mp3",
+      "label": "Surah Al-Ahzab",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A38": [
+    {
+      "file": "quran/shakernejad/surah-034.mp3",
+      "label": "Surah Saba",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A39": [
+    {
+      "file": "quran/shakernejad/surah-035.mp3",
+      "label": "Surah Fatir",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A40": [
+    {
+      "file": "quran/shakernejad/surah-036.mp3",
+      "label": "Surah Ya-Sin",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A41": [
+    {
+      "file": "quran/shakernejad/surah-037.mp3",
+      "label": "Surah As-Saffat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A42": [
+    {
+      "file": "quran/shakernejad/surah-038.mp3",
+      "label": "Surah Sad",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A43": [
+    {
+      "file": "quran/shakernejad/surah-039.mp3",
+      "label": "Surah Az-Zumar",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A44": [
+    {
+      "file": "quran/shakernejad/surah-040.mp3",
+      "label": "Surah Ghafir",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A45": [
+    {
+      "file": "quran/shakernejad/surah-041.mp3",
+      "label": "Surah Fussilat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A46": [
+    {
+      "file": "quran/shakernejad/surah-042.mp3",
+      "label": "Surah Ash-Shura",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A47": [
+    {
+      "file": "quran/shakernejad/surah-043.mp3",
+      "label": "Surah Az-Zukhruf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A48": [
+    {
+      "file": "quran/shakernejad/surah-044.mp3",
+      "label": "Surah Ad-Dukhan",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A49": [
+    {
+      "file": "quran/shakernejad/surah-045.mp3",
+      "label": "Surah Al-Jathiyah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A50": [
+    {
+      "file": "quran/shakernejad/surah-046.mp3",
+      "label": "Surah Al-Ahqaf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A51": [
+    {
+      "file": "quran/shakernejad/surah-047.mp3",
+      "label": "Surah Muhammad",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A52": [
+    {
+      "file": "quran/shakernejad/surah-048.mp3",
+      "label": "Surah Al-Fath",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A53": [
+    {
+      "file": "quran/shakernejad/surah-049.mp3",
+      "label": "Surah Al-Hujurat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A54": [
+    {
+      "file": "quran/shakernejad/surah-050.mp3",
+      "label": "Surah Qaf",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A55": [
+    {
+      "file": "quran/shakernejad/surah-051.mp3",
+      "label": "Surah Adh-Dhariyat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A56": [
+    {
+      "file": "quran/shakernejad/surah-052.mp3",
+      "label": "Surah At-Tur",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A57": [
+    {
+      "file": "quran/shakernejad/surah-053.mp3",
+      "label": "Surah An-Najm",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A58": [
+    {
+      "file": "quran/shakernejad/surah-054.mp3",
+      "label": "Surah Al-Qamar",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A59": [
+    {
+      "file": "quran/shakernejad/surah-055.mp3",
+      "label": "Surah Ar-Rahman",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A60": [
+    {
+      "file": "quran/shakernejad/surah-056.mp3",
+      "label": "Surah Al-Waqi'ah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A61": [
+    {
+      "file": "quran/shakernejad/surah-057.mp3",
+      "label": "Surah Al-Hadid",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A62": [
+    {
+      "file": "quran/shakernejad/surah-058.mp3",
+      "label": "Surah Al-Mujadilah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A63": [
+    {
+      "file": "quran/shakernejad/surah-059.mp3",
+      "label": "Surah Al-Hashr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A64": [
+    {
+      "file": "quran/shakernejad/surah-060.mp3",
+      "label": "Surah Al-Mumtahanah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A65": [
+    {
+      "file": "quran/shakernejad/surah-061.mp3",
+      "label": "Surah As-Saff",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A66": [
+    {
+      "file": "quran/shakernejad/surah-062.mp3",
+      "label": "Surah Al-Jumu'ah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A67": [
+    {
+      "file": "quran/shakernejad/surah-063.mp3",
+      "label": "Surah Al-Munafiqun",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A68": [
+    {
+      "file": "quran/shakernejad/surah-064.mp3",
+      "label": "Surah At-Taghabun",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A69": [
+    {
+      "file": "quran/shakernejad/surah-065.mp3",
+      "label": "Surah At-Talaq",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A70": [
+    {
+      "file": "quran/shakernejad/surah-066.mp3",
+      "label": "Surah At-Tahrim",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A71": [
+    {
+      "file": "quran/shakernejad/surah-067.mp3",
+      "label": "Surah Al-Mulk",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A72": [
+    {
+      "file": "quran/shakernejad/surah-068.mp3",
+      "label": "Surah Al-Qalam",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A73": [
+    {
+      "file": "quran/shakernejad/surah-069.mp3",
+      "label": "Surah Al-Haqqah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A74": [
+    {
+      "file": "quran/shakernejad/surah-070.mp3",
+      "label": "Surah Al-Ma'arij",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A75": [
+    {
+      "file": "quran/shakernejad/surah-071.mp3",
+      "label": "Surah Nuh",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A76": [
+    {
+      "file": "quran/shakernejad/surah-072.mp3",
+      "label": "Surah Al-Jinn",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A77": [
+    {
+      "file": "quran/shakernejad/surah-073.mp3",
+      "label": "Surah Al-Muzzammil",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A78": [
+    {
+      "file": "quran/shakernejad/surah-074.mp3",
+      "label": "Surah Al-Muddaththir",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A79": [
+    {
+      "file": "quran/shakernejad/surah-075.mp3",
+      "label": "Surah Al-Qiyamah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A80": [
+    {
+      "file": "quran/shakernejad/surah-076.mp3",
+      "label": "Surah Al-Insan",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A81": [
+    {
+      "file": "quran/shakernejad/surah-077.mp3",
+      "label": "Surah Al-Mursalat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A82": [
+    {
+      "file": "quran/shakernejad/surah-078.mp3",
+      "label": "Surah An-Naba",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A83": [
+    {
+      "file": "quran/shakernejad/surah-079.mp3",
+      "label": "Surah An-Nazi'at",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A84": [
+    {
+      "file": "quran/shakernejad/surah-080.mp3",
+      "label": "Surah 'Abasa",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A85": [
+    {
+      "file": "quran/shakernejad/surah-081.mp3",
+      "label": "Surah At-Takwir",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A86": [
+    {
+      "file": "quran/shakernejad/surah-082.mp3",
+      "label": "Surah Al-Infitar",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A87": [
+    {
+      "file": "quran/shakernejad/surah-083.mp3",
+      "label": "Surah Al-Mutaffifin",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A88": [
+    {
+      "file": "quran/shakernejad/surah-084.mp3",
+      "label": "Surah Al-Inshiqaq",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A89": [
+    {
+      "file": "quran/shakernejad/surah-085.mp3",
+      "label": "Surah Al-Buruj",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A90": [
+    {
+      "file": "quran/shakernejad/surah-086.mp3",
+      "label": "Surah At-Tariq",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A91": [
+    {
+      "file": "quran/shakernejad/surah-087.mp3",
+      "label": "Surah Al-A'la",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A92": [
+    {
+      "file": "quran/shakernejad/surah-088.mp3",
+      "label": "Surah Al-Ghashiyah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A93": [
+    {
+      "file": "quran/shakernejad/surah-089.mp3",
+      "label": "Surah Al-Fajr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A94": [
+    {
+      "file": "quran/shakernejad/surah-090.mp3",
+      "label": "Surah Al-Balad",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A95": [
+    {
+      "file": "quran/shakernejad/surah-091.mp3",
+      "label": "Surah Ash-Shams",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A96": [
+    {
+      "file": "quran/shakernejad/surah-092.mp3",
+      "label": "Surah Al-Layl",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A97": [
+    {
+      "file": "quran/shakernejad/surah-093.mp3",
+      "label": "Surah Ad-Duha",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A98": [
+    {
+      "file": "quran/shakernejad/surah-094.mp3",
+      "label": "Surah Ash-Sharh",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A99": [
+    {
+      "file": "quran/shakernejad/surah-095.mp3",
+      "label": "Surah At-Tin",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A100": [
+    {
+      "file": "quran/shakernejad/surah-096.mp3",
+      "label": "Surah Al-'Alaq",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A101": [
+    {
+      "file": "quran/shakernejad/surah-097.mp3",
+      "label": "Surah Al-Qadr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A102": [
+    {
+      "file": "quran/shakernejad/surah-098.mp3",
+      "label": "Surah Al-Bayyinah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A103": [
+    {
+      "file": "quran/shakernejad/surah-099.mp3",
+      "label": "Surah Az-Zalzalah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A104": [
+    {
+      "file": "quran/shakernejad/surah-100.mp3",
+      "label": "Surah Al-'Adiyat",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A105": [
+    {
+      "file": "quran/shakernejad/surah-101.mp3",
+      "label": "Surah Al-Qari'ah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A106": [
+    {
+      "file": "quran/shakernejad/surah-102.mp3",
+      "label": "Surah At-Takathur",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A107": [
+    {
+      "file": "quran/shakernejad/surah-103.mp3",
+      "label": "Surah Al-'Asr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A108": [
+    {
+      "file": "quran/shakernejad/surah-104.mp3",
+      "label": "Surah Al-Humazah",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A109": [
+    {
+      "file": "quran/shakernejad/surah-105.mp3",
+      "label": "Surah Al-Fil",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A110": [
+    {
+      "file": "quran/shakernejad/surah-106.mp3",
+      "label": "Surah Quraysh",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A111": [
+    {
+      "file": "quran/shakernejad/surah-107.mp3",
+      "label": "Surah Al-Ma'un",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A112": [
+    {
+      "file": "quran/shakernejad/surah-108.mp3",
+      "label": "Surah Al-Kawthar",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A113": [
+    {
+      "file": "quran/shakernejad/surah-109.mp3",
+      "label": "Surah Al-Kafirun",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A114": [
+    {
+      "file": "quran/shakernejad/surah-110.mp3",
+      "label": "Surah An-Nasr",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A115": [
+    {
+      "file": "quran/shakernejad/surah-111.mp3",
+      "label": "Surah Al-Masad",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A116": [
+    {
+      "file": "quran/shakernejad/surah-112.mp3",
+      "label": "Surah Al-Ikhlas",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A117": [
+    {
+      "file": "quran/shakernejad/surah-113.mp3",
+      "label": "Surah Al-Falaq",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "A118": [
+    {
+      "file": "quran/shakernejad/surah-114.mp3",
+      "label": "Surah An-Nas",
+      "reciter": "Hamed Shakernejad"
+    }
+  ],
+  "AA10": [
+    {
+      "file": "dua_iftitah_96k.mp3",
+      "label": "Dua Iftitah"
+    }
+  ],
+  "AA11": [
+    {
+      "file": "dua_baha_96k.mp3",
+      "label": "Dua Baha - Dua e sahar (commencing the fast)"
+    }
+  ],
+  "AA12": [
+    {
+      "file": "dua_abu_hamza_thumali_96k.mp3",
+      "label": "Dua Abu Hamza Thumali"
+    }
+  ],
+  "AA13": [
+    {
+      "file": "aa13_sahar-3ya-uddate.mp3",
+      "label": "Dua Ya Uddati - Dua-e-Sahar"
+    }
+  ],
+  "AA14": [
+    {
+      "file": "aa16_ya-mafzai.mp3",
+      "label": "Ya Mafzai - Dua e Sahar"
+    }
+  ],
+  "AA5": [
+    {
+      "file": "aa5_ya-aliyo-ya-azeem_96k.mp3",
+      "label": "Ya Aliyo Ya Azeem - Ramadan, after every prayer"
+    },
+    {
+      "file": "aa5_allahumma-adhkil_96k.mp3",
+      "label": "Allahumma Adhkil 'Ala - Ramadan, after every prayer"
+    },
+    {
+      "file": "aa5_allahumma-arzukni_96k.mp3",
+      "label": "Allahumma Arzukni - Ramadan, after every prayer"
+    },
+    {
+      "file": "aa5_dua-hajj.mp3",
+      "label": "Dua Hajj - Ramadan, after every prayer"
+    },
+    {
+      "file": "aa5_ramadan-last10.mp3",
+      "label": "Last 10 days of Ramadan - after every prayer"
+    }
+  ],
+  "AC10": [
+    {
+      "file": "ac10_ac11_arafat-tasbih-short.mp3",
+      "label": "Tasbih to be recited on the Eve of Arafah"
+    }
+  ],
+  "AC11": [
+    {
+      "file": "ac10_ac11_arafat-tasbih-short.mp3",
+      "label": "Tasbeeh of the Holy Prophet (sawa) - Day of Arafah"
+    },
+    {
+      "file": "ac11_four-tasbihat.mp3",
+      "label": "Four Tasbeeh - Day of Arafah"
+    },
+    {
+      "file": "ac11_dua-holy-prophet.mp3",
+      "label": "Dua of the Holy Prophet (sawa) - Day of Arafah"
+    },
+    {
+      "file": "ac11_dua-imam-ridha.mp3",
+      "label": "Dua of Imam Ridha (as) - Day of Arafah"
+    },
+    {
+      "file": "ac11_dua-last-hour-1.mp3",
+      "label": "Dua 1 - Last hour of the Day of Arafah"
+    },
+    {
+      "file": "ac11_dua-last-hour-2.mp3",
+      "label": "Dua 2 - Last hour of the Day of Arafah"
+    },
+    {
+      "file": "ac11_dua-last-hour-3.mp3",
+      "label": "Dua 3 - Last hour of the Day of Arafah"
+    }
+  ],
+  "AC12": [
+    {
+      "file": "dua_arafah_imam_husain_96k.mp3",
+      "label": "Dua Arafah of Imam Husain (as)"
+    }
+  ],
+  "AC5": [
+    {
+      "file": "ac5_zilhajj-salat-ayat.mp3",
+      "label": "Salaat between Maghrib and Isha - First 10 days of Zilhajj"
+    },
+    {
+      "file": "ac5_zilhajj-dua-after-fajr.mp3",
+      "label": "Dua after Fajr and before Maghrib - First 10 days of Zilhajj"
+    },
+    {
+      "file": "ac5_zilhajj-five-tasbih.mp3",
+      "label": "Five Tasbih - First 10 days of Zilhajj"
+    },
+    {
+      "file": "ac5_zilhajj-tahlil.mp3",
+      "label": "Tahlilaat (hymns of God's unity) - First 10 days of Zilhajj"
+    }
+  ],
+  "D1": [
+    {
+      "file": "taqibaat_general_abather_96k.mp3",
+      "label": "General Taqibaat",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "D2": [
+    {
+      "file": "dua_after_fajr_ali_alizadeh_96k.mp3",
+      "label": "Dua to be Recited after Namaz-e-Fajr",
+      "reciter": "Ali Alizadeh"
+    }
+  ],
+  "D3": [
+    {
+      "file": "taqibaat_fajr_abather_96k.mp3",
+      "label": "Taqibaat of Namaz-e-Fajr",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "D5": [
+    {
+      "file": "taqibaat_zuhr_abather_96k.mp3",
+      "label": "Taqibaat of Namaz-e-Zuhr",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "D7": [
+    {
+      "file": "taqibaat_asr_abather_96k.mp3",
+      "label": "Taqibaat of Namaz-e-Asr",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "D9": [
+    {
+      "file": "taqibaat_maghrib_abather_96k.mp3",
+      "label": "Taqibaat of Namaz-e-Maghrib",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "D10": [
+    {
+      "file": "taqibaat_isha_abather_96k.mp3",
+      "label": "Taqibaat of Namaz-e-Isha",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "E1": [
+    {
+      "file": "e1_isteghatha.mp3",
+      "label": "Isteghasa (seeking aid) - Imam Mahdi (atfs)"
+    }
+  ],
+  "E5": [
+    {
+      "file": "dua_al_hujjah_samira_arbid_96k.mp3",
+      "label": "Dua al-Hujjah اِلٰهِيْ بِحَقِّ مَنْ نَاجَاكَ",
+      "reciter": "Samira Arbid"
+    }
+  ],
+  "E11": [
+    {
+      "file": "dua_yastasheer_96k.mp3",
+      "label": "Dua Yastasheer"
+    }
+  ],
+  "E14": [
+    {
+      "file": "hadees_e_kisa_96k.mp3",
+      "label": "Hadith Kisa",
+      "reciter": "Ali Fani"
+    },
+    {
+      "file": "hadees_e_kisa_muhammad-wasi_96k.mp3",
+      "label": "Hadith Kisa",
+      "reciter": "Muhammad Wasi"
+    }
+  ],
+  "E144": [
+    {
+      "file": "e144_salawat-abul-hasan-zarrab.mp3",
+      "label": "Salawat Abul Hasan al-Zarrab al-Isfahani"
+    }
+  ],
+  "E15": [
+    {
+      "file": "dua_hazeen_96k.mp3",
+      "label": "Dua e Hazeen",
+      "reciter": "Mahdi Sahwan"
+    }
+  ],
+  "E18": [
+    {
+      "file": "dua_ahad_ali_fani_96k.mp3",
+      "label": "Dua Ahad",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "E19": [
+    {
+      "file": "dua_faraj_abather_96k.mp3",
+      "label": "Dua Faraj",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "E20": [
+    {
+      "file": "dua_faraj_azomal_bala_96k.mp3",
+      "label": "Dua Faraj - Azumal Bala - Imam Mahdi (ATFS) - (Alternate version)"
+    }
+  ],
+  "E24": [
+    {
+      "file": "dua_tawassul_96k.mp3",
+      "label": "Dua Tawassul"
+    }
+  ],
+  "E26": [
+    {
+      "file": "e26_dua-simaat.mp3",
+      "label": "Dua Simaat"
+    }
+  ],
+  "E28": [
+    {
+      "file": "dua_mujeer_96k.mp3",
+      "label": "Dua Mujeer"
+    }
+  ],
+  "E29": [
+    {
+      "file": "dua_jawshan_kabeer_96k.mp3",
+      "label": "Dua Jawshan Kabeer"
+    }
+  ],
+  "E31": [
+    {
+      "file": "dua_kumayl_96k.mp3",
+      "label": "Dua Kumayl"
+    }
+  ],
+  "E33": [
+    {
+      "file": "dua_noor_abather_96k.mp3",
+      "label": "Dua Noor",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "E34": [
+    {
+      "file": "dua_nudbah_96k.mp3",
+      "label": "Dua Nudba"
+    }
+  ],
+  "E35": [
+    {
+      "file": "dua_sabah_abather_96k.mp3",
+      "label": "Dua Sabah",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "E8": [
+    {
+      "file": "dua_alqamah_96k.mp3",
+      "label": "Dua Alqama (Safwan)"
+    }
+  ],
+  "E37": [
+    {
+      "file": "dua_sanamay_quraish_mohsen_farahmand_96k.mp3",
+      "label": "Dua Sanamay Quraish",
+      "reciter": "Mohsen Farahmand"
+    }
+  ],
+  "F11": [
+    {
+      "file": "f11_salate-jafar-last-sajda.mp3",
+      "label": "Salat Jafar e Tayyar"
+    },
+    {
+      "file": "f11_salate-jafar-after-salat.mp3",
+      "label": "Dua after Salat Jafar e Tayyar"
+    }
+  ],
+  "G1": [
+    {
+      "file": "g1_ziyarat-aal-e-yasin.mp3",
+      "label": "Ziyarat Aal e Yasin"
+    },
+    {
+      "file": "g1_ziyarat-aal-e-yasin-with-dua.mp3",
+      "label": "Ziyarat Aal e Yasin with Dua"
+    }
+  ],
+  "G13": [
+    {
+      "file": "ziyarat_jamia_kabeerah_96k.mp3",
+      "label": "Ziyarat Jamia - Kabeera"
+    }
+  ],
+  "G14": [
+    {
+      "file": "ziyarat_imam_husain_qadr_eid_96k.mp3",
+      "label": "Ziyarat Imam Husain (as) at Qadr Nights"
+    }
+  ],
+  "G2": [
+    {
+      "file": "ziyarat_ameenallah_96k.mp3",
+      "label": "Ziyarat Ameenallah"
+    }
+  ],
+  "G4": [
+    {
+      "file": "ziyarat_ashura_ali_fani_96k.mp3",
+      "label": "Ziyarat Ashura",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "G52": [
+    {
+      "file": "ziyarat_fatimah_zahra_96k.mp3",
+      "label": "Ziyarat of Lady Fatimah al-Zahra (s.a.)"
+    }
+  ],
+  "G54": [
+    {
+      "file": "g54_dua-after-ziyarat-warith.mp3",
+      "label": "Dua after Ziyarat Warith"
+    }
+  ],
+  "G55": [
+    {
+      "file": "ziyarat_ali_akbar_abather_96k.mp3",
+      "label": "Ziyarat of Hazrat Ali Akbar (a.s.)",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "G56": [
+    {
+      "file": "ziyarat_martyrs_karbala_96k.mp3",
+      "label": "Ziyarat of the Martyrs of Karbala (a.s.)"
+    }
+  ],
+  "G6": [
+    {
+      "file": "ziyarat_warith_96k.mp3",
+      "label": "Ziyarat Warith of Imam Husain (as)"
+    }
+  ],
+  "G75": [
+    {
+      "file": "g75_arafah-ziyarah-imam-husain.mp3",
+      "label": "Ziyarat of Imam Husain(as) on the Day of Arafah"
+    }
+  ],
+  "G81": [
+    {
+      "file": "ziyarat_umm_al_baneen_abather_96k.mp3",
+      "label": "Ziyarat of Lady Umm al-Baneen (s.a.)",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "G83": [
+    {
+      "file": "ziyarat_ashura_ghair_maroofah_96k.mp3",
+      "label": "Ghair Maroof - Ziyarat Ashura"
+    }
+  ],
+  "H17": [
+    {
+      "file": "munajat_imam_ali_murtada_quraish_96k.mp3",
+      "label": "The Whispered Prayer (Munajat) of Amir al-Mu'minin (a.s.)",
+      "reciter": "Murtada Quraish"
+    }
+  ],
+  "J3": [
+    {
+      "file": "ziyarat_imam_mahdi_friday_96k.mp3",
+      "label": "Ziarat of Imam Mahdi (ajtfs)"
+    }
+  ],
+  "J4": [
+    {
+      "file": "dua_friday_abather_96k.mp3",
+      "label": "The Supplication of Friday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "K1": [
+    {
+      "file": "dua_saturday_abather_96k.mp3",
+      "label": "The Supplication of Saturday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "K3": [
+    {
+      "file": "ziyarat_saturday_ali_fani_96k.mp3",
+      "label": "Ziyarat on Saturday",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "L1": [
+    {
+      "file": "dua_sunday_abather_96k.mp3",
+      "label": "The Supplication of Sunday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "L3": [
+    {
+      "file": "ziyarat_sunday_abather_96k.mp3",
+      "label": "Ziyarat on Sunday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "M1": [
+    {
+      "file": "dua_monday_abather_96k.mp3",
+      "label": "The Supplication of Monday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "M3": [
+    {
+      "file": "ziyarat_monday_abather_96k.mp3",
+      "label": "Ziyarat on Monday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "N1": [
+    {
+      "file": "dua_tuesday_abather_96k.mp3",
+      "label": "The Supplication of Tuesday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "N3": [
+    {
+      "file": "ziyarat_tuesday_abather_96k.mp3",
+      "label": "Ziyarat on Tuesday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "O3": [
+    {
+      "file": "ziyarat_wednesday_abather_96k.mp3",
+      "label": "Ziyarat on Wednesday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Q1": [
+    {
+      "file": "dua_thursday_abather_96k.mp3",
+      "label": "The Supplication of Thursday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Q3": [
+    {
+      "file": "ziyarat_thursday_abather_96k.mp3",
+      "label": "Ziyarat on Thursday",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "R1": [
+    {
+      "file": "r1_muharram-dua-salaat.mp3",
+      "label": "Dua and Salaat by Imam Reza (as)"
+    }
+  ],
+  "S1": [
+    {
+      "file": "s1_safar-daily-dua.mp3",
+      "label": "Daily Dua for the Month of Safar"
+    }
+  ],
+  "Y3": [
+    {
+      "file": "y3_shaban-daily-salawat.mp3",
+      "label": "Sha'aban - Daily Salawat"
+    }
+  ],
+  "Y4": [
+    {
+      "file": "munajat_shabaniyah_96k.mp3",
+      "label": "Munajat Shabaniyah"
+    }
+  ],
+  "G67": [
+    {
+      "file": "ziyarat-imam-musa-al-kazim_amer-al-kadhimi_96k.mp3",
+      "label": "Ziyarat of Imam Musa al-Kazim (a.s.)",
+      "reciter": "Amer al-Kadhimi"
+    }
+  ],
+  "X4": [
+    {
+      "file": "ziyarat_rajabiyah_saleh_sheikh_96k.mp3",
+      "label": "Ziyarat Rajabiyah",
+      "reciter": "Mullah Saleh Sheikh"
+    }
+  ],
+  "E27": [
+    {
+      "file": "dua_mashlool_husayn_ghareeb_96k.mp3",
+      "label": "Dua Mashlool",
+      "reciter": "Husayn Ghareeb"
+    }
+  ],
+  "X14": [
+    {
+      "file": "dua_umm_dawood_ali_hammadi_96k.mp3",
+      "label": "Aamal & Dua of Umm Dawood",
+      "reciter": "Ali Hammadi"
+    }
+  ],
+  "AL17": [
+    {
+      "file": "al17_adel_elsheaf_96k.mp3",
+      "label": "Ziyarat of Imam al-Mahdi (a.t.f.s.) after the Fajr Prayer (Allahumma Balligh)",
+      "reciter": "Adel Elsheaf"
+    }
+  ],
+  "X3": [
+    {
+      "file": "rajab_dua_khaab_alwafidun_musawi_96k.mp3",
+      "label": "Daily Supplications of Rajab",
+      "reciter": "Sayyid Mustafa Al-Musawi"
+    }
+  ],
+  "X5": [
+    {
+      "file": "rajab_dua_ya_man_arjuhu_abather_96k.mp3",
+      "label": "Miscellaneous Aamal for the Month of Rajab",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "G79": [
+    {
+      "file": "ziyarat-abu-talib_mirza-jafar-abbas_96k.mp3",
+      "label": "Ziyarat of Hazrat Abu Talib (a.s.)",
+      "reciter": "Maulana Mirza Jafar Abbas"
+    }
+  ],
+  "G3": [
+    {
+      "file": "ziyarat_arbaeen_abather_96k.mp3",
+      "label": "Ziyarat Arbaeen",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "G11": [
+    {
+      "file": "ziyarat_nahiya_duasorg_96k.mp3",
+      "label": "Ziyarat Nahiya"
+    }
+  ],
+  "E17": [
+    {
+      "file": "dua_ghaybat_96k.mp3",
+      "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
+    }
+  ],
+  "X2": [
+    {
+      "file": "dua_ya_man_yamliku_96k.mp3",
+      "label": "General Aamal in Rajab"
+    }
+  ],
+  "X15": [
+    {
+      "file": "dua_mabath_27rajab_96k.mp3",
+      "label": "Aamal of Laylat al-Mab'ath (27th Night)"
+    }
+  ],
+  "Y11": [
+    {
+      "file": "ziyarat_15shaban_husayn_96k.mp3",
+      "label": "Ziyarat on the 15th of Shaban"
+    }
+  ],
+  "Y9": [
+    {
+      "file": "dua_bihaqqi_laylatina_15shaban_96k.mp3",
+      "label": "Fifteenth Night of Shaban"
+    }
+  ],
+  "Y7": [
+    {
+      "file": "dua_3rd_shaban_96k.mp3",
+      "label": "Third of Shaban"
+    }
+  ],
+  "X7": [
+    {
+      "file": "dua_jawad_first_night_rajab_96k.mp3",
+      "label": "Dua of Imam al-Jawad (a.s.) after Isha"
+    }
+  ],
+  "E13": [
+    {
+      "file": "dua_qamoos_96k.mp3",
+      "label": "Dua Saifi Saghir (Dua Qamoos)"
+    }
+  ],
+  "E9": [
+    {
+      "file": "dua_amaan_96k.mp3",
+      "label": "Dua Amaan (The Supplication for Security)",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "G66": [
+    {
+      "file": "ziyarat_imam_sadiq_96k.mp3",
+      "label": "Ziyarat of Imam Jafar al-Sadiq (a.s.)"
+    }
+  ],
+  "AK8": [
+    {
+      "file": "ziyarat_aminullah_fani_96k.mp3",
+      "label": "Ziyarat Aminullah",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "AS24": [
+    {
+      "file": "dua_parents_sahifa24_96k.mp3",
+      "label": "Sahifa Sajjadiya 24: For Parents"
+    }
+  ],
+  "AS20": [
+    {
+      "file": "dua_makarim_akhlaq_96k.mp3",
+      "label": "Sahifa Sajjadiya 20: Makarim al-Akhlaq (Noble Moral Traits)"
+    }
+  ],
+  "AS15": [
+    {
+      "file": "dua_when_sick_sahifa15_96k.mp3",
+      "label": "Sahifa Sajjadiya 15: When Sick"
+    }
+  ],
+  "AS33": [
+    {
+      "file": "dua_istikhara_sahifa33_96k.mp3",
+      "label": "Sahifa Sajjadiya 33: Asking for the Best (Istikhara)"
+    }
+  ],
+  "AS34": [
+    {
+      "file": "dua_when_afflicted_sahifa34_96k.mp3",
+      "label": "Sahifa Sajjadiya 34: When Afflicted"
+    }
+  ],
+  "AS35": [
+    {
+      "file": "dua_contentment_sahifa35_96k.mp3",
+      "label": "Sahifa Sajjadiya 35: Contentment with the Decree"
+    }
+  ],
+  "AS36": [
+    {
+      "file": "dua_upon_hearing_thunder_sahifa36_96k.mp3",
+      "label": "Sahifa Sajjadiya 36: Upon Hearing Thunder"
+    }
+  ]
 }
