@@ -376,11 +376,18 @@ jobs:
             -PwearVersionCode="$APP_BUILD_NUMBER" \
             -PwearVersionName="$APP_VERSION"
 
+      # Wear OS releases are reviewed against Play's Wear quality guidelines,
+      # and once Play has rejected one it refuses to send changes for review
+      # from the API ("Please set the query parameter changesNotSentForReview
+      # to true"). So the release is only committed here; it goes to review
+      # when someone presses "Send for review" on Play Console's Publishing
+      # overview - after the store listing is in order too.
       - name: Upload to Play's Wear OS internal testing
         run: |
           if ! google-play bundles publish \
               --bundle android/wear/app/build/outputs/bundle/release/app-release.aab \
-              --track wear:internal; then
+              --track wear:internal \
+              --changes-not-sent-for-review; then
             echo "::error::Upload failed. If Play says the track wear:internal does not exist, add Wear OS as a form factor in Play Console first (\"Shipping it\" in docs/WEAR_OS.md)."
             exit 1
           fi
@@ -392,6 +399,7 @@ jobs:
           {
             echo "### Uploaded the Wear OS app $APP_VERSION ($APP_BUILD_NUMBER) to Play's Wear OS internal testing"
             echo
-            echo "Built from \`$REF\` at $(git rev-parse --short HEAD). Internal testers" \
-              "with a Wear OS watch get it from the Play Store on the watch."
+            echo "Built from \`$REF\` at $(git rev-parse --short HEAD). It is not in" \
+              "review yet: press \"Send for review\" on Play Console's Publishing overview." \
+              "Once approved, internal testers with a Wear OS watch get it from the Play Store."
           } >> "$GITHUB_STEP_SUMMARY"

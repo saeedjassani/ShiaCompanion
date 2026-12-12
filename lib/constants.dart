@@ -21,6 +21,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:shia_companion/pages/zikr/zikr_page.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/services/event_notification_service.dart';
+import 'package:shia_companion/services/prayer_calendar_service.dart';
 import 'package:shia_companion/pages/calendar_page.dart';
 
 import 'data/live_streaming_data.dart';
@@ -36,6 +37,7 @@ import 'package:shia_companion/utils/timezone_database.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:shia_companion/utils/prayer_time_entries.dart';
 import 'package:shia_companion/utils/prayer_times.dart';
+import 'package:shia_companion/utils/calendar_tradition.dart';
 import 'package:shia_companion/utils/prayer_calculation_method.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
@@ -57,6 +59,23 @@ final ValueNotifier<bool> adminState = ValueNotifier(false);
 
 bool get isUserAdmin => adminState.value;
 set isUserAdmin(bool value) => adminState.value = value;
+
+/// Whether the signed-in user holds the super admin claim, which opens
+/// Manage Admins (adding and removing admins). Read alongside [adminState],
+/// and set before it, so a rebuild on the admin claim sees both.
+final ValueNotifier<bool> superAdminState = ValueNotifier(false);
+
+bool get isUserSuperAdmin => superAdminState.value;
+set isUserSuperAdmin(bool value) => superAdminState.value = value;
+
+/// Fires when either claim changes. What lists the admin tools listens to
+/// this rather than [adminState] alone: an admin made super admin keeps
+/// `admin`, so only [superAdminState] changes, and Manage Admins must still
+/// appear.
+final Listenable adminClaimsState = Listenable.merge([
+  adminState,
+  superAdminState,
+]);
 
 final String appName = "Shia Companion";
 final Color appColor = Colors.brown;
@@ -475,6 +494,7 @@ void restoreDayPreferences() {
   lat = SP.prefs.getDouble('lat');
   long = SP.prefs.getDouble('long');
   restorePrayerCalculationMethod();
+  restoreCalendarTradition();
   applyHijriSighting();
 }
 
@@ -668,6 +688,8 @@ Future<bool> initializeLocation({
       // follow the crescent where the reader is.
       await EventNotificationService.instance.rescheduleAll();
     }
+    // The prayer times in the phone's calendar move with the location too.
+    if (locationChanged) unawaited(PrayerCalendarService.instance.refresh());
     return true;
   } catch (e) {
     debugPrint(e.toString());
@@ -903,6 +925,7 @@ Future<void> applyChosenPrayerLocation({
   final methodChanged = await setPrayerLocationCountry(
     countryCode ?? await countryForPrayerLocation(latitude, longitude),
   );
+  if (updateCalendarTradition()) unawaited(applyCalendarTraditionChange());
   final locationChanged = hasPrayerScheduleLocationMoved() || methodChanged;
   if (locationChanged || city != label) needToSchedule = true;
   city = label;
@@ -919,17 +942,35 @@ Future<void> applyChosenPrayerLocation({
     await ZikrReminderService.instance.rescheduleAll();
     await EventNotificationService.instance.rescheduleAll();
   }
+  if (locationChanged) unawaited(PrayerCalendarService.instance.refresh());
 }
 
 /// Reschedules what fires at a prayer time - the azan, and the reminders
-/// and events tied to a prayer - after the reader picks another
+/// and events tied to a prayer - and the times in the phone's calendar,
+/// after the reader picks another
 /// [prayerCalculationMethod]. Republishing the widgets is the caller's.
 Future<void> reschedulePrayerTimeNotifications() async {
+  // The prayer times in the phone's calendar are not notifications, but
+  // move with the method all the same.
+  unawaited(PrayerCalendarService.instance.refresh());
   if (flutterLocalNotificationsPlugin == null || kIsWeb) return;
   // The schedule's fingerprint carries every minute it fires at, so it would
   // be rebuilt at the next app open anyway; this does it now.
   await setUpNotifications();
   await ZikrReminderService.instance.rescheduleAll();
+  await EventNotificationService.instance.rescheduleAll();
+}
+
+/// Brings the widgets and event notifications up to date after the
+/// [calendarTradition] in effect changed: some events now fall on other days.
+/// The Calendar page and Home's Coming up listen to it themselves.
+Future<void> applyCalendarTraditionChange() async {
+  try {
+    await HomeScreenWidgetService.instance.publishCalendar();
+  } catch (e) {
+    debugPrint('Calendar tradition changed, but publishing it failed: $e');
+  }
+  if (flutterLocalNotificationsPlugin == null || kIsWeb) return;
   await EventNotificationService.instance.rescheduleAll();
 }
 
@@ -972,6 +1013,7 @@ Future<void> refreshPrayerLocationCountry({bool announce = false}) async {
   final changed = await setPrayerLocationCountry(
     await countryForPrayerLocation(latitude, longitude),
   );
+  if (updateCalendarTradition()) unawaited(applyCalendarTraditionChange());
   if (!changed) return;
   if (announce && prayerCalculationMethodChoice == null) {
     await notePrayerMethodChangedOnUpdate();

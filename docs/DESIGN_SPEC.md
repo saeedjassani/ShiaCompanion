@@ -79,8 +79,15 @@ light grey in Gray. Success and danger stay the same in every palette.
 Clear is the one palette not made only by recolouring: its prayer card is
 a white surface card with the page's text and the accent as its button,
 so nothing on the page is dark or strongly coloured.
-`test/app_theme_test.dart` checks every palette's contrast. Add a palette
-by adding an enum value, its label in every `app_<code>.arb`, nothing more.
+Last in the list, **Custom** opens a sheet with two sliders, Hue (OKLCH
+degrees) and Intensity (0-200 % of the brown's chroma), and recolours the
+brown the same way (`AppPalette.custom`), so its contrast holds at any
+setting. The app follows the sliders as they move and saves when one is
+let go, as `custom:<hue>:<intensity>`.
+`test/app_theme_test.dart` checks every palette's contrast, and a sweep of
+custom hues and intensities. Add a palette by adding a static constant to
+`AppPalette` and `values`, its label in every `app_<code>.arb`, nothing
+more.
 The home-screen widgets follow it too: the app publishes the palette's
 prayer-card colours (fill, border, the three text tones, divider, gold,
 the calendar's event colours) with the
@@ -473,11 +480,38 @@ it, its prayer times included (mockups `R5-Calendar`, `T-Calendar-R5`,
 - **Prayer times in another city** · "Times for 24 October somewhere
   else, e.g. Karbala": a card row opening the look-up city picker on that
   date. No footnote under it.
+- **Prayer times in your calendar** · "Add them to Google or Apple
+  Calendar" (calendar icon), or once added "In Personal through 27
+  December" (calendar-check icon): the same card row under it, opening the
+  page below. Android and iOS only, and only with a location.
 - **Tablet:** the month full width, then the day, its event and the city
   row on the left and the card on the right (340 px), listing all eight
   times top to bottom. **Desktop and web:** the month on the left, the day
   in a 360 px column on the right with the same vertical card. The cells
   are the phone's, 64 px tall: no event names in them on any screen.
+
+### Prayer times in your calendar
+From the Calendar page's row and Settings → Prayer times (On/Off). A
+large-title page that puts the prayer times in one of the phone's
+calendars - a Google account's shows in Google Calendar, iCloud's in Apple
+Calendar (`PrayerCalendarService`):
+- **Calendar** (once added): the calendar's name, "Through 27 December",
+  and a chevron that picks another (the times move there).
+- **Times**: the eight times with round ticks, the five prayers ticked by
+  default; at least one stays ticked.
+- **How far ahead**: 1 week · 2 weeks · 1 month (default), a segmented
+  switcher.
+- A footnote: each time is a 15-minute event marked free; opening the app
+  keeps them that far ahead and moves them when the city or method
+  changes.
+- Docked at the bottom, **Add to calendar** (filled): asks for calendar
+  access, then "Choose a calendar" (a sheet of the writable calendars,
+  each with its colour dot and account) when there is more than one, and
+  says "Added 150 prayer times to Personal". Once added it becomes
+  **Remove from calendar** (danger outline), which takes out every event
+  the app added. Until then the ticks and range are a draft; after, each
+  change is written as it is made.
+- No location: a note and **Choose city** instead of the button.
 
 ### Azan
 Today's prayer notifications page, from Settings → Prayer times → Azan:

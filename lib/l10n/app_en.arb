@@ -2593,6 +2593,22 @@
   "paletteBlue": "Blue",
   "palettePurple": "Purple",
   "paletteMaroon": "Maroon",
+  "paletteCustom": "Custom",
+  "@paletteCustom": {
+    "description": "Color option, last in the list: a color the reader makes with two sliders. Keep it short."
+  },
+  "paletteCustomTitle": "Custom color",
+  "@paletteCustomTitle": {
+    "description": "Title of the sheet where the reader makes their own color with two sliders."
+  },
+  "paletteCustomHue": "Hue",
+  "@paletteCustomHue": {
+    "description": "Slider label in the custom color sheet: which color (red, green, blue...) along the rainbow."
+  },
+  "paletteCustomIntensity": "Intensity",
+  "@paletteCustomIntensity": {
+    "description": "Slider label in the custom color sheet: from gray to strongly colored."
+  },
   "prayerTimesTitle": "Prayer times",
   "@prayerTimesTitle": {
     "description": "Caption of Home's prayer card, and its screen-reader label."
@@ -4213,6 +4229,47 @@
   "@settingsPrayerMethodIraq": {
     "description": "A Shia prayer time method: the times the holy shrines of Najaf and Karbala announce. Also beside Calculation method in Settings when chosen."
   },
+  "settingsEventDates": "Event dates",
+  "@settingsEventDates": {
+    "description": "Settings, Prayer times (beside Adjust Hijri date): whose dates the Islamic calendar's events follow, where communities remember an event on different days (e.g. Imam Reza's martyrdom)."
+  },
+  "settingsEventDatesBody": "Some events are remembered on different dates in different places: Imam Reza's martyrdom, for one, is on 17 Safar in the Indian subcontinent and at the end of Safar in Iran and Iraq. Choose whose dates the calendar, the widgets and event notifications follow.",
+  "@settingsEventDatesBody": {
+    "description": "Under the title of the Event dates sheet. 'Event notifications' as in eventNotificationsTitle."
+  },
+  "settingsEventDatesAutomaticHint": "By your location: {tradition}",
+  "@settingsEventDatesAutomaticHint": {
+    "description": "Under Automatic in the Event dates sheet: the dates it uses at the reader's location, e.g. 'By your location: Indian subcontinent'.",
+    "placeholders": {
+      "tradition": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsEventDatesAutomaticNoLocation": "Every date until your location is known",
+  "@settingsEventDatesAutomaticNoLocation": {
+    "description": "Under Automatic in the Event dates sheet before the reader's location is known: until then the calendar shows every date (settingsEventDatesAll)."
+  },
+  "settingsEventDatesSubcontinent": "Indian subcontinent",
+  "@settingsEventDatesSubcontinent": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: the dates Shia communities of India, Pakistan and Bangladesh keep."
+  },
+  "settingsEventDatesSubcontinentHint": "India, Pakistan and Bangladesh",
+  "@settingsEventDatesSubcontinentHint": {
+    "description": "Under Indian subcontinent in the Event dates sheet."
+  },
+  "settingsEventDatesIranIraq": "Iran and Iraq",
+  "@settingsEventDatesIranIraq": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: the dates of Iran's official calendar and Iraq's shrines."
+  },
+  "settingsEventDatesAll": "Every date",
+  "@settingsEventDatesAll": {
+    "description": "A choice in the Event dates sheet, and beside Event dates in Settings: every date any community gives, so an event can show on more than one day."
+  },
+  "settingsEventDatesAllHint": "Each event on every date it is remembered on",
+  "@settingsEventDatesAllHint": {
+    "description": "Under Every date in the Event dates sheet."
+  },
   "prayerMethodNoticeIraqTitle": "Prayer times now match the holy shrines",
   "@prayerMethodNoticeIraqTitle": {
     "description": "Shown once on Home's prayer times card, to a reader in Iraq whose times an update moved onto the holy shrines' method."
@@ -4908,5 +4965,165 @@
   "quranReciterWholeSurah": "The whole surah in one recording",
   "@quranReciterWholeSurah": {
     "description": "Under the other reciter's name in the reciter sheet: the surah is one continuous recording."
+  },
+  "prayerCalendarTitle": "Prayer times in your calendar",
+  "@prayerCalendarTitle": {
+    "description": "Title of the page that adds the prayer times to a calendar on the phone (Google Calendar, Apple Calendar), and of its row on the Calendar page and in Settings."
+  },
+  "prayerCalendarSubtitle": "Google Calendar, Apple Calendar or any calendar on this phone",
+  "@prayerCalendarSubtitle": {
+    "description": "Under the title of the page that adds the prayer times to a calendar: which calendars it can use. Keep Google Calendar and Apple Calendar as the apps are called in the language."
+  },
+  "prayerCalendarRowHint": "Add them to Google or Apple Calendar",
+  "@prayerCalendarRowHint": {
+    "description": "Under 'Prayer times in your calendar' on the Calendar page, before any have been added: what the row does. 'Them' is the prayer times."
+  },
+  "prayerCalendarRowOn": "In {calendar} through {date}",
+  "@prayerCalendarRowOn": {
+    "placeholders": {
+      "calendar": {
+        "type": "String",
+        "example": "Home"
+      },
+      "date": {
+        "type": "String",
+        "example": "28 December"
+      }
+    },
+    "description": "Under 'Prayer times in your calendar' once they have been added: the calendar they are in (its name on the phone) and the last day they reach."
+  },
+  "prayerCalendarCalendarLabel": "Calendar",
+  "@prayerCalendarCalendarLabel": {
+    "description": "Group heading on the prayer-times-in-your-calendar page, over the calendar (Google, iCloud...) the times are in."
+  },
+  "prayerCalendarFilledThrough": "Through {date}",
+  "@prayerCalendarFilledThrough": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "28 December"
+      }
+    },
+    "description": "Under the calendar's name: the last day the prayer times in it reach."
+  },
+  "prayerCalendarTimesLabel": "Times",
+  "@prayerCalendarTimesLabel": {
+    "description": "Group heading over the prayer times (Fajr, Sunrise, Zuhr...) to tick for the calendar."
+  },
+  "prayerCalendarDaysLabel": "How far ahead",
+  "@prayerCalendarDaysLabel": {
+    "description": "Group heading over the choice of how many days of prayer times go in the calendar: 1 week, 2 weeks, 1 month."
+  },
+  "prayerCalendarDays7": "1 week",
+  "@prayerCalendarDays7": {
+    "description": "Choice under 'How far ahead': a week of prayer times in the calendar. Short: three of these share a row."
+  },
+  "prayerCalendarDays14": "2 weeks",
+  "@prayerCalendarDays14": {
+    "description": "Choice under 'How far ahead': two weeks of prayer times in the calendar. Short: three of these share a row."
+  },
+  "prayerCalendarDays30": "1 month",
+  "@prayerCalendarDays30": {
+    "description": "Choice under 'How far ahead': a month (30 days) of prayer times in the calendar. Short: three of these share a row."
+  },
+  "prayerCalendarFootnote": "Each time is a 15-minute event, marked free so it blocks nothing. A Google account's calendar shows in Google Calendar, an iCloud one in Apple Calendar. Opening the app keeps the times {range} ahead, and moves them if your city or calculation method changes.",
+  "@prayerCalendarFootnote": {
+    "placeholders": {
+      "range": {
+        "type": "String",
+        "example": "1 month"
+      }
+    },
+    "description": "Footnote on the prayer-times-in-your-calendar page. {range} is the choice under 'How far ahead' (prayerCalendarDays7/14/30). 'Marked free' is the calendar's free/busy setting. 'Calculation method' as in settingsPrayerMethod."
+  },
+  "prayerCalendarAdd": "Add to calendar",
+  "@prayerCalendarAdd": {
+    "description": "Button that puts the ticked prayer times in a calendar on the phone."
+  },
+  "prayerCalendarRemove": "Remove from calendar",
+  "@prayerCalendarRemove": {
+    "description": "Button that takes every prayer time the app added out of the calendar again, and stops adding them."
+  },
+  "prayerCalendarChoose": "Choose a calendar",
+  "@prayerCalendarChoose": {
+    "description": "Title of the list of the phone's calendars (Google, iCloud...) to put the prayer times in."
+  },
+  "prayerCalendarAdded": "{count, plural, =1{Added 1 prayer time to {calendar}} other{Added {count} prayer times to {calendar}}}",
+  "@prayerCalendarAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "calendar": {
+        "type": "String",
+        "example": "Home"
+      }
+    },
+    "description": "Message after the prayer times went into a calendar: how many events, and the calendar's name on the phone."
+  },
+  "prayerCalendarUpToDate": "The prayer times in {calendar} are up to date",
+  "@prayerCalendarUpToDate": {
+    "placeholders": {
+      "calendar": {
+        "type": "String",
+        "example": "Home"
+      }
+    },
+    "description": "Message after choosing a calendar that already has every prayer time: nothing needed adding."
+  },
+  "prayerCalendarRemoved": "Prayer times removed from {calendar}",
+  "@prayerCalendarRemoved": {
+    "placeholders": {
+      "calendar": {
+        "type": "String",
+        "example": "Home"
+      }
+    },
+    "description": "Message after the prayer times the app added were taken out of the calendar."
+  },
+  "prayerCalendarNoAccess": "Shia Companion isn't allowed to use your calendar",
+  "@prayerCalendarNoAccess": {
+    "description": "Message when calendar access was refused, with an Open Settings button (commonOpenSettings). Keep Shia Companion in Latin letters."
+  },
+  "prayerCalendarNoCalendars": "There's no calendar on this phone to add events to. Add a Google or iCloud account in your phone's settings.",
+  "@prayerCalendarNoCalendars": {
+    "description": "Message when the phone has no calendar the app can write to."
+  },
+  "prayerCalendarFailed": "Couldn't update your calendar. Try again.",
+  "@prayerCalendarFailed": {
+    "description": "Message when adding prayer times to the calendar, or taking them out, failed."
+  },
+  "prayerCalendarCalendarGone": "That calendar is no longer on this phone. Choose another.",
+  "@prayerCalendarCalendarGone": {
+    "description": "Message when the calendar the prayer times were going in was deleted or its account removed."
+  },
+  "prayerCalendarNoLocation": "Choose your city first, so the times are right for where you are.",
+  "@prayerCalendarNoLocation": {
+    "description": "On the prayer-times-in-your-calendar page when no location is set yet, above a Choose city button (prayerChooseCity)."
+  },
+  "prayerCalendarEventNote": "{prayer} time for {place}, from Shia Companion",
+  "@prayerCalendarEventNote": {
+    "placeholders": {
+      "prayer": {
+        "type": "String",
+        "example": "Fajr"
+      },
+      "place": {
+        "type": "String",
+        "example": "London"
+      }
+    },
+    "description": "Notes of each prayer-time event the app adds to the calendar. {prayer} is the time's name, as in prayerFajr...prayerMidnight (it can be Sunrise or Midnight too); {place} is the city the times are for. Keep Shia Companion in Latin letters."
+  },
+  "prayerCalendarEventNoteNoPlace": "{prayer} time, from Shia Companion",
+  "@prayerCalendarEventNoteNoPlace": {
+    "placeholders": {
+      "prayer": {
+        "type": "String",
+        "example": "Fajr"
+      }
+    },
+    "description": "Notes of each prayer-time event the app adds to the calendar, when the place has no name. {prayer} is the time's name, as in prayerFajr...prayerMidnight. Keep Shia Companion in Latin letters."
   }
 }

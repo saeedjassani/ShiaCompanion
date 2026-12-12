@@ -13,6 +13,7 @@ import '../services/content_request_service.dart';
 import '../services/event_notification_service.dart';
 import '../services/home_screen_widget_service.dart';
 import '../services/location_service.dart';
+import '../services/prayer_calendar_service.dart';
 import '../services/preferences_sync_service.dart';
 import '../services/rating_prompt_service.dart';
 import '../services/session_refresh_service.dart';
@@ -22,6 +23,7 @@ import '../theme/shia_colors.dart';
 import '../utils/app_text_scale.dart';
 import '../utils/external_launch.dart';
 import '../utils/font_preferences.dart';
+import '../utils/calendar_tradition.dart';
 import '../utils/prayer_calculation_method.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/sign_in_flow.dart';
@@ -34,6 +36,7 @@ import '../services/zikr_translations.dart';
 import '../widgets/language_settings.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
+import '../widgets/calendar_tradition_sheet.dart';
 import '../widgets/prayer_method_sheet.dart';
 import '../widgets/reader_text_sheet.dart';
 import '../widgets/theme_mode_picker.dart';
@@ -45,6 +48,7 @@ import 'account_page.dart';
 import 'city_picker.dart';
 import 'downloaded_audio_page.dart';
 import 'event_notifications_page.dart';
+import 'prayer_calendar_page.dart';
 import 'prayer_notifications_page.dart';
 import 'scheduled_notifications_page.dart';
 import 'whats_new_page.dart';
@@ -309,6 +313,22 @@ class _SettingsPageState extends State<SettingsPage> {
                       onTap: _pickHijriAdjustment,
                     ),
                     _SettingsRow(
+                      icon: const _RowGlyph(OutlineGlyph.calendar),
+                      title: l10n.settingsEventDates,
+                      value: calendarTraditionChoice == null
+                          ? l10n.settingsPrayerMethodAutomatic
+                          : calendarTraditionLabel(
+                              l10n,
+                              calendarTradition.value,
+                            ),
+                      onTap: () async {
+                        final changed = await showCalendarTraditionSheet(
+                          context,
+                        );
+                        if (changed && mounted) setState(() {});
+                      },
+                    ),
+                    _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.eye),
                       title: l10n.settingsPrayerTimesShown,
                       value: l10n.settingsPrayerTimesShownValue(
@@ -321,6 +341,18 @@ class _SettingsPageState extends State<SettingsPage> {
                         if (changed && mounted) setState(() {});
                       },
                     ),
+                    if (PrayerCalendarService.isSupported)
+                      _SettingsRow(
+                        icon: const _RowGlyph(OutlineGlyph.calendarCheck),
+                        title: l10n.prayerCalendarTitle,
+                        value: PrayerCalendarService.instance.isOn
+                            ? l10n.settingsOn
+                            : l10n.settingsOff,
+                        onTap: () async {
+                          await showPrayerCalendarPage(context);
+                          if (mounted) setState(() {});
+                        },
+                      ),
                   ],
                 ),
               ],

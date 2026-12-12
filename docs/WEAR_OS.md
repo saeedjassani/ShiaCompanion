@@ -44,6 +44,21 @@ cd android/wear
 ./gradlew :app:recordRoborazziDebug    # screenshots -> app/build/outputs/roborazzi/
 ```
 
+**Round screens.** Every item in a `TransformingLazyColumn` applies
+`rememberRoundScreenTransformationSpec()` (`ui/RoundScreenFit.kt`): Material
+components through `transformation = SurfaceTransformation(spec)`, the app's
+own rows through `transformingSurface`/`transforming` (`ui/ListItems.kt`),
+each after `Modifier.transformedHeight(this, spec)`. It is Wear's
+`rememberTransformationSpec()` plus a fit: each item is scaled down as far as
+it takes for its rounded box to stay inside the circle, and fades out where
+it would have to shrink below 30%. Wear's spec alone shrinks rows only deep
+in the edge zone, and Play rejected both 100146 and 100147 ("Watch shapes")
+for rows and text cut off just inside it. Items must fill the list's width.
+`RoundScreenFitTest` draws each list screen unmasked, scrolls it top to
+bottom in 4% steps, and fails on any pixel outside the circle (failing
+frames are kept in `app/build/outputs/round-fit/`); a new screen or list
+item belongs in it.
+
 Library versions are the newest that build with the phone app's toolchain (AGP
 8.13, compileSdk 36). Wear Compose 1.7 needs AGP 9.1 and compileSdk 37; move
 both builds up together.
@@ -115,13 +130,25 @@ Things a screenshot cannot show:
    build only ever goes to those.
 3. **Run the upload:** Actions -> Internal testing -> Run workflow with
    *platforms* `wear`. It tests, builds a signed bundle with the phone's
-   upload key, and uploads it to the `wear:internal` track. Add testers who
+   upload key, and uploads it to the `wear:internal` track. Wear OS builds
+   are reviewed, and the upload doesn't send them (Play refuses to from the
+   API once it has rejected one): press **Send for review** on Play
+   Console's Publishing overview. Add testers who
    own Wear OS watches to that track in Play Console; they install from the
    Play Store on the watch.
 4. **Check the version codes** in the run's log the first time (below).
-5. **Store listing:** Wear OS screenshots (from the artifact, or the
-   emulator), and the Wear OS quality checklist (dark, round-friendly, works
-   offline, tile and complication previews). The tile's picker preview
+5. **Store listing:** Wear OS screenshots, and the Wear OS quality checklist
+   (dark, round-friendly, works offline, tile and complication previews). The
+   full description must name the tile and the complications: Play rejected
+   100146 for leaving them out (2026-11-28; the wording is in
+   `docs/STORE_LISTING.md`). Actions -> **Play Wear OS listing** puts both
+   on Play: every language's Google Play full description from
+   `docs/STORE_LISTING.md`, and `StoreScreenshotTest`'s five square
+   screenshots as the Wear OS screenshots
+   (`scripts/play_listing/wear_listing.py`). Its *dry_run* (the default)
+   prints the description diffs and the screenshots there now; a real run
+   commits without sending for review. It leaves alone a language whose
+   description differs from the doc by more than the Wear OS line. The tile's picker preview
    (`res/drawable/tile_preview.xml`) is still the Maghrib glyph; replace it
    with a screenshot of the tile from a device.
 6. Promote from the Wear OS internal track when ready.

@@ -193,12 +193,18 @@ final Map<(Brightness, AppPalette, bool), ThemeData> _themes = {};
 
 /// The theme for [brightness] in [palette], in the Urdu font while the app
 /// shows Urdu ([LanguageProvider.usesUrduFont]).
-ThemeData _themeFor(Brightness brightness, AppPalette palette, bool urdu) =>
-    _themes[(brightness, palette, urdu)] ??= buildAppTheme(
-      brightness,
-      palette: palette,
-      fontFamily: urdu ? UrduFont.family : null,
-    );
+ThemeData _themeFor(Brightness brightness, AppPalette palette, bool urdu) {
+  // A custom color's sliders make a new palette every frame of a drag: keep
+  // the themes of the latest only.
+  if (palette.isCustom) {
+    _themes.removeWhere((key, _) => key.$2.isCustom && key.$2 != palette);
+  }
+  return _themes[(brightness, palette, urdu)] ??= buildAppTheme(
+    brightness,
+    palette: palette,
+    fontFamily: urdu ? UrduFont.family : null,
+  );
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key, this.showFirstRunSetup = false}) : super(key: key);

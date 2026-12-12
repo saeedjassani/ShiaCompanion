@@ -40,6 +40,7 @@ import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/services/event_notification_service.dart';
+import 'package:shia_companion/services/prayer_calendar_service.dart';
 import 'package:shia_companion/utils/deep_links.dart';
 import 'package:shia_companion/utils/font_preferences.dart';
 import 'package:shia_companion/utils/hadith_loader.dart';
@@ -470,6 +471,16 @@ class _MyHomePageState extends State<MyHomePage>
       return;
     }
 
+    final authorSlug = libraryAuthorSlugOf(target);
+    if (authorSlug != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final route = LibraryPage(authorSlug: authorSlug);
+        pushRootPageRoute(route) ?? pushPageRoute(context, route);
+      });
+      return;
+    }
+
     // A retired duplicate's slug still resolves, to the copy that survived, so
     // old links and saved positions do not dead-end.
     final bookSlug = await LibraryService.resolveBookSlug(
@@ -804,6 +815,8 @@ class _MyHomePageState extends State<MyHomePage>
       // From today, every launch: what was the year's spread-out plan when
       // the app was last opened becomes every event of the weeks ahead.
       await EventNotificationService.instance.rescheduleAll();
+      // Tops the prayer times in the phone's calendar up as the days go by.
+      unawaited(PrayerCalendarService.instance.refresh());
     }
     await HomeScreenWidgetService.instance.publishAll();
     setState(() {});
