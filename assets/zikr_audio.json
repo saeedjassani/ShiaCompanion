@@ -1382,5 +1382,19 @@
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
     }
+  ],
+  "AE17": [
+    {
+      "file": "ae17_abd_azim_96k.mp3",
+      "label": "Ziyarat of Abd al-Azim al-Hasani",
+      "reciter": "Mustafa al-Sarraf"
+    }
+  ],
+  "AH7": [
+    {
+      "file": "ah7_salawat_jawad_96k.mp3",
+      "label": "Salawat upon Imam al-Jawad",
+      "reciter": "Unknown"
+    }
   ]
 }
