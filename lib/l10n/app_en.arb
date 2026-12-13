@@ -2593,6 +2593,22 @@
   "paletteBlue": "Blue",
   "palettePurple": "Purple",
   "paletteMaroon": "Maroon",
+  "paletteCustom": "Custom",
+  "@paletteCustom": {
+    "description": "Color option, last in the list: a color the reader makes with two sliders. Keep it short."
+  },
+  "paletteCustomTitle": "Custom color",
+  "@paletteCustomTitle": {
+    "description": "Title of the sheet where the reader makes their own color with two sliders."
+  },
+  "paletteCustomHue": "Hue",
+  "@paletteCustomHue": {
+    "description": "Slider label in the custom color sheet: which color (red, green, blue...) along the rainbow."
+  },
+  "paletteCustomIntensity": "Intensity",
+  "@paletteCustomIntensity": {
+    "description": "Slider label in the custom color sheet: from gray to strongly colored."
+  },
   "prayerTimesTitle": "Prayer times",
   "@prayerTimesTitle": {
     "description": "Caption of Home's prayer card, and its screen-reader label."
