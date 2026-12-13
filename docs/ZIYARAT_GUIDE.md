@@ -1279,6 +1279,22 @@ AL15, G7, AI16, AI4; (C) B1, AC2, I9, G12, AI11, E136, AI5, AP12, AG2
 branch `scratch-push-check-478` the session could not delete (the proxy
 refuses branch deletes). The owner can delete it.
 
+**Session 33 (2026-12-05, night): Urdu for sixteen entries.**
+
+- No autopilot PR was open; this run starts from master. Three opus
+  agents in parallel filled Urdu from the Urdu Mafatih (`web_source.py
+  duasco`): E3 70 of 71 (`dua-after-ziarat-imams-2`, not
+  `dua-after-ziarat-imams`), G74 all 80 (`ziarat-rajab`), AN1 merits
+  only (its ziyarat is on no page); AL15 62 of 65, G7 48 of 49 (AG18's
+  reviewed Urdu), AI16 38 of 39 and merits, AI4 25 of 32 and merits;
+  B1, I9, G12, AI11, AI5, AP12, AG2 all, AC2 26 of 27, E136 12 of 13,
+  with merits where the pages have them. Read by two independent Urdu
+  reviewers (opus): no misalignment, 14 fixes. Notes in the sixteen
+  "(2026-12-05, night)" sections of SOURCES.md and the review note after
+  them; review items "Session 33" in the review file (76).
+- The usage status showed a yellow seven-day warning throughout; not a
+  stop.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
@@ -1287,7 +1303,7 @@ refuses branch deletes). The owner can delete it.
 2. **Reviews waiting on the owner or a native reader:** all in
    `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
    each with a recommendation, plus four lists of native-reader notes and
-   the items sessions 23-28, 30 and 31 added). Apply any the owner has
+   the items sessions 23-28, 30, 31 and 33 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1314,11 +1330,12 @@ refuses branch deletes). The owner can delete it.
      once PR #498, its machine translation, is merged or closed - then
      the published Urdu replaces the MT segment by segment);
    - (done in session 31: AH5, AG5 (but tab 6), E12, AL7)
-   - **next run:** AN1 73, E3 69 (`dua-after-ziarat-imams`), G74 68,
-     AL15 65, G7 49 (vs AG18), AI16 39 (`masjid-zaid`), AI4 32, B1 27,
-     AC2 27, I9 25 - about three sets of these, one opus agent each;
+   - (done in session 33: E3, G74, AL15, G7, AI16, AI4, B1, AC2, I9,
+     G12, AI11, E136, AI5, AP12, AG2, and AN1's merits; AN1's ziyarat
+     is on no page of the site - Balad's page says none is narrated)
    - (done in session 30: G83, G75, AG8, AC3, AK6; AG6 partly)
-   - small (<25 each): G12, AI11, E136, AI5, AP12, AG2, G26, G29, AP4,
+   - **next run** (the last Urdu left, small, <25 each): G26, G29, AP4
+     (only once MT PR #473 is merged or closed),
      G78, B3, and the short non-Mafatih forms G50-G82, which have no
      page.
    - G13 (Jamia Kabira, 414) is on `ziarat-jamia-kabira`, but CLAUDE.md
