@@ -315,3 +315,6 @@ scripts/duas_audio_map.json
 # when their ARB edits did not overlap. See docs/TRANSLATIONS.md.
 lib/l10n/app_localizations*.dart
 .claude/worktrees/
+
+# Source maps from building functions/ (tsc sourceMap); only index.js is committed.
+functions/lib/*.map
