@@ -48,7 +48,10 @@
   },
   "02-17": {
     "content": "Martyrdom of Imam Ali ibn‐e‐Moosa ar‐Riza(a.s.) – the 8th Holy Imam ‐ (203 A.H.)",
-    "color": 0
+    "color": 0,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "02-20": {
     "content": "Arbaeen of martyrs of Karbala",
@@ -63,7 +66,10 @@
   "02-29": {
     "content": "Martyrdom of Imam Ali ibn‐e‐Moosa ar‐Riza(a.s.) – the 8th Holy Imam ‐ (203 A.H.)",
     "color": 0,
-    "major": true
+    "major": true,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "03-01": {
     "content": "Shahadate Janabe Mohsin (a.s.)\nLaylat al‐Mabit: Imam Ali (a.s.) slept in the Prophet's bed as Prophet Muhammad (s.a.w.a.) left Makkah on the Hijrat to Madina\nMay Allah (s.w.t.) curse the killers of Janabe Mohsin (a.s.) (and those who set fire on the door of Lady Zahra (s.a.)) and hasten the reappearance of the Avenger (a.t.f.s.) of his blood.",
@@ -71,7 +77,10 @@
   },
   "03-04": {
     "content": "Shahadat of Hazrat Fatima Masooma‐e‐Qum(a.s.) – (201 A.H.)",
-    "color": 0
+    "color": 0,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "03-08": {
     "content": "Martyrdom of Imam Hasan Askari(a.s.) – the 11th Holy Imam ‐ (260 A.H.)\n\nBeginning of Ghaibat‐e‐Sughra of Imam Mohammad Mehdi(atfs) ‐ the 12th Holy Imam",
@@ -106,11 +115,17 @@
   },
   "04-10": {
     "content": "Death of Hazrat Fatima Masooma‐e‐Qum(a.s.) – (201 A.H.)",
-    "color": 0
+    "color": 0,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "05-05": {
     "content": "Birth of Hazrat Zainab bint‐e‐Ali(a.s.) – (5 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "05-06": {
     "content": "Battle of Mauta – (8 A.H.)\n\nMartyrdom of Hazrat Jafer Tayyar(a.s.)",
@@ -126,7 +141,10 @@
   },
   "05-15": {
     "content": "Birth of Imam Ali Zain‐al‐Abideen(a.s.) – the 4th Holy Imam ‐ (38 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "06-03": {
     "content": "Death of Hazrat Fatima Zahra(s.a.) – (11 A.H.)",
@@ -153,7 +171,8 @@
   },
   "07-02": {
     "content": "Birth of Imam Ali Naqi al‐Hadi(a.s.) – the 10th Holy Imam ‐ (214 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": []
   },
   "07-03": {
     "content": "Martyrdom of Imam Ali Naqi al‐Hadi(a.s.) – the 10th Holy Imam ‐ (254 A.H.)",
@@ -162,7 +181,10 @@
   },
   "07-05": {
     "content": "Birth of Imam Ali Naqi al‐Hadi(a.s.) – the 10th Holy Imam ‐ (214 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "07-10": {
     "content": "Birth of Imam Mohammad Taqi al‐Jawwad(a.s.) – the 9th Holy Imam ‐ (195 A.H.)",
@@ -201,7 +223,10 @@
   },
   "07-26": {
     "content": "Death of Hazrat Abu Talib(a.s.)",
-    "color": 0
+    "color": 0,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "07-27": {
     "content": "Eid‐e‐Mab'ath\nBe'sat ‐ the declaration of prophethood of Prophet Muhammad(sawaw)",
@@ -214,7 +239,10 @@
   },
   "08-01": {
     "content": "Birth of Hazrat Zainab bint‐e‐Ali(a.s.) ‐ (5 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "08-03": {
     "content": "Birth of Imam Hussain(a.s.) ‐ the 3rd Holy Imam ‐ (4 A.H.)",
@@ -227,7 +255,10 @@
   },
   "08-05": {
     "content": "Birth of Imam Ali Zain‐al‐Abideen(a.s.) ‐ the 4th Holy Imam ‐ (38 A.H.)",
-    "color": 1
+    "color": 1,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "08-07": {
     "content": "Birth of Hazrat Qasim ibn‐e‐Hasan(a.s.) ‐ (48 A.H.)",
@@ -249,7 +280,10 @@
   },
   "09-07": {
     "content": "Death of Hazrat Abu Talib(a.s.)",
-    "color": 0
+    "color": 0,
+    "traditions": [
+      "subcontinent"
+    ]
   },
   "09-10": {
     "content": "Death of Hazrat Khadija(a.s.) ‐ wife of Prophet Mohammad (sawaw)",
@@ -315,7 +349,8 @@
   },
   "11-23": {
     "content": "Shahadat of Imam Ali Raza (a.s.)",
-    "color": 0
+    "color": 0,
+    "traditions": []
   },
   "11-25": {
     "content": "Dahwul Arz\n\nWiladat of Hazrat Ibrahim (a.s.) and Hazrat Isa (a.s.)",
@@ -355,7 +390,10 @@
   "12-15": {
     "content": "Wiladat e Imam Ali Naqi (a.s.)",
     "color": 1,
-    "major": true
+    "major": true,
+    "traditions": [
+      "iran_iraq"
+    ]
   },
   "12-18": {
     "content": "Eid e Ghadeer\nThe greatest Eid of Islam. On this day the religion of Islam was completed by annoucing the Mastership of Ameerul Momineen Ali (as) by Prophet Mohammad (saww).",

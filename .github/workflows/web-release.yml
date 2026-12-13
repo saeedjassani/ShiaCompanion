@@ -12,8 +12,13 @@ name: Web release
 # change idempotent: an edit that leaves the version alone finds its tag
 # already there and stops at the gate.
 #
-# workflow_dispatch is kept for re-deploying an existing tag (a rollback is
-# just dispatching this workflow against an older tag).
+# workflow_dispatch is for re-deploying an existing tag (a rollback is just
+# dispatching this workflow against an older tag) and for manually deploying
+# the current branch to live without a version bump: Actions -> Web release
+# -> Run workflow, pick the branch above, set "deploy" to "live". The manual
+# path still runs the analyze/test verify job and the visual tests before
+# anything reaches production; it only skips the version-tag gate, and it
+# does not create a tag.
 on:
   push:
     branches:
@@ -22,9 +27,17 @@ on:
       - 'pubspec.yaml'
   workflow_dispatch:
     inputs:
+      deploy:
+        description: 'What to deploy (tag = redeploy an existing release tag; live = deploy the branch picked above to live, no version bump)'
+        type: choice
+        options:
+          - tag
+          - live
+        default: tag
       ref:
-        description: 'Tag to deploy (e.g. v3.3.2)'
-        required: true
+        description: 'Tag to redeploy (e.g. v3.3.2), or branch/commit to deploy when "deploy" is "live" (blank = the branch picked above)'
+        required: false
+        default: ''
 
 concurrency:
   group: web-release
@@ -37,6 +50,7 @@ jobs:
     outputs:
       release: ${{ steps.decide.outputs.release }}
       tag: ${{ steps.decide.outputs.tag }}
+      label: ${{ steps.decide.outputs.label }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -51,14 +65,32 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.event.inputs.deploy }}" = "live" ]; then
+              # Manual deploy: whatever is checked out (the branch picked
+              # above, or the ref input) goes live as-is — no version bump
+              # and no new tag. The verify job and the visual tests still
+              # run before anything reaches production.
+              ref="${{ github.event.inputs.ref || github.ref }}"
+              ref="${ref#refs/heads/}"
+              echo "release=true" >> "$GITHUB_OUTPUT"
+              echo "label=manual deploy of $ref" >> "$GITHUB_OUTPUT"
+              echo "Manually deploying $ref to live."
+              exit 0
+            fi
+
             # Redeploying an existing tag. The checkout is that tag, so this
             # still catches dispatching a ref whose pubspec says something else.
             ref="${{ github.event.inputs.ref }}"
+            if [ -z "$ref" ]; then
+              echo "::error::Pick a tag to redeploy, or set 'deploy' to 'live' to deploy the branch picked above."
+              exit 1
+            fi
             if [ "${ref#v}" != "$version" ]; then
               echo "::error::Ref $ref does not match pubspec version $version."
               exit 1
             fi
             echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "label=$tag" >> "$GITHUB_OUTPUT"
             echo "Redeploying $ref."
             exit 0
           fi
@@ -71,6 +103,7 @@ jobs:
             echo "$tag already exists — pubspec.yaml changed without a version bump. Nothing to release."
           else
             echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "label=$tag" >> "$GITHUB_OUTPUT"
             echo "Releasing $tag."
           fi
 
@@ -140,11 +173,13 @@ jobs:
       - name: Publish the deployed URL to the run summary
         if: always() && steps.live.outputs.details_url
         env:
-          TAG: "${{ needs.gate.outputs.tag }}"
+          LABEL: "${{ needs.gate.outputs.label }}"
           URL: "${{ steps.live.outputs.details_url }}"
         run: |
           {
-            echo "### Released ${TAG} to production"
+            echo "### Deployed to production"
+            echo
+            echo "${LABEL}"
             echo
             echo "${URL}"
           } >> "$GITHUB_STEP_SUMMARY"

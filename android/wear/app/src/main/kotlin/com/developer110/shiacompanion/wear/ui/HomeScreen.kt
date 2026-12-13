@@ -38,7 +38,6 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.developer110.shiacompanion.wear.R
 import com.developer110.shiacompanion.wear.data.SyncProblem
@@ -67,8 +66,8 @@ fun HomeScreen(
     val state = buildHomeState(snapshot, now, zone)
     val listState = rememberTransformingLazyColumnState()
     // Every item shrinks and fades as it nears the round screen's top or
-    // bottom edge, so none is cut off there (see ListItems.kt).
-    val spec = rememberTransformationSpec()
+    // bottom edge, and never past the circle (see RoundScreenFit.kt).
+    val spec = rememberRoundScreenTransformationSpec()
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
@@ -433,9 +432,11 @@ private fun CalendarButton(
         transformation = transformation,
         icon = { Icon(painterResource(R.drawable.ic_calendar), contentDescription = null) },
         label = {
+            // Two lines, so a long month ("Jumada al-Akhirah") wraps
+            // instead of being cut short.
             Text(
                 day?.dateLine ?: stringResource(R.string.calendar),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         },
