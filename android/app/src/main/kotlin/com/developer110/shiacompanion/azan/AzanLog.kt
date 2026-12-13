@@ -27,6 +27,18 @@ internal object AzanLog {
         }
     }
 
+    /**
+     * Something worth counting that isn't a failure: a non-fatal of its own
+     * kind, so it groups apart from the errors.
+     */
+    fun report(tag: String, message: String) {
+        Log.i(tag, message)
+        crashlytics {
+            it.log("$tag: $message")
+            it.recordException(AzanPlaybackReport(message))
+        }
+    }
+
     private inline fun crashlytics(block: (FirebaseCrashlytics) -> Unit) {
         try {
             block(FirebaseCrashlytics.getInstance())
@@ -37,3 +49,5 @@ internal object AzanLog {
 }
 
 internal class AzanPlaybackException(message: String) : Exception(message)
+
+internal class AzanPlaybackReport(message: String) : Exception(message)
