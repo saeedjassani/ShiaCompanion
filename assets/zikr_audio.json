@@ -856,6 +856,13 @@
       "label": "Last 10 days of Ramadan - after every prayer"
     }
   ],
+  "AA9": [
+    {
+      "file": "aa9_dua_hajj_akraf_96k.mp3",
+      "label": "Dua Hajj - Ramazan",
+      "reciter": "Hussein Akraf"
+    }
+  ],
   "AC10": [
     {
       "file": "ac10_ac11_arafat-tasbih-short.mp3",
@@ -1381,6 +1388,180 @@
     {
       "file": "dua_ghaybat_96k.mp3",
       "label": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Long"
+    }
+  ],
+  "X2": [
+    {
+      "file": "dua_ya_man_yamliku_96k.mp3",
+      "label": "General Aamal in Rajab"
+    }
+  ],
+  "X15": [
+    {
+      "file": "dua_mabath_27rajab_96k.mp3",
+      "label": "Aamal of Laylat al-Mab'ath (27th Night)"
+    }
+  ],
+  "Y11": [
+    {
+      "file": "ziyarat_15shaban_husayn_96k.mp3",
+      "label": "Ziyarat on the 15th of Shaban"
+    }
+  ],
+  "Y9": [
+    {
+      "file": "dua_bihaqqi_laylatina_15shaban_96k.mp3",
+      "label": "Fifteenth Night of Shaban"
+    }
+  ],
+  "Y7": [
+    {
+      "file": "dua_3rd_shaban_96k.mp3",
+      "label": "Third of Shaban"
+    }
+  ],
+  "X7": [
+    {
+      "file": "dua_jawad_first_night_rajab_96k.mp3",
+      "label": "Dua of Imam al-Jawad (a.s.) after Isha"
+    }
+  ],
+  "E13": [
+    {
+      "file": "dua_qamoos_96k.mp3",
+      "label": "Dua Saifi Saghir (Dua Qamoos)"
+    }
+  ],
+  "E9": [
+    {
+      "file": "dua_amaan_96k.mp3",
+      "label": "Dua Amaan (The Supplication for Security)",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "G66": [
+    {
+      "file": "ziyarat_imam_sadiq_96k.mp3",
+      "label": "Ziyarat of Imam Jafar al-Sadiq (a.s.)"
+    }
+  ],
+  "AK8": [
+    {
+      "file": "ziyarat_aminullah_fani_96k.mp3",
+      "label": "Ziyarat Aminullah",
+      "reciter": "Ali Fani"
+    }
+  ],
+  "AS24": [
+    {
+      "file": "dua_parents_sahifa24_96k.mp3",
+      "label": "Sahifa Sajjadiya 24: For Parents"
+    }
+  ],
+  "AS20": [
+    {
+      "file": "dua_makarim_akhlaq_96k.mp3",
+      "label": "Sahifa Sajjadiya 20: Makarim al-Akhlaq (Noble Moral Traits)"
+    }
+  ],
+  "AS15": [
+    {
+      "file": "dua_when_sick_sahifa15_96k.mp3",
+      "label": "Sahifa Sajjadiya 15: When Sick"
+    }
+  ],
+  "AS33": [
+    {
+      "file": "dua_istikhara_sahifa33_96k.mp3",
+      "label": "Sahifa Sajjadiya 33: Asking for the Best (Istikhara)"
+    }
+  ],
+  "AS34": [
+    {
+      "file": "dua_when_afflicted_sahifa34_96k.mp3",
+      "label": "Sahifa Sajjadiya 34: When Afflicted"
+    }
+  ],
+  "AS35": [
+    {
+      "file": "dua_contentment_sahifa35_96k.mp3",
+      "label": "Sahifa Sajjadiya 35: Contentment with the Decree"
+    }
+  ],
+  "AS36": [
+    {
+      "file": "dua_upon_hearing_thunder_sahifa36_96k.mp3",
+      "label": "Sahifa Sajjadiya 36: Upon Hearing Thunder"
+    }
+  ],
+  "AH9": [
+    {
+      "file": "ah9_common_kazim_jawad_96k.mp3",
+      "label": "Ziyarat Common to Imam al-Kazim & Imam al-Jawad"
+    },
+    {
+      "file": "ah9_separate_each_imam_96k.mp3",
+      "label": "Ziyarat for Each Imam Separately"
+    }
+  ],
+  "AL9": [
+    {
+      "file": "al9_lady_hakimah_96k.mp3",
+      "label": "Ziyarat of Lady Hakimah"
+    }
+  ],
+  "AQ6": [
+    {
+      "file": "aq6_abd_manaf_96k.mp3",
+      "label": "Ziyarat of Abd Manaf"
+    }
+  ],
+  "AS2": [
+    {
+      "file": "dua_salawat_sahifa2_96k.mp3",
+      "label": "Sahifa Sajjadiya 2: Blessings upon Muhammad and His Household"
+    }
+  ],
+  "AS3": [
+    {
+      "file": "dua_throne_bearers_sahifa3_96k.mp3",
+      "label": "Sahifa Sajjadiya 3: Blessings upon the Bearers of the Throne"
+    }
+  ],
+  "AS5": [
+    {
+      "file": "dua_for_himself_sahifa5_96k.mp3",
+      "label": "Sahifa Sajjadiya 5: For Himself and Those in His Care"
+    }
+  ],
+  "AS6": [
+    {
+      "file": "dua_morning_evening_sahifa6_96k.mp3",
+      "label": "Sahifa Sajjadiya 6: Morning and Evening"
+    }
+  ],
+  "AS31": [
+    {
+      "file": "dua_tawbah_sahifa31_96k.mp3",
+      "label": "Sahifa Sajjadiya 31: Repentance (Dua al-Tawbah)"
+    }
+  ],
+  "AS9": [
+    {
+      "file": "dua_yearning_forgiveness_sahifa9_96k.mp3",
+      "label": "Sahifa Sajjadiya 9: Yearning for Forgiveness"
+    }
+  ],
+  "AS11": [
+    {
+      "file": "dua_good_outcomes_sahifa11_96k.mp3",
+      "label": "Sahifa Sajjadiya 11: For Good Outcomes"
+    }
+  ],
+  "AS12": [
+    {
+      "file": "dua_confession_repentance_sahifa12_96k.mp3",
+      "label": "Sahifa Sajjadiya 12: Confession and Repentance"
     }
   ],
   "AS17": [

@@ -25,6 +25,7 @@ import '../l10n/hijri_l10n.dart';
 import '../l10n/l10n.dart';
 import '../theme/shia_colors.dart';
 import '../utils/calendar_events.dart';
+import '../utils/calendar_tradition.dart';
 import '../utils/hijri_date.dart';
 import '../utils/islamic_day.dart';
 
@@ -78,6 +79,9 @@ class _CalendarPageState extends State<CalendarPage> {
       _events = widget.initialEvents!;
     } else {
       _loadEvents();
+      // Settings' Event dates, or a prayer location in another country,
+      // moves some events to other days.
+      calendarTradition.addListener(_loadEvents);
     }
     // A city chosen from the button up top changes every time below it.
     _location.addListener(_onChanged);
@@ -85,6 +89,7 @@ class _CalendarPageState extends State<CalendarPage> {
 
   @override
   void dispose() {
+    calendarTradition.removeListener(_loadEvents);
     _location.removeListener(_onChanged);
     super.dispose();
   }
