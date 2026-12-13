@@ -5,6 +5,7 @@ import '../../constants.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/shia_colors.dart';
 import '../../utils/calendar_events.dart';
+import '../../utils/calendar_tradition.dart';
 import '../../utils/islamic_calendar_widget_data.dart';
 import '../../utils/islamic_day.dart';
 import '../../widgets/outline_icon.dart';
@@ -119,10 +120,21 @@ class ComingUpRow extends StatefulWidget {
 class _ComingUpRowState extends State<ComingUpRow> {
   @override
   Widget build(BuildContext context) {
+    // Settings' Event dates moves some events to other days.
+    return ValueListenableBuilder<CalendarTradition>(
+      valueListenable: calendarTradition,
+      builder: (context, tradition, _) => _build(context, tradition),
+    );
+  }
+
+  Widget _build(BuildContext context, CalendarTradition tradition) {
     return FutureBuilder<Map<String, dynamic>>(
       // In the language the row is shown in, which can change under it;
-      // CalendarEvents loads each language once.
-      future: CalendarEvents.load(languageCode: context.l10n.localeName),
+      // CalendarEvents loads each language and tradition once.
+      future: CalendarEvents.load(
+        languageCode: context.l10n.localeName,
+        tradition: tradition,
+      ),
       builder: (context, snapshot) {
         final now = ComingUpRow.debugNow();
         final islamicDay = islamicDayAt(now);

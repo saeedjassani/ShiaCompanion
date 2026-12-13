@@ -20,8 +20,10 @@ import androidx.wear.compose.material3.SurfaceTransformation
  * modifiers below, each after `Modifier.transformedHeight(this, spec)` so the
  * list packs the shrunken rows together.
  *
- * Google Play rejected the watch app (version 100146) for rows clipped this
- * way; ScreenshotTest's "_scrolled" captures show the edges.
+ * Wear's own spec alone still let rows run past the circle just inside the
+ * edge zones (Play rejected 100146 and 100147), so the screens take theirs
+ * from rememberRoundScreenTransformationSpec (RoundScreenFit.kt), which also
+ * shrinks each item until it fits. RoundScreenFitTest checks every screen.
  */
 
 /**
