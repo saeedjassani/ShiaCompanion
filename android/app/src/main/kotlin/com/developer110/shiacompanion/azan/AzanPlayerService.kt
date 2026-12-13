@@ -12,6 +12,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -124,6 +125,17 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     private var lastPositionMillis = 0L
     private var recoveries = 0
     private var lastFocusResult = AudioManager.AUDIOFOCUS_REQUEST_FAILED
+
+    /**
+     * Playing although Android refused audio focus. From Android 15 an app
+     * targeting SDK 36 is refused focus unless it is on screen or its
+     * foreground service has "while-in-use" capabilities - which one started
+     * from an alarm never has. Waiting for focus meant the Azan never played
+     * at all, so it plays without; calls are then caught by the audio mode
+     * instead of by focus callbacks.
+     */
+    private var playingWithoutFocus = false
+    private var modeListener: Any? = null
     private val recover = Runnable { request?.let { openPlayer(it, startAtMillis) } }
     private val trackPosition: Runnable = object : Runnable {
         override fun run() {
@@ -146,12 +158,15 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
      */
     private val retryFocus: Runnable = object : Runnable {
         override fun run() {
-            if (!waitingForFocus || paused) return
+            if (!(waitingForFocus || playingWithoutFocus) || paused) return
             val media = player
             if (media != null && prepared && requestFocus()) {
-                waitingForFocus = false
                 handler.removeCallbacks(stopWithoutFocus)
-                media.start()
+                if (waitingForFocus) {
+                    waitingForFocus = false
+                    media.start()
+                }
+                playingWithoutFocus = false
                 AzanLog.info(TAG, "Azan got audio focus on asking again")
                 return
             }
@@ -164,6 +179,25 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     override fun onCreate() {
         super.onCreate()
         current = this
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val listener = AudioManager.OnModeChangedListener { mode -> handler.post { onAudioModeChanged(mode) } }
+            getSystemService(AudioManager::class.java).addOnModeChangedListener(mainExecutor, listener)
+            modeListener = listener
+        }
+    }
+
+    /** Without focus, a call is only seen here: pause for it, and resume after. */
+    private fun onAudioModeChanged(mode: Int) {
+        if (!playingWithoutFocus) return
+        if (mode != AudioManager.MODE_NORMAL && !paused) {
+            pause()
+            pausedForFocus = true
+            handler.removeCallbacks(stopAfterLongPause)
+            handler.postDelayed(stopWithoutFocus, AzanScheduleRules.LATE_LIMIT_MILLIS)
+            AzanLog.info(TAG, "Azan paused for a call (audio mode $mode)")
+        } else if (mode == AudioManager.MODE_NORMAL && pausedForFocus) {
+            resume()
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -208,6 +242,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         paused = false
         pausedForFocus = false
         waitingForFocus = false
+        playingWithoutFocus = false
         lastPositionMillis = 0L
         handler.post(trackPosition)
         openPlayer(next, startAt = 0L)
@@ -292,8 +327,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
             // Paused, or still waiting for focus, when the last player
             // failed: resume() or the focus callback starts this one.
             paused || waitingForFocus -> {}
-            requestFocus() -> {
-                media.start()
+            startWithFocus(media) -> {
                 if (startAtMillis > 0) {
                     AzanLog.info(TAG, "Azan resumed at ${startAtMillis / 1000}s")
                 } else {
@@ -366,9 +400,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         pausedForFocus = false
         handler.removeCallbacks(stopAfterLongPause)
         handler.removeCallbacks(stopWithoutFocus)
-        if (prepared) {
-            if (requestFocus()) media.start() else waitForFocus()
-        }
+        if (prepared && !startWithFocus(media)) waitForFocus()
         refreshNotification()
         notifyStateChanged()
     }
@@ -410,6 +442,35 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         handler.postDelayed(stopWithoutFocus, AzanScheduleRules.LATE_LIMIT_MILLIS)
         handler.removeCallbacks(retryFocus)
         handler.postDelayed(retryFocus, FOCUS_RETRY_MILLIS)
+    }
+
+    /**
+     * Starts [media] if it may play now: with audio focus, or without it when
+     * Android refused focus outright and no call is under way (see
+     * [playingWithoutFocus]). A delayed request, or any call, means waiting.
+     */
+    private fun startWithFocus(media: MediaPlayer): Boolean {
+        if (requestFocus()) {
+            playingWithoutFocus = false
+            media.start()
+            return true
+        }
+        val mode = getSystemService(AudioManager::class.java).mode
+        if (lastFocusResult != AudioManager.AUDIOFOCUS_REQUEST_FAILED || mode != AudioManager.MODE_NORMAL) {
+            return false
+        }
+        if (!playingWithoutFocus) {
+            playingWithoutFocus = true
+            AzanLog.warn(TAG, "Audio focus refused (${focusDescription()}); playing without it")
+            if (!reportedPlayingWithoutFocus) {
+                reportedPlayingWithoutFocus = true
+                AzanLog.report(TAG, "Azan playing without audio focus (Android ${Build.VERSION.SDK_INT})")
+            }
+        }
+        media.start()
+        handler.removeCallbacks(retryFocus)
+        handler.postDelayed(retryFocus, FOCUS_RETRY_MILLIS)
+        return true
     }
 
     /** What Android said to the last focus request, and the audio mode, for the logs. */
@@ -458,6 +519,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         paused = false
         pausedForFocus = false
         waitingForFocus = false
+        playingWithoutFocus = false
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
         AzanWakeLock.release()
@@ -476,6 +538,11 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     }
 
     override fun onDestroy() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (modeListener as? AudioManager.OnModeChangedListener)?.let {
+                getSystemService(AudioManager::class.java).removeOnModeChangedListener(it)
+            }
+        }
         cancelTimers()
         releasePlayer()
         focusRequest?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
@@ -585,6 +652,9 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
 
         @Volatile
         private var current: AzanPlayerService? = null
+
+        /** Once per process: enough for Crashlytics to count phones, not every Azan. */
+        private var reportedPlayingWithoutFocus = false
 
         /** Told on the main thread whenever [state] may have changed. */
         var onStateChanged: ((AzanState) -> Unit)? = null
