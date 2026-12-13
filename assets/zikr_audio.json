@@ -1545,5 +1545,36 @@
       "file": "dua_tawbah_sahifa31_96k.mp3",
       "label": "Sahifa Sajjadiya 31: Repentance (Dua al-Tawbah)"
     }
+  ],
+  "AH2": [
+    {
+      "file": "ah2_mufid_ziyarat_kazim_96k.mp3",
+      "label": "Ziyarat by Shaykh al-Mufid"
+    }
+  ],
+  "AL5": [
+    {
+      "file": "al5_salawat_naqi_96k.mp3",
+      "label": "Salawat Upon Imam al-Naqi"
+    }
+  ],
+  "AL7": [
+    {
+      "file": "al7_dua_after_ziyarat_samarra_96k.mp3",
+      "label": "Dua After the Ziyarat",
+      "reciter": "Mohsen Farahmand Azad"
+    }
+  ],
+  "AQ2": [
+    {
+      "file": "aq2_ziyarat_hamzah_96k.mp3",
+      "label": "Ziyarat of Hamzah",
+      "reciter": "Murtada Qurish"
+    },
+    {
+      "file": "aq2_ziyarat_martyrs_uhud_96k.mp3",
+      "label": "Ziyarat of the Martyrs of Uhud",
+      "reciter": "Murtada Qurish"
+    }
   ]
 }
