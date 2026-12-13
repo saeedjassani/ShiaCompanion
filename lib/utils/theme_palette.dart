@@ -29,11 +29,24 @@ class ThemePaletteProvider extends ChangeNotifier {
 
   Future<void> setPalette(AppPalette palette) async {
     if (palette == _palette) return;
+    preview(palette);
+    await save();
+  }
+
+  /// Draws the app in [palette] without saving it: the custom color's
+  /// sliders call this on every frame of a drag, then [save] once it is let
+  /// go.
+  void preview(AppPalette palette) {
+    if (palette == _palette) return;
     _palette = palette;
     notifyListeners();
+  }
 
+  /// Saves the palette on screen and recolours the home screen widgets.
+  Future<void> save() async {
+    final palette = _palette;
     if (!SP.isInitialized) await SP.init();
-    await SP.prefs.setString(prefsKey, palette.name);
+    await SP.prefs.setString(prefsKey, palette.storageValue);
     await HomeScreenWidgetService.instance.publishPalette(palette);
   }
 }
