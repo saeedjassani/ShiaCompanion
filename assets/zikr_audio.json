@@ -1493,5 +1493,27 @@
       "file": "dua_upon_hearing_thunder_sahifa36_96k.mp3",
       "label": "Sahifa Sajjadiya 36: Upon Hearing Thunder"
     }
+  ],
+  "AH9": [
+    {
+      "file": "ah9_common_kazim_jawad_96k.mp3",
+      "label": "Ziyarat Common to Imam al-Kazim & Imam al-Jawad"
+    },
+    {
+      "file": "ah9_separate_each_imam_96k.mp3",
+      "label": "Ziyarat for Each Imam Separately"
+    }
+  ],
+  "AL9": [
+    {
+      "file": "al9_lady_hakimah_96k.mp3",
+      "label": "Ziyarat of Lady Hakimah"
+    }
+  ],
+  "AQ6": [
+    {
+      "file": "aq6_abd_manaf_96k.mp3",
+      "label": "Ziyarat of Abd Manaf"
+    }
   ]
 }
