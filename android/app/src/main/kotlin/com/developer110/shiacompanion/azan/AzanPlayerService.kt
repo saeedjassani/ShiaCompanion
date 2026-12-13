@@ -52,6 +52,38 @@ data class AzanPlayRequest(
     }
 }
 
+/** What to do when the player fails part-way through an Azan. */
+enum class AzanRecovery {
+    /** Open a new player and carry on from where this one stopped. */
+    RESUME,
+
+    /** The custom file never played: play the bundled Azan instead. */
+    BUNDLED,
+
+    /** Failed too often: stop. */
+    GIVE_UP,
+}
+
+/**
+ * Crashlytics showed the Azan dying part-way through on many phones -
+ * MediaPlayer error 100 (the media server died), from seconds to minutes in -
+ * and the player used to stop there, so some readers heard only the opening
+ * takbir. A dead MediaPlayer can't be reused, but a new one can pick up
+ * where it left off; these rules say when to try.
+ */
+object AzanRecoveryRules {
+    /** Per Azan, so a phone where every attempt fails doesn't loop. */
+    const val MAX_RECOVERIES = 3
+
+    fun decide(usingCustomFile: Boolean, positionMillis: Long, recoveries: Int): AzanRecovery = when {
+        // A custom file that never got going is the file's fault, not the
+        // phone's: same as before, the bundled Azan plays instead.
+        usingCustomFile && positionMillis == 0L -> AzanRecovery.BUNDLED
+        recoveries >= MAX_RECOVERIES -> AzanRecovery.GIVE_UP
+        else -> AzanRecovery.RESUME
+    }
+}
+
 /** Whether an Azan is under way, as the app's banner shows it. */
 data class AzanState(val active: Boolean, val paused: Boolean, val prayerName: String?) {
     fun toMap(): Map<String, Any?> =
@@ -84,6 +116,48 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     private var focusRequest: AudioFocusRequest? = null
     private val stopAfterLongPause = Runnable { finish("paused too long") }
     private val stopWithoutFocus = Runnable { finish("audio focus didn't come back in time") }
+
+    /** Where a new player should start: 0, or where a failed one stopped. */
+    private var startAtMillis = 0L
+
+    /** How far the Azan has got, sampled while it plays, to resume from after an error. */
+    private var lastPositionMillis = 0L
+    private var recoveries = 0
+    private var lastFocusResult = AudioManager.AUDIOFOCUS_REQUEST_FAILED
+    private val recover = Runnable { request?.let { openPlayer(it, startAtMillis) } }
+    private val trackPosition: Runnable = object : Runnable {
+        override fun run() {
+            val media = player
+            if (media != null && prepared) {
+                try {
+                    if (media.isPlaying) lastPositionMillis = media.currentPosition.toLong()
+                } catch (e: IllegalStateException) {
+                    // Mid-error; the last sample stands.
+                }
+            }
+            handler.postDelayed(this, POSITION_POLL_MILLIS)
+        }
+    }
+
+    /**
+     * A refused request never hears back, unlike a delayed one, so waiting for
+     * focus also asks again now and then. One phone in Crashlytics waited out
+     * every Azan of the day this way.
+     */
+    private val retryFocus: Runnable = object : Runnable {
+        override fun run() {
+            if (!waitingForFocus || paused) return
+            val media = player
+            if (media != null && prepared && requestFocus()) {
+                waitingForFocus = false
+                handler.removeCallbacks(stopWithoutFocus)
+                media.start()
+                AzanLog.info(TAG, "Azan got audio focus on asking again")
+                return
+            }
+            handler.postDelayed(this, FOCUS_RETRY_MILLIS)
+        }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -123,17 +197,31 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
             AzanWakeLock.release()
             return
         }
+        recoveries = 0
         start(incoming!!)
     }
 
     private fun start(next: AzanPlayRequest) {
         releasePlayer()
-        handler.removeCallbacks(stopAfterLongPause)
-        handler.removeCallbacks(stopWithoutFocus)
+        cancelTimers()
         request = next
         paused = false
         pausedForFocus = false
         waitingForFocus = false
+        lastPositionMillis = 0L
+        handler.post(trackPosition)
+        openPlayer(next, startAt = 0L)
+        notifyStateChanged()
+    }
+
+    /**
+     * Opens a new player for [next], to start at [startAt]. Leaves the rest
+     * of the state - paused, waiting for focus, their timers - as it is, so
+     * a recovery mid-Azan doesn't reset them.
+     */
+    private fun openPlayer(next: AzanPlayRequest, startAt: Long) {
+        releasePlayer()
+        startAtMillis = startAt
         prepared = false
         usingCustomFile = false
         val media = MediaPlayer()
@@ -152,7 +240,6 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         } catch (e: Exception) {
             onPlaybackError("Could not open the Azan audio: $e")
         }
-        notifyStateChanged()
     }
 
     /** Sets [media]'s source and says whether it is the custom file. */
@@ -200,26 +287,62 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     private fun onPrepared(media: MediaPlayer) {
         if (media !== player) return
         prepared = true
-        if (requestFocus()) {
-            media.start()
-            AzanLog.info(TAG, "Azan playing for ${request?.prayerName}")
-        } else {
-            // A call is under way: wait for it to end rather than play over it.
-            waitForFocus()
-            AzanLog.info(TAG, "Azan waiting for audio focus")
+        if (startAtMillis > 0) media.seekTo(startAtMillis.toInt())
+        when {
+            // Paused, or still waiting for focus, when the last player
+            // failed: resume() or the focus callback starts this one.
+            paused || waitingForFocus -> {}
+            requestFocus() -> {
+                media.start()
+                if (startAtMillis > 0) {
+                    AzanLog.info(TAG, "Azan resumed at ${startAtMillis / 1000}s")
+                } else {
+                    AzanLog.info(TAG, "Azan playing for ${request?.prayerName}")
+                }
+            }
+            else -> {
+                // A call is under way: wait for it to end rather than play over it.
+                waitForFocus()
+                AzanLog.info(TAG, "Azan waiting for audio focus (${focusDescription()})")
+            }
         }
         AzanWakeLock.release()
     }
 
     private fun onPlaybackError(message: String) {
         val failed = request
-        if (failed != null && usingCustomFile) {
-            AzanLog.warn(TAG, "$message; retrying with the bundled Azan")
-            start(failed.copy(customFilePath = null))
+        if (failed == null) {
+            AzanLog.error(TAG, message)
+            finish("error")
             return
         }
-        AzanLog.error(TAG, message)
-        finish("error")
+        // Released at once: a MediaPlayer that reported an error, above all
+        // a dead media server, can't be used again.
+        releasePlayer()
+        when (AzanRecoveryRules.decide(usingCustomFile, lastPositionMillis, recoveries)) {
+            AzanRecovery.BUNDLED -> {
+                AzanLog.warn(TAG, "$message; retrying with the bundled Azan")
+                start(failed.copy(customFilePath = null))
+            }
+            AzanRecovery.RESUME -> {
+                recoveries++
+                startAtMillis = lastPositionMillis
+                AzanLog.warn(
+                    TAG,
+                    "$message at ${lastPositionMillis / 1000}s; resuming (attempt $recoveries)",
+                )
+                // A moment for a dead media server to come back, with the
+                // CPU kept awake: the player held the only wake lock.
+                AzanWakeLock.acquire(this)
+                handler.removeCallbacks(recover)
+                handler.postDelayed(recover, RECOVERY_DELAY_MILLIS)
+            }
+            AzanRecovery.GIVE_UP -> {
+                AzanLog.error(TAG, "$message; giving up after $recoveries recoveries")
+                recoveries = 0 // Not a recovery to report.
+                finish("error")
+            }
+        }
     }
 
     private fun pause() {
@@ -230,6 +353,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         paused = true
         handler.removeCallbacks(stopAfterLongPause)
         handler.removeCallbacks(stopWithoutFocus)
+        handler.removeCallbacks(retryFocus)
         handler.postDelayed(stopAfterLongPause, MAX_PAUSE_MILLIS)
         refreshNotification()
         notifyStateChanged()
@@ -254,6 +378,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         when (change) {
             AudioManager.AUDIOFOCUS_GAIN -> {
                 handler.removeCallbacks(stopWithoutFocus)
+                handler.removeCallbacks(retryFocus)
                 if (waitingForFocus && !paused && prepared) {
                     waitingForFocus = false
                     media.start()
@@ -283,6 +408,18 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         waitingForFocus = true
         handler.removeCallbacks(stopWithoutFocus)
         handler.postDelayed(stopWithoutFocus, AzanScheduleRules.LATE_LIMIT_MILLIS)
+        handler.removeCallbacks(retryFocus)
+        handler.postDelayed(retryFocus, FOCUS_RETRY_MILLIS)
+    }
+
+    /** What Android said to the last focus request, and the audio mode, for the logs. */
+    private fun focusDescription(): String {
+        val result = when (lastFocusResult) {
+            AudioManager.AUDIOFOCUS_REQUEST_DELAYED -> "delayed"
+            AudioManager.AUDIOFOCUS_REQUEST_FAILED -> "refused"
+            else -> "result $lastFocusResult"
+        }
+        return "$result, audio mode ${getSystemService(AudioManager::class.java).mode}"
     }
 
     private fun requestFocus(): Boolean {
@@ -293,13 +430,27 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
             .setOnAudioFocusChangeListener(this, handler)
             .build()
             .also { focusRequest = it }
-        return audioManager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        lastFocusResult = audioManager.requestAudioFocus(focus)
+        return lastFocusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+    }
+
+    private fun cancelTimers() {
+        handler.removeCallbacks(stopAfterLongPause)
+        handler.removeCallbacks(stopWithoutFocus)
+        handler.removeCallbacks(retryFocus)
+        handler.removeCallbacks(recover)
+        handler.removeCallbacks(trackPosition)
     }
 
     private fun finish(reason: String) {
         AzanLog.info(TAG, "Azan finished: $reason")
-        handler.removeCallbacks(stopAfterLongPause)
-        handler.removeCallbacks(stopWithoutFocus)
+        // Reported, so Crashlytics shows whether recovering works: the
+        // errors before it are only breadcrumbs now.
+        if (recoveries > 0) {
+            AzanLog.report(TAG, "Azan recovered from $recoveries player error(s), then: $reason")
+            recoveries = 0
+        }
+        cancelTimers()
         releasePlayer()
         focusRequest?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
         focusRequest = null
@@ -325,8 +476,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     }
 
     override fun onDestroy() {
-        handler.removeCallbacks(stopAfterLongPause)
-        handler.removeCallbacks(stopWithoutFocus)
+        cancelTimers()
         releasePlayer()
         focusRequest?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
         if (current === this) current = null
@@ -423,6 +573,10 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
 
         /** A paused Azan is let go after this, rather than holding the service forever. */
         private const val MAX_PAUSE_MILLIS = 30 * 60 * 1000L
+
+        private const val POSITION_POLL_MILLIS = 1_000L
+        private const val RECOVERY_DELAY_MILLIS = 1_000L
+        private const val FOCUS_RETRY_MILLIS = 15_000L
 
         private val AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
