@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../constants.dart' show adminState;
+import '../../constants.dart' show adminClaimsState;
 import '../../l10n/l10n.dart';
 import '../../navigation/home_menu.dart';
 import '../../services/analytics_service.dart';
@@ -30,9 +30,12 @@ class ShortcutsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      // adminState too: the admin tools are shortcuts only once the claim,
+      // The admin claims too: the admin tools are shortcuts only once the claim,
       // read after start-up, has landed.
-      listenable: Listenable.merge([HomeShortcutsStore.instance, adminState]),
+      listenable: Listenable.merge([
+        HomeShortcutsStore.instance,
+        adminClaimsState,
+      ]),
       builder: (context, _) {
         final showAll = homeShowsAllFeatures(context);
         final ids = HomeShortcutsStore.instance.idsFor(

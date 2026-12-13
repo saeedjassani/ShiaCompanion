@@ -13,15 +13,16 @@ final _dayPattern = RegExp(
 );
 
 List<String> _patterns(Object? day) => switch (day) {
-      null => const [],
-      String value => value.split(',').map((p) => p.trim()).toList(),
-      List value => value.cast<String>(),
-      _ => throw ArgumentError('unexpected day value: $day'),
-    };
+  null => const [],
+  String value => value.split(',').map((p) => p.trim()).toList(),
+  List value => value.cast<String>(),
+  _ => throw ArgumentError('unexpected day value: $day'),
+};
 
 void main() {
-  final zikr = json.decode(File('assets/zikr.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final zikr = json.decode(
+    File('assets/zikr.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
 
   String? dayOf(String uid) {
     final entry = zikr[uid];
@@ -33,8 +34,11 @@ void main() {
       final value = entry.value;
       if (value is! Map) continue;
       for (final pattern in _patterns(value['day'])) {
-        expect(_dayPattern.hasMatch(pattern), isTrue,
-            reason: '${entry.key}: "$pattern"');
+        expect(
+          _dayPattern.hasMatch(pattern),
+          isTrue,
+          reason: '${entry.key}: "$pattern"',
+        );
       }
     }
   });
@@ -66,8 +70,11 @@ void main() {
       final weekday = weekdayOf[chapter];
       if (weekday == null) continue;
       final canonical = uid.split('|').last;
-      expect(_patterns(dayOf(canonical)), contains('*-*-$weekday'),
-          reason: '$uid -> $canonical');
+      expect(
+        _patterns(dayOf(canonical)),
+        contains('*-*-$weekday'),
+        reason: '$uid -> $canonical',
+      );
     }
   });
 
@@ -80,24 +87,33 @@ void main() {
   });
 
   test('events.json is keyed by fixed "MM-DD" lunar dates', () {
-    final events = json.decode(File('assets/events.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final events = json.decode(
+      File('assets/events.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     for (final entry in events.entries) {
       expect(
-          RegExp(r'^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|30)$').hasMatch(entry.key),
-          isTrue,
-          reason: entry.key);
+        RegExp(r'^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|30)$').hasMatch(entry.key),
+        isTrue,
+        reason: entry.key,
+      );
       final event = entry.value as Map<String, dynamic>;
       // `major` marks a day the event notifications keep when they have to
       // choose (see planEventNotifications); present only when true.
-      expect(event.keys.toSet().difference({'major'}), {'content', 'color'},
-          reason: entry.key);
+      // `traditions` marks a day only some places keep (see
+      // CalendarEvents; test/calendar_tradition_test.dart checks it).
+      expect(event.keys.toSet().difference({'major', 'traditions'}), {
+        'content',
+        'color',
+      }, reason: entry.key);
       if (event.containsKey('major')) {
         expect(event['major'], isTrue, reason: entry.key);
       }
       expect([0, 1, null], contains(event['color']), reason: entry.key);
-      expect(event['content'], isNot(startsWith('Evening')),
-          reason: '${entry.key}: night occasions belong on a zikr\'s "N" day');
+      expect(
+        event['content'],
+        isNot(startsWith('Evening')),
+        reason: '${entry.key}: night occasions belong on a zikr\'s "N" day',
+      );
     }
   });
 }

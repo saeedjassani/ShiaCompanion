@@ -7,6 +7,7 @@ import '../constants.dart';
 import '../services/analytics_service.dart';
 import '../services/azan_playback_service.dart';
 import '../pages/admin/content_requests_page.dart';
+import '../pages/admin/manage_admins_page.dart';
 import '../pages/admin/mistake_reports_page.dart';
 import '../pages/admin/usage_dashboard_page.dart';
 import '../pages/calendar_page.dart';
@@ -369,6 +370,16 @@ final List<HomeMenuItem> adminHomeMenuItems = List.unmodifiable([
   ),
 ]);
 
+/// Adding and removing admins, for a super admin only: [visibleHomeMenuItems]
+/// adds it after the other admin tools.
+final HomeMenuItem manageAdminsMenuItem = HomeMenuItem(
+  label: 'Manage Admins',
+  analyticsId: 'manage_admins',
+  icon: Icons.admin_panel_settings_rounded,
+  pageBuilder: () => const ManageAdminsPage(),
+  countsAsFeatureUse: false,
+);
+
 /// Every menu screen there is, dark-launched and admin-gated ones included,
 /// so the render test covers a new entry the same day it is added — even one
 /// like Quran that never appears in [visibleHomeMenuItems] side by side with
@@ -378,11 +389,12 @@ final List<HomeMenuItem> allHomeMenuItems = List.unmodifiable([
   quranMenuItem,
   ziyaratGuideMenuItem,
   ...adminHomeMenuItems,
+  manageAdminsMenuItem,
 ]);
 
 /// What the home grid shows right now, which depends on who is signed in:
 /// 'Surahs' replaced by the Quran screen, plus admin-only tools appended
-/// after for an admin.
+/// after for an admin, and Manage Admins after those for a super admin.
 List<HomeMenuItem> get visibleHomeMenuItems {
   return List.unmodifiable([
     for (final item in homeMenuItems) ...[
@@ -390,6 +402,7 @@ List<HomeMenuItem> get visibleHomeMenuItems {
       if (item.label == 'Ziyarats' && isUserAdmin) ziyaratGuideMenuItem,
     ],
     if (isUserAdmin) ...adminHomeMenuItems,
+    if (isUserAdmin && isUserSuperAdmin) manageAdminsMenuItem,
   ]);
 }
 

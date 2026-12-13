@@ -28,7 +28,6 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.developer110.shiacompanion.wear.R
 import com.developer110.shiacompanion.wear.data.IslamicEvent
@@ -55,8 +54,8 @@ fun CalendarScreen(snapshot: WatchSnapshot) {
     val events = snapshot.upcomingEvents(now, zone, UPCOMING_EVENT_LIMIT)
     val listState = rememberTransformingLazyColumnState()
     // Every item shrinks and fades as it nears the round screen's top or
-    // bottom edge, so none is cut off there (see ListItems.kt).
-    val spec = rememberTransformationSpec()
+    // bottom edge, and never past the circle (see RoundScreenFit.kt).
+    val spec = rememberRoundScreenTransformationSpec()
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {

@@ -419,6 +419,21 @@ def _is_string_map(table):
         isinstance(k, str) and isinstance(v, str) for k, v in table.items())
 
 
+QURAN_LISTENING = os.path.join(ROOT, 'lib', 'models', 'quran_listening.dart')
+
+
+def app_reciters():
+    """Reciters the app names outside zikr_audio.json (the Quran's verse
+    reciter in lib/models/quran_listening.dart), whose names index.json may
+    translate too."""
+    try:
+        with open(QURAN_LISTENING, encoding='utf-8') as f:
+            src = f.read()
+    except OSError:
+        return set()
+    return set(re.findall(r"const String \w*[Rr]eciter\s*=\s*'([^']+)'", src))
+
+
 def cmd_check(args):
     languages = args.languages or shipped_languages()
     if not languages:
@@ -429,7 +444,7 @@ def cmd_check(args):
     audio = audio_index()
     audio_files = {t['file'] for tracks in audio.values() for t in tracks}
     audio_reciters = {t['reciter'] for tracks in audio.values() for t in tracks
-                      if t.get('reciter')}
+                      if t.get('reciter')} | app_reciters()
     pinned = load_anchors()
     errors = warnings = 0
 
