@@ -79,8 +79,15 @@ light grey in Gray. Success and danger stay the same in every palette.
 Clear is the one palette not made only by recolouring: its prayer card is
 a white surface card with the page's text and the accent as its button,
 so nothing on the page is dark or strongly coloured.
-`test/app_theme_test.dart` checks every palette's contrast. Add a palette
-by adding an enum value, its label in every `app_<code>.arb`, nothing more.
+Last in the list, **Custom** opens a sheet with two sliders, Hue (OKLCH
+degrees) and Intensity (0-200 % of the brown's chroma), and recolours the
+brown the same way (`AppPalette.custom`), so its contrast holds at any
+setting. The app follows the sliders as they move and saves when one is
+let go, as `custom:<hue>:<intensity>`.
+`test/app_theme_test.dart` checks every palette's contrast, and a sweep of
+custom hues and intensities. Add a palette by adding a static constant to
+`AppPalette` and `values`, its label in every `app_<code>.arb`, nothing
+more.
 The home-screen widgets follow it too: the app publishes the palette's
 prayer-card colours (fill, border, the three text tones, divider, gold,
 the calendar's event colours) with the
