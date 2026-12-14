@@ -623,7 +623,7 @@ class _MyHomePageState extends State<MyHomePage>
     final Widget content;
     if (wide) {
       // Tablet and up, two columns: the prayer card (and the color card
-      // under it), Continue and Today on the left, Shortcuts on the right; the hadith and (on the web)
+      // under it), Today and Continue on the left, Shortcuts on the right; the hadith and (on the web)
       // Get the app each go under whichever column is shorter, so the two
       // end level rather than one leaving a gap.
       content = Padding(
@@ -640,8 +640,8 @@ class _MyHomePageState extends State<MyHomePage>
               start: [
                 prayerCard,
                 colorCard,
-                ContinueSection(topSpacing: gap, horizontalPadding: 0),
                 today(horizontalPadding: 0, grid: true),
+                ContinueSection(topSpacing: gap, horizontalPadding: 0),
               ],
               end: [shortcuts],
               floating: [hadithCard, getApp],
@@ -659,9 +659,10 @@ class _MyHomePageState extends State<MyHomePage>
           Padding(padding: pad, child: prayerCard),
           Padding(padding: pad, child: colorCard),
           // These two draw their own gutter: their cards scroll to the
-          // screen's edge.
-          ContinueSection(topSpacing: gap, horizontalPadding: gutter),
+          // screen's edge. Today leads: it is opened about fifteen times as
+          // often as Continue (usage counters, Nov-Dec 2026).
           today(horizontalPadding: gutter),
+          ContinueSection(topSpacing: gap, horizontalPadding: gutter),
           SizedBox(height: gap),
           Padding(padding: pad, child: shortcuts),
           Padding(padding: pad, child: hadithCard),

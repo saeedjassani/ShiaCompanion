@@ -314,7 +314,7 @@ class ContinueSection extends StatelessWidget {
               padding: gutter,
               child: HomeSectionHeader(title: context.l10n.homeContinueTitle),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: wide ? 10 : 8),
             if (wide)
               Padding(
                 padding: gutter,
@@ -362,8 +362,8 @@ class ContinueSection extends StatelessWidget {
                         for (var i = 0; i < entries.length; i++) ...[
                           if (i > 0) const SizedBox(width: 10),
                           SizedBox(
-                            width: 228,
-                            child: _ContinueCard(
+                            width: _CompactContinueCard.width,
+                            child: _CompactContinueCard(
                               entry: entries[i],
                               onTap: () => _open(context, entries[i]),
                             ),
@@ -454,6 +454,92 @@ class _ContinueCard extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A phone's Continue card, one line of text tall: glyph, title, and where
+/// to pick up, with a Quran track's progress as a hairline along its foot.
+/// Wide screens keep [_ContinueCard], which has room for the caption.
+class _CompactContinueCard extends StatelessWidget {
+  const _CompactContinueCard({required this.entry, required this.onTap});
+
+  static const double width = 236;
+
+  final ContinueEntry entry;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final progress = entry.progress;
+    final label = entry.recitationLabel;
+    // A bookmark's caption names its category ("Dua · bookmark"), which the
+    // glyph alone leaves unsaid; a Quran track says whose it is when named.
+    final subtitle = entry.kind == ContinueKind.bookmark
+        ? entry.caption
+        : label == null
+        ? entry.subtitle
+        : '$label · ${entry.subtitle}';
+
+    return HomeCard(
+      radius: 14,
+      child: InkWell(
+        onTap: onTap,
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
+              child: Row(
+                children: [
+                  HomeGlyph(type: entry.glyph, size: 22, color: colors.accent),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          entry.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: ShiaText.cardTitle.copyWith(
+                            fontSize: 15,
+                            height: 20 / 15,
+                            color: colors.text,
+                          ),
+                        ),
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: ShiaText.caption.copyWith(
+                            height: 17 / 13,
+                            color: colors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (progress != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: LinearProgressIndicator(
+                  value: progress.clamp(0.0, 1.0),
+                  minHeight: 3,
+                  color: colors.accent,
+                  backgroundColor: Colors.transparent,
+                  semanticsLabel: context.l10n.homeContinueSurahProgress,
+                ),
+              ),
+          ],
         ),
       ),
     );
