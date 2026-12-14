@@ -1,7 +1,11 @@
 {
   "A10": {
     "title": "6: Al-An'am الأنعام",
-    "slug": "6-al-an-aam"
+    "slug": "6-al-an-aam",
+    "day": [
+      "N09-29",
+      "N09-30"
+    ]
   },
   "A100": {
     "title": "96: Al-'Alaq العلق",
@@ -125,11 +129,20 @@
   },
   "A21": {
     "title": "17: Al-Isra الإسراء",
-    "slug": "17-al-israa"
+    "slug": "17-al-israa",
+    "day": [
+      "N*-*-5"
+    ]
   },
   "A22": {
     "title": "18: Al-Kahf الكهف",
-    "slug": "18-al-kahf"
+    "slug": "18-al-kahf",
+    "day": [
+      "N09-29",
+      "N09-30",
+      "N*-*-5",
+      "*-*-5"
+    ]
   },
   "A23": {
     "title": "19: Maryam مريم",
@@ -177,11 +190,17 @@
   },
   "A33": {
     "title": "29: Al-'Ankabut العنكبوت",
-    "slug": "29-al-ankaboot"
+    "slug": "29-al-ankaboot",
+    "day": [
+      "N09-23"
+    ]
   },
   "A34": {
     "title": "30: Ar-Rum الروم",
-    "slug": "30-ar-room"
+    "slug": "30-ar-room",
+    "day": [
+      "N09-23"
+    ]
   },
   "A35": {
     "title": "31: Luqman لقمان",
@@ -212,7 +231,10 @@
   },
   "A40": {
     "title": "36: Ya-Sin يس",
-    "slug": "36-yaseen"
+    "slug": "36-yaseen",
+    "day": [
+      "*-*"
+    ]
   },
   "A41": {
     "title": "37: As-Saffat الصافات",
@@ -244,7 +266,10 @@
   },
   "A48": {
     "title": "44: Ad-Dukhan الدخان",
-    "slug": "44-al-dokhaan"
+    "slug": "44-al-dokhaan",
+    "day": [
+      "N09-23"
+    ]
   },
   "A49": {
     "title": "45: Al-Jathiyah الجاثية",
@@ -300,7 +325,10 @@
   },
   "A60": {
     "title": "56: Al-Waqi'ah الواقعة",
-    "slug": "56-al-waaqia"
+    "slug": "56-al-waaqia",
+    "day": [
+      "N*-*"
+    ]
   },
   "A61": {
     "title": "57: Al-Hadid الحديد",
@@ -324,7 +352,11 @@
   },
   "A66": {
     "title": "62: Al-Jumu'ah الجمعة",
-    "slug": "62-al-jomoa-h"
+    "slug": "62-al-jomoa-h",
+    "day": [
+      "N*-*-5",
+      "*-*-5"
+    ]
   },
   "A67": {
     "title": "63: Al-Munafiqun المنافقون",
@@ -351,7 +383,10 @@
   },
   "A71": {
     "title": "67: Al-Mulk الملك",
-    "slug": "67-al-mulk"
+    "slug": "67-al-mulk",
+    "day": [
+      "N*-*"
+    ]
   },
   "A72": {
     "title": "68: Al-Qalam القلم",
