@@ -198,8 +198,8 @@ class TodaySection extends StatefulWidget {
   /// Space above the section, only when it shows.
   final double topSpacing;
 
-  /// How wide a card is: narrower than Continue's, so a phone shows two
-  /// and the start of a third, saying there is more to scroll.
+  /// The narrowest a card is in the wide screens' grid. A phone's strip
+  /// shows chips instead, each as wide as its title.
   static const double cardWidth = 164;
 
   /// Lets tests pin "now".
@@ -285,7 +285,7 @@ class _TodaySectionState extends State<TodaySection> {
                 onAction: more ? widget.onSeeAll : null,
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: widget.grid ? 10 : 8),
             if (widget.grid)
               Padding(
                 padding: gutter,
@@ -302,10 +302,7 @@ class _TodaySectionState extends State<TodaySection> {
                       children: [
                         for (var i = 0; i < rows.length; i++) ...[
                           if (i > 0) const SizedBox(width: _spacing),
-                          SizedBox(
-                            width: TodaySection.cardWidth,
-                            child: _TodayCard(pick: rows[i]),
-                          ),
+                          _TodayChip(pick: rows[i]),
                         ],
                       ],
                     ),
@@ -473,6 +470,87 @@ class _OccasionTag extends StatelessWidget {
           fontWeight: FontWeight.w700,
           letterSpacing: 0.4,
           color: colors.onGold,
+        ),
+      ),
+    );
+  }
+}
+
+/// One of today's recitations in a phone's strip: a chip as wide as its
+/// title, up to a Continue card's width. Tonight's or today's occasion
+/// carries its Tonight or Today tag under the title, which may then take
+/// two lines: occasion titles are long ("Dua for the 23rd Night of
+/// Ramazan"), and those nights are when Today is opened most.
+class _TodayChip extends StatelessWidget {
+  const _TodayChip({required this.pick});
+
+  final TodayPick pick;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final entry = pick.entry;
+    final title = splitTrailingArabic(
+      UniversalData(entry.uid, entry.title, 0).displayTitle,
+    ).text;
+    final tag = switch (pick.kind) {
+      TodaysRecitationKind.night => context.l10n.homeEventTonight,
+      TodaysRecitationKind.date => context.l10n.commonToday,
+      _ => null,
+    };
+    final titleText = Text(
+      title,
+      maxLines: tag == null ? 1 : 2,
+      overflow: TextOverflow.ellipsis,
+      style: ShiaText.cardTitle.copyWith(
+        fontSize: 15,
+        height: 20 / 15,
+        color: colors.text,
+      ),
+    );
+
+    return HomeCard(
+      radius: 14,
+      child: InkWell(
+        onTap: () => openTodaysRecitation(
+          context,
+          entry,
+          source: ZikrOpenSource.homeToday,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44, maxWidth: 236),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              12,
+              tag == null ? 0 : 9,
+              14,
+              tag == null ? 0 : 10,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                HomeGlyph(
+                  type: _TodayCard._glyph(entry),
+                  size: 22,
+                  color: colors.accent,
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: tag == null
+                      ? titleText
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            titleText,
+                            const SizedBox(height: 4),
+                            _OccasionTag(tag),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
