@@ -923,6 +923,25 @@
       "label": "Tahlilaat (hymns of God's unity) - First 10 days of Zilhajj"
     }
   ],
+  "AP21": [
+    {
+      "file": "ap21_ziyarat_halimah_96k.mp3",
+      "label": "Ziyarat of Halimah al-Sa'diyyah"
+    }
+  ],
+  "AP22": [
+    {
+      "file": "ap22_ziyarat_abdullah_ibn_abd_muttalib_form1_96k.mp3",
+      "label": "Ziyarat of Abdullah ibn Abd al-Muttalib (First Form)",
+      "reciter": "Abather Al-Halwachi"
+    }
+  ],
+  "AP23": [
+    {
+      "file": "ap23_ziyarat_martyrs_harrah_96k.mp3",
+      "label": "Ziyarat of the Martyrs of al-Harrah"
+    }
+  ],
   "D1": [
     {
       "file": "taqibaat_general_abather_96k.mp3",
@@ -976,6 +995,12 @@
     {
       "file": "e1_isteghatha.mp3",
       "label": "Isteghasa (seeking aid) - Imam Mahdi (atfs)"
+    }
+  ],
+  "E126": [
+    {
+      "file": "e126_supplication_imam_mahdi_96k.mp3",
+      "label": "Imam al-Mahdi's Supplication"
     }
   ],
   "E5": [
