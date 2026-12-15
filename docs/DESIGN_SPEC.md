@@ -196,16 +196,15 @@ Top to bottom, each section hidden when it has nothing to show:
    Times; long-press → "Prayer times shown" picker (as today). No-location
    state = the round-1 "Which city are you in?" card (time-zone guess, Use
    my location, Choose city), with the event row under it too.
-3. **Continue** — up to 4 cards, newest first: the Khatm read last and a
-   surah left part-way outside any Khatm (`RecitationTrackerManager`, a
-   card each), dua bookmark (`ZikrBookmarksManager`), library chapter
-   (`LibraryProgressStore`). Horizontal scroll on phone.
-4. **Today** — today's recitations (`buildTodaysRecitationGroups`) as a
-   sideways strip of cards, 164 wide so a phone shows two and the edge of
-   a third: the dua, ziyarat, munajat or aamal glyph and the title, nothing
-   saying when - the heading says Today. Only tonight's or today's
+3. **Today** — today's recitations (`buildTodaysRecitationGroups`). On a
+   phone a sideways strip of one-line chips, 44 tall and as wide as the
+   title up to 236: the dua, ziyarat, munajat or aamal glyph and the title,
+   nothing saying when - the heading says Today. Only tonight's or today's
    occasion (the Night of Qadr, 15 Shaban) carries a gold **TONIGHT** or
-   **TODAY** tag beside the glyph. Order (`todayPicks`): all of tonight's and
+   **TODAY** tag under the title, which may then wrap to two lines -
+   occasion titles are long, and those nights are when Today is opened
+   most (on the wide grid's cards the tag sits beside the glyph). Above Continue: it is opened about fifteen times as often
+   (usage counters, Nov-Dec 2026). Order (`todayPicks`): all of tonight's and
    today's occasion; then every dua, ziyarat and munajat of the month,
    the weekday and every day - what centres recite (Kumayl, Nudba,
    Ziyarat Warith and Ashura) is never left off; then other aamal and
@@ -213,13 +212,21 @@ Top to bottom, each section hidden when it has nothing to show:
    Munajat categories come before entries known by title alone. **See
    all** → Today's Recitations, shown only when Home leaves some of the
    day's recitations out. Moves on by itself at Maghrib and
-   midnight; hidden when nothing is for today. Under Continue. On a phone
-   the strip scrolls sideways; from the tablet breakpoint up every card
-   shows at once, in rows as even as can be (ten three to a row are 3, 3,
-   2, 2, so no row has empty slots). Drawn on the first frame: main()
+   midnight; hidden when nothing is for today. From the tablet breakpoint
+   up every card (164 wide at least) shows at once, in rows as even as
+   can be (ten three to a row are 3, 3, 2, 2, so no row has empty slots). Drawn on the first frame: main()
    loads the zikr index alongside Firebase start-up and restores the Hijri
    adjustment and location before `runApp`, and the index is loaded once
    per run, never reset.
+4. **Continue** — up to 4 cards, newest first: the Khatm read last and a
+   surah left part-way outside any Khatm (`RecitationTrackerManager`, a
+   card each), dua bookmark (`ZikrBookmarksManager`), library chapter
+   (`LibraryProgressStore`). Under Today. On a phone a sideways strip of
+   compact cards, 236 wide: glyph, then a one-line title over one line of
+   where to pick up (a bookmark's category, a Khatm's name before its
+   verse), a Quran track's progress a 3px hairline along the card's foot.
+   From the tablet breakpoint up, two full cards to a row with caption,
+   two-line title, subtitle and progress bar.
 5. **Shortcuts** — no heading. Up to 11 user-picked + fixed **All
    features**, four to a row: two rows for up to 7 picks, a third from 8
    (no rows setting; the grid grows with the picks). Edited from **Edit
@@ -669,7 +676,7 @@ Recitations' groups).
 **Dashboards go two columns** at the same 880 (`WideColumns`), most-used
 on the left:
 
-- **Home** — prayer card, Continue, Today · Shortcuts, with the hadith
+- **Home** — prayer card, Today, Continue · Shortcuts, with the hadith
   and Get the app (web) each under the shorter column so the two end
   level (from 600 already; see Home).
 - **Settings** — the sign-in card, Appearance, Prayer times · Notifications,

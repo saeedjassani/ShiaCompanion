@@ -1546,6 +1546,42 @@
       "label": "Sahifa Sajjadiya 31: Repentance (Dua al-Tawbah)"
     }
   ],
+  "AL6": [
+    {
+      "file": "al6_salawat_askari_96k.mp3",
+      "label": "Salawat Upon Imam al-Askari"
+    }
+  ],
+  "AP4": [
+    {
+      "file": "ap4_ziyarat_fatimah_form1_96k.mp3",
+      "label": "Ziyarat of Lady Fatimah al-Zahra (First Form)",
+      "reciter": "Haj Mahdi Foroughi"
+    }
+  ],
+  "AP8": [
+    {
+      "file": "ap8_ziyarat_baqi_imams_96k.mp3",
+      "label": "Ziyarat of the Four Imams of al-Baqi",
+      "reciter": "Mulla Juma Hamed"
+    },
+    {
+      "file": "ap8_farewell_baqi_imams_96k.mp3",
+      "label": "Farewell to the Four Imams"
+    },
+    {
+      "file": "ap8_ziyarat_ibrahim_96k.mp3",
+      "label": "Ziyarat of Ibrahim, Son of the Prophet",
+      "reciter": "Abather Al-Halwachi"
+    }
+  ],
+  "AQ9": [
+    {
+      "file": "aq9_ziyarat_aminah_96k.mp3",
+      "label": "Ziyarat of Lady Aminah bint Wahb",
+      "reciter": "Abather Al-Halwachi"
+    }
+  ],
   "AH2": [
     {
       "file": "ah2_mufid_ziyarat_kazim_96k.mp3",
