@@ -2,6 +2,7 @@ import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/utils/lunar_date_matcher.dart';
 import 'package:shia_companion/utils/night_window.dart';
+import 'package:shia_companion/utils/quran_index.dart';
 
 /// Today as the `day` patterns read it: the civil day with its Hijri date,
 /// and the night open right now (Maghrib to Fajr), if one is.
@@ -32,7 +33,7 @@ import 'package:shia_companion/utils/night_window.dart';
 ///
 /// Items are ordered most specific occasion first (a date or night, then a
 /// month, then a weekday, then every day - see [lunarPatternSpecificity]),
-/// and by each zikr's order value within that.
+/// and within that by each zikr's order value, surahs last.
 List<UidTitleData> buildTodaysRecitationItems({DateTime? now}) => [
   for (final group in buildTodaysRecitationGroups(now: now)) ...group.items,
 ];
@@ -86,6 +87,11 @@ List<TodaysRecitationGroup> buildTodaysRecitationGroups({DateTime? now}) {
   });
 
   int compare(UidTitleData a, UidTitleData b) {
+    // Surahs after the occasion's duas, ziyarats and aamal, so Surah
+    // al-Kahf doesn't push Dua Nudba out of a widget's few rows.
+    final bySurah = (surahForUid(a.uid) == null ? 0 : 1)
+        .compareTo(surahForUid(b.uid) == null ? 0 : 1);
+    if (bySurah != 0) return bySurah;
     final byOrder = getItemOrderValue(a.uid)
         .compareTo(getItemOrderValue(b.uid));
     if (byOrder != 0) return byOrder;

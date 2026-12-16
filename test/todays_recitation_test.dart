@@ -55,6 +55,31 @@ void main() {
     );
   });
 
+  test('lists surahs after the duas of the same occasion', () {
+    final friday = DateTime(2024, 6, 14);
+    expect(friday.weekday, DateTime.friday);
+
+    items = {
+      'A22': "18: Al-Kahf الكهف",
+      'A66': "62: Al-Jumu'ah الجمعة",
+      'E34': 'Dua Nudba',
+      'J4': 'The Supplication of Friday',
+    };
+    itemOrder = {};
+    itemMetadata = {
+      'A22': {'day': ['N*-*-5', '*-*-5']},
+      'A66': {'day': ['N*-*-5', '*-*-5']},
+      'E34': {'day': '*-*-5'},
+      'J4': {'day': '*-*-5'},
+    };
+    hijriDate = 0;
+
+    expect(
+      buildTodaysRecitationItems(now: friday).map((item) => item.uid),
+      ['J4', 'E34', 'A22', 'A66'],
+    );
+  });
+
   test('groups the recitations by occasion, tonight first', () {
     // The evening before the 15th of Shaban.
     final eve = HijriCalendar().hijriToGregorian(1446, 8, 14);
