@@ -1066,6 +1066,13 @@
       "label": "Dua Kumayl"
     }
   ],
+  "E32": [
+    {
+      "file": "e32_nemul_badal_96k.mp3",
+      "label": "Dua Ne'mul Badal",
+      "reciter": "Unknown"
+    }
+  ],
   "E33": [
     {
       "file": "dua_noor_abather_96k.mp3",
@@ -1773,6 +1780,13 @@
     {
       "file": "salawat_reza_96k.mp3",
       "label": "Salawat upon Imam al-Reza"
+    }
+  ],
+  "E45": [
+    {
+      "file": "e45_immediate_fulfillment_96k.mp3",
+      "label": "Dua for Immediate Fulfillment",
+      "reciter": "Seyyed Mahdi Shobairi"
     }
   ],
   "AE17": [
