@@ -287,7 +287,11 @@
     "I105": "Istikhârah numérique",
     "AP21": "Ziyarat de Halîmah al-Sa‘diyyah (r.a.), nourrice du Saint Prophète (s)",
     "I81": "Hirz de l’Imam ‘Alî al-Naqî (a)",
-    "I54": "Ta‘wîdh contre les maux d’yeux"
+    "I54": "Ta‘wîdh contre les maux d’yeux",
+    "AC11": "Actes du jour d’‘Arafah (9 Dhû-l-Hijjah)",
+    "AI15": "Actes recommandés de Masjid al-Sahlah",
+    "AP8": "Ziyarat des Imams d’al-Baqî‘ (a)",
+    "AG6": "Adieux (Widâ‘) à l’Imam al-Hussein (a) — Karbalâ"
   },
   "audio": {
     "labels": {
