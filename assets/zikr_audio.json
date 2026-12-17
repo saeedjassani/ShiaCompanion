@@ -1802,5 +1802,26 @@
       "label": "Salawat upon Imam al-Jawad",
       "reciter": "Unknown"
     }
+  ],
+  "E85": [
+    {
+      "file": "e85_naseer_alkarbalaei_96k.mp3",
+      "label": "A Proven Dua",
+      "reciter": "Naseer Al-Karbalaei"
+    }
+  ],
+  "E93": [
+    {
+      "file": "e93_kunuzalislam_96k.mp3",
+      "label": "Dua before Reading a Book",
+      "reciter": "Unknown"
+    }
+  ],
+  "E95": [
+    {
+      "file": "e95_musa_alasadi_96k.mp3",
+      "label": "Dua Muqatil ibn Sulayman",
+      "reciter": "Sheikh Musa Al-Asadi"
+    }
   ]
 }
