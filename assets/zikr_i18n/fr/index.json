@@ -287,7 +287,11 @@
     "I105": "Istikhârah numérique",
     "AP21": "Ziyarat de Halîmah al-Sa‘diyyah (r.a.), nourrice du Saint Prophète (s)",
     "I81": "Hirz de l’Imam ‘Alî al-Naqî (a)",
-    "I54": "Ta‘wîdh contre les maux d’yeux"
+    "I54": "Ta‘wîdh contre les maux d’yeux",
+    "AC3": "Ziyarat des jours de l’Aïd al-Fitr et de l’Aïd al-Adhâ",
+    "AQ2": "Ziyarat de Hamzah (que la paix soit sur lui) et des martyrs d’Uhud",
+    "F17": "Prière de l’Imam al-Hussein (que la paix soit sur lui)",
+    "AG18": "Ziyarat de Hadrat al-‘Abbâs (que la paix soit sur lui) — Karbala"
   },
   "audio": {
     "labels": {
