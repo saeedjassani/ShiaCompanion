@@ -287,7 +287,13 @@
     "I105": "Istikhârah numérique",
     "AP21": "Ziyarat de Halîmah al-Sa‘diyyah (r.a.), nourrice du Saint Prophète (s)",
     "I81": "Hirz de l’Imam ‘Alî al-Naqî (a)",
-    "I54": "Ta‘wîdh contre les maux d’yeux"
+    "I54": "Ta‘wîdh contre les maux d’yeux",
+    "G75": "Ziyarat de l’Imam al-Hussein (que la paix soit sur lui) le jour d’Arafah",
+    "AC4|G75": "Ziyarat du jour d’Arafah",
+    "AS1": "Sahîfah Sajjâdiyyah 1 : Louange à Dieu",
+    "AK4": "Rites sur le chemin du sanctuaire de l’Imam ‘Alî (que la paix soit sur lui) et permission d’entrer — Nadjaf",
+    "AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan",
+    "AS44|AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan"
   },
   "audio": {
     "labels": {
