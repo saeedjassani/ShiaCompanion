@@ -1802,5 +1802,17 @@
       "label": "Salawat upon Imam al-Jawad",
       "reciter": "Unknown"
     }
+  ],
+  "AP16": [
+    {
+      "file": "ap16_ziyarat_aqil_abdullah_jafar_96k.mp3",
+      "label": "Ziyarat of Aqil ibn Abi Talib and Abdullah ibn Ja'far"
+    }
+  ],
+  "AP17": [
+    {
+      "file": "ap17_ziyarat_wives_prophet_96k.mp3",
+      "label": "Ziyarat of the Wives of the Holy Prophet"
+    }
   ]
 }
