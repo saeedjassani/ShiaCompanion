@@ -832,7 +832,7 @@ class _ChapterPageState extends State<ChapterPage>
   /// it while it reads this chapter.
   Future<void> _listen() async {
     final audio = LibraryAudioService.instance;
-    if (_voiceHere != null && audio.player != null) {
+    if (_voiceHere != null && audio.isActive) {
       await audio.togglePlay();
       return;
     }
@@ -917,7 +917,7 @@ class _ChapterPageState extends State<ChapterPage>
     return ListenableBuilder(
       listenable: audio,
       builder: (context, _) {
-        final here = _voiceHere != null && audio.player != null;
+        final here = _voiceHere != null && audio.isActive;
         final playing = here && audio.isPlaying;
         return RoundIconButton(
           label: playing

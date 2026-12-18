@@ -376,8 +376,7 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
       builder: (context, _) {
         final player = audio.player;
         final current = audio.current;
-        final bookPlayer = book.player;
-        final reading = book.visible.value && bookPlayer != null;
+        final reading = book.visible.value;
         final shown =
             NowPlayingCapsule._shown(context) &&
             (reading || (player != null && current != null));
@@ -419,7 +418,6 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
                           ? _BookCapsuleBody(
                               key: const ValueKey('now-reading'),
                               audio: book,
-                              player: bookPlayer,
                               expanded: _expanded,
                               onToggleExpanded: _toggleExpanded,
                               onOpenBook: _openBook,
@@ -916,14 +914,12 @@ class _BookCapsuleBody extends StatelessWidget {
   const _BookCapsuleBody({
     super.key,
     required this.audio,
-    required this.player,
     required this.expanded,
     required this.onToggleExpanded,
     required this.onOpenBook,
   });
 
   final LibraryAudioService audio;
-  final AudioPlayer player;
   final bool expanded;
   final VoidCallback onToggleExpanded;
   final VoidCallback onOpenBook;
@@ -980,13 +976,13 @@ class _BookCapsuleBody extends StatelessWidget {
       child: Row(
         children: [
           const SizedBox(width: 8),
-          _BookPlayButton(audio: audio, player: player),
+          _BookPlayButton(audio: audio),
           const SizedBox(width: 10),
           Expanded(child: summary),
           IconButton(
             icon: Icon(Icons.skip_next_rounded, color: colors.accent),
             tooltip: l10n.libraryListenNextParagraph,
-            onPressed: player.hasNext ? audio.next : null,
+            onPressed: audio.hasNext ? audio.next : null,
           ),
           IconButton(
             icon: OutlineIcon(
@@ -1063,91 +1059,76 @@ class _BookCapsuleBody extends StatelessWidget {
 
 /// Play / pause, ringed by how far through the chapter the voice is.
 class _BookPlayButton extends StatelessWidget {
-  const _BookPlayButton({required this.audio, required this.player});
+  const _BookPlayButton({required this.audio});
 
   final LibraryAudioService audio;
-  final AudioPlayer player;
 
   @override
   Widget build(BuildContext context) {
     final colors = ShiaColors.of(context);
     final l10n = context.l10n;
-    return StreamBuilder<PlayerState>(
-      stream: player.playerStateStream,
-      initialData: player.playerState,
-      builder: (context, snapshot) {
-        final state = snapshot.data;
-        final loading =
-            state?.processingState == ProcessingState.loading ||
-            state?.processingState == ProcessingState.buffering;
-        final playing = state?.playing ?? false;
-        return Tooltip(
-          message: playing ? l10n.commonPause : l10n.commonPlay,
-          excludeFromSemantics: true,
-          child: Semantics(
-            button: true,
-            label: playing ? l10n.commonPause : l10n.commonPlay,
-            excludeSemantics: true,
-            onTap: audio.togglePlay,
-            child: SizedBox.square(
-              dimension: 48,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Positioned.fill(
-                    child: StreamBuilder<Duration>(
-                      stream: player.positionStream,
-                      builder: (context, snapshot) {
-                        final chapter = audio.chapterProgress;
-                        final total = player.duration?.inMilliseconds ?? 0;
-                        final position = snapshot.data?.inMilliseconds ?? 0;
-                        final within = total <= 0
-                            ? 0.0
-                            : (position / total).clamp(0.0, 1.0);
-                        return CircularProgressIndicator(
-                          value: loading
-                              ? null
-                              : chapter == null
-                              ? 0
-                              : (chapter.start + chapter.span * within).clamp(
-                                  0.0,
-                                  1.0,
-                                ),
-                          strokeWidth: 2.5,
-                          color: colors.accent,
-                          backgroundColor: colors.accent.withValues(
-                            alpha: 0.16,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  Material(
-                    color: colors.accent,
-                    shape: const CircleBorder(),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: audio.togglePlay,
-                      child: SizedBox.square(
-                        dimension: 38,
-                        child: Center(
-                          child: OutlineIcon(
-                            playing ? OutlineGlyph.pause : OutlineGlyph.play,
-                            size: 18,
-                            color: colors.onAccent,
-                            strokeWidth: 2.2,
-                            filled: !playing,
-                          ),
-                        ),
+    // The capsule rebuilds as the service changes; only the ring follows
+    // the voice through the paragraph.
+    final loading = audio.isLoading;
+    final playing = audio.isPlaying;
+    return Tooltip(
+      message: playing ? l10n.commonPause : l10n.commonPlay,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        label: playing ? l10n.commonPause : l10n.commonPlay,
+        excludeSemantics: true,
+        onTap: audio.togglePlay,
+        child: SizedBox.square(
+          dimension: 48,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: ValueListenableBuilder<double>(
+                  valueListenable: audio.paragraphProgress,
+                  builder: (context, within, _) {
+                    final chapter = audio.chapterProgress;
+                    return CircularProgressIndicator(
+                      value: loading
+                          ? null
+                          : chapter == null
+                          ? 0
+                          : (chapter.start + chapter.span * within).clamp(
+                              0.0,
+                              1.0,
+                            ),
+                      strokeWidth: 2.5,
+                      color: colors.accent,
+                      backgroundColor: colors.accent.withValues(alpha: 0.16),
+                    );
+                  },
+                ),
+              ),
+              Material(
+                color: colors.accent,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: audio.togglePlay,
+                  child: SizedBox.square(
+                    dimension: 38,
+                    child: Center(
+                      child: OutlineIcon(
+                        playing ? OutlineGlyph.pause : OutlineGlyph.play,
+                        size: 18,
+                        color: colors.onAccent,
+                        strokeWidth: 2.2,
+                        filled: !playing,
                       ),
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
