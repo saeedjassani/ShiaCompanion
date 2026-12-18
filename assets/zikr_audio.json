@@ -1802,5 +1802,40 @@
       "label": "Salawat upon Imam al-Jawad",
       "reciter": "Unknown"
     }
+  ],
+  "E43": [
+    {
+      "file": "e43_fadhil_alsaffar_96k.mp3",
+      "label": "Dua for Getting a Male Child",
+      "reciter": "Shaykh Fadhil al-Saffar"
+    }
+  ],
+  "E51": [
+    {
+      "file": "e51_ghayrib_96k.mp3",
+      "label": "Dua for Protection of Valuables",
+      "reciter": "Husayn Ghayrib"
+    }
+  ],
+  "E107": [
+    {
+      "file": "e107_ali-allabbad_96k.mp3",
+      "label": "Dua Taught by Jibraeel to the Holy Prophet",
+      "reciter": "Ali al-Labbad"
+    }
+  ],
+  "E122": [
+    {
+      "file": "e122_mafatihjinan_96k.mp3",
+      "label": "Imam al-Reza's Supplication",
+      "reciter": "Unknown"
+    }
+  ],
+  "E123": [
+    {
+      "file": "e123_mafatihjinan_96k.mp3",
+      "label": "Imam al-Jawad's Supplication",
+      "reciter": "Unknown"
+    }
   ]
 }
