@@ -1,0 +1,111 @@
+name: TTS probe
+
+# A throwaway check for the library's read-aloud plan: can the platform voice
+# write a paragraph to an audio file, how fast, and can just_audio play it?
+# Builds a bare app around tool/tts_probe/probe_test.dart (not the full app,
+# which takes ~40 minutes to build for iOS) and runs it on an Android
+# emulator and an iOS Simulator. Findings are the TTSPROBE lines, copied to
+# each job's summary. Runs on pushes to the read-aloud branch that touch the
+# probe, or by hand.
+on:
+  push:
+    branches:
+      - claude/clever-edison-ebhi95
+    paths:
+      - tool/tts_probe/**
+      - .github/workflows/tts-probe.yml
+  workflow_dispatch:
+
+concurrency:
+  group: tts-probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the probe app
+        run: |
+          set -euo pipefail
+          flutter create --platforms android --org org.probe probe
+          cd probe
+          flutter pub add flutter_tts:4.2.5 just_audio:0.10.6 path_provider
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
+          mkdir -p integration_test
+          cp ../tool/tts_probe/probe_test.dart integration_test/
+          # Android 11+ hides TTS engines from apps that don't declare this.
+          sed -i 's#<application#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the probe
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          # The Play Store image ships Google's speech engine, as phones do.
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: probe
+          script: flutter test integration_test/probe_test.dart -d emulator-5554 2>&1 | tee ../probe.log
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### Android'; echo '```'; grep -h 'TTSPROBE' probe.log || echo 'no probe output'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  ios:
+    name: iOS Simulator
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the probe app
+        run: |
+          set -euo pipefail
+          flutter create --platforms ios --org org.probe probe
+          cd probe
+          flutter pub add flutter_tts:4.2.5 just_audio:0.10.6 path_provider
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
+          mkdir -p integration_test
+          cp ../tool/tts_probe/probe_test.dart integration_test/
+
+      - name: Run the probe
+        run: |
+          set -euo pipefail
+          DEVICE=$(xcrun simctl list devices available | grep -E '^ +iPhone [0-9]+ \(' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "Simulator: $DEVICE"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          cd probe
+          flutter test integration_test/probe_test.dart -d "$DEVICE" 2>&1 | tee ../probe.log
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### iOS'; echo '```'; grep -h 'TTSPROBE' probe.log || echo 'no probe output'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
