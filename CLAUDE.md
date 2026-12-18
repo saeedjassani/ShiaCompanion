@@ -245,6 +245,13 @@
   picker, "play from here" on a tapped paragraph, natural cloud voices for
   the most-read books. `ios/Podfile.lock` gains `flutter_tts` at the next
   `pod install`.
+  On the web a browser's voice can't write a file, so each ~200-character
+  stretch is said live through `speechSynthesis` (`LiveSpeaker`,
+  `lib/services/live_speaker_web.dart`): same capsule, highlight, speed and
+  sleep timer, but no lock-screen controls, and a phone's browser stops it
+  when the tab goes to the background (it then shows as paused). Checked in
+  headless Chromium with espeak-ng (2026-12-18); not yet in Safari, Edge or
+  a phone's browser.
 
 - **Android smart actions: untested on a device.** Google Assistant's App
   Actions (`res/xml/shortcuts.xml`, `SmartActions.kt`, `SmartActionsService`
