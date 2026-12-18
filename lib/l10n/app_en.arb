@@ -1721,6 +1721,50 @@
   },
   "libraryShareChapter": "Share chapter",
   "libraryChapterUnavailable": "Chapter unavailable",
+  "libraryListen": "Listen",
+  "@libraryListen": {
+    "description": "Reader top-bar button (its tooltip and screen-reader label): starts reading the chapter aloud, from the page showing, with the device's own voice, like an audiobook."
+  },
+  "libraryListenPause": "Pause listening",
+  "@libraryListenPause": {
+    "description": "The same button while the chapter is being read aloud: pauses the voice."
+  },
+  "libraryListenResume": "Resume listening",
+  "@libraryListenResume": {
+    "description": "The same button while reading aloud is paused: resumes it."
+  },
+  "libraryListenReturn": "Back to where it's reading",
+  "@libraryListenReturn": {
+    "description": "Chip under a library chapter while it is read aloud and the reader has paged away from the paragraph being read: returns to that paragraph. 'it' is the voice."
+  },
+  "libraryListenUnavailable": "Reading aloud needs a voice on your device. Add one in your phone's text-to-speech settings.",
+  "@libraryListenUnavailable": {
+    "description": "Toast when the device has no text-to-speech voice that can read the book (English) aloud."
+  },
+  "libraryListenNextParagraph": "Next paragraph",
+  "@libraryListenNextParagraph": {
+    "description": "Now-playing capsule button while a book is read aloud: skips to the next paragraph."
+  },
+  "libraryListenPreviousParagraph": "Previous paragraph",
+  "@libraryListenPreviousParagraph": {
+    "description": "Now-playing capsule button while a book is read aloud: goes back to the previous paragraph."
+  },
+  "libraryListenOpenBook": "Open book",
+  "@libraryListenOpenBook": {
+    "description": "Now-playing capsule button while a book is read aloud: opens the book at the paragraph being read."
+  },
+  "librarySleepTimer": "Sleep timer",
+  "@librarySleepTimer": {
+    "description": "Button and sheet title: pause reading aloud after a set time, as an audiobook app's sleep timer does."
+  },
+  "librarySleepTimerOff": "Off",
+  "@librarySleepTimerOff": {
+    "description": "Sleep timer choice: no timer."
+  },
+  "librarySleepTimerEndOfChapter": "End of chapter",
+  "@librarySleepTimerEndOfChapter": {
+    "description": "Sleep timer choice: pause when the chapter being read ends."
+  },
   "azaanTakbirName": "Takbir Only",
   "azaanTakbirDescription": "Short takbir notification sound",
   "azaanFullName": "Full Azan",

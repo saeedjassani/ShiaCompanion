@@ -4,4 +4,3 @@ analyzer:
     - android/**
     - ios/**
     - web/**
-    - tool/**

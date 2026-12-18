@@ -227,6 +227,25 @@
   - The same site's "દુઆએ નુદબા", "દુઆ-એ-ઈફ્તેતાહ" and "ઝિયારતે આશુરા અને
     તેના ફાયદા" are single-dua books worth checking for Gujarati too.
 
+- **Library read-aloud: built, untested on a phone.** The reader's
+  speaker button reads a book aloud with the device's own voice
+  (`lib/services/library_audio_service.dart`): flutter_tts writes each
+  paragraph to a file a few ahead (`.caf` on iOS, where AVPlayer won't open
+  its `.wav`; `.wav` on Android), and the files play in the app's one
+  just_audio_background player, so the lock screen, the now-playing capsule
+  (`_BookCapsuleBody`), the shared speed and `ExclusiveAudio` work as for
+  recitations. Text prep (honorifics read as words, footnotes and links
+  dropped, Arabic quotes to an Arabic voice) is `lib/utils/library_speech.dart`.
+  A probe (2026-12-18, Android 14 emulator and iOS 26.5 Simulator) showed
+  writing runs ~30x faster than speech and the first paragraph is ready in
+  0.5 s (5 s on iOS's very first use). Still to check on real phones: that it
+  keeps playing and writing with the screen locked, the voices' quality
+  (the Simulator has only compact ones), and that pausing on iOS isn't
+  disturbed by flutter_tts's audio session. Next steps if wanted: a voice
+  picker, "play from here" on a tapped paragraph, natural cloud voices for
+  the most-read books. `ios/Podfile.lock` gains `flutter_tts` at the next
+  `pod install`.
+
 - **Android smart actions: untested on a device.** Google Assistant's App
   Actions (`res/xml/shortcuts.xml`, `SmartActions.kt`, `SmartActionsService`
   in Dart: open a feature, search, play/open a dua or playlist by name) and

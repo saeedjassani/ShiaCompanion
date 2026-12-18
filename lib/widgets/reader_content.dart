@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
+import '../theme/shia_colors.dart';
 import '../utils/markdown_block.dart';
 import '../utils/reader_layout.dart';
 import '../utils/reader_style.dart';
@@ -16,10 +17,15 @@ class ReaderBlockView extends StatelessWidget {
     super.key,
     required this.block,
     required this.styleSheet,
+    this.highlighted = false,
   });
 
   final MarkdownBlock block;
   final MarkdownStyleSheet styleSheet;
+
+  /// Marks the paragraph being read aloud. Only paints: the block lays out
+  /// exactly as it was measured, so the page it sits on stays the same.
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
@@ -35,21 +41,74 @@ class ReaderBlockView extends StatelessWidget {
         top: block.blockTopMargin,
         bottom: block.blockBottomMargin,
       ),
-      child: Directionality(
-        textDirection: block.textDirection,
-        child: MarkdownBody(
-          data: block.rawText,
-          // Selection is the page's job, through a SelectionArea. Selectable
-          // markdown lays its text out through RenderEditable, which wraps
-          // three pixels narrower than the box it is given and keeps its line
-          // metrics to itself — measurement could then neither see the lines
-          // nor trust the width they were broken at.
-          selectable: false,
-          styleSheet: sheet,
+      child: _ReadAloudMark(
+        highlighted: highlighted,
+        child: Directionality(
+          textDirection: block.textDirection,
+          child: MarkdownBody(
+            data: block.rawText,
+            // Selection is the page's job, through a SelectionArea. Selectable
+            // markdown lays its text out through RenderEditable, which wraps
+            // three pixels narrower than the box it is given and keeps its line
+            // metrics to itself — measurement could then neither see the lines
+            // nor trust the width they were broken at.
+            selectable: false,
+            styleSheet: sheet,
+          ),
         ),
       ),
     );
   }
+}
+
+/// A soft wash behind the paragraph being read aloud, fading in and out as
+/// the voice moves on. Painted around the text, outside its layout.
+class _ReadAloudMark extends StatelessWidget {
+  const _ReadAloudMark({required this.highlighted, required this.child});
+
+  final bool highlighted;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = ShiaColors.of(context).accent;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: highlighted ? 1 : 0),
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+      child: child,
+      builder: (context, t, child) => t == 0
+          ? child!
+          : CustomPaint(
+              painter: _WashPainter(accent.withValues(alpha: 0.13 * t)),
+              child: child,
+            ),
+    );
+  }
+}
+
+class _WashPainter extends CustomPainter {
+  _WashPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // A little above and below the text, as a highlighter would. Not to the
+    // sides: the page clips at the column's edges, which would square off
+    // the corners.
+    final rect = Rect.fromLTRB(0, -4, size.width, size.height + 4);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, const Radius.circular(8)),
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_WashPainter old) => old.color != color;
 }
 
 /// The whole chapter laid out as one continuous column, for
@@ -117,12 +176,16 @@ class ReaderPageWindow extends StatelessWidget {
     required this.page,
     required this.pageHeight,
     required this.styleSheet,
+    this.highlightedBlock,
   });
 
   final List<MarkdownBlock> blocks;
   final ReaderPage page;
   final double pageHeight;
   final MarkdownStyleSheet styleSheet;
+
+  /// The block being read aloud, if it is in this chapter.
+  final int? highlightedBlock;
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +216,11 @@ class ReaderPageWindow extends StatelessWidget {
                       i <= page.lastBlock && i < blocks.length;
                       i++
                     )
-                      ReaderBlockView(block: blocks[i], styleSheet: styleSheet),
+                      ReaderBlockView(
+                        block: blocks[i],
+                        styleSheet: styleSheet,
+                        highlighted: i == highlightedBlock,
+                      ),
                   ],
                 ),
               ),
