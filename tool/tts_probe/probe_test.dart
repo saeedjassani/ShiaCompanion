@@ -20,10 +20,12 @@ import 'package:integration_test/integration_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
-const _short = 'Imam Ali, peace be upon him, said: Knowledge is better '
+const _short =
+    'Imam Ali, peace be upon him, said: Knowledge is better '
     'than wealth.';
 
-const _medium = 'The Arab nationalist message seems simple and consistent. '
+const _medium =
+    'The Arab nationalist message seems simple and consistent. '
     'The Arabs from the Gulf to the Atlantic are one people united by the '
     'ties of blood, history, language, and interests. They ought to be '
     'united in one political entity which is socially and culturally '
@@ -31,16 +33,24 @@ const _medium = 'The Arab nationalist message seems simple and consistent. '
 
 final _long = List.filled(4, _medium).join(' ');
 
-const _arabic = 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ '
+const _arabic =
+    'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ '
     'الْعَالَمِينَ';
 
+final _reports = <Map<String, Object?>>[];
+
 void report(String step, Map<String, Object?> data) {
+  final entry = {'step': step, ...data};
+  _reports.add(entry);
   // ignore: avoid_print
-  print('TTSPROBE ${jsonEncode({'step': step, ...data})}');
+  print('TTSPROBE ${jsonEncode(entry)}');
 }
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // Also handed to `flutter drive`, which writes it to
+  // build/integration_response_data.json, in case the device's log is lost.
+  tearDownAll(() => binding.reportData = {'probe': _reports});
 
   testWidgets('tts probe', (tester) async {
     final tts = FlutterTts();
@@ -166,12 +176,14 @@ void main() {
     // Arabic, with an Arabic voice if the device has one.
     final hasArabic =
         await _safe(() => tts.isLanguageAvailable('ar-SA')) == true ||
-            arabic.isNotEmpty;
+        arabic.isNotEmpty;
     report('arabic_available', {'available': hasArabic});
     if (hasArabic) {
-      await _safe(() => tts.setLanguage(
-            arabic.isNotEmpty ? '${(arabic.first as Map)['locale']}' : 'ar-SA',
-          ));
+      await _safe(
+        () => tts.setLanguage(
+          arabic.isNotEmpty ? '${(arabic.first as Map)['locale']}' : 'ar-SA',
+        ),
+      );
       await synth('arabic', _arabic, 'wav');
     }
 

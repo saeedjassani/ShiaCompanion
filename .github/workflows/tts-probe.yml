@@ -91,21 +91,25 @@ jobs:
           flutter create --platforms ios --org org.probe probe
           cd probe
           flutter pub add flutter_tts:4.2.5 just_audio:0.10.6 path_provider
-          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
-          mkdir -p integration_test
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}' 'dev:flutter_driver:{"sdk":"flutter"}'
+          mkdir -p integration_test test_driver
           cp ../tool/tts_probe/probe_test.dart integration_test/
+          cp ../test_driver/integration_test.dart test_driver/
 
       - name: Run the probe
         run: |
           set -euo pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -E '^ +iPhone [0-9]+ \(' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          # As the smoke test does it: by name, and with `flutter drive` -
+          # `flutter test` built the app, then never reached the Simulator.
+          DEVICE=$(xcrun simctl list devices available | grep -E '^ +iPhone [0-9]+ \(' | tail -1 | sed -E 's/^ *(iPhone [0-9]+) *\(.*/\1/')
           echo "Simulator: $DEVICE"
           xcrun simctl boot "$DEVICE" || true
           xcrun simctl bootstatus "$DEVICE" -b
           cd probe
-          flutter test integration_test/probe_test.dart -d "$DEVICE" 2>&1 | tee ../probe.log
+          flutter drive --driver=test_driver/integration_test.dart --target=integration_test/probe_test.dart -d "$DEVICE" 2>&1 | tee ../probe.log
+          cat build/integration_response_data.json 2>/dev/null | tee -a ../probe.log || true
 
       - name: Summary
         if: always()
         run: |
-          { echo '### iOS'; echo '```'; grep -h 'TTSPROBE' probe.log || echo 'no probe output'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### iOS'; echo '```'; grep -hE 'TTSPROBE|"probe"' probe.log || echo 'no probe output'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
