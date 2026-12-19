@@ -285,6 +285,10 @@ web/zikr/
 web/0/
 web/quran/
 web/library/
+web/ur/
+web/fa/
+web/gu/
+web/fr/
 
 
 # Playwright visual tests
