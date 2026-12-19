@@ -131,9 +131,10 @@ Things a screenshot cannot show:
 3. **Run the upload:** Actions -> Internal testing -> Run workflow with
    *platforms* `wear`. It tests, builds a signed bundle with the phone's
    upload key, and uploads it to the `wear:internal` track. Wear OS builds
-   are reviewed, and the upload doesn't send them (Play refuses to from the
-   API once it has rejected one): press **Send for review** on Play
-   Console's Publishing overview. Add testers who
+   are reviewed. The upload sends them for review, unless Play holds
+   changes after a rejection and refuses to from the API: then it commits
+   the release without sending it, and you press **Send for review** on
+   Play Console's Publishing overview. Add testers who
    own Wear OS watches to that track in Play Console; they install from the
    Play Store on the watch.
 4. **Check the version codes** in the run's log the first time (below).
