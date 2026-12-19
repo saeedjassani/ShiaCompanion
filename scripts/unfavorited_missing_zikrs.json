@@ -5,8 +5,8 @@
   "total": 209,
   "menuCategory": 7,
   "retired": 94,
-  "restored": 38,
-  "toRestoreHasArabic": 41,
+  "restored": 39,
+  "toRestoreHasArabic": 40,
   "toRestoreProseOnly": 29
  },
  "uids": [
@@ -1398,7 +1398,7 @@
   {
    "uid": "X18",
    "title": "(j) Aamal of the Day of Mab'as (27th Day)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 15882
   }
  ]
