@@ -106,4 +106,17 @@ final List<WhatsNewEntry> whatsNewNotes = <WhatsNewEntry>[
       (l10n) => l10n.whatsNew146PlaybackSpeed,
     ],
   ),
+  WhatsNewEntry(
+    buildNumber: 147,
+    versionName: '4.4.0',
+    bullets: [
+      (l10n) => l10n.whatsNew147Rajab,
+      (l10n) => l10n.whatsNew147PrayerCalendar,
+      (l10n) => l10n.whatsNew147Quran,
+      (l10n) => l10n.whatsNew147EventDates,
+      (l10n) => l10n.whatsNew147CustomColor,
+      (l10n) => l10n.whatsNew147Content,
+    ],
+    androidBullets: [(l10n) => l10n.whatsNew147Azan],
+  ),
 ];
