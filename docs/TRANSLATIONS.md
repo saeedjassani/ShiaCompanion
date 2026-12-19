@@ -418,9 +418,15 @@ not what the Flutter app paints, so the web reader's translations are
 invisible to them. The generator therefore writes, beside each English
 `/zikr/<slug>`, a page per language at `/<code>/zikr/<slug>` (and a list at
 `/<code>/zikr`): the Arabic with that language's translation, French with
-the transliteration too, all versions tied together by `hreflang`. A zikr
-gets one only when at least 90% of what can be translated is
-(`MIN_TRANSLATED_SHARE`); Arabic has none, since its overlay translates only
+the transliteration too, all versions tied together by `hreflang`. For now
+only the zikrs listed per language in `TRANSLATED_PAGE_UIDS` get one: the
+well-known duas, ziyarats and surahs whose translation in that language
+comes from a published source above, not from the machine-translation
+batches - Google already declines to index much of the site, so this
+starts with the pages most likely to earn it. Add a uid there when a
+published translation lands; widen the list once these are indexed. A
+listed zikr still needs 90% of what can be translated translated
+(`MIN_TRANSLATED_SHARE`). Arabic has none, since its overlay translates only
 the instructions around the Arabic. The generator numbers segments with a
 port of `zikr_i18n.py`'s parser - keep the two in step.
 

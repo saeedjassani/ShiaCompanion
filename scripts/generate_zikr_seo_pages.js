@@ -38,15 +38,9 @@ const MAX_TITLE_TAG_LENGTH = 60;
 const TITLE_SUFFIX = ' | Shia Companion';
 const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
-// Search Console pins a "Couldn't fetch" verdict to a sitemap URL and will not
-// clear it on resubmission, even after the URL serves valid XML again — and it
-// does: status, content-type, XML validity, Googlebot UA, IPv6, TLS 1.2 and
-// HTTP/1.1 all check out, and URL Inspection reports "URL is available to
-// Google". Publishing the identical sitemap at a second path gives Search
-// Console a URL carrying no cached verdict. Both files are written from one
-// string, so they cannot drift. Drop the second path once /sitemap.xml reports
-// Success.
-const SITEMAP_FILENAMES = ['sitemap.xml', 'sitemap-all.xml'];
+// A copy at /sitemap-all.xml once sidestepped a stale "Couldn't fetch" verdict
+// in Search Console; /sitemap.xml reports Success since, so it is gone.
+const SITEMAP_FILENAMES = ['sitemap.xml'];
 
 // Pairs of slugs that serve the same content (a `|`-alias and its target,
 // under different titles, so each kept its own slug). Two indexable URLs for
@@ -536,12 +530,43 @@ const ZIKR_I18N_DIR = path.join(REPO_ROOT, 'assets', 'zikr_i18n');
 // translate keeps to English: a page that is half Arabic alone reads as broken.
 const MIN_TRANSLATED_SHARE = 0.9;
 
+// Which zikrs get a page in each language, by the uid of their content.
+// Google already declines to index much of this young site, so the
+// translated pages start with what is most searched and best translated: the
+// well-known duas, ziyarats and surahs, in languages whose translation of them
+// comes from a published book or site (scripts/zikr_i18n/SOURCES.md) rather
+// than from the machine-translation batches - at least 90% of the file's
+// lines predate any "MT batch" commit to it. Widen it once these are indexed.
+const TRANSLATED_PAGE_UIDS = {
+  ur: new Set([
+    'E31', 'E24', 'G4', 'E29', 'E34', 'E18', 'E27', 'E19', 'G2', 'E14', 'G6',
+    'G1', 'AA10', 'AA12', 'AC12', 'G3', 'E8', 'E1', 'E4', 'Y4', 'E37', 'H17',
+    'E28', 'E26', 'G12', 'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101',
+    'A116',
+  ]),
+  fa: new Set([
+    'E31', 'E24', 'G4', 'E29', 'E34', 'E18', 'E27', 'G2', 'E14', 'G6', 'G1',
+    'G13', 'AA10', 'AA12', 'E8', 'E4', 'Y4', 'E37', 'H17', 'E28', 'E26', 'G12',
+    'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101', 'A116',
+  ]),
+  gu: new Set([
+    'E31', 'E24', 'G4', 'E34', 'E18', 'E14', 'G6', 'G1', 'AA10', 'AC12', 'Y4',
+    'E37', 'H17', 'E28', 'E26', 'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5',
+    'A101', 'A116',
+  ]),
+  fr: new Set([
+    'E31', 'E24', 'G4', 'E34', 'E35', 'E14', 'G6', 'G1', 'G13', 'AA10', 'AA12',
+    'G3', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101', 'A116',
+  ]),
+};
+
 const PAGE_LANGUAGES = {
   ur: {
     dir: 'rtl',
     zikr: 'ذکر',
     merits: 'فضائل',
     textHeading: 'متن اور ترجمہ',
+    withTranslation: (title) => `${title} مع اردو ترجمہ`,
     describe: (title) => `${title} کا مکمل عربی متن اردو ترجمے کے ساتھ Shia Companion پر پڑھیں۔`,
     describeWithMerits: (title) => `${title} عربی متن، اردو ترجمے اور فضائل کے ساتھ Shia Companion پر پڑھیں۔`,
     open: (title) => `${title} کو Shia Companion میں کھولیں`,
@@ -553,6 +578,7 @@ const PAGE_LANGUAGES = {
     zikr: 'ذکر',
     merits: 'فضیلت',
     textHeading: 'متن و ترجمه',
+    withTranslation: (title) => `${title} با ترجمهٔ فارسی`,
     describe: (title) => `متن کامل ${title} را به عربی با ترجمهٔ فارسی در Shia Companion بخوانید.`,
     describeWithMerits: (title) => `متن کامل ${title} را به عربی، با ترجمهٔ فارسی و فضیلت آن، در Shia Companion بخوانید.`,
     open: (title) => `باز کردن ${title} در Shia Companion`,
@@ -564,6 +590,7 @@ const PAGE_LANGUAGES = {
     zikr: 'ઝિક્ર',
     merits: 'ફઝીલત',
     textHeading: 'લખાણ અને અનુવાદ',
+    withTranslation: (title) => `${title} ગુજરાતી અનુવાદ સાથે`,
     describe: (title) => `${title} સંપૂર્ણ અરબી લખાણ અને ગુજરાતી અનુવાદ સાથે Shia Companion પર વાંચો.`,
     describeWithMerits: (title) => `${title} અરબી લખાણ, ગુજરાતી અનુવાદ અને ફઝીલત સાથે Shia Companion પર વાંચો.`,
     open: (title) => `${title} Shia Companionમાં ખોલો`,
@@ -578,6 +605,7 @@ const PAGE_LANGUAGES = {
     zikr: 'Zikr',
     merits: 'Mérites',
     textHeading: 'Texte et traduction',
+    withTranslation: (title) => `${title} en français`,
     describe: (title) => `Lisez ${title} en entier, en arabe avec translittération et traduction française, sur Shia Companion.`,
     describeWithMerits: (title) => `Lisez ${title} en arabe avec translittération, traduction française et mérites, sur Shia Companion.`,
     open: (title) => `Ouvrir ${title} dans Shia Companion`,
@@ -752,7 +780,7 @@ function translatedZikr(lang, uid, entry) {
   // first tab, so its overlay does not line up with what it shows.
   if (uid.includes('|') && Array.isArray(entry?.tabs) && entry.tabs.length > 0) return null;
   const contentUid = contentUidFor(uid);
-  if (!contentUid) return null;
+  if (!contentUid || !TRANSLATED_PAGE_UIDS[lang]?.has(contentUid)) return null;
   const overlayPath = path.join(ZIKR_I18N_DIR, lang, `${contentUid}.json`);
   if (!fs.existsSync(overlayPath)) return null;
   const title = translatedZikrTitle(lang, uid);
@@ -811,9 +839,15 @@ function translatedDescription(lang, title, merits) {
   return merits.length > 0 ? language.describeWithMerits(name) : language.describe(name);
 }
 
-function translatedTitleTag(title) {
-  const withSuffix = `${title}${TITLE_SUFFIX}`;
-  return withSuffix.length <= MAX_TITLE_TAG_LENGTH ? withSuffix : title;
+// The title tag names the language as well as the zikr: Urdu and Persian
+// write many titles alike (زیارت عاشورا), and "<zikr> with Urdu translation" is
+// how people search for one.
+function translatedTitleTag(lang, title) {
+  const withTranslation = PAGE_LANGUAGES[lang].withTranslation(
+    title.replace(SURAH_NUMBER_PREFIX, ''),
+  );
+  return [`${withTranslation}${TITLE_SUFFIX}`, withTranslation]
+    .find((candidate) => candidate.length <= MAX_TITLE_TAG_LENGTH) ?? withTranslation;
 }
 
 // The hreflang set for a page that exists in [langs] ('en' among them).
@@ -1782,7 +1816,7 @@ function main() {
       translated.path = translatedPath;
       translated.html = buildPageHtml(setDocumentLanguage(templateHtml, lang), {
         seo: {
-          titleTag: translatedTitleTag(translated.title),
+          titleTag: translatedTitleTag(lang, translated.title),
           description: translated.description,
           canonicalUrl: translatedUrl,
           alternates,

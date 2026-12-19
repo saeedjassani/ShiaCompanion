@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://shiacompanion.app/sitemap.xml
-Sitemap: https://shiacompanion.app/sitemap-all.xml
