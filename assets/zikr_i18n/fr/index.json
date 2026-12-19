@@ -646,7 +646,9 @@
     "AC22": "Le vingt-cinq de Dhul-Hijjah",
     "T2": "Actes des 12e au 17e nuits de Rabî‘ al-Awwal",
     "S5": "20 Safar (Arba‘în - 40e jour)",
-    "I110": "Importance d’inscrire Bismillâh sur la porte de la maison"
+    "I110": "Importance d’inscrire Bismillâh sur la porte de la maison",
+    "AC1": "Ziyarat du jour de Ghadîr",
+    "AC21": "Le jour de la Mubâhalah"
   },
   "audio": {
     "labels": {
