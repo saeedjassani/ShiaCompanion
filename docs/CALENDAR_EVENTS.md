@@ -66,7 +66,8 @@ observes:
 
 10 Safar (the child of Imam Husain who died in Damascus: Sakina in South
 Asia, Ruqayya in Arab and Iranian calendars, which also give 5 or 13 Safar),
-20 Rajab (Sakina's birth), 21 Jumada II (Umm Kulthum, 61 AH: Arabic
+9 Rajab (Ali Asghar's birth, 60 AH: the date commonly observed, though
+al-islam.org notes the sources give no agreed date), 20 Rajab (Sakina's birth), 21 Jumada II (Umm Kulthum, 61 AH: Arabic
 WikiShia, "according to a report"), 23 Dhul Hijjah (the sons of Muslim:
 observed at the Abbas shrine), 7 Sha'ban (Qasim: Wikipedia), and
 10 Rabi' I (the Prophet's marriage to Lady Khadija: WikiShia, "according to

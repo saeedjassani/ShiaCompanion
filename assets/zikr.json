@@ -3672,6 +3672,20 @@
     "slug": "miscellaneous-aamaal-for-the-month-of-rajab",
     "day": "07-*"
   },
+  "X19|X5": {
+    "title": "Dua Ya Man Arjuhu",
+    "slug": "dua-ya-man-arjuhu",
+    "tabs": [
+      1
+    ]
+  },
+  "X20|X5": {
+    "title": "Namaz on Fridays of Rajab",
+    "slug": "namaz-on-fridays-of-rajab",
+    "tabs": [
+      4
+    ]
+  },
   "X6": {
     "title": "First Night of Friday (Laylat al-Raghaib)",
     "slug": "a-first-night-of-friday-laylat-al-raghaaeb",
