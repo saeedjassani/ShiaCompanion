@@ -340,7 +340,11 @@
     "K3": "Ziyarat du samedi",
     "G15|K3": "Ziyarat du samedi",
     "D4": "Nâfilah du Fajr - La prière surérogatoire de l’aube",
-    "I5": "Bienséances pour se rendre à la mosquée"
+    "I5": "Bienséances pour se rendre à la mosquée",
+    "AC11": "Actes du jour d’‘Arafah (9 Dhû-l-Hijjah)",
+    "AI15": "Actes recommandés de Masjid al-Sahlah",
+    "AP8": "Ziyarat des Imams d’al-Baqî‘ (a)",
+    "AG6": "Adieux (Widâ‘) à l’Imam al-Hussein (a) — Karbalâ"
   },
   "audio": {
     "labels": {
