@@ -186,6 +186,7 @@ sc_new
 *.jks
 *.keystore
 serviceAccountKey.json
+playServiceAccount.json
 
 # Node modules and lock file
 node_modules/
