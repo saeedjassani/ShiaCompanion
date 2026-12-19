@@ -333,7 +333,14 @@
     "E95": "Doua Muqâtil ibn Sulaymân",
     "AP5": "Ziyarat du Saint Prophète (s) à distance",
     "G30": "Ziyarat Jâmi‘ah des Imams (a)",
-    "E42": "Invocations choisies des Imams (a)"
+    "E42": "Invocations choisies des Imams (a)",
+    "AK19": "Ziyarat de l’Imam ‘Alî (a) lors du Mab‘ath — Najaf",
+    "AK17": "Ziyarat de l’Imam ‘Alî (a) le jour de la naissance du Prophète (s) — Najaf",
+    "AG5": "Prières, Doua et Salawât après la Ziyarat — Karbala",
+    "K3": "Ziyarat du samedi",
+    "G15|K3": "Ziyarat du samedi",
+    "D4": "Nâfilah du Fajr - La prière surérogatoire de l’aube",
+    "I5": "Bienséances pour se rendre à la mosquée"
   },
   "audio": {
     "labels": {
