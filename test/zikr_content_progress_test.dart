@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/pages/zikr/zikr_content_viewer.dart';
 
@@ -27,6 +28,37 @@ void main() {
       positions.last.scrollOffset,
       lessThanOrEqualTo(positions.last.maxScrollExtent),
     );
+  });
+
+  testWidgets('the scrollbar thumb can be dragged on Android',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      final positions = <ZikrContentScrollPosition>[];
+      await _pumpViewer(tester, _longContent(lines: 400), positions.add);
+
+      // A short swipe brings the thumb into view, at the top of the track.
+      final swipe = await tester.startGesture(
+        tester.getCenter(find.byType(ListView)),
+      );
+      for (var i = 0; i < 5; i++) {
+        await swipe.moveBy(const Offset(0, -10));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await swipe.up();
+      await tester.pump(const Duration(milliseconds: 300));
+      final before = positions.last.scrollOffset;
+
+      // Dragging down along the right edge: a swipe there would scroll back
+      // up, so only the thumb moves the text this far down.
+      final edge = tester.getTopRight(find.byType(ListView));
+      await tester.dragFrom(edge + const Offset(-3, 20), const Offset(0, 300));
+      await tester.pumpAndSettle();
+
+      expect(positions.last.scrollOffset, greaterThan(before + 1000));
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 
   testWidgets('content that fits reports nothing left to scroll',
@@ -117,8 +149,8 @@ void main() {
   });
 }
 
-String _longContent() =>
-    List.generate(80, (index) => 'اللهم صل على محمد وآل محمد').join('\n');
+String _longContent({int lines = 80}) =>
+    List.generate(lines, (index) => 'اللهم صل على محمد وآل محمد').join('\n');
 
 Future<void> _pumpViewer(
   WidgetTester tester,
