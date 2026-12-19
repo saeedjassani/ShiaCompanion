@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shia_companion/l10n/app_language.dart';
 import 'package:shia_companion/utils/deep_links.dart';
 
 void main() {
@@ -626,6 +627,60 @@ void main() {
       expect(extractZikrLinkSegment('/zikr/bedtime?tab=4'), 'bedtime');
       expect(extractZikrLinkTarget('https://example.com/articles/1'), isNull);
       expect(extractZikrLinkTarget('/quran/2/255'), isNull);
+    });
+  });
+
+  group('a zikr page in another language', () {
+    // scripts/generate_zikr_seo_pages.js writes /<lang>/zikr/<slug> for each
+    // zikr translated into <lang>; search results lead there.
+    test('opens the zikr and names the language', () {
+      final target = parseLaunchRouteName('/ur/zikr/dua-kumayl');
+
+      expect(target, isNotNull);
+      expect(target!.type, zikrDeepLinkType);
+      expect(target.segments, ['dua-kumayl']);
+      expect(target.language, 'ur');
+    });
+
+    test('keeps the tab and ayah a link names', () {
+      final tab = parseDeepLinkUri(
+        Uri.parse('https://shiacompanion.app/fr/zikr/dua-kumayl?tab=2'),
+      );
+      expect(tab?.segments, ['dua-kumayl']);
+      expect(tab?.tab, 2);
+      expect(tab?.language, 'fr');
+
+      final ayah = parseLaunchRouteName('/gu/zikr/3-aal-e-imraan/91');
+      expect(ayah?.segments, ['3-aal-e-imraan', '91']);
+      expect(ayah?.language, 'gu');
+    });
+
+    test('names no language on an English link', () {
+      expect(parseLaunchRouteName('/zikr/dua-kumayl')?.language, isNull);
+    });
+
+    test('the language alone is no zikr', () {
+      // Navigator splits /ur/zikr/<slug> into /ur and /ur/zikr on the way;
+      // neither may open a zikr whose slug is "ur" or "zikr".
+      expect(parseLaunchRouteName('/ur'), isNull);
+      expect(parseLaunchRouteName('/ur/zikr'), isNull);
+      expect(parseLaunchRouteName('/fa/quran/2'), isNull);
+      expect(parseLaunchRouteName('/fa/zikr/a/1/2'), isNull);
+    });
+
+    test('a link inside zikr text keeps working', () {
+      expect(
+        extractZikrLinkTarget('https://shiacompanion.app/fa/zikr/dua-nudba')
+            ?.segments,
+        ['dua-nudba'],
+      );
+    });
+
+    test('covers every zikr translation language', () {
+      expect(zikrPageLanguages, {
+        for (final language in appLanguages)
+          if (language != englishLanguage) language.code,
+      });
     });
   });
 }

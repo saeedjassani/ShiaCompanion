@@ -15,11 +15,18 @@ class DeepLinkTarget {
   /// other kind of link. See [zikrDeepLinkTab].
   final int? tab;
 
+  /// The language a `/<lang>/zikr/<slug>` link names - the web page in that
+  /// language a search result led to - or null for any other link. The web
+  /// app reads the zikr in it, for that visit, unless the reader has chosen a
+  /// translation language of their own.
+  final String? language;
+
   const DeepLinkTarget({
     required this.type,
     required this.segments,
     this.source,
     this.tab,
+    this.language,
   });
 
   String get key =>
@@ -186,6 +193,22 @@ DeepLinkTarget? parseDeepLinkUri(Uri uri) {
 
   final source = _extractSource(uri);
 
+  // `/ur/zikr/<slug>`: a zikr's page in another language, written by
+  // scripts/generate_zikr_seo_pages.js. Its language alone (`/ur`, or
+  // `/ur/zikr` while Navigator splits the launch route) names nothing.
+  if (isZikrPageLanguage(segments.first)) {
+    if (segments.length < 3 || segments.length > 4 || segments[1] != 'zikr') {
+      return null;
+    }
+    return _zikrTarget(
+      segments[2],
+      segments.length == 4 ? segments[3] : null,
+      source,
+      _extractTab(uri),
+      language: segments.first.toLowerCase(),
+    );
+  }
+
   final type = int.tryParse(segments.first);
   if (type != null) {
     if (segments.length < 2) return null;
@@ -336,8 +359,9 @@ DeepLinkTarget? _zikrTarget(
   String slugSegment,
   String? ayahSegment,
   String? source,
-  int? tab,
-) {
+  int? tab, {
+  String? language,
+}) {
   var slug = slugSegment;
   var ayah = ayahSegment;
 
@@ -357,6 +381,7 @@ DeepLinkTarget? _zikrTarget(
     segments: [slug, if (ayah != null) ayah],
     source: source,
     tab: tab,
+    language: language,
   );
 }
 
@@ -505,6 +530,15 @@ Uri? _fragmentPathUri(Uri uri) {
       : '/${uri.fragment}';
   return Uri.tryParse(normalizedFragment);
 }
+
+/// The languages a zikr's web page can be in besides English, as the first
+/// segment of its path: the zikr translation languages of `appLanguages`
+/// (lib/l10n/app_language.dart). scripts/generate_zikr_seo_pages.js writes
+/// pages for those it has enough of, under PAGE_LANGUAGES.
+const Set<String> zikrPageLanguages = {'ur', 'fa', 'ar', 'gu', 'fr'};
+
+bool isZikrPageLanguage(String segment) =>
+    zikrPageLanguages.contains(segment.toLowerCase());
 
 bool _isReservedNonZikrPath(String segment) {
   return _reservedNonZikrPaths.contains(segment.toLowerCase());

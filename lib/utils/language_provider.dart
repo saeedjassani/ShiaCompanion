@@ -50,6 +50,11 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// language.
   String? _translationLanguageChoice;
 
+  /// The language of the web page this visit opened at (`/ur/zikr/<slug>`),
+  /// read in while the reader has no translation language of their own.
+  /// Never saved: the next visit starts from the reader's settings again.
+  String? _linkTranslationLanguage;
+
   Set<String> _translationLanguageCodes = const {englishLanguageCode};
 
   /// Languages whose app text has shipped, English first.
@@ -104,8 +109,11 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// The language zikrs are read in. Outside English, what nobody has
   /// translated into it yet is left out rather than shown in English - the
   /// reader sees the Arabic alone.
-  AppLanguage get translationLanguage =>
-      _translationLanguageFor(_translationLanguageChoice ?? appLanguage.code);
+  AppLanguage get translationLanguage => _translationLanguageFor(
+    _translationLanguageChoice ??
+        _linkTranslationLanguage ??
+        appLanguage.code,
+  );
 
   /// The translation language a reader who follows the app language gets,
   /// whatever translation language they have picked at the moment.
@@ -173,10 +181,25 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
     await _persist(appLanguagePrefsKey, code);
   }
 
+  /// Reads zikrs in [code] for the rest of this visit, as the page a link
+  /// opened was - unless the reader has picked a translation language, which
+  /// a link never overrides. Saves nothing.
+  Future<void> followLinkTranslationLanguage(String code) async {
+    if (code == _linkTranslationLanguage) return;
+    _linkTranslationLanguage = code;
+    if (_translationLanguageChoice != null) return;
+    notifyListeners();
+    await _applyZikrLanguages();
+  }
+
   /// Sets the translation language; null goes back to following the app
   /// language.
   Future<void> setTranslationLanguage(String? code) async {
-    if (code == _translationLanguageChoice) return;
+    // A choice in settings, even "follow the app language", outranks the
+    // language a link opened in.
+    final followedLink = _linkTranslationLanguage != null;
+    _linkTranslationLanguage = null;
+    if (code == _translationLanguageChoice && !followedLink) return;
     _translationLanguageChoice = code;
     notifyListeners();
     await _applyZikrLanguages();

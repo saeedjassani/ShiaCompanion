@@ -77,7 +77,8 @@ LANGUAGES = {'ur', 'fa', 'ar', 'gu', 'fr'}
 # ---------------------------------------------------------------------------
 # A port of ZikrContentParser (lib/pages/zikr/zikr_content_parser.dart):
 # parseContent's line classification and segments, and segmentOffsets.
-# Keep the two in step.
+# Keep the two in step - and scripts/generate_zikr_seo_pages.js's
+# documentSegments, which numbers the website's translated zikr pages.
 # ---------------------------------------------------------------------------
 
 _ARABIC_RANGES = (

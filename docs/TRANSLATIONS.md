@@ -406,6 +406,27 @@ untranslated, so a partly translated file is safe to ship; `check` and
    every file is well-formed, names a real zikr and is pinned.
 3. Run `python3 scripts/zikr_i18n/zikr_i18n.py rebase` and then
    `check <code>`.
+4. For the website, add the language to `PAGE_LANGUAGES` in
+   `scripts/generate_zikr_seo_pages.js` (the page's headings and
+   description, reviewed like any new string) and to `zikrPageLanguages` in
+   `lib/utils/deep_links.dart`.
+
+### Zikr pages on the web
+
+Search engines read the HTML `scripts/generate_zikr_seo_pages.js` writes,
+not what the Flutter app paints, so the web reader's translations are
+invisible to them. The generator therefore writes, beside each English
+`/zikr/<slug>`, a page per language at `/<code>/zikr/<slug>` (and a list at
+`/<code>/zikr`): the Arabic with that language's translation, French with
+the transliteration too, all versions tied together by `hreflang`. A zikr
+gets one only when at least 90% of what can be translated is
+(`MIN_TRANSLATED_SHARE`); Arabic has none, since its overlay translates only
+the instructions around the Arabic. The generator numbers segments with a
+port of `zikr_i18n.py`'s parser - keep the two in step.
+
+The web app opens `/<code>/zikr/<slug>` as the zikr, read in that language
+for the rest of the visit unless the reader has picked a translation
+language (`LanguageProvider.followLinkTranslationLanguage`, never saved).
 
 ## Calendar events (`assets/events_i18n/<code>.json`)
 
