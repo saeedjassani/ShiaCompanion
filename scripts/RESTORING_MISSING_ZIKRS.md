@@ -34,7 +34,7 @@ uids, not on the list - see `docs/ZIYARAT_GUIDE.md`; Iran: AE14 and G28
 retired into G78's merits, AE18 into AE17's; Mashhad: AE2, AE9-AE13
 retired into AE3's merits; 2026-11-27, travel: B1, Mafatih's etiquette of
 travel in three tabs, with B2 and AE1 retired into it).
-**70 remain** (41 with Arabic, 29 prose-only),
+**69 remain** (40 with Arabic, 29 prose-only),
 each still marked `has-arabic`/`prose-only` in that JSON. When a batch
 ships, set its uids' `kind` to `restored`/`retired` there and recount
 `counts`.
@@ -48,7 +48,9 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
 2. **Calendar pages** - Ramadan nights `AA24 AA36 AA41 AA42 AA44 AA45`
    (AA36-AA44 share a closing with the live AA33/AA35/AA37/AA38 - that is
    authentic, not a duplicate), `AC8`, Shawwal `AD1 AD5`, Safar `S2 S3 S4
-   S6 S8`, Rabi `T1 T3 U1`, Rajab `X12 X16 X17 X18` (`X9` is retired to G74). Give each a `day`
+   S6 S8`, Rabi `T1 T3 U1`, Rajab `X12 X16 X17` (`X9` is retired to G74; `X18`, the day of the
+   Mab'ath, was restored 2026-12-18 - `X17`, the rest of the night's acts,
+   has the Kaf'ami dua X18's merits mention; link the two when it is done). Give each a `day`
    pattern in `assets/zikr.json` (see `lib/utils/lunar_date_matcher.dart`;
    only canonical uids carry `day`).
 3. **Odds and ends** - `E98`, `E145`, `G25 G27 G32`; plus
