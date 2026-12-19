@@ -1808,5 +1808,34 @@
       "file": "ac2_ghadir_96k.mp3",
       "label": "Another Ziyarat on the Day of Ghadir"
     }
+  ],
+  "AP5": [
+    {
+      "file": "ap5_friday_96k.mp3",
+      "label": "Friday Ziyarat of the Prophet and Imams",
+      "reciter": "Ali al-Labbad"
+    },
+    {
+      "file": "ap5_salawat_96k.mp3",
+      "label": "Salawat of Imam Ali (a.s.)"
+    }
+  ],
+  "AL11": [
+    {
+      "file": "al11_ziyarat_ibn_tawus_96k.mp3",
+      "label": "Ziyarat by Sayyid Ibn Tawus"
+    }
+  ],
+  "AP2": [
+    {
+      "file": "ap2_ziyarat_96k.mp3",
+      "label": "Ziyarat of the Holy Prophet (s.a.w.a.)",
+      "reciter": "Abather Al-Halwachi"
+    },
+    {
+      "file": "ap2_farewell_96k.mp3",
+      "label": "Farewell to the Holy Prophet (s.a.w.a.)",
+      "reciter": "Sayyid Noah al-Musawi"
+    }
   ]
 }
