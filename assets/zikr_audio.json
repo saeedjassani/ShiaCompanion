@@ -1965,5 +1965,40 @@
       "label": "Imam al-Jawad's Supplication",
       "reciter": "Unknown"
     }
+  ],
+  "E44": [
+    {
+      "file": "e44_durood-toosi_96k.mp3",
+      "label": "Dua for Glorifying Allah (s.w.t.)",
+      "reciter": "Unknown (Durood-e-Toosi)"
+    }
+  ],
+  "E54": [
+    {
+      "file": "e54_avv2stars_96k.mp3",
+      "label": "Dua for Relief from Poverty & Ailments",
+      "reciter": "Unknown (AVV 2 stars)"
+    }
+  ],
+  "E91": [
+    {
+      "file": "e91_madinat-alhikma_96k.mp3",
+      "label": "Dua before Going to Sleep",
+      "reciter": "Unknown (Madinat al-Hikma)"
+    }
+  ],
+  "E109": [
+    {
+      "file": "e109_mustafa_alawi_alshula_96k.mp3",
+      "label": "Dua When Intending to Leave the Mosque",
+      "reciter": "Mustafa Alawi al-Shula"
+    }
+  ],
+  "E147": [
+    {
+      "file": "e147_alwasela_96k.mp3",
+      "label": "Supplications for Healing",
+      "reciter": "Unknown (Alwasela)"
+    }
   ]
 }
