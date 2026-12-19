@@ -2058,6 +2058,34 @@
   "@whatsNew146PlaybackSpeed": {
     "description": "Release note on the What's new page (build 146): recitations (the zikr page's player and the playlist player) can play at 0.5x to 2x speed (audioPlaybackSpeed). Write the speeds as audioSpeedValue does."
   },
+  "whatsNew147Rajab": "For Rajab: the acts of the Day of Mab'ath, Dua Ya Man Arjuhu and the Friday prayer of Rajab under their own names, and the wiladat of Hazrat Ali Asghar (a.s.) in the calendar.",
+  "@whatsNew147Rajab": {
+    "description": "Release note on the What's new page (build 147): new Rajab content - X18 (acts of the Day of Mab'ath, 27 Rajab), entries of their own for Dua Ya Man Arjuhu and the prayer offered on Fridays of Rajab between Zuhr and Asr (not the Jumu'ah prayer), and the 9 Rajab calendar event for the birth (wiladat) of Ali Asghar, son of Imam Husayn."
+  },
+  "whatsNew147PrayerCalendar": "Add the prayer times to Google Calendar, Apple Calendar or any calendar on your phone, in Settings › Prayer times in your calendar. They move when your city or settings change.",
+  "@whatsNew147PrayerCalendar": {
+    "description": "Release note (build 147): the prayer times can be added to a calendar on the phone (prayerCalendarTitle in Settings), and are moved or removed when the city or settings change."
+  },
+  "whatsNew147Quran": "Listen to the Quran verse by verse, following the text, and let the Daily Quran playlist carry on each day from where you stopped. Today's Recitations now lists the surahs recommended for the day.",
+  "@whatsNew147Quran": {
+    "description": "Release note (build 147): verse-by-verse Quran recitation (quranReciterVerseByVerse), the Daily Quran playlist (quranDailyItemTitle) that resumes each day, and Today's Recitations (menuTodaysRecitations) listing the surahs recommended for that day."
+  },
+  "whatsNew147EventDates": "Choose whose dates the calendar's events follow in Settings › Event dates: the Indian subcontinent, Iran and Iraq, or every date. Until you choose, it goes by your location.",
+  "@whatsNew147EventDates": {
+    "description": "Release note (build 147): Settings › Event dates (settingsEventDates) picks which tradition's dates the Islamic calendar's events follow (settingsEventDatesSubcontinent, settingsEventDatesIranIraq, settingsEventDatesAll); Automatic, the default, goes by location."
+  },
+  "whatsNew147CustomColor": "Make your own color in Settings › Color › Custom, with its hue and intensity.",
+  "@whatsNew147CustomColor": {
+    "description": "Release note (build 147): Settings › Color (settingsColor) has a Custom option (paletteCustom) with hue (paletteCustomHue) and intensity (paletteCustomIntensity) sliders."
+  },
+  "whatsNew147Content": "Many more duas and ziyarats in Urdu, Persian, Gujarati and French, and recitations for more of them. Corrections to Ziyarat Aal-e-Yasin, Dua Tawassul, Dua Mujeer and Ayat Ism-e-Azam.",
+  "@whatsNew147Content": {
+    "description": "Release note (build 147): many zikrs newly translated into Urdu, Persian, Gujarati and French, more recitation audio, and readers' corrections to Ziyarat Aal-e-Yasin (G1), Dua Tawassul (E24), Dua Mujeer (E28) and Ayat Ism-e-Azam (E2)."
+  },
+  "whatsNew147Azan": "The full azan plays reliably at prayer time on more phones.",
+  "@whatsNew147Azan": {
+    "description": "Release note (build 147), shown on Android only: the full azan (not just the takbir) now keeps playing through player errors and refused audio focus, so it plays reliably at prayer time."
+  },
   "pickerChooseZikr": "Choose a zikr",
   "pickerSearchZikrHint": "Search zikr, dua, ziyarat...",
   "todaysNone": "No recitations configured.",
