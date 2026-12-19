@@ -923,6 +923,25 @@
       "label": "Tahlilaat (hymns of God's unity) - First 10 days of Zilhajj"
     }
   ],
+  "AP21": [
+    {
+      "file": "ap21_ziyarat_halimah_96k.mp3",
+      "label": "Ziyarat of Halimah al-Sa'diyyah"
+    }
+  ],
+  "AP22": [
+    {
+      "file": "ap22_ziyarat_abdullah_ibn_abd_muttalib_form1_96k.mp3",
+      "label": "Ziyarat of Abdullah ibn Abd al-Muttalib (First Form)",
+      "reciter": "Abather Al-Halwachi"
+    }
+  ],
+  "AP23": [
+    {
+      "file": "ap23_ziyarat_martyrs_harrah_96k.mp3",
+      "label": "Ziyarat of the Martyrs of al-Harrah"
+    }
+  ],
   "D1": [
     {
       "file": "taqibaat_general_abather_96k.mp3",
@@ -976,6 +995,12 @@
     {
       "file": "e1_isteghatha.mp3",
       "label": "Isteghasa (seeking aid) - Imam Mahdi (atfs)"
+    }
+  ],
+  "E126": [
+    {
+      "file": "e126_supplication_imam_mahdi_96k.mp3",
+      "label": "Imam al-Mahdi's Supplication"
     }
   ],
   "E5": [
@@ -1789,6 +1814,41 @@
       "reciter": "Seyyed Mahdi Shobairi"
     }
   ],
+  "E58": [
+    {
+      "file": "e58_duasorg_96k.mp3",
+      "label": "Dua for Repelling the Evil of Iblis",
+      "reciter": "Unknown"
+    }
+  ],
+  "E116": [
+    {
+      "file": "e116_noor_alanoor_96k.mp3",
+      "label": "Imam al-Hasan (a.s.)'s Supplication",
+      "reciter": "Unknown"
+    }
+  ],
+  "E119": [
+    {
+      "file": "e119_mafatihjinan_96k.mp3",
+      "label": "Imam al-Baqir (a.s.)'s Supplication",
+      "reciter": "Unknown"
+    }
+  ],
+  "E121": [
+    {
+      "file": "e121_walid_almazidi_96k.mp3",
+      "label": "Imam al-Kazim (a.s.)'s Supplication",
+      "reciter": "Sayyid Walid al-Mazidi"
+    }
+  ],
+  "E125": [
+    {
+      "file": "e125_mafatihjinan_96k.mp3",
+      "label": "Imam al-Askari (a.s.)'s Supplication",
+      "reciter": "Unknown"
+    }
+  ],
   "AE17": [
     {
       "file": "ae17_abd_azim_96k.mp3",
@@ -1800,6 +1860,109 @@
     {
       "file": "ah7_salawat_jawad_96k.mp3",
       "label": "Salawat upon Imam al-Jawad",
+      "reciter": "Unknown"
+    }
+  ],
+  "AC2": [
+    {
+      "file": "ac2_ghadir_96k.mp3",
+      "label": "Another Ziyarat on the Day of Ghadir"
+    }
+  ],
+  "AP5": [
+    {
+      "file": "ap5_friday_96k.mp3",
+      "label": "Friday Ziyarat of the Prophet and Imams",
+      "reciter": "Ali al-Labbad"
+    },
+    {
+      "file": "ap5_salawat_96k.mp3",
+      "label": "Salawat of Imam Ali (a.s.)"
+    }
+  ],
+  "AL11": [
+    {
+      "file": "al11_ziyarat_ibn_tawus_96k.mp3",
+      "label": "Ziyarat by Sayyid Ibn Tawus"
+    }
+  ],
+  "AP2": [
+    {
+      "file": "ap2_ziyarat_96k.mp3",
+      "label": "Ziyarat of the Holy Prophet (s.a.w.a.)",
+      "reciter": "Abather Al-Halwachi"
+    },
+    {
+      "file": "ap2_farewell_96k.mp3",
+      "label": "Farewell to the Holy Prophet (s.a.w.a.)",
+      "reciter": "Sayyid Noah al-Musawi"
+    }
+  ],
+  "AP16": [
+    {
+      "file": "ap16_ziyarat_aqil_abdullah_jafar_96k.mp3",
+      "label": "Ziyarat of Aqil ibn Abi Talib and Abdullah ibn Ja'far"
+    }
+  ],
+  "AP17": [
+    {
+      "file": "ap17_ziyarat_wives_prophet_96k.mp3",
+      "label": "Ziyarat of the Wives of the Holy Prophet"
+    }
+  ],
+  "E85": [
+    {
+      "file": "e85_naseer_alkarbalaei_96k.mp3",
+      "label": "A Proven Dua",
+      "reciter": "Naseer Al-Karbalaei"
+    }
+  ],
+  "E93": [
+    {
+      "file": "e93_kunuzalislam_96k.mp3",
+      "label": "Dua before Reading a Book",
+      "reciter": "Unknown"
+    }
+  ],
+  "E95": [
+    {
+      "file": "e95_musa_alasadi_96k.mp3",
+      "label": "Dua Muqatil ibn Sulayman",
+      "reciter": "Sheikh Musa Al-Asadi"
+    }
+  ],
+  "E43": [
+    {
+      "file": "e43_fadhil_alsaffar_96k.mp3",
+      "label": "Dua for Getting a Male Child",
+      "reciter": "Shaykh Fadhil al-Saffar"
+    }
+  ],
+  "E51": [
+    {
+      "file": "e51_ghayrib_96k.mp3",
+      "label": "Dua for Protection of Valuables",
+      "reciter": "Husayn Ghayrib"
+    }
+  ],
+  "E107": [
+    {
+      "file": "e107_ali-allabbad_96k.mp3",
+      "label": "Dua Taught by Jibraeel to the Holy Prophet",
+      "reciter": "Ali al-Labbad"
+    }
+  ],
+  "E122": [
+    {
+      "file": "e122_mafatihjinan_96k.mp3",
+      "label": "Imam al-Reza's Supplication",
+      "reciter": "Unknown"
+    }
+  ],
+  "E123": [
+    {
+      "file": "e123_mafatihjinan_96k.mp3",
+      "label": "Imam al-Jawad's Supplication",
       "reciter": "Unknown"
     }
   ]

@@ -1295,6 +1295,24 @@ refuses branch deletes). The owner can delete it.
 - The usage status showed a yellow seven-day warning throughout; not a
   stop.
 
+**Session 34 (2026-12-11): the last Urdu, then Gujarati from
+mafatihuljinan.org's ziyarat pages (three batches).**
+
+- No autopilot PR was open; this run starts from master.
+- Batch 1, Urdu from the Urdu Mafatih: G26 (all six verses and merits,
+  the short dua for Imam al-Mahdi from `ramadan-night23-dua`), G29 (all
+  six and merits, `ziarat-quboor`) and B3 18 (the verses from
+  `ziarat-imams-adaab`). That ends the guide's Urdu that has a page; read
+  by an independent Urdu reviewer, fixes applied.
+- Batches 2 and 3: mafatihuljinan.org's 34 `ziyarat-gujarati/` pages
+  (in `wp-sitemap-posts-ziyarat-gujarati-1.xml`) had not been surveyed.
+  Two opus agents in parallel filled 538 empty Gujarati segments: Iraq
+  (G5, G51, G53, G58-G62, AG14, AH2, AH5) and the rest (G50, G65, G66,
+  G70-G73, G79, AE3, AJ2, AL5, AL6, AP8, AQ5). Each batch read by its own
+  independent Gujarati reviewer (opus), fixes applied. Notes in the three
+  "(2026-12-11)" sections of SOURCES.md; review items "Session 34" in the
+  review file.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
@@ -1303,7 +1321,7 @@ refuses branch deletes). The owner can delete it.
 2. **Reviews waiting on the owner or a native reader:** all in
    `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
    each with a recommendation, plus four lists of native-reader notes and
-   the items sessions 23-28, 30, 31 and 33 added). Apply any the owner has
+   the items sessions 23-28, 30, 31, 33 and 34 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1334,14 +1352,23 @@ refuses branch deletes). The owner can delete it.
      G12, AI11, E136, AI5, AP12, AG2, and AN1's merits; AN1's ziyarat
      is on no page of the site - Balad's page says none is narrated)
    - (done in session 30: G83, G75, AG8, AC3, AK6; AG6 partly)
-   - **next run** (the last Urdu left, small, <25 each): G26, G29, AP4
-     (only once MT PR #473 is merged or closed),
-     G78, B3, and the short non-Mafatih forms G50-G82, which have no
-     page.
+   - (done in session 34: G26, G29, B3 18 - the Urdu with a page is
+     finished; left: AP4 and AK5 once their MT PRs #473/#498 are merged
+     or closed, and the short non-Mafatih forms, which have no page.)
    - G13 (Jamia Kabira, 414) is on `ziarat-jamia-kabira`, but CLAUDE.md
      holds its Urdu for a trustworthy source: an owner question (review
      file), not autopilot work.
-   After that, Persian, Arabic and Gujarati have no published source
+   - **Gujarati** (session 34): mafatihuljinan.org's `ziyarat-gujarati/`
+     pages are used up but for G69 (the Imam al-Taqi page; small, next
+     run) and AK5 (after PR #498; rows and segments in SOURCES.md). The
+     site's other sections (`wp-sitemap-posts-*-gujarati-1.xml`: amaal,
+     dua, munajat, essential...) were not surveyed for guide entries
+     (e.g. AI3's Kufa acts, AC1 Ghadir, AG5's Karbala acts, B1/B3, G26,
+     G29): **next run, survey them** (fetch, `web_source.py
+     mafatihuljinan`, match rows to empty gu segments of guide-linked
+     uids as session 34 did) and fill what matches, one opus agent per
+     batch, one independent Gujarati reviewer per batch.
+   After that, Persian and Arabic have no published source
    found for these entries (see SOURCES.md): when that Urdu is done and
    nothing else owner-free is left, the autopilot should stop (disable
    its scheduled task). Scrape with `scripts/zikr_i18n/web_source.py
