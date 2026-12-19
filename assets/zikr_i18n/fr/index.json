@@ -355,7 +355,11 @@
     "AS1": "Sahîfah Sajjâdiyyah 1 : Louange à Dieu",
     "AK4": "Rites sur le chemin du sanctuaire de l’Imam ‘Alî (que la paix soit sur lui) et permission d’entrer — Nadjaf",
     "AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan",
-    "AS44|AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan"
+    "AS44|AA48": "Sahîfah Sajjâdiyyah 44 : Accueil du mois de Ramadan",
+    "AC3": "Ziyarat des jours de l’Aïd al-Fitr et de l’Aïd al-Adhâ",
+    "AQ2": "Ziyarat de Hamzah (que la paix soit sur lui) et des martyrs d’Uhud",
+    "F17": "Prière de l’Imam al-Hussein (que la paix soit sur lui)",
+    "AG18": "Ziyarat de Hadrat al-‘Abbâs (que la paix soit sur lui) — Karbala"
   },
   "audio": {
     "labels": {
