@@ -295,7 +295,7 @@
     "AL12|G1": "Ziyarat Âl Yâ-Sîn",
     "AL18|E18": "Doua al-‘Ahd (l’Allégeance)",
     "AP4": "Ziyarat de Dame Fâtimah az-Zahrâ’ (que la paix soit sur elle)",
-    "AS7|E9": "Doua al-Amân (Invocation pour la sécurité)",
+    "AS7|E9": "Doua Amân (L’Invocation pour la Sécurité)",
     "D9": "Ta‘qîbât de la prière du Maghrib",
     "E128": "Salawât sur le Saint Prophète (que Dieu prie sur lui et sur sa famille)",
     "E157|A4": "Ayat al-Kursi (Verset du Trône)",
@@ -309,7 +309,7 @@
     "E64": "Doua pour la subsistance",
     "E7": "Doua Allâhumma Aslih (اَللّٰهُمَّ اَصْلِحْ عَبْدَكَ)",
     "E84": "Cinq douas pour la subsistance",
-    "E9": "Doua al-Amân (Invocation pour la sécurité)",
+    "E9": "Doua Amân (L’Invocation pour la Sécurité)",
     "E92": "Doua avant de quitter la maison",
     "F10": "Prière du pardon pour les parents (Namâz-e-Maghfirat-e-Wâlidayn)",
     "F52": "Prière pour l’accomplissement des besoins",
@@ -326,7 +326,8 @@
     "AE19": "Ziyarat de l’Imam ‘Alî ar-Ridâ (que la paix soit sur lui) — Autres formes",
     "AI3": "Actes recommandés de Masjid al-Kûfah",
     "O1": "Invocation du mercredi",
-    "I52": "Ta‘wîdh contre les douleurs des parties intimes"
+    "I52": "Ta‘wîdh contre les douleurs des parties intimes",
+    "AE3": "Ziyarat de l’Imam ‘Alî ar-Ridâ (que la paix soit sur lui) — Machhad (Toutes les formes)"
   },
   "audio": {
     "labels": {
