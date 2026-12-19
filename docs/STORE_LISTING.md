@@ -1,4 +1,4 @@
-# Store listing - 4.0
+# Store listing - 4.0 (What's New and release notes: 4.4.0)
 
 Listing text for the App Store and Google Play, per language, and the plan for
 the screenshots each language shows. Field limits are checked by
@@ -114,15 +114,13 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 
 **What's New** (4000)
 ```
-Shia Companion 4.0 is our biggest update yet.
-
-• A fresh design throughout, in light and dark
-• The app in Urdu, Persian, Arabic and Gujarati
-• Quran translations in Urdu, Persian and Gujarati, notes on verses, and Khatm tracking
-• Famous duas translated into Urdu; Dua Kumayl in Gujarati
-• My Stats: streaks, recitations and qaza progress
-• Hijri dates from the moon sighting where you are
-• Auto-scroll in the reader, and a first-run setup
+Shia Companion 4.4:
+• For Rajab: the acts of the Day of Mab'ath, Dua Ya Man Arjuhu and the Friday prayer of Rajab, and the wiladat of Hazrat Ali Asghar (a.s.) in the calendar
+• Add the prayer times to your phone's calendar
+• Listen to the Quran verse by verse, with a Daily Quran playlist
+• Choose whose dates the calendar's events follow
+• Make your own color
+• Many more duas and ziyarats in Urdu, Persian, Gujarati and French, more recitations, and corrections
 
 Jazakallah to everyone who sent corrections and requests.
 ```
@@ -178,13 +176,14 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 
 **Release notes** (500)
 ```
-Shia Companion 4.0, our biggest update yet:
-• A fresh design, in light and dark
-• The app in Urdu, Persian, Arabic and Gujarati
-• Quran translations, notes on verses and Khatm tracking
-• Famous duas translated into Urdu; Dua Kumayl in Gujarati
-• My Stats: streaks, recitations and qaza progress
-• Hijri dates from the moon sighting where you are
+Shia Companion 4.4:
+• For Rajab: the Day of Mab'ath, Dua Ya Man Arjuhu, the Friday prayer of Rajab, and Hazrat Ali Asghar's wiladat in the calendar
+• Add the prayer times to your phone's calendar
+• The full azan plays reliably at prayer time
+• Quran verse by verse, with a Daily Quran playlist
+• Choose whose dates the calendar's events follow
+• Make your own color
+• Many more duas and ziyarats in Urdu, Persian, Gujarati and French, more recitations, and corrections
 ```
 
 ### Screenshot captions
@@ -260,13 +259,13 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.0 هو أكبر تحديث حتى الآن:
-• تصميم جديد بالكامل، بالوضعين الفاتح والداكن
-• التطبيق بالعربية والأردية والفارسية والغوجاراتية
-• ملاحظات على الآيات ومتابعة الختمة
-• إحصائياتي: أيام المواظبة والتلاوات والقضاء
-• بداية الأشهر الهجرية من رؤية الهلال في مدينتك
-• التمرير التلقائي في القارئ
+Shia Companion 4.4:
+• لشهر رجب: أعمال يوم المبعث، ودعاء يا من أرجوه وصلاة أيام الجمعة في شهر رجب، وولادة علي الأصغر (ع) في التقويم
+• أضف أوقات الصلاة إلى تقويم هاتفك
+• استمع إلى القرآن آيةً آيةً، مع قائمة تشغيل «القرآن اليومي»
+• اختر التواريخ التي تتبعها مناسبات التقويم
+• اصنع لونك الخاص
+• أدعية وزيارات أكثر بكثير بالأردية والفارسية والغوجاراتية والفرنسية، وتلاوات أكثر، وتصحيحات
 
 جزاكم الله خيراً على كل تصحيح واقتراح.
 ```
@@ -393,13 +392,13 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.0 ہماری اب تک کی سب سے بڑی اپ ڈیٹ ہے:
-• پوری ایپ میں نیا ڈیزائن، روشن اور تاریک انداز میں
-• ایپ اردو، فارسی، عربی اور گجراتی میں
-• قرآن کا اردو ترجمہ، آیات پر نوٹس اور ختم کا حساب
-• مشہور دعاؤں کا اردو ترجمہ
-• میرے اعداد و شمار: تسلسل، تلاوت اور قضا
-• ہجری تاریخیں آپ کے شہر سے چاند دیکھنے کے مطابق
+Shia Companion 4.4:
+• ماہ رجب کے لیے: روزِ مبعث کے اعمال، دعائے یا من ارجوہ اور رجب میں جمعہ کے دن کی چار رکعت نماز، اور کیلنڈر میں حضرت علی اصغر (ع) کی ولادت
+• نماز کے اوقات اپنے فون کے کیلنڈر میں شامل کریں
+• قرآن آیت بہ آیت سنیں، «روزانہ قرآن» پلے لسٹ کے ساتھ
+• منتخب کریں کہ کیلنڈر کے ایام کس علاقے کی تاریخوں کے مطابق ہوں
+• اپنا رنگ خود بنائیں
+• اردو، فارسی، گجراتی اور فرانسیسی میں بہت سی مزید دعائیں اور زیارتیں، مزید تلاوت، اور تصحیحات
 
 تصحیح اور تجاویز بھیجنے والے سب کا شکریہ۔ جزاک اللہ۔
 ```
@@ -516,12 +515,14 @@ Shia Companion: دعا و قرآن
 
 **Release notes**
 ```
-Shia Companion 4.0، بزرگ‌ترین به‌روزرسانی تا امروز:
-• طراحی تازه، در حالت روشن و تیره
-• برنامه به فارسی، اردو، عربی و گجراتی
-• ترجمهٔ فارسی قرآن، یادداشت روی آیات و پیگیری ختم
-• آمار من: روزهای پیوسته، تلاوت‌ها و قضا
-• آغاز ماه‌های قمری بر اساس رؤیت هلال در شهر شما
+Shia Companion 4.4:
+• برای ماه رجب: اعمال روز مبعث، دعای یا من أرجوه و نماز روزهای جمعهٔ ماه رجب (میان ظهر و عصر)، و ولادت حضرت علی اصغر (ع) در تقویم
+• افزودن اوقات شرعی به تقویم گوشی
+• پخش مطمئن اذان کامل سر وقت نماز
+• شنیدن قرآن آیه به آیه، با فهرست پخش «قرآن روزانه»
+• انتخاب اینکه مناسبت‌های تقویم از تاریخ‌های کجا پیروی کنند
+• ساختن رنگ دلخواه خودتان
+• دعاها و زیارت‌های بسیار بیشتر به اردو، فارسی، گجراتی و فرانسوی، صوت‌های بیشتر و اصلاحات
 ```
 
 ### Screenshot captions
@@ -597,13 +598,13 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.0 અમારું અત્યાર સુધીનું સૌથી મોટું અપડેટ:
-• આખી એપમાં નવી ડિઝાઇન, લાઇટ અને ડાર્કમાં
-• એપ ગુજરાતી, ઉર્દૂ, ફારસી અને અરબીમાં
-• કુરઆનનો ગુજરાતી અનુવાદ, આયતો પર નોંધ અને ખત્મનો હિસાબ
-• દુઆએ કુમૈલ ગુજરાતીમાં
-• મારા આંકડા: સિલસિલો, તિલાવત અને કઝા
-• હિજરી તારીખો તમારા શહેરમાં ચાંદ દેખાવાના આધારે
+Shia Companion 4.4:
+• રજબ મહિના માટે: ઈદે મબઅસના આમાલ, દુઆ યા મન અરજૂહુ અને રજબના જુમ્આના દિવસોમાં ઝોહર અને અસરની વચ્ચે પઢવાની નમાઝ, અને કેલેન્ડરમાં હઝરત અલી અસગર (અ.સ.)ની વિલાદત
+• નમાઝના સમય તમારા ફોનના કેલેન્ડરમાં ઉમેરો
+• કુરઆન આયતવાર સાંભળો, «રોજનું કુરઆન» પ્લેલિસ્ટ સાથે
+• પસંદ કરો કે કેલેન્ડરના પ્રસંગો કઈ તારીખોને અનુસરે
+• તમારો પોતાનો રંગ બનાવો
+• ઉર્દૂ, ફારસી, ગુજરાતી અને ફ્રેન્ચમાં ઘણી વધુ દુઆઓ અને ઝિયારતો, વધુ પઠન અને સુધારા
 ```
 
 ### Google Play
