@@ -2082,5 +2082,47 @@
       "label": "Protection at Sunset",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "Z8": [
+    {
+      "file": "z8_ahmed-alfatlawi_96k.mp3",
+      "label": "Ramadan - 7th Day Dua",
+      "reciter": "Ahmed al-Fatlawi"
+    }
+  ],
+  "Z9": [
+    {
+      "file": "z9_ataba-husseiniya_96k.mp3",
+      "label": "Ramadan - 8th Day Dua",
+      "reciter": "Unknown (Ataba Husseiniya)"
+    }
+  ],
+  "Z10": [
+    {
+      "file": "z10_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 9th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z11": [
+    {
+      "file": "z11_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 10th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z12": [
+    {
+      "file": "z12_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 11th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z13": [
+    {
+      "file": "z13_ataba-husseiniya_96k.mp3",
+      "label": "Ramadan - 12th Day Dua",
+      "reciter": "Unknown (Ataba Husseiniya)"
+    }
   ]
 }
