@@ -2595,6 +2595,10 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
               tabIndex,
               Scrollbar(
                 controller: controller,
+                // Material leaves the thumb inert on Android unless asked, so
+                // a reader there could not drag it through a long surah or
+                // dua and had to swipe the whole way.
+                interactive: true,
                 child: ListView.builder(
                   key: _tabListKeys[tabIndex],
                   controller: controller,

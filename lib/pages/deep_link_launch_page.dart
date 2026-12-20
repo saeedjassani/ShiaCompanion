@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../data/uid_title_data.dart';
 import '../services/deep_link_resolver.dart';
@@ -6,6 +8,7 @@ import '../services/library_service.dart';
 import 'library_page.dart';
 import '../services/session_refresh_service.dart';
 import '../utils/deep_links.dart';
+import '../utils/language_provider.dart';
 import '../utils/quran_index.dart';
 import '../utils/quran_portion.dart';
 import '../constants.dart';
@@ -52,6 +55,13 @@ class _DeepLinkLaunchPageState extends State<DeepLinkLaunchPage> {
   Future<void> _resolve() async {
     Widget destination;
     try {
+      // A search result in Urdu led to /ur/zikr/<slug>: read on in Urdu.
+      final language = widget.target.language;
+      if (kIsWeb && language != null) {
+        await context.read<LanguageProvider>().followLinkTranslationLanguage(
+          language,
+        );
+      }
       await SessionRefreshService.refreshSessionState();
       destination =
           await _resolveDestination() ??

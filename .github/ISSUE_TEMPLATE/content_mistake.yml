@@ -1,0 +1,47 @@
+name: Mistake in a dua, ziyarat or translation
+description: Something wrong in the Arabic, the transliteration or a translation.
+title: "[Content] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the text. You don't need to know any code to fill this in.
+        The quickest way from inside the app is to select the text and tap **Suggest a correction**.
+  - type: input
+    id: zikr
+    attributes:
+      label: Which dua, ziyarat or surah?
+      description: Its title as the app shows it, or its link (Share in the app gives one).
+      placeholder: Dua Kumayl, or https://shiacompanion.app/zikr/dua-kumayl
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is wrong?
+      options:
+        - Arabic text
+        - Transliteration
+        - English translation
+        - Urdu translation
+        - Persian translation
+        - Gujarati translation
+        - French translation
+        - Arabic translation of an instruction
+        - Merits note, title or something else
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line as the app shows it
+      description: Copy it, or describe where it is (for example "the third line after the second heading").
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should say
+      description: Your correction, and a source if you have one (a book, a page of Mafatih al-Jinan, a website).
+    validations:
+      required: true

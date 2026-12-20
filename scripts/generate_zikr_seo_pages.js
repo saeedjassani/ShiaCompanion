@@ -38,15 +38,9 @@ const MAX_TITLE_TAG_LENGTH = 60;
 const TITLE_SUFFIX = ' | Shia Companion';
 const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
-// Search Console pins a "Couldn't fetch" verdict to a sitemap URL and will not
-// clear it on resubmission, even after the URL serves valid XML again — and it
-// does: status, content-type, XML validity, Googlebot UA, IPv6, TLS 1.2 and
-// HTTP/1.1 all check out, and URL Inspection reports "URL is available to
-// Google". Publishing the identical sitemap at a second path gives Search
-// Console a URL carrying no cached verdict. Both files are written from one
-// string, so they cannot drift. Drop the second path once /sitemap.xml reports
-// Success.
-const SITEMAP_FILENAMES = ['sitemap.xml', 'sitemap-all.xml'];
+// A copy at /sitemap-all.xml once sidestepped a stale "Couldn't fetch" verdict
+// in Search Console; /sitemap.xml reports Success since, so it is gone.
+const SITEMAP_FILENAMES = ['sitemap.xml'];
 
 // Pairs of slugs that serve the same content (a `|`-alias and its target,
 // under different titles, so each kept its own slug). Two indexable URLs for
@@ -352,6 +346,8 @@ function applySeoHead(html, seo) {
     '</head>',
     [
       `  <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}">`,
+      ...(seo.alternates ?? []).map((alternate) =>
+        `  <link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}">`),
       '  <meta name="twitter:card" content="summary">',
       `  <meta name="twitter:title" content="${escapeHtml(seo.titleTag)}">`,
       `  <meta name="twitter:description" content="${escapeHtml(seo.description)}">`,
@@ -480,7 +476,7 @@ function buildSitemap(paths) {
   ].join('\n');
 }
 
-function buildZikrIndexPage(templateHtml, pages) {
+function buildZikrIndexPage(templateHtml, pages, alternates) {
   const canonicalUrl = `${SITE_ORIGIN}/zikr`;
   const titleTag = 'Zikr, Duas and Ziyarats | Shia Companion';
   const description = 'Browse Shia Companion zikr, duas, ziyarats, Quran recitations, and aamal with readable web links.';
@@ -505,10 +501,440 @@ function buildZikrIndexPage(templateHtml, pages) {
       titleTag,
       description,
       canonicalUrl,
+      alternates,
       structuredData: buildStructuredData({
         title: titleTag.replace(' | Shia Companion', ''),
         description,
         canonicalUrl,
+      }),
+    }),
+    staticContent,
+  );
+}
+
+// --- Translated zikr pages -------------------------------------------------
+//
+// The app reads a zikr in Urdu, Persian, Gujarati or French, but every
+// /zikr/<slug> page carries the English, so a search in those languages had
+// nothing of ours to land on. Each zikr translated into a language gets a page
+// of its own at /<lang>/zikr/<slug>: the Arabic with that language's
+// translation under it (French keeps the transliteration, as the app does),
+// tied to the English page and the other languages by hreflang. The web app
+// opens these paths too - see parseDeepLinkUri's language prefix.
+//
+// Arabic is left out: its overlay translates only the English instructions
+// around the Arabic, and few zikrs have it in full.
+
+const ZIKR_I18N_DIR = path.join(REPO_ROOT, 'assets', 'zikr_i18n');
+// A zikr whose overlay misses more than this share of what there is to
+// translate keeps to English: a page that is half Arabic alone reads as broken.
+const MIN_TRANSLATED_SHARE = 0.9;
+
+// Which zikrs get a page in each language, by the uid of their content.
+// Google already declines to index much of this young site, so the
+// translated pages start with what is most searched and best translated: the
+// well-known duas, ziyarats and surahs, in languages whose translation of them
+// comes from a published book or site (scripts/zikr_i18n/SOURCES.md) rather
+// than from the machine-translation batches - at least 90% of the file's
+// lines predate any "MT batch" commit to it. Widen it once these are indexed.
+const TRANSLATED_PAGE_UIDS = {
+  ur: new Set([
+    'E31', 'E24', 'G4', 'E29', 'E34', 'E18', 'E27', 'E19', 'G2', 'E14', 'G6',
+    'G1', 'AA10', 'AA12', 'AC12', 'G3', 'E8', 'E1', 'E4', 'Y4', 'E37', 'H17',
+    'E28', 'E26', 'G12', 'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101',
+    'A116',
+  ]),
+  fa: new Set([
+    'E31', 'E24', 'G4', 'E29', 'E34', 'E18', 'E27', 'G2', 'E14', 'G6', 'G1',
+    'G13', 'AA10', 'AA12', 'E8', 'E4', 'Y4', 'E37', 'H17', 'E28', 'E26', 'G12',
+    'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101', 'A116',
+  ]),
+  gu: new Set([
+    'E31', 'E24', 'G4', 'E34', 'E18', 'E14', 'G6', 'G1', 'AA10', 'AC12', 'Y4',
+    'E37', 'H17', 'E28', 'E26', 'A4', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5',
+    'A101', 'A116',
+  ]),
+  fr: new Set([
+    'E31', 'E24', 'G4', 'E34', 'E35', 'E14', 'G6', 'G1', 'G13', 'AA10', 'AA12',
+    'G3', 'A40', 'A59', 'A71', 'A60', 'A22', 'A5', 'A101', 'A116',
+  ]),
+};
+
+const PAGE_LANGUAGES = {
+  ur: {
+    dir: 'rtl',
+    zikr: 'ذکر',
+    merits: 'فضائل',
+    textHeading: 'متن اور ترجمہ',
+    withTranslation: (title) => `${title} مع اردو ترجمہ`,
+    describe: (title) => `${title} کا مکمل عربی متن اردو ترجمے کے ساتھ Shia Companion پر پڑھیں۔`,
+    describeWithMerits: (title) => `${title} عربی متن، اردو ترجمے اور فضائل کے ساتھ Shia Companion پر پڑھیں۔`,
+    open: (title) => `${title} کو Shia Companion میں کھولیں`,
+    indexTitle: 'اذکار، دعائیں اور زیارات',
+    indexDescription: 'Shia Companion کے اذکار، دعائیں، زیارات اور اعمال، عربی متن اور اردو ترجمے کے ساتھ۔',
+  },
+  fa: {
+    dir: 'rtl',
+    zikr: 'ذکر',
+    merits: 'فضیلت',
+    textHeading: 'متن و ترجمه',
+    withTranslation: (title) => `${title} با ترجمهٔ فارسی`,
+    describe: (title) => `متن کامل ${title} را به عربی با ترجمهٔ فارسی در Shia Companion بخوانید.`,
+    describeWithMerits: (title) => `متن کامل ${title} را به عربی، با ترجمهٔ فارسی و فضیلت آن، در Shia Companion بخوانید.`,
+    open: (title) => `باز کردن ${title} در Shia Companion`,
+    indexTitle: 'اذکار، دعاها و زیارات',
+    indexDescription: 'متن عربی اذکار، دعاها، زیارات و اعمال را با ترجمهٔ فارسی در Shia Companion بخوانید.',
+  },
+  gu: {
+    dir: 'ltr',
+    zikr: 'ઝિક્ર',
+    merits: 'ફઝીલત',
+    textHeading: 'લખાણ અને અનુવાદ',
+    withTranslation: (title) => `${title} ગુજરાતી અનુવાદ સાથે`,
+    describe: (title) => `${title} સંપૂર્ણ અરબી લખાણ અને ગુજરાતી અનુવાદ સાથે Shia Companion પર વાંચો.`,
+    describeWithMerits: (title) => `${title} અરબી લખાણ, ગુજરાતી અનુવાદ અને ફઝીલત સાથે Shia Companion પર વાંચો.`,
+    open: (title) => `${title} Shia Companionમાં ખોલો`,
+    indexTitle: 'ઝિક્ર, દુઆઓ અને ઝિયારતો',
+    indexDescription: 'Shia Companionમાં ઝિક્ર, દુઆઓ, ઝિયારતો અને આમાલ અરબી લખાણ અને ગુજરાતી અનુવાદ સાથે વાંચો.',
+  },
+  fr: {
+    dir: 'ltr',
+    // French reads English where nothing is translated yet, and keeps the
+    // transliteration: AppLanguage.readsEnglishWhereUntranslated.
+    readsEnglishWhereUntranslated: true,
+    zikr: 'Zikr',
+    merits: 'Mérites',
+    textHeading: 'Texte et traduction',
+    withTranslation: (title) => `${title} en français`,
+    describe: (title) => `Lisez ${title} en entier, en arabe avec translittération et traduction française, sur Shia Companion.`,
+    describeWithMerits: (title) => `Lisez ${title} en arabe avec translittération, traduction française et mérites, sur Shia Companion.`,
+    open: (title) => `Ouvrir ${title} dans Shia Companion`,
+    indexTitle: 'Zikrs, douas et ziyarats',
+    indexDescription: 'Les zikrs, douas, ziyarats et a‘mal de Shia Companion, en arabe avec leur traduction française.',
+  },
+};
+const PAGE_LANGUAGE_CODES = Object.keys(PAGE_LANGUAGES);
+
+function languageZikrPath(lang, slug) {
+  return lang === 'en' ? `/zikr/${slug}` : `/${lang}/zikr/${slug}`;
+}
+
+function languageZikrIndexPath(lang) {
+  return lang === 'en' ? '/zikr' : `/${lang}/zikr`;
+}
+
+// zikr_i18n.py's is_arabic (ZikrContentParser): a line is Arabic when its
+// first 35 characters hold an Arabic-script letter. Segment numbers depend on
+// it, so it is not ARABIC_SCRIPT's whole-line test.
+function isArabicSegmentLine(line) {
+  return Array.from(line).slice(0, 35).some((ch) => ARABIC_SCRIPT.test(ch));
+}
+
+function hasTransliteration(arabicIndexes) {
+  const ordered = [...arabicIndexes].sort((a, b) => a - b);
+  let two = 0;
+  let three = 0;
+  for (let i = 1; i < ordered.length; i += 1) {
+    const gap = ordered[i] - ordered[i - 1];
+    if (gap === 2) two += 1;
+    if (gap === 3) three += 1;
+  }
+  return two <= three;
+}
+
+function stripHeadingMarker(line) {
+  return line.startsWith('## ') ? line.slice(3).trimStart() : line;
+}
+
+// zikr_i18n.py's parse_segments: verses (Arabic with the transliteration and
+// translation under it) and lines that stand alone, numbered as the app
+// numbers them.
+function parseSegments(text, hideHeaderLine) {
+  let lines = `${text ?? ''}`.split('\n').map((line) => stripHeadingMarker(line.trim()));
+  if (hideHeaderLine && lines.length > 0) lines = lines.slice(1);
+  const arabic = new Set();
+  lines.forEach((line, i) => {
+    if (line && isArabicSegmentLine(line)) arabic.add(i);
+  });
+  const withTranslit = hasTransliteration(arabic);
+  const translit = new Map();
+  const translation = new Map();
+  for (const i of arabic) {
+    const t1 = withTranslit ? i + 1 : null;
+    const t2 = withTranslit ? i + 2 : i + 1;
+    if (t1 !== null && t1 < lines.length && !arabic.has(t1)) translit.set(t1, i);
+    if (t2 < lines.length && !arabic.has(t2)) translation.set(t2, i);
+  }
+  const verseOf = new Map();
+  for (const [lineIndex, verseIndex] of translit) {
+    verseOf.set(verseIndex, {...verseOf.get(verseIndex), translit: lines[lineIndex]});
+  }
+  for (const [lineIndex, verseIndex] of translation) {
+    verseOf.set(verseIndex, {...verseOf.get(verseIndex), english: lines[lineIndex]});
+  }
+  const segments = [];
+  lines.forEach((line, i) => {
+    if (!line || translit.has(i) || translation.has(i)) return;
+    if (arabic.has(i)) {
+      segments.push({
+        kind: 'verse',
+        arabic: line,
+        translit: verseOf.get(i)?.translit ?? null,
+        english: verseOf.get(i)?.english ?? null,
+      });
+    } else {
+      segments.push({kind: 'line', text: line});
+    }
+  });
+  return segments;
+}
+
+// zikr_i18n.py's document_segments: every tab in turn, each opening with its
+// label when there is more than one.
+function documentSegments(content) {
+  const extraTabs = (content.tabs ?? []).map((tab) => `${tab ?? ''}`);
+  const data = `${content.data ?? ''}`;
+  const tabs = [
+    ...(data.trim() || extraTabs.every((tab) => !tab.trim()) ? [data] : []),
+    ...extraTabs.filter((tab) => tab.trim()),
+  ];
+  const hasHeaders = tabs.length > 1;
+  const segments = [];
+  for (const tab of tabs) {
+    if (hasHeaders) {
+      const header = tab.split('\n').map((line) => line.trim()).find(Boolean) ?? null;
+      segments.push({kind: 'header', text: header});
+    }
+    segments.push(...parseSegments(tab, hasHeaders));
+  }
+  return segments;
+}
+
+function isTranslatable(segment) {
+  if (segment.kind === 'verse') return segment.english !== null;
+  return Boolean(segment.text) && !isArabicSegmentLine(segment.text);
+}
+
+// `[label](target)` link markup is kept in translations for the app's reader;
+// a page shows the label.
+function stripLinkMarkup(value) {
+  return `${value ?? ''}`.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+}
+
+function displayLine(value) {
+  return normalizeWhitespace(stripInlineMarkers(stripLinkMarkup(value)));
+}
+
+function displayLines(value) {
+  return `${value ?? ''}`
+    .replace(/\r/g, '')
+    .split('\n')
+    .map(displayLine)
+    .filter((line) => line.length > 0);
+}
+
+// The fingerprint zikr_i18n.py pins for each segment of a translated zikr
+// starts with its kind: `a:` Arabic, `e:` anything else, `h:` an empty tab
+// label. Checking the generator's segments against them catches a parser that
+// has drifted from the app's before it hangs translations on the wrong verse.
+const SEGMENT_ANCHORS_PATH = path.join(REPO_ROOT, 'scripts', 'zikr_i18n', 'segment_anchors.json');
+let segmentAnchors = null;
+
+function anchorKind(segment) {
+  const text = segment.kind === 'verse' ? segment.arabic : segment.text;
+  if (text === null) return 'h:';
+  return isArabicSegmentLine(text) ? 'a:' : 'e:';
+}
+
+function checkSegmentsAgainstAnchors(contentUid, segments) {
+  segmentAnchors ??= readJson(SEGMENT_ANCHORS_PATH);
+  const anchors = segmentAnchors[contentUid];
+  if (!anchors) return;
+  const drifted = anchors.length !== segments.length ||
+    anchors.some((anchor, i) => !anchor.startsWith(anchorKind(segments[i])));
+  if (drifted) {
+    throw new Error(
+      `${contentUid}: the generator's segments no longer match segment_anchors.json. `
+      + 'Keep documentSegments in step with scripts/zikr_i18n/zikr_i18n.py, '
+      + 'or run its rebase if the zikr changed.',
+    );
+  }
+}
+
+let zikrTitleTranslations = null;
+
+function translatedZikrTitle(lang, uid) {
+  zikrTitleTranslations ??= Object.fromEntries(PAGE_LANGUAGE_CODES.map((code) => {
+    const indexPath = path.join(ZIKR_I18N_DIR, code, 'index.json');
+    const titles = fs.existsSync(indexPath) ? readJson(indexPath).titles ?? {} : {};
+    return [code, titles];
+  }));
+  const title = zikrTitleTranslations[lang]?.[uid];
+  return title ? normalizeWhitespace(title) : null;
+}
+
+// What a page in [lang] shows of a zikr, or null when the zikr is not
+// translated enough into it to stand as a page of its own.
+function translatedZikr(lang, uid, entry) {
+  // An alias that shows only some tabs numbers its segments from its target's
+  // first tab, so its overlay does not line up with what it shows.
+  if (uid.includes('|') && Array.isArray(entry?.tabs) && entry.tabs.length > 0) return null;
+  const contentUid = contentUidFor(uid);
+  if (!contentUid || !TRANSLATED_PAGE_UIDS[lang]?.has(contentUid)) return null;
+  const overlayPath = path.join(ZIKR_I18N_DIR, lang, `${contentUid}.json`);
+  if (!fs.existsSync(overlayPath)) return null;
+  const title = translatedZikrTitle(lang, uid);
+  if (!title) return null;
+
+  const overlay = readJson(overlayPath);
+  const translations = overlay.segments ?? {};
+  const segments = documentSegments(readJson(contentPathFor(contentUid)));
+  checkSegmentsAgainstAnchors(contentUid, segments);
+  const translatable = segments.filter(isTranslatable).length;
+  const translated = segments
+    .filter((segment, i) => isTranslatable(segment) && `${translations[i] ?? ''}`.trim())
+    .length;
+  if (translatable === 0 || translated / translatable < MIN_TRANSLATED_SHARE) return null;
+
+  const language = PAGE_LANGUAGES[lang];
+  const lines = [];
+  segments.forEach((segment, i) => {
+    const translation = displayLine(translations[i]);
+    const fallback = language.readsEnglishWhereUntranslated
+      ? displayLine(segment.kind === 'verse' ? segment.english : segment.text)
+      : '';
+    if (segment.kind === 'verse') {
+      lines.push({text: displayLine(segment.arabic), lang: 'ar'});
+      if (language.readsEnglishWhereUntranslated && segment.translit) {
+        lines.push({text: displayLine(segment.translit), lang: 'ar-Latn'});
+      }
+      const shown = translation || fallback;
+      if (shown) lines.push({text: shown, lang: translation ? lang : 'en'});
+      return;
+    }
+    if (segment.text && isArabicSegmentLine(segment.text)) {
+      lines.push({text: displayLine(segment.text), lang: 'ar'});
+      return;
+    }
+    const shown = translation || fallback;
+    if (shown) lines.push({text: shown, lang: translation ? lang : 'en'});
+  });
+
+  return {
+    title,
+    merits: displayLines(overlay.merits),
+    lines: lines.filter((line) => line.text),
+  };
+}
+
+// A surah's title opens with its number (`۳۲: سوره سجده`), which reads as a
+// list entry in the middle of a sentence; the description names it alone.
+const SURAH_NUMBER_PREFIX = /^[0-9\u06F0-\u06F9\u0660-\u0669\u0AE6-\u0AEF]+\s*:\s*/;
+
+function translatedDescription(lang, title, merits) {
+  const language = PAGE_LANGUAGES[lang];
+  const firstMeritLine = merits.find((line) => line.length >= 50);
+  if (firstMeritLine) return truncateAtWord(firstMeritLine, 155);
+  const name = title.replace(SURAH_NUMBER_PREFIX, '');
+  return merits.length > 0 ? language.describeWithMerits(name) : language.describe(name);
+}
+
+// The title tag names the language as well as the zikr: Urdu and Persian
+// write many titles alike (زیارت عاشورا), and "<zikr> with Urdu translation" is
+// how people search for one.
+function translatedTitleTag(lang, title) {
+  const withTranslation = PAGE_LANGUAGES[lang].withTranslation(
+    title.replace(SURAH_NUMBER_PREFIX, ''),
+  );
+  return [`${withTranslation}${TITLE_SUFFIX}`, withTranslation]
+    .find((candidate) => candidate.length <= MAX_TITLE_TAG_LENGTH) ?? withTranslation;
+}
+
+// The hreflang set for a page that exists in [langs] ('en' among them).
+function hreflangLinks(langs, pathFor) {
+  return [
+    ...langs.map((lang) => ({hreflang: lang, href: `${SITE_ORIGIN}${pathFor(lang)}`})),
+    {hreflang: 'x-default', href: `${SITE_ORIGIN}${pathFor('en')}`},
+  ];
+}
+
+// A translated page is the same document in another language: <html lang>
+// names it, and its own article reads in that language's direction. The
+// Flutter shell around it is left as it is.
+function setDocumentLanguage(html, lang) {
+  return html.replace(/<html lang="en">/i, `<html lang="${lang}">`);
+}
+
+function lineParagraphIn(line, pageLang) {
+  if (line.lang === 'ar') return lineParagraph(line.text);
+  const attrs = line.lang === pageLang ? '' : ` lang="${line.lang}" dir="ltr"`;
+  return `        <p${attrs}>${escapeHtml(line.text)}</p>`;
+}
+
+function buildTranslatedStaticContent(lang, {title, description, canonicalPath, merits, lines}) {
+  const language = PAGE_LANGUAGES[lang];
+  const shownMerits = merits.slice(0, 8);
+  return [
+    `  <main class="seo-zikr-content" lang="${lang}" dir="${language.dir}">`,
+    '    <article>',
+    `      <nav aria-label="Breadcrumb"><a href="/">Shia Companion</a> / <a href="${languageZikrIndexPath(lang)}">${escapeHtml(language.zikr)}</a></nav>`,
+    `      <h1>${escapeHtml(title)}</h1>`,
+    `      <p>${escapeHtml(description)}</p>`,
+    `      <p><a href="${escapeHtml(canonicalPath)}">${escapeHtml(language.open(title))}</a></p>`,
+    shownMerits.length > 0
+      ? [
+        '      <section>',
+        `        <h2>${escapeHtml(language.merits)}</h2>`,
+        ...shownMerits.map((text) => `        <p>${escapeHtml(text)}</p>`),
+        '      </section>',
+      ].join('\n')
+      : '',
+    lines.length > 0
+      ? [
+        '      <section class="seo-lines">',
+        `        <h2>${escapeHtml(language.textHeading)}</h2>`,
+        ...lines.map((line) => lineParagraphIn(line, lang)),
+        '      </section>',
+      ].join('\n')
+      : '',
+    '    </article>',
+    '  </main>',
+  ].filter(Boolean).join('\n');
+}
+
+function buildTranslatedZikrIndexPage(templateHtml, lang, pages) {
+  const language = PAGE_LANGUAGES[lang];
+  const canonicalPath = languageZikrIndexPath(lang);
+  const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+  const titleTag = `${language.indexTitle}${TITLE_SUFFIX}`;
+  const description = language.indexDescription;
+  const links = pages
+    .map((page) => `        <li><a href="${escapeHtml(page.path)}">${escapeHtml(page.title)}</a></li>`)
+    .join('\n');
+  const staticContent = [
+    `  <main class="seo-zikr-content" lang="${lang}" dir="${language.dir}">`,
+    '    <article>',
+    '      <nav aria-label="Breadcrumb"><a href="/">Shia Companion</a></nav>',
+    `      <h1>${escapeHtml(language.indexTitle)}</h1>`,
+    `      <p>${escapeHtml(description)}</p>`,
+    '      <ul>',
+    links,
+    '      </ul>',
+    '    </article>',
+    '  </main>',
+  ].join('\n');
+
+  return insertStaticContent(
+    applySeoHead(setDocumentLanguage(templateHtml, lang), {
+      titleTag,
+      description,
+      canonicalUrl,
+      alternates: hreflangLinks(['en', ...PAGE_LANGUAGE_CODES], languageZikrIndexPath),
+      structuredData: buildStructuredData({
+        title: language.indexTitle,
+        description,
+        canonicalUrl,
+        section: {name: language.zikr, path: canonicalPath},
       }),
     }),
     staticContent,
@@ -1337,17 +1763,83 @@ function main() {
     if (descriptionCounts.get(page.description) > 1) {
       page.description = truncateAtWord(`${page.title}: ${page.description}`, 155);
     }
+  }
+
+  const mergedFromSlugs = new Set(Object.keys(MERGED_ZIKR_SLUGS));
+  for (const page of pages) {
+    // A merged slug redirects to its target, which carries the translations.
+    page.translations = mergedFromSlugs.has(page.slug)
+      ? {}
+      : Object.fromEntries(PAGE_LANGUAGE_CODES
+        .map((lang) => [lang, translatedZikr(lang, page.uid, index[page.uid])])
+        .filter(([, translated]) => translated));
+  }
+
+  // The same rule as the English: pages that would open with one shared
+  // merit line lead with their own title instead.
+  const translatedDescriptionCounts = new Map();
+  for (const page of pages) {
+    for (const [lang, translated] of Object.entries(page.translations)) {
+      translated.description = translatedDescription(lang, translated.title, translated.merits);
+      const key = `${lang}\n${translated.description}`;
+      translatedDescriptionCounts.set(key, (translatedDescriptionCounts.get(key) ?? 0) + 1);
+    }
+  }
+
+  const translatedIndex = Object.fromEntries(PAGE_LANGUAGE_CODES.map((lang) => [lang, []]));
+  for (const page of pages) {
+    const langs = ['en', ...Object.keys(page.translations)];
+    const alternates = langs.length > 1
+      ? hreflangLinks(langs, (lang) => languageZikrPath(lang, page.slug))
+      : [];
+
     const {title, description, canonicalUrl, canonicalPath, content} = page;
     page.html = buildPageHtml(templateHtml, {
       seo: {
         titleTag: page.titleTag,
         description,
         canonicalUrl,
+        alternates,
         structuredData: buildStructuredData({title, description, canonicalUrl}),
       },
       staticContent: buildStaticContent({title, description, canonicalPath, content}),
     });
     delete page.content;
+
+    for (const [lang, translated] of Object.entries(page.translations)) {
+      const language = PAGE_LANGUAGES[lang];
+      const translatedPath = languageZikrPath(lang, page.slug);
+      const translatedUrl = `${SITE_ORIGIN}${translatedPath}`;
+      if (translatedDescriptionCounts.get(`${lang}\n${translated.description}`) > 1) {
+        translated.description = truncateAtWord(`${translated.title}: ${translated.description}`, 155);
+      }
+      translated.path = translatedPath;
+      translated.html = buildPageHtml(setDocumentLanguage(templateHtml, lang), {
+        seo: {
+          titleTag: translatedTitleTag(lang, translated.title),
+          description: translated.description,
+          canonicalUrl: translatedUrl,
+          alternates,
+          structuredData: {
+            ...buildStructuredData({
+              title: translated.title,
+              description: translated.description,
+              canonicalUrl: translatedUrl,
+              section: {name: language.zikr, path: languageZikrIndexPath(lang)},
+            }),
+            inLanguage: lang,
+          },
+        },
+        staticContent: buildTranslatedStaticContent(lang, {
+          title: translated.title,
+          description: translated.description,
+          canonicalPath: translatedPath,
+          merits: translated.merits,
+          lines: translated.lines,
+        }),
+      });
+      translatedIndex[lang].push({slug: page.slug, title: translated.title, path: translatedPath});
+    }
   }
 
   pages.sort((a, b) => a.slug.localeCompare(b.slug));
@@ -1367,6 +1859,9 @@ function main() {
   const indexedPages = pages.filter((page) => !page.redirectTo);
 
   fs.rmSync(GENERATED_ZIKR_DIR, {recursive: true, force: true});
+  for (const lang of PAGE_LANGUAGE_CODES) {
+    fs.rmSync(path.join(BUILD_WEB_DIR, lang, 'zikr'), {recursive: true, force: true});
+  }
 
   let mergedCount = 0;
   for (const page of pages) {
@@ -1383,6 +1878,24 @@ function main() {
       continue;
     }
     writePage(path.join('zikr', page.slug), page.html);
+    for (const translated of Object.values(page.translations)) {
+      writePage(translated.path, translated.html);
+      delete translated.html;
+    }
+  }
+
+  let translatedCount = 0;
+  const translatedPaths = [];
+  for (const lang of PAGE_LANGUAGE_CODES) {
+    const langPages = translatedIndex[lang].sort((a, b) => a.slug.localeCompare(b.slug));
+    if (langPages.length === 0) continue;
+    fs.writeFileSync(
+      path.join(BUILD_WEB_DIR, lang, 'zikr', 'index.html'),
+      buildTranslatedZikrIndexPage(templateHtml, lang, langPages),
+      'utf8',
+    );
+    translatedPaths.push(languageZikrIndexPath(lang), ...langPages.map((page) => page.path));
+    translatedCount += langPages.length;
   }
 
   for (const shell of listShells) {
@@ -1436,6 +1949,7 @@ function main() {
 
   const sitemap = buildSitemap([
     ...indexedPages.map((page) => page.canonicalPath),
+    ...translatedPaths,
     ...quranPaths,
     ...libraryPaths,
   ]);
@@ -1444,11 +1958,20 @@ function main() {
   }
   fs.writeFileSync(
     path.join(GENERATED_ZIKR_DIR, 'index.html'),
-    buildZikrIndexPage(templateHtml, indexedPages),
+    buildZikrIndexPage(
+      templateHtml,
+      indexedPages,
+      hreflangLinks(
+        ['en', ...PAGE_LANGUAGE_CODES.filter((lang) => translatedIndex[lang].length > 0)],
+        languageZikrIndexPath,
+      ),
+    ),
     'utf8',
   );
 
   console.log(`Generated ${pages.length} zikr SEO pages in ${GENERATED_ZIKR_DIR}`);
+  console.log(`Generated ${translatedCount} translated zikr pages (${PAGE_LANGUAGE_CODES
+    .map((lang) => `${lang} ${translatedIndex[lang].length}`).join(', ')})`);
   console.log(`Generated ${aliasCount} zikr alias pages`);
   console.log(`Redirected ${mergedCount} duplicate zikr slugs to their merged page`);
   console.log(`Generated ${listShells.length} list shell pages`);
