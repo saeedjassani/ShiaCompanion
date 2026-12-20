@@ -2001,6 +2001,88 @@
       "reciter": "Unknown (Alwasela)"
     }
   ],
+  "E39": [
+    {
+      "file": "e39_by_right_of_quran_abu_hasan_96k.mp3",
+      "label": "By the Right of the Qur'an",
+      "reciter": "Abu Hasan al-Ahsa'i"
+    }
+  ],
+  "E42": [
+    {
+      "file": "e42_abu-dharr_irawani_96k.mp3",
+      "label": "Dua of Abu Dharr",
+      "reciter": "Muhammad Baqir al-Irawani"
+    }
+  ],
+  "E63": [
+    {
+      "file": "e63_istighfar-400_sahar-youtube_96k.mp3",
+      "label": "Istighfar",
+      "reciter": "Unknown (Sahar)"
+    }
+  ],
+  "E87": [
+    {
+      "file": "e87_morning-zayn-al-abidin_duas-org_96k.mp3",
+      "label": "Morning Dua of Imam Zayn al-Abidin",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_entrusting-oneself_duas-org_96k.mp3",
+      "label": "Entrusting Oneself to Allah",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_coming-of-night_duas-org_96k.mp3",
+      "label": "Dua at the Coming of Night",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_asbahtu-ala-ahdika_duas-org_96k.mp3",
+      "label": "Dua Asbahtu ala Ahdika",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_dawn-dhikr_duas-org_96k.mp3",
+      "label": "Dawn Dhikr: Tahlil, Salawat, Tasbih",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_allahu-rabbi_duas-org_96k.mp3",
+      "label": "Dua Allahu Allahu Rabbi",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e87_impregnable-shield_youtube-gfovo-a7se8_96k.mp3",
+      "label": "Dua of the Impregnable Shield",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "E89": [
+    {
+      "file": "e89_before-sleep_yt-7wh5aq_96k.mp3",
+      "label": "Before Sleep",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "E94": [
+    {
+      "file": "e94_dua-as-sun-turns-yellow_duas-org_96k.mp3",
+      "label": "Dua as the Sun Turns Yellow",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e94_sunset-supplication_duas-org_96k.mp3",
+      "label": "Sunset Supplication",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "e94_protection-at-sunset_duas-org_96k.mp3",
+      "label": "Protection at Sunset",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
   "Z2": [
     {
       "file": "z2_markaz-alishaa_96k.mp3",
