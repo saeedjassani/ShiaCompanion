@@ -192,6 +192,14 @@ rules below:
 
 ## Zikr content (`assets/zikr_i18n/<code>/`)
 
+### Gujarati
+
+House spellings, chosen by the owner on 2026-12-20 and applied to every
+Gujarati zikr translation, the Ziyarat Guide, calendar events and the Quran
+collections' notes: **મોહમ્મદ** (not મુહમ્મદ), **રહેમત** (not રહમત) and
+**ઇમામ** (not ઈમામ). Place names keep their own spelling (ટંડો મુહમ્મદ ખાન).
+New text, sourced or MT, follows them.
+
 ### No English outside English
 
 **Someone reading zikrs in Urdu (or Persian, Arabic, Gujarati) never sees

@@ -3321,12 +3321,15 @@ were then swept across every batch:
 Left for the owner (judgement calls): Urdu «پائندہ» for قيوم (as #492);
 Gujarati imperative after «સવાલ કરું છું કે તું ...» («મોકલ,» for
 اَنْ تُصَلِّيَ, ~50 lines - the subjunctive «મોકલે» reads better but the
-imperative is common usage); Gujarati spelling pairs મોહમ્મદ/મુહમ્મદ and
-રહમત/રહેમત, and (અ.મુ.સ.) vs (અ.સ.) on «આલ», which need a house rule; Persian
+imperative is common usage); (અ.મુ.સ.) vs (અ.સ.) on «આલ»; Persian
 G3 27 فقيدًا as «غریب»; French AL11 248 أقم as «soumets»; French titles in
 «Le 3 de Muharram» form (~53) and spelled-out vs (a)/(s) honorifics; Urdu
 AE3 341-347 "اے X (ع) کے وارث جو ..." (the relative clause can attach to the
 wrong person; Najafi's Urdu Mafatih has the same pattern).
+
+The owner chose the Gujarati house spellings મોહમ્મદ, રહેમત and ઇમામ
+(over મુહમ્મદ, રહમત and ઈમામ); every Gujarati file now uses them (see
+"Gujarati" in `docs/TRANSLATIONS.md`).
 
 ### Urdu for AC3 (2026-12-04, night)
 
