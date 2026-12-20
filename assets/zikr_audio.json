@@ -2000,5 +2000,40 @@
       "label": "Supplications for Healing",
       "reciter": "Unknown (Alwasela)"
     }
+  ],
+  "Z2": [
+    {
+      "file": "z2_markaz-alishaa_96k.mp3",
+      "label": "Ramadan - 1st Day Dua",
+      "reciter": "Unknown (Markaz al-Ishaa al-Islami)"
+    }
+  ],
+  "Z4": [
+    {
+      "file": "z4_ahmed-alfatlawi_96k.mp3",
+      "label": "Ramadan - 3rd Day Dua",
+      "reciter": "Ahmed al-Fatlawi"
+    }
+  ],
+  "Z5": [
+    {
+      "file": "z5_ataba-husseiniya_96k.mp3",
+      "label": "Ramadan - 4th Day Dua",
+      "reciter": "Unknown (Ataba Husseiniya)"
+    }
+  ],
+  "Z6": [
+    {
+      "file": "z6_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 5th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z7": [
+    {
+      "file": "z7_markaz-alishaa_96k.mp3",
+      "label": "Ramadan - 6th Day Dua",
+      "reciter": "Unknown (Markaz al-Ishaa al-Islami)"
+    }
   ]
 }
