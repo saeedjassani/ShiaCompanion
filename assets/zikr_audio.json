@@ -2082,5 +2082,47 @@
       "label": "Protection at Sunset",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "Z14": [
+    {
+      "file": "z14_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 13th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z15": [
+    {
+      "file": "z15_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 14th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z16": [
+    {
+      "file": "z16_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 15th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z17": [
+    {
+      "file": "z17_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 16th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z18": [
+    {
+      "file": "z18_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 17th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z19": [
+    {
+      "file": "z19_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 18th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
   ]
 }
