@@ -55,6 +55,9 @@ class VerseNotesManager extends ChangeNotifier {
   VerseNotesState _pendingGuestImportState = VerseNotesState.empty;
   String? _pendingGuestImportUserId;
   String? _loadedUserId;
+
+  /// Whose data shows, from the start of a load; null is the guest's.
+  String? _shownUserId;
   bool _isImportingGuestState = false;
   bool _isReplayingPendingOperations = false;
   bool _hasLoaded = false;
@@ -92,6 +95,17 @@ class VerseNotesManager extends ChangeNotifier {
     if (loading != null) {
       if (!force) return loading;
       // What is loading may be the account just left: read again after it.
+      // Until then show what is stored for whoever is signed in now, so that
+      // a change they make is not kept together with that account's data.
+      final userId = _auth.currentUser?.uid;
+      if (userId != _shownUserId) {
+        _shownUserId = userId;
+        _updateState(
+          _loadStateFromStorageKey(
+            userId == null ? _guestStorageKey : _userStorageKey(userId),
+          ),
+        );
+      }
       return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
         _reloadFuture = null;
         return loadNotes(force: true);
@@ -119,6 +133,7 @@ class VerseNotesManager extends ChangeNotifier {
     await _storageWriteQueue;
     final guestState = _loadStateFromStorageKey(_guestStorageKey);
     final user = _auth.currentUser;
+    _shownUserId = user?.uid;
     final isGuestToUserTransition =
         _hasLoaded && _loadedUserId == null && user != null;
 
@@ -420,6 +435,7 @@ class VerseNotesManager extends ChangeNotifier {
         }
 
         await _storageWriteQueue;
+        if (_auth.currentUser?.uid != user.uid) return;
         final pendingOperations = _loadPendingOperations(user.uid);
         final visibleState = applyPendingVerseNoteOperations(
           remoteState,
@@ -564,6 +580,7 @@ class VerseNotesManager extends ChangeNotifier {
     _pendingGuestImportState = VerseNotesState.empty;
     _pendingGuestImportUserId = null;
     _loadedUserId = null;
+    _shownUserId = null;
     _isImportingGuestState = false;
     _isReplayingPendingOperations = false;
     _hasLoaded = false;

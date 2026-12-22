@@ -69,6 +69,9 @@ class FakeFirestore extends FirebaseFirestorePlatform {
   /// As offline: a transaction fails rather than waiting.
   bool failTransactions = false;
 
+  /// As offline: a read fails.
+  bool failReads = false;
+
   /// Makes every read from now on wait for [releaseReads].
   void holdReads() => _reads ??= Completer<void>();
 
@@ -78,8 +81,14 @@ class FakeFirestore extends FirebaseFirestorePlatform {
   }
 
   /// As offline: a write lands in the local copy at once, but its future,
-  /// and any transaction, waits for [releaseWrites].
-  void holdWrites() => _writes ??= Completer<void>();
+  /// and any transaction, waits for [releaseWrites]. Snapshots say so, unless
+  /// they are to look like the server's from before the write.
+  void holdWrites({bool showPending = true}) {
+    _showPending = showPending;
+    _writes ??= Completer<void>();
+  }
+
+  bool _showPending = true;
 
   void releaseWrites() {
     _writes?.complete();
@@ -94,6 +103,7 @@ class FakeFirestore extends FirebaseFirestorePlatform {
     reads.clear();
     transactions = 0;
     failTransactions = false;
+    failReads = false;
   }
 
   DocumentSnapshotPlatform _snapshot(String path) => DocumentSnapshotPlatform(
@@ -101,7 +111,7 @@ class FakeFirestore extends FirebaseFirestorePlatform {
     path,
     docs[path],
     InternalSnapshotMetadata(
-      hasPendingWrites: _writes != null,
+      hasPendingWrites: _writes != null && _showPending,
       isFromCache: false,
     ),
   );
@@ -191,6 +201,7 @@ class _FakeDocument extends DocumentReferencePlatform {
   ]) async {
     _fake.reads.add(path);
     await _fake._reads?.future;
+    if (_fake.failReads) throw StateError('offline');
     return _fake._snapshot(path);
   }
 

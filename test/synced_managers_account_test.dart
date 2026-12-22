@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:cloud_firestore_platform_interface/cloud_firestore_platform_interface.dart';
 import 'package:firebase_auth_platform_interface/firebase_auth_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/data/universal_data.dart';
+import 'package:shia_companion/models/qaza_tracker_state.dart';
 import 'package:shia_companion/models/saved_verse.dart';
 import 'package:shia_companion/services/favorites_manager.dart';
+import 'package:shia_companion/services/qaza_tracker_manager.dart';
 import 'package:shia_companion/services/recitation_tracker_manager.dart';
 import 'package:shia_companion/services/saved_verses_manager.dart';
 import 'package:shia_companion/services/synced_data.dart';
@@ -17,7 +21,7 @@ import 'package:shia_companion/utils/shared_preferences.dart';
 import 'helpers/fake_account.dart';
 import 'ui/firebase_test_doubles.dart';
 
-/// One synced manager, reduced to what these tests ask of all five: load,
+/// One synced manager, reduced to what these tests ask of all six: load,
 /// keep item [n], and say which items show.
 typedef _Synced = ({
   String name,
@@ -39,6 +43,21 @@ final List<_Synced> _managers = [
     items: () => {
       for (final favorite in FavoritesManager.instance.favorites)
         int.parse(favorite.uid.substring(1)),
+    },
+  ),
+  (
+    name: 'qaza',
+    load: QazaTrackerManager.instance.loadQaza,
+    add: (n) => QazaTrackerManager.instance.addMissed(QazaEntryType.values[n]),
+    remove: (n) => QazaTrackerManager.instance.setCount(
+      QazaEntryType.values[n],
+      remaining: 0,
+      completed: 0,
+    ),
+    items: () => {
+      for (final type in QazaEntryType.values)
+        if (!QazaTrackerManager.instance.state.countFor(type).isEmpty)
+          type.index,
     },
   ),
   (
@@ -183,6 +202,79 @@ Future<void> main() async {
         expect(manager.items(), {1});
       });
 
+      test('something added before the slow load ends is not kept with what '
+          'the account left behind', () async {
+        auth.userId = 'a';
+        firestore.holdReads();
+        final loads = [manager.load(force: true)];
+        await settle();
+
+        auth.userId = null;
+        loads.add(manager.load(force: true));
+        expect(manager.items(), isEmpty);
+        await manager.add(3);
+        // Again, as another page might: what was just added stays.
+        loads.add(manager.load(force: true));
+        expect(manager.items(), {3});
+
+        firestore.releaseReads();
+        await Future.wait(loads);
+        await settle();
+        expect(manager.items(), {3});
+
+        await switchTo(manager, 'b');
+        expect(manager.items(), {2, 3});
+        await switchTo(manager, 'a');
+        expect(manager.items(), {1});
+      });
+
+      test('so is something added in the next account', () async {
+        auth.userId = 'a';
+        firestore.holdReads();
+        final loads = [manager.load(force: true)];
+        await settle();
+
+        auth.userId = 'b';
+        loads.add(manager.load(force: true));
+        expect(manager.items(), {2});
+        await manager.add(4);
+        expect(manager.items(), {2, 4});
+
+        firestore.releaseReads();
+        await Future.wait(loads);
+        await settle();
+        expect(manager.items(), {2, 4});
+        await switchTo(manager, 'a');
+        expect(manager.items(), {1});
+        await switchTo(manager, 'b');
+        expect(manager.items(), {2, 4});
+      });
+
+      test(
+        'a snapshot still being dealt with at sign-out is not shown',
+        () async {
+          // Kept while signed out, and only taken in once the account can be
+          // reached: the snapshot that says so waits for the import.
+          await manager.add(3);
+          firestore
+            ..failReads = true
+            ..holdWrites(showPending: false);
+          await switchTo(manager, 'a');
+          auth.userId = null;
+          await manager.load(force: true);
+          firestore.failReads = false;
+          final signedOut = manager.items();
+          expect(signedOut, isNot(contains(1)));
+
+          firestore.releaseWrites();
+          await settle();
+          expect(manager.items(), signedOut);
+          await manager.add(4);
+          await switchTo(manager, 'b');
+          expect(manager.items(), isNot(contains(1)));
+        },
+      );
+
       test('a load the account changes under loads the new one', () async {
         auth.userId = 'a';
         firestore.holdReads();
@@ -221,7 +313,7 @@ Future<void> main() async {
 
   // The three that write in transactions: a queue of thirty used to cost
   // thirty reads and thirty writes on the next launch.
-  for (final manager in _managers.skip(2)) {
+  for (final manager in _managers.skip(3)) {
     test('${manager.name} changed offline go up in one transaction', () async {
       firestore.reset();
       SharedPreferences.setMockInitialValues({});
@@ -351,6 +443,38 @@ Future<void> main() async {
           .loadFavorites(force: true)
           .timeout(const Duration(seconds: 10));
       expect(manager.favorites.map((f) => f.uid), ['E5']);
+    });
+
+    test('signing out while the old database is asked for the account\'s '
+        'favorites leaves none of them', () async {
+      const channel =
+          'dev.flutter.pigeon.firebase_database_platform_interface'
+          '.FirebaseDatabaseHostApi.queryGet';
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final asked = Completer<void>();
+      final answer = Completer<void>();
+      messenger.setMockMessageHandler(channel, (_) async {
+        if (!asked.isCompleted) asked.complete();
+        await answer.future;
+        return null;
+      });
+      addTearDown(() => messenger.setMockMessageHandler(channel, null));
+
+      // Only an account with no list yet has the old database asked.
+      firestore.docs.remove('users/a/favorites/index');
+      final loading = manager.loadFavorites(force: true);
+      await asked.future;
+      auth.userId = null;
+      final afterSignOut = manager.loadFavorites(force: true);
+      var leaked = false;
+      void check() => leaked |= manager.favorites.isNotEmpty;
+      manager.addListener(check);
+      addTearDown(() => manager.removeListener(check));
+      answer.complete();
+      await Future.wait([loading, afterSignOut]);
+      expect(leaked, isFalse);
+      expect(manager.favorites, isEmpty);
     });
 
     test(

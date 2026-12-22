@@ -47,6 +47,9 @@ class FavoritesManager extends ChangeNotifier {
   List<UniversalData> _pendingGuestFavorites = const [];
   String? _pendingGuestImportUserId;
   String? _loadedUserId;
+
+  /// Whose data shows, from the start of a load; null is the guest's.
+  String? _shownUserId;
   bool _isImportingGuestFavorites = false;
   bool _isReplayingPendingOperations = false;
   bool _isReplayingPendingOrder = false;
@@ -106,6 +109,17 @@ class FavoritesManager extends ChangeNotifier {
     if (loading != null) {
       if (!force) return loading;
       // What is loading may be the account just left: read again after it.
+      // Until then show what is stored for whoever is signed in now, so that
+      // a change they make is not kept together with that account's data.
+      final userId = _auth.currentUser?.uid;
+      if (userId != _shownUserId) {
+        _shownUserId = userId;
+        _updateFavoritesData(
+          _loadFavoritesFromStorageKey(
+            userId == null ? _guestStorageKey : _userStorageKey(userId),
+          ),
+        );
+      }
       return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
         _reloadFuture = null;
         return loadFavorites(force: true);
@@ -138,6 +152,7 @@ class FavoritesManager extends ChangeNotifier {
     await _storageWriteQueue;
     final guestFavorites = await _loadGuestFavorites();
     final user = _auth.currentUser;
+    _shownUserId = user?.uid;
     final isGuestToUserTransition =
         _hasLoadedFavorites && _loadedUserId == null && user != null;
 
@@ -170,9 +185,6 @@ class FavoritesManager extends ChangeNotifier {
     }
 
     final remoteRead = await _loadRemoteFavorites(user.uid);
-    // The account changed meanwhile: this one's data must not be shown, or
-    // kept, as the next one's.
-    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
     final legacyRealtimeFavorites = remoteRead.succeeded && remoteRead.exists
         ? const <UniversalData>[]
         : await _loadLegacyRealtimeFavorites(user.uid);
@@ -209,6 +221,9 @@ class FavoritesManager extends ChangeNotifier {
       );
       if (versionBeforeResolution == _mutationVersion) break;
     }
+    // The account changed meanwhile: this one's data must not be shown, or
+    // kept, as the next one's.
+    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
 
     _updateFavoritesData(resolvedFavorites);
     await _saveUserFavoritesToSharedPreferences(user.uid, resolvedFavorites);
@@ -798,7 +813,10 @@ class FavoritesManager extends ChangeNotifier {
           remoteFavorites,
           fallbacks: _favorites,
         );
-        if (versionBeforeResolution != _mutationVersion) return;
+        if (versionBeforeResolution != _mutationVersion ||
+            _auth.currentUser?.uid != user.uid) {
+          return;
+        }
 
         _updateFavoritesData(resolvedFavorites);
         await _saveUserFavoritesToSharedPreferences(
