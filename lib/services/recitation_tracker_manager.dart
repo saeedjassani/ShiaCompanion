@@ -206,6 +206,10 @@ class RecitationTrackerManager extends ChangeNotifier {
           guestState,
           remote: remoteRead.state,
         );
+        // Signed out while it went up: what the guest has now is theirs.
+        if (_auth.currentUser?.uid != user.uid) {
+          return await _loadInternal();
+        }
         await _clearGuestState();
         _pendingGuestImportUserId = null;
         _pendingGuestImportState = RecitationTrackerState.empty;
@@ -685,6 +689,7 @@ class RecitationTrackerManager extends ChangeNotifier {
               remote: remoteState,
             );
             remoteState = remoteState.plus(_pendingGuestImportState);
+            if (_auth.currentUser?.uid != user.uid) return;
             await _clearGuestState();
             _pendingGuestImportUserId = null;
             _pendingGuestImportState = RecitationTrackerState.empty;

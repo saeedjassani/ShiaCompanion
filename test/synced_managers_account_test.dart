@@ -272,8 +272,33 @@ Future<void> main() async {
           await manager.add(4);
           await switchTo(manager, 'b');
           expect(manager.items(), isNot(contains(1)));
+          // Qaza hands the guest's counts over as it queues them, in one step.
+          if (manager.name != 'qaza') expect(manager.items(), {2, 3, 4});
         },
       );
+
+      if (manager.name != 'qaza') {
+        test('what a guest adds while their import goes up is kept', () async {
+          await manager.add(3);
+          firestore.holdWrites(showPending: false);
+          auth.userId = 'a';
+          final loading = manager.load(force: true);
+          await settle();
+          auth.userId = null;
+          final afterSignOut = manager.load(force: true);
+          await settle();
+          await manager.add(4);
+          firestore.releaseWrites();
+          await Future.wait([loading, afterSignOut]);
+          await settle();
+
+          expect(manager.items(), {3, 4});
+          await switchTo(manager, 'b');
+          expect(manager.items(), {2, 3, 4});
+          await switchTo(manager, 'a');
+          expect(manager.items(), {1, 3});
+        });
+      }
 
       test('a load the account changes under loads the new one', () async {
         auth.userId = 'a';

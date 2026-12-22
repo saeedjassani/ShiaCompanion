@@ -205,8 +205,12 @@ class ActivityStatsStore extends ChangeNotifier {
   /// from another install's backup.
   Map<String, DeviceActivity> get otherDevices {
     _ensureLoaded();
-    if (_inherited.isEmpty) return _others;
-    final all = Map<String, DeviceActivity>.of(_others);
+    // Until a sign-out is dealt with, they are still the last account's.
+    final others = _othersOwner == _syncUserId
+        ? _others
+        : const <String, DeviceActivity>{};
+    if (_inherited.isEmpty) return others;
+    final all = Map<String, DeviceActivity>.of(others);
     _inherited.forEach((id, activity) {
       final synced = all[id];
       all[id] = synced == null ? activity : synced.merge(activity);

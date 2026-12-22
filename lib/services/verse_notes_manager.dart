@@ -187,6 +187,10 @@ class VerseNotesManager extends ChangeNotifier {
     if (shouldImportGuestState) {
       try {
         await _mergeRemoteStateForUser(user.uid, guestState);
+        // Signed out while it went up: what the guest has now is theirs.
+        if (_auth.currentUser?.uid != user.uid) {
+          return await _loadInternal();
+        }
         await _clearGuestState();
         _pendingGuestImportUserId = null;
         _pendingGuestImportState = VerseNotesState.empty;
@@ -422,6 +426,7 @@ class VerseNotesManager extends ChangeNotifier {
           try {
             await _mergeRemoteStateForUser(user.uid, _pendingGuestImportState);
             remoteState = remoteState.plus(_pendingGuestImportState);
+            if (_auth.currentUser?.uid != user.uid) return;
             await _clearGuestState();
             _pendingGuestImportUserId = null;
             _pendingGuestImportState = VerseNotesState.empty;

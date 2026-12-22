@@ -275,6 +275,8 @@ class FavoritesManager extends ChangeNotifier {
       await _clearPendingOrder(user.uid, _mutationVersion);
     }
 
+    // Signed out while it went up: what the guest has now is theirs.
+    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
     if (decision.canCleanUpLegacyData && remoteMigrationSucceeded) {
       await _clearGuestFavorites();
       await _deleteLegacyRealtimeFavorites(user.uid);
@@ -788,6 +790,7 @@ class FavoritesManager extends ChangeNotifier {
               ...remoteFavorites,
               ..._pendingGuestFavorites,
             ]);
+            if (_auth.currentUser?.uid != user.uid) return;
             await _clearGuestFavorites();
             _pendingGuestImportUserId = null;
             _pendingGuestFavorites = const [];
