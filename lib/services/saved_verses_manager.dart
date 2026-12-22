@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 
 import '../utils/quran_index.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/sync_removals.dart';
 import 'saved_verses_store.dart';
 import 'saved_verses_sync_policy.dart';
 
@@ -195,7 +196,7 @@ class SavedVersesManager extends ChangeNotifier {
     SavedVersesState state,
   ) {
     return _enqueueStorageWrite(() async {
-      if (state.isEmpty) {
+      if (state.isEmpty && state.removals.isEmpty) {
         await SP.prefs.remove(storageKey);
         return;
       }
@@ -278,25 +279,24 @@ class SavedVersesManager extends ChangeNotifier {
     });
   }
 
-  Future<void> _clearPendingOperation(
+  Future<void> _clearPendingOperations(
     String userId,
-    PendingSavedVerseOperation operation,
+    List<PendingSavedVerseOperation> synced,
   ) {
     return _enqueueStorageWrite(() async {
-      // Only the exact version that was synced: if the reader flipped the
-      // same verse again while this one was in flight, that newer operation
+      // Only the exact versions that were synced: if the reader changed the
+      // same item again while these were in flight, that newer operation
       // still has to go up.
-      final synced = jsonEncode(operation.toJson());
+      final sent = {for (final operation in synced) _encode(operation)};
       final operations = _loadPendingOperations(userId)
-          .where(
-            (pending) =>
-                pending.id != operation.id ||
-                jsonEncode(pending.toJson()) != synced,
-          )
+          .where((pending) => !sent.contains(_encode(pending)))
           .toList(growable: false);
       await _writePendingOperations(userId, operations);
     });
   }
+
+  static String _encode(PendingSavedVerseOperation operation) =>
+      jsonEncode(operation.toJson());
 
   Future<void> _writePendingOperations(
     String userId,
@@ -361,24 +361,12 @@ class SavedVersesManager extends ChangeNotifier {
     await _writeRemote(userId, (current) => current.plus(addition));
   }
 
-  /// With [onlyIfPending], skips [operation] if, by the time its turn comes,
-  /// it is no longer the queued version for its item - a replay working from
-  /// an older copy of the queue must not undo a change made since.
   Future<void> _applyRemoteOperationForUser(
     String userId,
-    PendingSavedVerseOperation operation, {
-    bool onlyIfPending = false,
-  }) {
-    final synced = jsonEncode(operation.toJson());
+    PendingSavedVerseOperation operation,
+  ) {
     return _writeRemote(
       userId,
-      stillWanted: onlyIfPending
-          ? () => _loadPendingOperations(userId).any(
-              (pending) =>
-                  pending.id == operation.id &&
-                  jsonEncode(pending.toJson()) == synced,
-            )
-          : null,
       (current) => applyPendingSavedVerseOperation(current, operation),
     );
   }
@@ -442,14 +430,22 @@ class SavedVersesManager extends ChangeNotifier {
     if (_isReplayingPendingOperations || operations.isEmpty) return;
     _isReplayingPendingOperations = true;
     try {
-      for (final operation in operations) {
-        await _applyRemoteOperationForUser(
-          userId,
-          operation,
-          onlyIfPending: true,
-        );
-        await _clearPendingOperation(userId, operation);
-      }
+      // All in one transaction: a queue of thirty costs one read and one
+      // write, not thirty of each. Whatever is no longer queued by the time
+      // its turn comes was changed or sent since, and must not go up again.
+      var stillQueued = const <PendingSavedVerseOperation>[];
+      await _writeRemote(
+        userId,
+        stillWanted: () {
+          final queued = _loadPendingOperations(userId).map(_encode).toSet();
+          stillQueued = operations
+              .where((operation) => queued.contains(_encode(operation)))
+              .toList(growable: false);
+          return stillQueued.isNotEmpty;
+        },
+        (current) => applyPendingSavedVerseOperations(current, stillQueued),
+      );
+      await _clearPendingOperations(userId, stillQueued);
     } catch (error) {
       debugPrint('SavedVersesManager: Pending operation replay failed: $error');
     } finally {
@@ -470,13 +466,30 @@ class SavedVersesManager extends ChangeNotifier {
   /// Keeps [verse], replacing an earlier save of the same one.
   Future<void> save(SavedVerse verse) {
     if (!verse.isValid) return Future.value();
-    return _applyOperation(PendingSavedVerseOperation.save(verse));
+    // Saved here, now, it is newer than any unsave of it, even one made on a
+    // device whose clock runs ahead.
+    return _applyOperation(
+      PendingSavedVerseOperation.save(
+        verse.copyWith(
+          savedAt: stampAfter(verse.savedAt, [_state.removals[verse.key]]),
+        ),
+      ),
+    );
   }
 
   Future<void> unsave(VerseKey verse) {
-    if (!_state.contains(verse)) return Future.value();
+    final key = savedVerseKey(verse);
+    final existing = _state.verses[key];
+    if (existing == null) return Future.value();
+
+    // Never earlier than the save itself, or an unsave made here could lose
+    // to a verse another device's fast clock dated in the future.
+    final now = DateTime.now().toUtc();
     return _applyOperation(
-      PendingSavedVerseOperation.unsave(savedVerseKey(verse)),
+      PendingSavedVerseOperation.unsave(
+        key,
+        existing.savedAt.isAfter(now) ? existing.savedAt : now,
+      ),
     );
   }
 
@@ -501,7 +514,7 @@ class SavedVersesManager extends ChangeNotifier {
       ]);
       if (!syncRemote) return;
       await _applyRemoteOperationForUser(user.uid, operation);
-      await _clearPendingOperation(user.uid, operation);
+      await _clearPendingOperations(user.uid, [operation]);
     } catch (error) {
       debugPrint('SavedVersesManager: Error syncing: $error');
     }
