@@ -683,7 +683,7 @@ class PlaylistAudioService extends ChangeNotifier {
   /// one track, not stop the whole morning's queue.
   ///
   /// It pauses there instead, for the reader to play on when they can:
-  /// offline, or after [maxSkips] in a row, where every other recording would
+  /// offline, or after [maxSkips] in a row, where the next would most likely
   /// fail too; and on a day-by-day verse, as passing over one marks it
   /// listened.
   void _handleBrokenTrack(PlayerException error) {
