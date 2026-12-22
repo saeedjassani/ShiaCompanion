@@ -476,7 +476,8 @@ class PlaylistAudioService extends ChangeNotifier {
   // --- The day-by-day Quran -------------------------------------------------
 
   /// Time spent playing [quranDailyUid] verses since the last one was
-  /// credited to today's listening.
+  /// credited to today's listening. Only while there is sound: not while
+  /// loading, buffering or stopped by an error.
   final Stopwatch _dailyClock = Stopwatch();
   int? _lastIndex;
   bool _extending = false;
@@ -487,7 +488,7 @@ class PlaylistAudioService extends ChangeNotifier {
     final playing =
         player != null &&
         player.playing &&
-        player.processingState != ProcessingState.completed &&
+        player.processingState == ProcessingState.ready &&
         (current?.daily ?? false);
     if (playing && !_dailyClock.isRunning) _dailyClock.start();
     if (!playing && _dailyClock.isRunning) {

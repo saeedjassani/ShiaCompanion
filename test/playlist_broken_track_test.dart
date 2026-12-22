@@ -250,4 +250,20 @@ void main() {
     expect(service.isPlaying, isFalse);
     expect(listening.state.next, 4, reason: 'the verse that failed is next');
   });
+
+  test('only sound counts as listening', () async {
+    await playDaily();
+    audio.player!.emit(ProcessingStateMessage.buffering);
+    await settle(1200);
+    audio.player!.emit(ProcessingStateMessage.ready);
+    await settle();
+    await service.togglePlay();
+    expect(listening.state.secondsToday, 0, reason: 'only buffered');
+
+    await service.togglePlay();
+    await settle(1100);
+    await service.togglePlay();
+    await settle();
+    expect(listening.state.secondsToday, 1);
+  });
 }
