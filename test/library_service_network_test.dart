@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/services/library_service.dart';
 
 /// The library's chapters come from GitHub. A connection that stalls rather
@@ -13,9 +15,11 @@ import 'package:shia_companion/services/library_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  late Directory documents;
+
   setUp(() {
     // An empty documents directory: no book is saved for offline reading.
-    final documents = Directory.systemTemp.createTempSync('library_test');
+    documents = Directory.systemTemp.createTempSync('library_test');
     addTearDown(() => documents.deleteSync(recursive: true));
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -76,5 +80,121 @@ void main() {
       await prefetch;
       expect(requests, 1);
     }, () => client);
+  });
+
+  group('saving a book for offline', () {
+    List<String> savedDirs() => [
+      for (final entry in Directory(
+        '${documents.path}/offline_library',
+      ).listSync())
+        entry.path.split('/').last,
+    ];
+
+    void seedBook(String slug) => LibraryService.seedChaptersForTesting(slug, [
+      UidTitleData('one', 'One'),
+      UidTitleData('two', 'Two'),
+    ]);
+
+    test('keeps the chapter list and every chapter', () {
+      seedBook('whole-book');
+      return http.runWithClient(
+        () async {
+          await LibraryService.saveBookForOffline('whole-book', 'Whole');
+
+          expect(await LibraryService.isBookSaved('whole-book'), isTrue);
+          expect(
+            (await LibraryService.loadSavedChapters('whole-book'))
+                .map((chapter) => chapter.uid),
+            ['one', 'two'],
+          );
+          expect(
+            await LibraryService.loadSavedChapterMarkdown('whole-book', 'two'),
+            contains('two.md'),
+          );
+          expect(savedDirs(), ['whole-book']);
+
+          await LibraryService.removeSavedBook('whole-book');
+          expect(await LibraryService.isBookSaved('whole-book'), isFalse);
+        },
+        () =>
+            MockClient((request) async => http.Response('${request.url}', 200)),
+      );
+    });
+
+    test('a download that fails part-way leaves nothing saved', () {
+      seedBook('broken-book');
+      return http.runWithClient(
+        () async {
+          await expectLater(
+            LibraryService.saveBookForOffline('broken-book', 'Broken'),
+            throwsA(isA<LibraryLoadException>()),
+          );
+          expect(await LibraryService.isBookSaved('broken-book'), isFalse);
+          expect(savedDirs(), isEmpty);
+        },
+        () => MockClient(
+          (request) async => request.url.path.endsWith('two.md')
+              ? http.Response('', 500)
+              : http.Response('text', 200),
+        ),
+      );
+    });
+
+    test('a copy an earlier version left half-done is not saved, and saving '
+        'again completes it', () {
+      seedBook('half-book');
+      final bookDir = Directory('${documents.path}/offline_library/half-book')
+        ..createSync(recursive: true);
+      File('${bookDir.path}/manifest.json').writeAsStringSync(
+        jsonEncode({
+          'bookSlug': 'half-book',
+          'title': 'Half',
+          'chapters': [
+            {'slug': 'one', 'title': 'One'},
+            {'slug': 'two', 'title': 'Two'},
+          ],
+        }),
+      );
+      // Cut short as the app was closed.
+      File('${bookDir.path}/one.md').writeAsStringSync('te');
+
+      return http.runWithClient(() async {
+        expect(await LibraryService.isBookSaved('half-book'), isFalse);
+
+        await LibraryService.saveBookForOffline('half-book', 'Half');
+        expect(await LibraryService.isBookSaved('half-book'), isTrue);
+        expect(
+          await LibraryService.loadSavedChapterMarkdown('half-book', 'one'),
+          'text',
+        );
+      }, () => MockClient((_) async => http.Response('text', 200)));
+    });
+
+    test('a book whose chapter list is empty is not said to be saved', () {
+      LibraryService.seedChaptersForTesting('empty-book', []);
+      return expectLater(
+        LibraryService.saveBookForOffline('empty-book', 'Empty'),
+        throwsA(isA<LibraryLoadException>()),
+      );
+    });
+
+    test('saving from two pages at once downloads the book once', () {
+      seedBook('twice-book');
+      var requests = 0;
+      return http.runWithClient(
+        () async {
+          await Future.wait([
+            LibraryService.saveBookForOffline('twice-book', 'Twice'),
+            LibraryService.saveBookForOffline('twice-book', 'Twice'),
+          ]);
+          expect(await LibraryService.isBookSaved('twice-book'), isTrue);
+          expect(requests, 2);
+        },
+        () => MockClient((_) async {
+          requests++;
+          return http.Response('text', 200);
+        }),
+      );
+    });
   });
 }

@@ -250,28 +250,62 @@ class LibraryService {
     return body.trim();
   }
 
-  static Future<void> saveBookForOffline(String bookSlug, String title) async {
+  /// Books being saved now, so saving one from both its chapter list and a
+  /// chapter downloads it once.
+  static final Map<String, Future<void>> _savesInFlight = {};
+
+  static Future<void> saveBookForOffline(String bookSlug, String title) =>
+      _savesInFlight[bookSlug] ??= _downloadBook(bookSlug, title).whenComplete(
+        () {
+          _savesInFlight.remove(bookSlug);
+        },
+      );
+
+  /// Downloads into `<slug>.part` and renames it once every chapter is there,
+  /// so a download cut short never passes for a saved book.
+  static Future<void> _downloadBook(String bookSlug, String title) async {
     final chapters = await loadChapters(bookSlug);
-    final dir = await _offlineLibraryDir();
-    final bookDir = Directory('${dir.path}/$bookSlug');
-    if (!await bookDir.exists()) {
-      await bookDir.create(recursive: true);
+    if (chapters.isEmpty) {
+      throw LibraryLoadException(L10n.current.libraryChaptersFailed);
     }
+    if (!NetworkUtils().isOnline) {
+      throw LibraryLoadException(L10n.current.libraryReadingNeedsNetwork);
+    }
+    final dir = await _offlineLibraryDir();
+    final partDir = Directory('${dir.path}/$bookSlug.part');
+    if (await partDir.exists()) await partDir.delete(recursive: true);
+    await partDir.create(recursive: true);
 
-    final manifest = <String, dynamic>{
-      'bookSlug': bookSlug,
-      'title': title,
-      'savedAt': DateTime.now().toUtc().toIso8601String(),
-      'chapters': chapters
-          .map((c) => {'slug': c.uid, 'title': c.title})
-          .toList(),
-    };
-    await File('${bookDir.path}/manifest.json')
-        .writeAsString(jsonEncode(manifest));
+    try {
+      for (final chapter in chapters) {
+        // Fetched afresh: a copy left half-done by an earlier version may
+        // hold a chapter cut short.
+        final markdown = await _fetchChapterMarkdown(
+          '$bookSlug/${chapter.uid}',
+        );
+        await File('${partDir.path}/${chapter.uid}.md').writeAsString(markdown);
+      }
 
-    for (final chapter in chapters) {
-      final markdown = await loadChapterMarkdown('$bookSlug/${chapter.uid}');
-      await File('${bookDir.path}/${chapter.uid}.md').writeAsString(markdown);
+      final manifest = <String, dynamic>{
+        'bookSlug': bookSlug,
+        'title': title,
+        'savedAt': DateTime.now().toUtc().toIso8601String(),
+        'chapters': chapters
+            .map((c) => {'slug': c.uid, 'title': c.title})
+            .toList(),
+      };
+      await File('${partDir.path}/manifest.json')
+          .writeAsString(jsonEncode(manifest));
+
+      await removeSavedBook(bookSlug);
+      await partDir.rename('${dir.path}/$bookSlug');
+    } catch (_) {
+      try {
+        await partDir.delete(recursive: true);
+      } catch (_) {
+        // Left behind, it is not a saved book and the next try clears it.
+      }
+      rethrow;
     }
   }
 
@@ -319,10 +353,18 @@ class LibraryService {
     return saved;
   }
 
+  /// Whether the whole book is on the device: its chapter list and every
+  /// chapter in it. Earlier versions could leave a download half-done.
   static Future<bool> isBookSaved(String bookSlug) async {
+    final chapters = await _savedChaptersOrNull(bookSlug);
+    if (chapters == null) return false;
     final dir = await _offlineLibraryDir();
-    final bookDir = Directory('${dir.path}/$bookSlug');
-    return await bookDir.exists();
+    for (final chapter in chapters) {
+      if (!await File('${dir.path}/$bookSlug/${chapter.uid}.md').exists()) {
+        return false;
+      }
+    }
+    return true;
   }
 
   static Future<String> loadSavedChapterMarkdown(
