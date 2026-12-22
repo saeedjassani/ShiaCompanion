@@ -63,6 +63,12 @@ class FakeFirestore extends FirebaseFirestorePlatform {
   /// Reads begun so far, by document path.
   final List<String> reads = [];
 
+  /// Transactions committed so far.
+  int transactions = 0;
+
+  /// As offline: a transaction fails rather than waiting.
+  bool failTransactions = false;
+
   /// Makes every read from now on wait for [releaseReads].
   void holdReads() => _reads ??= Completer<void>();
 
@@ -86,6 +92,8 @@ class FakeFirestore extends FirebaseFirestorePlatform {
     releaseWrites();
     docs.clear();
     reads.clear();
+    transactions = 0;
+    failTransactions = false;
   }
 
   DocumentSnapshotPlatform _snapshot(String path) => DocumentSnapshotPlatform(
@@ -153,11 +161,13 @@ class FakeFirestore extends FirebaseFirestorePlatform {
     int maxAttempts = 5,
   }) async {
     await _writes?.future;
+    if (failTransactions) throw StateError('offline');
     final transaction = _FakeTransaction(this);
     final result = await transactionHandler(transaction);
     for (final write in transaction.writes) {
       write();
     }
+    transactions++;
     return result;
   }
 }

@@ -11,6 +11,7 @@ import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/verse_notes_manager.dart';
 import 'package:shia_companion/services/zikr_bookmark_store.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
+import 'package:shia_companion/utils/quran_index.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
 import 'helpers/fake_account.dart';
@@ -22,6 +23,7 @@ typedef _Synced = ({
   String name,
   Future<void> Function({bool force}) load,
   Future<void> Function(int n) add,
+  Future<void> Function(int n) remove,
   Set<int> Function() items,
 });
 
@@ -31,6 +33,9 @@ final List<_Synced> _managers = [
     load: FavoritesManager.instance.loadFavorites,
     add: (n) =>
         FavoritesManager.instance.addFavorite(UniversalData('E$n', 'E$n', 0)),
+    remove: (n) => FavoritesManager.instance.removeFavorite(
+      UniversalData('E$n', 'E$n', 0),
+    ),
     items: () => {
       for (final favorite in FavoritesManager.instance.favorites)
         int.parse(favorite.uid.substring(1)),
@@ -46,6 +51,7 @@ final List<_Synced> _managers = [
       toAyah: 3,
       id: 'r$n',
     ),
+    remove: (n) => RecitationTrackerManager.instance.removeEntry('r$n'),
     items: () => {
       for (final entry
           in RecitationTrackerManager.instance.state.entries.values)
@@ -64,6 +70,7 @@ final List<_Synced> _managers = [
         savedAt: DateTime.now(),
       ),
     ),
+    remove: (n) => SavedVersesManager.instance.unsave(VerseKey(n, 1)),
     items: () => {
       for (final verse in SavedVersesManager.instance.state.verses.values)
         verse.surah,
@@ -82,6 +89,7 @@ final List<_Synced> _managers = [
         updatedAt: DateTime.now(),
       ),
     ),
+    remove: (n) => ZikrBookmarksManager.instance.remove('E$n'),
     items: () => {
       for (final uid in ZikrBookmarksManager.instance.state.bookmarks.keys)
         int.parse(uid.substring(1)),
@@ -100,6 +108,7 @@ final List<_Synced> _managers = [
         updatedAt: DateTime.now(),
       ),
     ),
+    remove: (n) => VerseNotesManager.instance.remove(VerseKey(n, 1)),
     items: () => {
       for (final note in VerseNotesManager.instance.state.notes.values)
         note.surah,
@@ -207,6 +216,79 @@ Future<void> main() async {
         expect(firestore.reads, hasLength(2));
         expect(manager.items(), {1});
       });
+    });
+  }
+
+  // The three that write in transactions: a queue of thirty used to cost
+  // thirty reads and thirty writes on the next launch.
+  for (final manager in _managers.skip(2)) {
+    test('${manager.name} changed offline go up in one transaction', () async {
+      firestore.reset();
+      SharedPreferences.setMockInitialValues({});
+      await SP.init();
+      await switchTo(manager, null);
+      await switchTo(manager, 'a');
+      for (final n in [1, 2, 3]) {
+        await manager.add(n);
+      }
+      await settle();
+
+      firestore.failTransactions = true;
+      for (final n in [4, 5, 6]) {
+        await manager.add(n);
+      }
+      await manager.remove(1);
+      await manager.remove(5);
+      await settle();
+      expect(manager.items(), {2, 3, 4, 6});
+
+      firestore
+        ..failTransactions = false
+        ..transactions = 0;
+      await switchTo(manager, 'a');
+      expect(firestore.transactions, 1);
+      expect(manager.items(), {2, 3, 4, 6});
+
+      // What the account holds, read back on a device with nothing kept;
+      // and nothing is left in the queue to go up again.
+      await SP.prefs.clear();
+      await switchTo(manager, 'a');
+      expect(manager.items(), {2, 3, 4, 6});
+      expect(firestore.transactions, 1);
+    });
+
+    test('${manager.name} removed on another device stay removed when an '
+        'earlier offline save goes up', () async {
+      firestore.reset();
+      SharedPreferences.setMockInitialValues({});
+      await SP.init();
+      await switchTo(manager, null);
+      await switchTo(manager, 'a');
+      await manager.add(1);
+      await manager.add(2);
+
+      // This device, offline, saves the first again.
+      firestore.failTransactions = true;
+      await manager.add(1);
+      await settle();
+      final thisDevice = {
+        for (final key in SP.prefs.getKeys()) key: SP.prefs.getString(key)!,
+      };
+
+      // Another device removes it.
+      firestore.failTransactions = false;
+      await SP.prefs.clear();
+      await switchTo(manager, 'a');
+      await manager.remove(1);
+      expect(manager.items(), {2});
+
+      // This one comes back online.
+      await SP.prefs.clear();
+      for (final entry in thisDevice.entries) {
+        await SP.prefs.setString(entry.key, entry.value);
+      }
+      await switchTo(manager, 'a');
+      expect(manager.items(), {2});
     });
   }
 
