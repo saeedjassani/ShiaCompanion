@@ -3167,6 +3167,10 @@
     "title": "Taweez against Mouth Ache",
     "slug": "taweez-against-mouthache"
   },
+  "I42": {
+    "title": "Taweez against Toothache",
+    "slug": "taweez-against-toothache"
+  },
   "I43": {
     "title": "Taweez for Chest Pains",
     "slug": "taweez-for-chest-pains"
@@ -3175,9 +3179,29 @@
     "title": "Taweez for Curing Coughs & against Stomach Pains",
     "slug": "taweez-for-curing-of-coughing-against-stomach-pains"
   },
+  "I45": {
+    "title": "Taweez against Colic",
+    "slug": "taweez-against-colitis"
+  },
+  "I46": {
+    "title": "Taweez against Warts, Swelling & Deafness",
+    "slug": "taweez-against-warts",
+    "slugAliases": [
+      "taweez-against-deafness",
+      "taweez-against-all-tumors"
+    ]
+  },
+  "I48": {
+    "title": "Taweez for Easing Childbirth",
+    "slug": "taweez-against-dystocia"
+  },
   "I5": {
     "title": "Etiquettes of Attending Mosques",
     "slug": "etiquettes-of-attending-mosques"
+  },
+  "I50": {
+    "title": "Taweez against Fever, Dysentery & Leprosy",
+    "slug": "taweez-against-fever"
   },
   "I51": {
     "title": "Taweez against Mange, Furuncle & Herpes",
@@ -3211,6 +3235,10 @@
     "title": "Ayat al-Sakhrah",
     "slug": "ayah-al-sakharah"
   },
+  "I59": {
+    "title": "Harmal & Protection from Jinn",
+    "slug": "harmel"
+  },
   "I6": {
     "title": "Pre-Prayer Supplications",
     "slug": "etiquettes-of-prayers"
@@ -3225,7 +3253,10 @@
   },
   "I62": {
     "title": "Taweez against Thieves",
-    "slug": "taweez-against-thieves"
+    "slug": "taweez-against-thieves",
+    "slugAliases": [
+      "verse-for-security-against-thieves"
+    ]
   },
   "I63": {
     "title": "Taweez against Scorpions and Serpents",
@@ -3263,9 +3294,17 @@
     "title": "Brief Supplications for this World and Other Worldly Desires",
     "slug": "brief-supplications-for-this-world-and-other-worldly-desires"
   },
+  "I71": {
+    "title": "Comprehensive Dua: Ya Man Azhara al-Jamil",
+    "slug": "the-all-inclusive-supplicatory-prayer"
+  },
   "I72": {
     "title": "Lightning-Fast Prayer (for Worldly Desires)",
     "slug": "lightening-fast-prayer-for-worldly-desires"
+  },
+  "I73": {
+    "title": "Three Duas from al-Kafi",
+    "slug": "incident-of-abd-al-rahman-bin-sayyabah-and-the-will-of-imam-sadiq-a"
   },
   "I74": {
     "title": "Hirz of Lady Fatimah (s.a.)",
@@ -3285,7 +3324,10 @@
   },
   "I78": {
     "title": "Pocket Taweez",
-    "slug": "pocket-taweez"
+    "slug": "pocket-taweez",
+    "slugAliases": [
+      "imam-al-rida-s-taweez"
+    ]
   },
   "I80": {
     "title": "Hirz of Imam al-Jawad (a.s.)",
@@ -3303,6 +3345,10 @@
     "title": "Hirz of Imam al-Mahdi (a.t.f.s.)",
     "slug": "hirz-e-imam-al-mahdi-a-t-f-s"
   },
+  "I84": {
+    "title": "Qunut of Imam Husayn (a.s.)",
+    "slug": "imam-husayn-s-dua-in-prayers"
+  },
   "I85": {
     "title": "Holy Prophet (s.a.w.a.)'s Prayer for Security",
     "slug": "holy-prophet-s-a-w-a-s-prayer-for-security"
@@ -3315,9 +3361,24 @@
     "title": "Special Features of Surah al-Qadr, al-Tawhid & Ayat al-Kursi",
     "slug": "special-features-of-surah-qadr-tawheed-ayah-al-kursi"
   },
+  "I89": {
+    "title": "Special Features of Surah al-Tawhid & Short Surahs",
+    "slug": "unique-charateristics-of-surah-tawheed-100-ayahs-from-quran",
+    "slugAliases": [
+      "unique-charateristics-of-surah-ikhlas-some-other-small-surahs"
+    ]
+  },
   "I9": {
     "title": "General Taqibaat - 1",
     "slug": "general-ta-qeebaat-1"
+  },
+  "I91": {
+    "title": "Quranic Verses for Safety from Fire, Drowning & Beasts",
+    "slug": "quranic-verses-for-safety-from-burning-drowning",
+    "slugAliases": [
+      "quranic-verse-for-controlling-the-riding-animal-mount",
+      "quranic-verse-from-safety-from-wild-beasts"
+    ]
   },
   "I94": {
     "title": "Verses to Restore Lost Things",

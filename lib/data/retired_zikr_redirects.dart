@@ -585,4 +585,24 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   /// merits, and its two duas in the third. B1's slugAliases keep their slugs.
   'B2': RetiredZikrRedirect('B1', tabIndex: 1),
   'AE1': RetiredZikrRedirect('B1', tabIndex: 0),
+
+  /// Taweez of the Baqiyat al-Salihat, 2026-12-22. I40 (deafness) and I47
+  /// (swellings) were pointers to the last four verses of Surah al-Hashr,
+  /// which I46 (warts) recites too: its first part names all three.
+  'I40': RetiredZikrRedirect('I46'),
+  'I47': RetiredZikrRedirect('I46'),
+
+  /// I79 is the story of Abu al-Salt and Imam al-Reza's amulet, with no text
+  /// of its own. The amulet is I78, and the story closes its merits.
+  'I79': RetiredZikrRedirect('I78'),
+
+  /// I90 is the second half of I89's page on al-Tawhid and short surahs.
+  'I90': RetiredZikrRedirect('I89'),
+
+  /// Imam Ali's narration on verses for safety, one uid per sentence: I91 is
+  /// fire and drowning, I92 the unruly mount, I93 wild beasts. I95 (thieves)
+  /// is the text of I62 (17:110-111); its narration is I62's merits.
+  'I92': RetiredZikrRedirect('I91', tabIndex: 0),
+  'I93': RetiredZikrRedirect('I91', tabIndex: 1),
+  'I95': RetiredZikrRedirect('I62'),
 };

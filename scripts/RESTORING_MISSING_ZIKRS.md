@@ -11,12 +11,12 @@ memory note for the bug-report side of this.
 This doc is the restoration process for bringing an individual UID back with
 real, correctly-formatted content — not just a title.
 
-## Resume here (status as of 2026-11-27)
+## Resume here (status as of 2026-12-22)
 
 **Done:** every favorited missing uid (the eight passes below). Of the 209
 *unfavorited* missing uids listed in
 [unfavorited_missing_zikrs.json](unfavorited_missing_zikrs.json), 7 are
-old menu nodes (skip), 94 are retired, 38 are restored (F16-F65,
+old menu nodes (skip), 101 are retired, 50 are restored (F16-F65,
 E131-E136, P1; and for the Ziyarat Guide, 2026-11-09: AE3, AE17, AM3,
 AP8, AQ2 as tabbed shrine entries, with AE4-AE8, AE16, AM2, AP9, AP11,
 AP13, AQ1, AQ3, AQ4 retired into them; 2026-11-15, Najaf and Kufa: AK4,
@@ -33,15 +33,19 @@ of AP2, AP4 and AP8, AP10 dropped; 2026-11-26, Makkah: AQ6 and AQ7 are new
 uids, not on the list - see `docs/ZIYARAT_GUIDE.md`; Iran: AE14 and G28
 retired into G78's merits, AE18 into AE17's; Mashhad: AE2, AE9-AE13
 retired into AE3's merits; 2026-11-27, travel: B1, Mafatih's etiquette of
-travel in three tabs, with B2 and AE1 retired into it).
-**69 remain** (40 with Arabic, 29 prose-only),
+travel in three tabs, with B2 and AE1 retired into it; 2026-12-22,
+taweez: I42, I45, I46, I48, I50, I59, I71, I73, I84, I89, I91, with I40 and
+I47 retired into I46, I79 into I78, I90 into I89, I92/I93 into I91 and I95
+into I62 - see "I40-I95" below).
+**51 remain** (27 with Arabic, 24 prose-only),
 each still marked `has-arabic`/`prose-only` in that JSON. When a batch
 ships, set its uids' `kind` to `restored`/`retired` there and recount
 `counts`.
 
 **Next batches, in the order agreed with the repo owner** (ziyarat last):
 
-1. **Taweez / medicine / funeral rites** - `I40`-`I126` (36 uids). Short,
+1. **Taweez / medicine / funeral rites** - `I100`-`I126` (17 uids; `I40`-`I95`
+   were done on 2026-12-22, all but `I49`, see below). Short,
    uniform Mafatih/Baqiyat material. Check Step 1.5 duplicates first: `I27`
    turned out to be `I24`'s tab, and the `I` series has several more
    compilations (`I9`, `I14`, `I17`, `I24`).
@@ -106,6 +110,28 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    index exists.
 
 **Left for a human reviewer** (not blocking, but nobody has checked these):
+- **I40-I95 (2026-12-22).** Our history had no English or transliteration
+  for these, so all of it is new. Checked against the Urdu Mafatih
+  (mafatih.duas.co), al-Kafi vol. 2 (thaqalayn.net 2/60/4-5, 2/60/32-34 for
+  I71 and I73; 3/13/7-21 for I89 and I91) and the narrations quoted on
+  almerja.com (I42, I45, I46, I48, I50). Quranic lines are the app's own
+  Quran. To look at:
+  - words taken from those sources over our history: I71 مَوْلَاهُ (had
+    مَوْلَيَاهُ), I73 مَقْدِرَةً (had مَقْدُوْرَةً), I50 شَدَدْتُ (had نَدَدْتُ) and
+    the dysentery dua's dropped "اَللّٰهُمَّ اِنِّيْ اَعُوْذُ بِكَ اَنْ اَتَّكِلَ
+    عَلٰى مَا لَا حَمْدَ لِيْ فِيْهِ", I48 الطَّلْقُ (had الطِّلْقُ), I84 افْتِنَانِ
+    (had افْتِتَانِ), al-Tawhid in I45, and al-Falaq and al-Nas in I42;
+  - readings kept from our history where a source differs: I42 يُخَافُ
+    وَيُحْذَرُ (Urdu: active), I50 شَرَكِهٖ (Urdu: شِرْكِهٖ), I84 فَرَحٌ
+    (so the Urdu; a copy of Bihar 82:214 has فرج), I71 تُعْيِيْنِيْ (al-Kafi: تَعْنِينِي);
+  - left out: hair-removing powder on warts (I46), writing a non-Muslim's
+    name under the fever amulet (I50), and I50's first dua for leprosy (the
+    only copy found drops words from it; al-Kafi's dua, E59, is linked);
+  - **I49 (bewitchery) is not restored.** Our history has it for a man
+    bewitched into marrying, the Urdu Mafatih for a man unable to be with
+    his wife, with 48:1-2 and al-Nasr before our verses and 30:21 misquoted;
+  - I59: our history says 3:83 is recited in the lowest tone with a hand on
+    the head, the Urdu says aloud with both hands; the entry names no tone.
 - English written fresh because the source had none: the recited lines of
   F36, F37, F42, F61, F63, F65, and the Imam al-Mahdi tab of P1.
 - All transliteration added since 2026-10-03 is machine-drafted then
