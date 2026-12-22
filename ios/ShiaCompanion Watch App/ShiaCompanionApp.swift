@@ -105,7 +105,7 @@ final class PrayerTimeModel: ObservableObject {
             nextPrayerName = next.name
             nextPrayerTime = next.time
             nextPrayerDate = next.date
-            nextPrayerDayLabel = next.dateLabel
+            nextPrayerDayLabel = next.dayLabel(at: now)
         } else {
             nextPrayerName = ""
             nextPrayerTime = ""
@@ -133,7 +133,7 @@ final class PrayerTimeModel: ObservableObject {
                 UpcomingPrayerRow(
                     name: entry.name,
                     time: entry.time,
-                    dayLabel: entry.dateLabel == "Today" ? "" : entry.dateLabel
+                    dayLabel: entry.dayLabel(at: now)
                 )
             }
         }

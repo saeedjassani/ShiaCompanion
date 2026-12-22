@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/data/universal_data.dart';
@@ -13,6 +12,7 @@ import 'package:shia_companion/theme/app_palette.dart';
 import 'package:shia_companion/utils/calendar_events.dart';
 import 'package:shia_companion/utils/deep_links.dart';
 import 'package:shia_companion/utils/islamic_calendar_widget_data.dart';
+import 'package:shia_companion/utils/night_window.dart';
 import 'package:shia_companion/utils/todays_recitation.dart';
 import 'package:shia_companion/utils/widget_prayer_time_selection.dart';
 import 'package:shia_companion/utils/prayer_time_entries.dart';
@@ -325,26 +325,32 @@ class HomeScreenWidgetService {
     return snapshot;
   }
 
+  /// One entry at midnight, Fajr and Maghrib of each day, since the list
+  /// changes at all three: tonight's recitations come in at Maghrib and are
+  /// over at Fajr. One entry a day, built at its midnight, showed Thursday
+  /// night's recitations through Friday instead.
   List<Map<String, Object>> _buildRecitationSchedule(DateTime now) {
     final startOfToday = DateTime(now.year, now.month, now.day);
+    final prayerTime = getPrayerTimeObject();
 
-    return List.generate(8, (dayOffset) {
-      final date = calendarDayFrom(startOfToday, dayOffset);
-      final items = _buildRecitationItemsForDay(date);
-
-      return {
-        'start': date.millisecondsSinceEpoch,
-        'items': items
-            .map(
-              (item) => {
-                'title': _widgetTitleForRecitation(item) ?? '',
-                'url': _widgetUrlForRecitation(item),
-              },
-            )
-            .where((item) => (item['title'] ?? '').isNotEmpty)
-            .toList(),
-      };
-    });
+    return [
+      for (var dayOffset = 0; dayOffset < 8; dayOffset++)
+        for (final start in recitationChangesOn(
+          calendarDayFrom(startOfToday, dayOffset),
+          prayerTime: prayerTime,
+          latitude: lat,
+          longitude: long,
+        ))
+          {
+            'start': start.millisecondsSinceEpoch,
+            'items': [
+              for (final item in _buildRecitationItemsForDay(start))
+                if (_widgetTitleForRecitation(item) case final title?
+                    when title.isNotEmpty)
+                  {'title': title, 'url': _widgetUrlForRecitation(item)},
+            ],
+          },
+    ];
   }
 
   List<UidTitleData> _buildRecitationItemsForDay(DateTime date) {
@@ -492,9 +498,9 @@ class HomeScreenWidgetService {
     final selected = selectedWidgetPrayerTimes();
     final startOfToday = DateTime(now.year, now.month, now.day);
 
-    for (var dayOffset = 0; dayOffset < 8; dayOffset++) {
+    // From yesterday, whose Midnight can fall after 00:00 today.
+    for (var dayOffset = -1; dayOffset < 8; dayOffset++) {
       final date = calendarDayFrom(startOfToday, dayOffset);
-      final dateLabel = _dateLabelForDay(date, dayOffset);
       // Every time, not just the selected ones, so a prayer can still name the
       // deadline it has to be offered before even when that marker is hidden.
       final readings = {
@@ -504,7 +510,9 @@ class HomeScreenWidgetService {
 
       for (final time in selected) {
         final reading = readings[time.id];
-        if (reading == null) continue;
+        if (reading == null || reading.dateTime.isBefore(startOfToday)) {
+          continue;
+        }
 
         final offerBefore = readings[time.offerBeforeId];
         schedule.add(
@@ -512,7 +520,7 @@ class HomeScreenWidgetService {
             dateTime: reading.dateTime,
             name: time.name,
             displayTime: reading.displayTime,
-            dateLabel: dateLabel,
+            dateLabel: _dateLabelFor(reading.dateTime, now),
             secondaryName: offerBefore == null ? '' : offerBefore.time.name,
             secondaryTime: offerBefore == null ? '' : offerBefore.displayTime,
           ),
@@ -572,7 +580,7 @@ class HomeScreenWidgetService {
     final startOfToday = DateTime(now.year, now.month, now.day);
     final boundaries = <DateTime>{startOfToday};
 
-    for (var dayOffset = 0; dayOffset < 8; dayOffset++) {
+    for (var dayOffset = -1; dayOffset < 8; dayOffset++) {
       final date = calendarDayFrom(startOfToday, dayOffset);
       for (final reading in _buildDailyPrayerTimesForDay(date)) {
         // A prayer is a transition the moment it arrives: that is when it stops
@@ -601,10 +609,18 @@ class HomeScreenWidgetService {
     ];
   }
 
-  String _dateLabelForDay(DateTime date, int dayOffset) {
-    if (dayOffset == 0) return L10n.current.commonToday;
-    if (dayOffset == 1) return L10n.current.commonTomorrow;
-    return DateFormat.Md().format(date);
+  /// The day [moment] falls on, as the widgets name it. Any day but today by
+  /// its weekday, not "Tomorrow": the schedule is read for days after it was
+  /// written, when what was tomorrow no longer is. The widgets drop the label
+  /// themselves once the day arrives.
+  String _dateLabelFor(DateTime moment, DateTime now) {
+    final isToday =
+        moment.year == now.year &&
+        moment.month == now.month &&
+        moment.day == now.day;
+    return isToday
+        ? L10n.current.commonToday
+        : shortWeekdayName(moment.weekday);
   }
 
   String? _widgetTitleForUniversalData(UniversalData? item) {

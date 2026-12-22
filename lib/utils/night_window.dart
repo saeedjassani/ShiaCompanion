@@ -45,10 +45,7 @@ LunarDay? resolveNightLunarDay({
         latitude: latitude,
         longitude: longitude,
       ) ??
-      (
-        fajr: todayDateOnly.add(const Duration(hours: fallbackFajrHour)),
-        maghrib: todayDateOnly.add(const Duration(hours: fallbackMaghribHour)),
-      );
+      _fallbackBounds(todayDateOnly);
   return _nightLunarDay(now, todayDateOnly, bounds, hijriDateOffsetDays);
 }
 
@@ -85,12 +82,45 @@ LunarDay? _nightLunarDay(
   }
   if (!now.isBefore(bounds.maghrib)) {
     return LunarDay(
-      todayDateOnly.add(const Duration(days: 1)),
+      // Not 24 hours on: the day the clocks go back has 25.
+      dateTimeOnClockOf(
+        todayDateOnly,
+        todayDateOnly.year,
+        todayDateOnly.month,
+        todayDateOnly.day + 1,
+      ),
       hijriOffsetDays: hijriDateOffsetDays,
     );
   }
   return null;
 }
+
+/// The moments on [day] at which today's recitations change: its midnight,
+/// when a new weekday begins, Fajr, when last night's end, and Maghrib, when
+/// tonight's begin - by the same clock fallback [resolveNightLunarDay] uses
+/// without a location.
+List<DateTime> recitationChangesOn(
+  DateTime day, {
+  required PrayerTime prayerTime,
+  double? latitude,
+  double? longitude,
+}) {
+  final midnight = civilDateOf(day);
+  final bounds =
+      fajrAndMaghribOn(
+        midnight,
+        prayerTime: prayerTime,
+        latitude: latitude,
+        longitude: longitude,
+      ) ??
+      _fallbackBounds(midnight);
+  return [midnight, bounds.fajr, bounds.maghrib];
+}
+
+({DateTime fajr, DateTime maghrib}) _fallbackBounds(DateTime day) => (
+  fajr: day.add(const Duration(hours: fallbackFajrHour)),
+  maghrib: day.add(const Duration(hours: fallbackMaghribHour)),
+);
 
 /// [now]'s calendar date at midnight, on the same clock (UTC, a city's or
 /// the phone's).
@@ -108,8 +138,8 @@ DateTime civilDateOf(DateTime now) =>
   if (latitude == null || longitude == null) return null;
   final timeZone = prayerTimeZoneFor(day);
   final times = prayerTime.getPrayerTimes(day, latitude, longitude, timeZone);
-  final fajr = dateTimeForTime24(day, times[prayerIndexFajr]);
-  final maghrib = dateTimeForTime24(day, times[prayerIndexMaghrib]);
+  final fajr = prayerDateTimeAt(day, times, prayerIndexFajr);
+  final maghrib = prayerDateTimeAt(day, times, prayerIndexMaghrib);
   if (fajr == null || maghrib == null) return null;
   return (fajr: fajr, maghrib: maghrib);
 }

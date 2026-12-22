@@ -385,6 +385,14 @@ struct PrayerScheduleEntry: Hashable {
     let dateLabel: String
     let secondaryName: String
     let secondaryTime: String
+
+    /// The day to name beside the prayer, or nothing on the day itself.
+    ///
+    /// `dateLabel` was written when the phone app last ran, in the app language, so
+    /// whether the prayer is today is decided from its time and never from the label.
+    nonisolated func dayLabel(at now: Date) -> String {
+        Calendar.current.isDate(date, inSameDayAs: now) ? "" : dateLabel
+    }
 }
 
 /// Decodes the `epochMillis|name|time|dateLabel[|secondaryName|secondaryTime]` records
