@@ -97,8 +97,8 @@ class StatsHistoryCard extends StatefulWidget {
 }
 
 class _StatsHistoryCardState extends State<StatsHistoryCard> {
-  static final NumberFormat _count = NumberFormat.decimalPattern();
-  static final NumberFormat _compact = NumberFormat.compact();
+  static NumberFormat get _count => NumberFormat.decimalPattern();
+  static NumberFormat get _compact => NumberFormat.compact();
 
   StatsPeriod _period = StatsPeriod.week;
 

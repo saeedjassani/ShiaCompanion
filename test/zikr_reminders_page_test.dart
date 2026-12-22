@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
+import 'package:shia_companion/l10n/l10n.dart';
 import 'package:shia_companion/models/zikr_reminder.dart';
+import 'package:shia_companion/pages/zikr_reminder_form_page.dart';
 import 'package:shia_companion/pages/zikr_reminders_page.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
@@ -26,6 +28,23 @@ void main() {
     await pump(tester);
 
     expect(find.text('No reminders yet'), findsOneWidget);
+  });
+
+  testWidgets('Urdu names the days, not the English letters', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('ur'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: ZikrReminderFormPage(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final l10n = lookupAppLocalizations(const Locale('ur'));
+    expect(find.text('W'), findsNothing);
+    expect(find.text(l10n.weekdayShortWed), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('adding a reminder shows it in the list', (tester) async {

@@ -623,6 +623,9 @@ class _ZikrAudioPlayerState extends State<ZikrAudioPlayer> {
                   // arrives, which is a frame or two after the first build.
                   max: totalMs <= 0 ? 1 : totalMs,
                   value: totalMs <= 0 ? 0 : (_dragValue ?? positionMs),
+                  // The time, not a bare percentage, for a screen reader.
+                  semanticFormatterCallback: (value) =>
+                      _formatDuration(Duration(milliseconds: value.round())),
                   onChanged: totalMs <= 0
                       ? null
                       : (value) => setState(() => _dragValue = value),
