@@ -8,6 +8,7 @@ import 'package:shia_companion/models/recitation_tracker_state.dart';
 import 'package:shia_companion/pages/zikr/zikr_page.dart';
 import 'package:shia_companion/services/recitation_tracker_manager.dart';
 import 'package:shia_companion/services/zikr_audio_index.dart';
+import 'package:shia_companion/utils/quran_index.dart';
 import 'package:shia_companion/utils/quran_indopak.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/l10n/app_localizations.dart';
@@ -201,4 +202,67 @@ void main() {
     expect(entries, hasLength(1));
     expect(entries.single.toAyah, 11);
   });
+
+  /// Opens surah [uid] on a track of its own, scrolls to each of [stops] -
+  /// from the end when negative - reading for a moment at each, and leaves.
+  Future<({List<(int, int)> runs, VerseKey? resume})> read(
+    WidgetTester tester,
+    String uid,
+    List<double> stops,
+  ) async {
+    items = {'A82': '78: An-Naba النبإ', 'A97': '93: Ad-Duha الضحى'};
+    final label = '$uid $stops';
+    await open(
+      tester,
+      ZikrPage(UidTitleData(uid, items[uid] as String), recitationLabel: label),
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, -60));
+    await wait(tester, const Duration(milliseconds: 1500));
+    final position = listPosition(tester);
+    for (final stop in stops) {
+      // The extent is an estimate until the end is laid out.
+      for (var i = 0; i < 5; i++) {
+        position.jumpTo(stop < 0 ? position.maxScrollExtent + stop : stop);
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await wait(tester, const Duration(milliseconds: 1500));
+    }
+    await close(tester);
+    final state = RecitationTrackerManager.instance.state;
+    return (
+      runs: [
+        for (final entry in state.entries.values)
+          if (entry.label == label) (entry.fromAyah, entry.toAyah),
+      ],
+      resume: state.resumePositionFor(label),
+    );
+  }
+
+  testWidgets('scrolling back to read what was flung past leaves one entry', (
+    tester,
+  ) async {
+    final (:runs, :resume) = await read(tester, 'A82', [900, 300, 600, 900]);
+    expect(runs, hasLength(1));
+    expect(runs.single.$1, lessThan(4));
+    expect(resume, VerseKey(78, runs.single.$2));
+  });
+
+  testWidgets('a surah finished after a look at its end is finished', (
+    tester,
+  ) async {
+    final (:runs, :resume) = await read(tester, 'A97', [
+      -1, 200, 400, 600, 800, 1000, 1200, -1, //
+    ]);
+    expect(runs, hasLength(1));
+    expect(resume, const VerseKey(94, 1));
+  });
+
+  for (final short in [100.0, 220.0]) {
+    testWidgets('stopping $short short of the bottom finishes the surah', (
+      tester,
+    ) async {
+      final (runs: _, :resume) = await read(tester, 'A82', [-short]);
+      expect(resume, const VerseKey(79, 1));
+    });
+  }
 }

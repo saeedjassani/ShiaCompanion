@@ -803,6 +803,18 @@ class RecitationTrackerManager extends ChangeNotifier {
     return _applyOperation(PendingRecitationOperation.remove(entryId));
   }
 
+  /// Drops an entry whose verses are now part of another of the same visit.
+  ///
+  /// Nobody removed anything, so it is not counted as feature usage, and it
+  /// only queues: it goes up with the entry that took it in.
+  Future<void> dropMergedEntry(String entryId) {
+    if (!_state.entries.containsKey(entryId)) return Future.value();
+    return _applyOperation(
+      PendingRecitationOperation.remove(entryId),
+      syncRemote: false,
+    );
+  }
+
   /// Registers a new recitation track with no history yet, so it can show up
   /// as a "start reading" card before its first entry. A no-op for a name
   /// already known (including the reserved [unlabeledRecitationLabel]).

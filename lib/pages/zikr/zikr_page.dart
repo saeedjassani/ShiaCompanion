@@ -415,6 +415,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// on the same debounce as [_pendingProgressVerse], and flushed once more
   /// on [dispose] so the last move before leaving is never lost.
   final List<_RecitedRun> _recitedRunsThisSession = [];
+  int _recitedRunsStarted = 0;
+
+  /// The entries of runs that have since become part of another.
+  final Set<String> _mergedRunIds = {};
 
   /// Whether reaching the end has already been recorded this visit - see
   /// [_maybeMarkQuranEndReached] - and the wait before it counts, when the
@@ -630,8 +634,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   void _handleAyahPositionChanged(QuranReadingPosition position) {
     if (!position.fromUserScroll) return;
     final top = position.verse;
-    final ayah = top.ayah;
-    if (ayah == null) return;
+    if (top.ayah == null) return;
     final last = position.lastVisibleVerse;
     if (top == _pendingProgressVerse && last == _pendingLastVisibleVerse) {
       return;
@@ -639,6 +642,15 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
 
     _pendingProgressVerse = top;
     _pendingLastVisibleVerse = last;
+    _showPendingVerses();
+  }
+
+  /// Tells the pacer which verses are on screen, from the last report.
+  void _showPendingVerses() {
+    final top = _pendingProgressVerse;
+    final last = _pendingLastVisibleVerse;
+    if (top == null || last == null) return;
+    final ayah = top.ayah!;
     final lastAyah = last.ayah;
     Iterable<VerseKey> run(int surah, int from, int to) => [
       for (var a = from; a <= to; a++) VerseKey(surah, a),
@@ -659,6 +671,14 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         if (count != null) seen.addAll(run(surah, 1, count));
       }
       seen.addAll(run(last.surah, _firstAyahInDocument(last.surah), lastAyah));
+    }
+    // Readers stop once the last verse is in front of them, not once its
+    // translation and the footer have cleared the bottom bar.
+    final end = _quranEndVerse;
+    if (_readingProgress.value >= _quranEndProgress &&
+        end != null &&
+        last == VerseKey(end.surah, end.ayah! - 1)) {
+      seen.add(end);
     }
     _recitationPacer.show(seen, DateTime.now());
     _releasePacedVerses();
@@ -688,26 +708,36 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// queues the tracker write.
   void _addRecitedVerse(int surah, int ayah) {
     final runs = _recitedRunsThisSession;
-    final index = runs.lastIndexWhere(
-      (run) => run.surah == surah && ayah >= run.from - 1 && ayah <= run.to + 1,
-    );
-    if (index < 0) {
+    final touching = [
+      for (final run in runs)
+        if (run.surah == surah && ayah >= run.from - 1 && ayah <= run.to + 1)
+          run,
+    ];
+    if (touching.isEmpty) {
       // Each run keeps its id for the life of this page, so repeated flushes
       // extend the same tracker entry instead of logging a fresh one.
       final opened = (_openedAt ?? DateTime.now()).microsecondsSinceEpoch;
-      final earlier = runs.where((run) => run.surah == surah).length;
       runs.add(
         _RecitedRun(
-          id: 'auto_${opened}_$surah${earlier == 0 ? '' : '_$earlier'}',
+          id: 'auto_${opened}_${surah}_${_recitedRunsStarted++}',
           surah: surah,
           ayah: ayah,
         ),
       );
     } else {
-      final run = runs.removeAt(index);
+      // Two when the verse closes the gap between them: one run from here on.
+      final run = touching.first;
       run.from = math.min(run.from, ayah);
       run.to = math.max(run.to, ayah);
-      runs.add(run);
+      for (final other in touching.skip(1)) {
+        run.from = math.min(run.from, other.from);
+        run.to = math.max(run.to, other.to);
+        runs.remove(other);
+        _mergedRunIds.add(other.id);
+      }
+      runs
+        ..remove(run)
+        ..add(run);
     }
 
     // Scrolling reports continuously; logging per frame would be pointless
@@ -769,8 +799,11 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final openedAt = _openedAt;
     if (end == null || endAyah == null || openedAt == null) return;
 
-    // Scrolling reports every verse it shows, the last one included.
-    if (_pacer?.hasSeen ?? false) return;
+    // Scrolling reports the verses it shows itself.
+    if (_pacer?.hasSeen ?? false) {
+      _showPendingVerses();
+      return;
+    }
 
     final required = Duration(
       seconds: math.max(10, _readingStats.duration.inSeconds ~/ 2),
@@ -815,6 +848,11 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// extends that entry rather than logging a new one, and this is safe to
   /// call repeatedly - an unchanged range is a no-op in the manager.
   void _flushRecitationProgress({bool syncRemote = true}) {
+    for (final id in _mergedRunIds) {
+      unawaited(RecitationTrackerManager.instance.dropMergedEntry(id));
+    }
+    _mergedRunIds.clear();
+
     final now = DateTime.now();
     for (final (i, run) in _recitedRunsThisSession.indexed) {
       unawaited(
