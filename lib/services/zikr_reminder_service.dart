@@ -64,6 +64,10 @@ class ZikrReminderService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The iOS notification slots kept free of the Azan for reminders. See
+  /// `prayerNotificationScheduleDays`.
+  static int get iosReservedSlots => zikrReminderIosSlots(instance._reminders);
+
   Future<void> _persist() {
     return SP.prefs.setString(_storageKey, ZikrReminder.encodeList(_reminders));
   }
@@ -308,7 +312,9 @@ class ZikrReminderService extends ChangeNotifier {
         offsetMinutes: reminder.offsetMinutes,
         latitude: lat!,
         longitude: long!,
-        count: zikrReminderRelativeOccurrenceCount,
+        count: defaultTargetPlatform == TargetPlatform.iOS
+            ? zikrReminderIosRelativeOccurrenceCount
+            : zikrReminderRelativeOccurrenceCount,
       );
 
       for (var index = 0; index < occurrences.length; index++) {
