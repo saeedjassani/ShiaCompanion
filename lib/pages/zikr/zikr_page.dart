@@ -101,6 +101,19 @@ double zikrBottomFadeOpacity({
 /// verse alone never gets there.
 const double _quranEndProgress = 0.98;
 
+/// A run of consecutive verses recited this visit, and the recitation-tracker
+/// entry it is logged as.
+class _RecitedRun {
+  _RecitedRun({required this.id, required this.surah, required int ayah})
+    : from = ayah,
+      to = ayah;
+
+  final String id;
+  final int surah;
+  int from;
+  int to;
+}
+
 /// Turns the reading area's stream of scroll deltas into hide/show decisions
 /// for the reading chrome - the progress strip and the bottom action bar,
 /// which move together. [update] returns true to show, false to hide, and
@@ -396,17 +409,12 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   VerseKey? _pendingLastVisibleVerse;
   Timer? _progressSaveTimer;
 
-  /// The lowest and highest ayah reached by genuine reading this visit, per
-  /// surah touched — a juz session can cross into several. Committed to the
-  /// recitation tracker on the same debounce as [_pendingProgressVerse], and
-  /// flushed once more on [dispose] so the last move before leaving is never
-  /// lost.
-  final Map<int, (int, int)> _recitedRangesThisSession = {};
-
-  /// One stable entry id per surah touched this visit, so repeated flushes
-  /// as the reader keeps scrolling extend the same recitation-tracker entry
-  /// instead of logging a fresh one every time the debounce fires.
-  final Map<int, String> _recitationEntryIdsThisSession = {};
+  /// The runs of verses genuinely read this visit, the one read last at the
+  /// end — a juz session can cross into several surahs, and jumping ahead in
+  /// one leaves a gap that was not read. Committed to the recitation tracker
+  /// on the same debounce as [_pendingProgressVerse], and flushed once more
+  /// on [dispose] so the last move before leaving is never lost.
+  final List<_RecitedRun> _recitedRunsThisSession = [];
 
   /// Whether reaching the end has already been recorded this visit - see
   /// [_maybeMarkQuranEndReached] - and the wait before it counts, when the
@@ -652,10 +660,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       }
       seen.addAll(run(last.surah, _firstAyahInDocument(last.surah), lastAyah));
     }
-    _recitationPacer.see(seen);
+    _recitationPacer.show(seen, DateTime.now());
     _releasePacedVerses();
-    // Reading on past the end marker's gate - scrolling counts as reading.
-    _maybeMarkQuranEndReached();
   }
 
   /// Counts what the pacer lets through by now, and wakes it again when the
@@ -665,7 +671,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     if (pacer == null) return;
     final now = DateTime.now();
     for (final verse in pacer.release(now)) {
-      _extendRecitedRange(verse.surah, verse.ayah!, verse.ayah!);
+      _addRecitedVerse(verse.surah, verse.ayah!);
     }
     _pacerTimer?.cancel();
     _pacerTimer = null;
@@ -678,13 +684,31 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     }
   }
 
-  /// Widens this visit's recited range for [surah] to cover [from]–[to], and
+  /// Adds [ayah] to the run of [surah] it carries on, or starts another, and
   /// queues the tracker write.
-  void _extendRecitedRange(int surah, int from, int to) {
-    final existingRange = _recitedRangesThisSession[surah];
-    _recitedRangesThisSession[surah] = existingRange == null
-        ? (from, to)
-        : (math.min(existingRange.$1, from), math.max(existingRange.$2, to));
+  void _addRecitedVerse(int surah, int ayah) {
+    final runs = _recitedRunsThisSession;
+    final index = runs.lastIndexWhere(
+      (run) => run.surah == surah && ayah >= run.from - 1 && ayah <= run.to + 1,
+    );
+    if (index < 0) {
+      // Each run keeps its id for the life of this page, so repeated flushes
+      // extend the same tracker entry instead of logging a fresh one.
+      final opened = (_openedAt ?? DateTime.now()).microsecondsSinceEpoch;
+      final earlier = runs.where((run) => run.surah == surah).length;
+      runs.add(
+        _RecitedRun(
+          id: 'auto_${opened}_$surah${earlier == 0 ? '' : '_$earlier'}',
+          surah: surah,
+          ayah: ayah,
+        ),
+      );
+    } else {
+      final run = runs.removeAt(index);
+      run.from = math.min(run.from, ayah);
+      run.to = math.max(run.to, ayah);
+      runs.add(run);
+    }
 
     // Scrolling reports continuously; logging per frame would be pointless
     // churn, so wait for the reader to settle. Still only on the device -
@@ -724,17 +748,13 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     return 1;
   }
 
-  /// Marks the closing verses as recited once the reader reaches the end.
+  /// Marks a surah short enough to fit without scrolling as recited.
   ///
-  /// The per-scroll report only ever sees the verse at the *top* of the view,
-  /// so on its own it can never reach the last verses of a surah - they are
-  /// on screen at the bottom when the list stops - and it records nothing at
-  /// all for a surah short enough to fit without scrolling (al-Fatihah on a
-  /// desktop browser), which is why a new track could sit on al-Fatihah
-  /// forever. Reaching the end fills that in: straight away if the reader
-  /// scrolled there, otherwise once they have stayed about as long as the
-  /// text takes to recite, so a glance at a short surah is not a recitation.
-  /// Either way the verses go through [_pacer] like everything else seen, so
+  /// Only a scroll reports verses, so nothing at all is recorded for one
+  /// (al-Fatihah on a desktop browser), which is why a new track could sit on
+  /// al-Fatihah forever. It counts once the reader has stayed about as long as
+  /// the text takes to recite, so a glance at a short surah is not a
+  /// recitation. The verses go through [_pacer] like everything else seen, so
   /// they count only as fast as they could have been read.
   void _maybeMarkQuranEndReached() {
     if (_hasMarkedQuranEnd || !_isQuran || !mounted) return;
@@ -749,22 +769,22 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final openedAt = _openedAt;
     if (end == null || endAyah == null || openedAt == null) return;
 
-    final readByScrolling = _pacer?.hasSeen ?? false;
-    if (!readByScrolling) {
-      final required = Duration(
-        seconds: math.max(10, _readingStats.duration.inSeconds ~/ 2),
+    // Scrolling reports every verse it shows, the last one included.
+    if (_pacer?.hasSeen ?? false) return;
+
+    final required = Duration(
+      seconds: math.max(10, _readingStats.duration.inSeconds ~/ 2),
+    );
+    final elapsed = DateTime.now().difference(openedAt);
+    if (elapsed < required) {
+      _quranEndTimer ??= Timer(
+        required - elapsed + const Duration(milliseconds: 200),
+        () {
+          _quranEndTimer = null;
+          _maybeMarkQuranEndReached();
+        },
       );
-      final elapsed = DateTime.now().difference(openedAt);
-      if (elapsed < required) {
-        _quranEndTimer ??= Timer(
-          required - elapsed + const Duration(milliseconds: 200),
-          () {
-            _quranEndTimer = null;
-            _maybeMarkQuranEndReached();
-          },
-        );
-        return;
-      }
+      return;
     }
 
     _hasMarkedQuranEnd = true;
@@ -772,10 +792,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _quranEndTimer = null;
     final opening = _initialVerse;
     final from =
-        _pacer?.firstSeenAyah(end.surah) ??
-        (opening != null && opening.surah == end.surah && opening.ayah != null
-            ? opening.ayah!
-            : _firstAyahInDocument(end.surah));
+        opening != null && opening.surah == end.surah && opening.ayah != null
+        ? opening.ayah!
+        : _firstAyahInDocument(end.surah);
     // Still paced: the end of the surah being on screen says it can be read
     // from here, not that it has been.
     _recitationPacer.see([
@@ -784,35 +803,30 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _releasePacedVerses();
   }
 
-  /// Commits every surah's range touched by genuine reading this visit to
-  /// the recitation tracker, under [ZikrPage.recitationLabel] or, absent one,
+  /// Commits every run of verses genuinely read this visit to the
+  /// recitation tracker, under [ZikrPage.recitationLabel] or, absent one,
   /// [unlabeledRecitationLabel].
   ///
   /// Also called from [dispose], because leaving the page is the most likely
   /// moment for a debounced write to still be waiting - closing a surah right
   /// after reading a verse is the ordinary way to finish, and losing that
-  /// last move is exactly the place someone would notice. Each surah keeps
+  /// last move is exactly the place someone would notice. Each run keeps
   /// the same entry id for the life of this page, so a flush mid-session
   /// extends that entry rather than logging a new one, and this is safe to
   /// call repeatedly - an unchanged range is a no-op in the manager.
   void _flushRecitationProgress({bool syncRemote = true}) {
-    if (_recitedRangesThisSession.isEmpty) return;
-
-    for (final touched in _recitedRangesThisSession.entries) {
-      final surah = touched.key;
-      final (fromAyah, toAyah) = touched.value;
-      final id = _recitationEntryIdsThisSession.putIfAbsent(
-        surah,
-        () =>
-            'auto_${_openedAt?.microsecondsSinceEpoch ?? DateTime.now().microsecondsSinceEpoch}_$surah',
-      );
+    final now = DateTime.now();
+    for (final (i, run) in _recitedRunsThisSession.indexed) {
       unawaited(
         RecitationTrackerManager.instance.logRecitation(
-          id: id,
+          id: run.id,
           label: widget.recitationLabel ?? unlabeledRecitationLabel,
-          surah: surah,
-          fromAyah: fromAyah,
-          toAyah: toAyah,
+          surah: run.surah,
+          fromAyah: run.from,
+          toAyah: run.to,
+          // Resuming picks up from the newest entry, so the run read last has
+          // to be strictly the newest of those written together.
+          recitedAt: now.add(Duration(milliseconds: i)),
           readInJuz: widget.portion != null,
           syncRemote: syncRemote,
         ),

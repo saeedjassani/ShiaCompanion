@@ -52,8 +52,38 @@ void main() {
       ..see(surah(1, 3))
       ..see([const VerseKey(1, 2), const VerseKey(1, 4)]);
     expect(p.release(at(100)), surah(1, 4));
-    expect(p.firstSeenAyah(1), 1);
-    expect(p.firstSeenAyah(2), isNull);
+  });
+
+  test('verses dragged past are never paid for', () {
+    DateTime atMs(int ms) => start.add(Duration(milliseconds: ms));
+    final p = pacer()..show(surah(2, 5), at(60));
+    expect(p.release(at(60)), surah(2, 5));
+
+    // The scrollbar's thumb down to 2:250, five verses a frame.
+    var ms = 60000;
+    for (var top = 6; top < 246; top += 5) {
+      ms += 16;
+      p.show([for (var a = top; a < top + 5; a++) VerseKey(2, a)], atMs(ms));
+      expect(p.release(atMs(ms)), isEmpty);
+    }
+    final landed = [for (var a = 250; a < 255; a++) VerseKey(2, a)];
+    ms += 16;
+    p.show(landed, atMs(ms));
+    expect(p.untilNext(atMs(ms)), const Duration(seconds: 1));
+    // However long the reader then stays.
+    expect(p.release(atMs(ms + 1000)), landed);
+    expect(p.release(atMs(ms + 600000)), isEmpty);
+    expect(p.untilNext(atMs(ms + 600000)), isNull);
+  });
+
+  test('a verse scrolled back to counts then', () {
+    final p = pacer()
+      ..show([const VerseKey(2, 1)], at(60))
+      ..show([const VerseKey(2, 2)], at(60))
+      ..show([const VerseKey(2, 3)], at(60));
+    expect(p.release(at(62)), [const VerseKey(2, 1), const VerseKey(2, 3)]);
+    p.show([const VerseKey(2, 2), const VerseKey(2, 3)], at(63));
+    expect(p.release(at(64)), [const VerseKey(2, 2)]);
   });
 
   test('says when the next verse can count', () {
