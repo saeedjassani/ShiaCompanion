@@ -193,8 +193,11 @@ void main() {
     required String chapterSlug,
     required List<UidTitleData> chapters,
     required int chapterIndex,
+    TextDirection textDirection = TextDirection.ltr,
   }) async {
     await tester.pumpWidget(MaterialApp(
+      builder: (context, child) =>
+          Directionality(textDirection: textDirection, child: child!),
       home: ChapterPage(
         '$bookSlug/$chapterSlug',
         'A Chapter',
@@ -239,6 +242,55 @@ void main() {
         reason: 'the left arrow should turn back a page');
 
     expect(tester.takeException(), isNull);
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  testWidgets('right to left, the next page is on the left', (tester) async {
+    tester.view.physicalSize = const Size(393, 852);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const chapterSlug = 'right-to-left';
+    seedChapter(chapterSlug, 'numbered_list.md');
+    await tester.runAsync(
+        () => LibraryService.loadChapterMarkdown('$bookSlug/$chapterSlug'));
+    await pumpReader(
+      tester,
+      chapterSlug: chapterSlug,
+      chapters: [UidTitleData(chapterSlug, 'A Chapter')],
+      chapterIndex: 0,
+      textDirection: TextDirection.rtl,
+    );
+
+    // The way the pages themselves run.
+    expect(
+      tester
+          .state<ScrollableState>(find
+              .descendant(
+                of: find.byType(PageView),
+                matching: find.byType(Scrollable),
+              )
+              .first)
+          .axisDirection,
+      AxisDirection.left,
+    );
+
+    await tapToTurn(tester, const Duration(seconds: 1), x: 30);
+    await tester.pumpAndSettle();
+    expect(readCounter(tester).page, 2);
+    await tapToTurn(tester, const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(readCounter(tester).page, 1);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(readCounter(tester).page, 2);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(readCounter(tester).page, 1);
+    await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+    await tester.pumpAndSettle();
+    expect(readCounter(tester).page, 2);
   }, timeout: const Timeout(Duration(minutes: 5)));
 
   testWidgets('the edge pages name the chapter their control leads to',
@@ -394,8 +446,9 @@ void main() {
 
 /// Taps the right-hand edge of the reader — the tap-to-turn zone — at
 /// [timeStamp].
-Future<void> tapToTurn(WidgetTester tester, Duration timeStamp) async {
-  const where = Offset(360, 400);
+Future<void> tapToTurn(WidgetTester tester, Duration timeStamp,
+    {double x = 360}) async {
+  final where = Offset(x, 400);
   final gesture = await tester.createGesture();
   await gesture.down(where, timeStamp: timeStamp);
   await gesture.up(timeStamp: timeStamp);

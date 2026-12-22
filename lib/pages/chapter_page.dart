@@ -698,10 +698,10 @@ class _ChapterPageState extends State<ChapterPage>
     final x = event.localPosition.dx;
     if (x <= zoneWidth) {
       _lastTapTurnTimestamp = event.timeStamp;
-      _goToPreviousPage();
+      _isRtl ? _goToNextPage() : _goToPreviousPage();
     } else if (x >= readerWidth - zoneWidth) {
       _lastTapTurnTimestamp = event.timeStamp;
-      _goToNextPage();
+      _isRtl ? _goToPreviousPage() : _goToNextPage();
     }
     // The middle of the page is deliberately inert, so tapping to dismiss a
     // selection or to reach for a word never moves the reader by accident.
@@ -767,6 +767,10 @@ class _ChapterPageState extends State<ChapterPage>
     );
   }
 
+  /// The pager runs right to left with the app, so the next page is then the
+  /// one on the left.
+  bool get _isRtl => Directionality.of(context) == TextDirection.rtl;
+
   bool get _canGoBack =>
       _paginationReady && (_currentPageIndex > 0 || _hasPreviousChapter);
 
@@ -813,13 +817,16 @@ class _ChapterPageState extends State<ChapterPage>
     }
 
     final key = event.logicalKey;
-    if (key == LogicalKeyboardKey.arrowLeft ||
+    final (backKey, forwardKey) = _isRtl
+        ? (LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowLeft)
+        : (LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight);
+    if (key == backKey ||
         key == LogicalKeyboardKey.pageUp) {
       if (!_canGoBack) return KeyEventResult.ignored;
       _goToPreviousPage();
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.arrowRight ||
+    if (key == forwardKey ||
         key == LogicalKeyboardKey.pageDown) {
       if (!_canGoForward) return KeyEventResult.ignored;
       _goToNextPage();
