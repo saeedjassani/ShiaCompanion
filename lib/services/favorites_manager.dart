@@ -202,10 +202,13 @@ class FavoritesManager extends ChangeNotifier {
     _updateFavoritesData(resolvedFavorites);
     await _saveUserFavoritesToSharedPreferences(user.uid, resolvedFavorites);
 
+    // Nothing here may wait for a write without a limit: offline, its future
+    // never completes, and Home waits for this load.
     var remoteMigrationSucceeded = remoteRead.succeeded;
     if (decision.remoteSeed != null) {
       try {
-        await _saveRemoteFavoritesForUser(user.uid, _favorites);
+        await _saveRemoteFavoritesForUser(user.uid, _favorites)
+            .timeout(const Duration(seconds: 8));
         for (final operation in pendingOperations) {
           await _clearPendingOperation(
             user.uid,
@@ -222,7 +225,7 @@ class FavoritesManager extends ChangeNotifier {
         await _addRemoteFavoritesForUser(
           user.uid,
           decision.guestFavoritesToImport,
-        );
+        ).timeout(const Duration(seconds: 8));
       } catch (error) {
         remoteMigrationSucceeded = false;
         _pendingGuestImportUserId = user.uid;
@@ -236,9 +239,9 @@ class FavoritesManager extends ChangeNotifier {
 
     if (remoteRead.succeeded && decision.remoteSeed == null) {
       if (pendingOperations.isNotEmpty) {
-        await _replayPendingOperations(user.uid, pendingOperations);
+        unawaited(_replayPendingOperations(user.uid, pendingOperations));
       }
-      await _replayPendingOrder(user.uid);
+      unawaited(_replayPendingOrder(user.uid));
     } else if (decision.remoteSeed != null && remoteMigrationSucceeded) {
       // The seed write already published the current order.
       await _clearPendingOrder(user.uid, _mutationVersion);
