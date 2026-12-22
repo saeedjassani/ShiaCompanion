@@ -187,6 +187,58 @@ Future<void> main() async {
           .timeout(const Duration(seconds: 10));
       expect(manager.favorites.map((f) => f.uid), ['E5']);
     });
+
+    test(
+      'a reorder keeps a favorite added on another device meanwhile',
+      () async {
+        // Written by the other device; this one has not heard of it yet.
+        firestore.docs['users/a/favorites/index'] = {
+          'version': 3,
+          'entries': [
+            for (final uid in ['E1', 'E2', 'E3', 'E9']) {'uid': uid, 'type': 0},
+          ],
+        };
+        await manager.moveFavorite(2, 0);
+        await settle();
+
+        expect(remoteUids('a'), ['E3', 'E1', 'E2', 'E9']);
+        expect(manager.favorites.map((f) => f.uid), ['E3', 'E1', 'E2', 'E9']);
+      },
+    );
+
+    test('two reorders in a row land on the last', () async {
+      firestore.holdWrites();
+      final first = manager.moveFavorite(2, 0);
+      final second = manager.moveFavorite(2, 0);
+      await settle();
+      firestore.releaseWrites();
+      await Future.wait([first, second]);
+      await settle();
+      expect(remoteUids('a'), ['E2', 'E3', 'E1']);
+      expect(manager.favorites.map((f) => f.uid), ['E2', 'E3', 'E1']);
+    });
+
+    test('a reorder keeps a change the server does not have yet', () async {
+      firestore.holdWrites();
+      final adding = _managers.first.add(4);
+      final moving = manager.moveFavorite(3, 0);
+      // The server's copy, without the addition.
+      firestore.docs['users/a/favorites/index']!['entries'] = [
+        for (final uid in ['E1', 'E2', 'E3']) {'uid': uid, 'type': 0},
+      ];
+      await settle();
+      firestore.releaseWrites();
+      await Future.wait([adding, moving]);
+      await settle();
+      expect(remoteUids('a'), ['E4', 'E1', 'E2', 'E3']);
+    });
+
+    test('an account whose list is not up yet gets the whole of it', () async {
+      firestore.docs.remove('users/a/favorites/index');
+      await manager.moveFavorite(2, 0);
+      await settle();
+      expect(remoteUids('a'), ['E3', 'E1', 'E2']);
+    });
   });
 
   test('one manager that never finishes does not hold up the others', () async {
