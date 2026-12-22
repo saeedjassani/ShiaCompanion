@@ -127,11 +127,14 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
   `namaz-janaza`, `tashee-janaza`, `burial`, `talqeen`, `aqeeqa`) and the
   Arabic one on alseraj.net. The English is adapted from duas.org's
   `death.htm` or written fresh. To look at:
-  - *Talqeen for a Woman* is not in Mafatih. Its feminine wording is from two
-    booklets on duas.org ("Knocking on Heaven's Door" pp. 87-93, "Towards
-    Everlasting Abode" pp. 36-37), whose misprints were corrected:
-    فَارَقْتِنَا (both print فَارَقْتَنَا), تَخَافِيْ (تَخَفِي), قُوْلِيْ (one has
-    قُلِي), ثُمَّ اعْلَمِيْ (one has اعْلَمْ).
+  - *Talqeen for a Woman* is not in Mafatih, but every feminine form in it is
+    printed in the English *Islamic Laws* on sistani.org (book 48, ruling
+    617, checked 2026-12-22), including where two booklets on duas.org have
+    misprints. That edition differs from Mafatih's text for both sexes: the
+    opening line said three times, وَلَا تَحْزَنْ after فَلَا تَخَفْ, and a
+    shorter answer. The tab keeps Mafatih's wording.
+  - alseraj.net has عَرَّفَ اللّٰهُ بَيْنَنَا وَبَيْنَكَ وَبَيْنَ اَوْلِيَاۤئِكَ; the
+    Urdu Mafatih, duas.org and sistani.org have it without بَيْنَنَا, as shipped.
   - The old text said the shroud is written on with "asba', the soil of a
     certain mountain"; the Arabic is «أو بالإصبع», "or with the finger". I119
     (live) has the same kind of slip: "rubbed dry with moss" is «الأشنان»,
