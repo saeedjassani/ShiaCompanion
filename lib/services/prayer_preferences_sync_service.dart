@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -80,7 +82,9 @@ class PrayerPreferencesSyncService {
           .timeout(const Duration(seconds: 8));
       final data = snapshot.data();
       if (data == null || data.isEmpty) {
-        await _write(userId, _currentValues());
+        // Not waited for: offline, a write's future never completes, and
+        // start-up waits for this.
+        unawaited(_write(userId, _currentValues()));
         return;
       }
       await _applyRemote(data);
