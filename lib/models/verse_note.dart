@@ -168,9 +168,14 @@ class VerseNotesState {
   /// import survives being retried.
   ///
   /// Only [other]'s notes come over, not its removals: what a guest deleted
-  /// was the guest's own note, never the account's.
+  /// was the guest's own note, never the account's. Likewise the account's
+  /// removals do not reach a guest's note: that is different text the reader
+  /// wrote, not a stale copy of the one deleted.
   VerseNotesState plus(VerseNotesState other) {
-    var state = this;
+    var state = VerseNotesState(
+      notes,
+      {...removals}..removeWhere((key, _) => other.notes.containsKey(key)),
+    );
     for (final note in other.notes.values) {
       state = state.save(note);
     }

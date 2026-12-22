@@ -124,6 +124,14 @@ void main() {
       expect(account.plus(guest).notes.keys, ['2:255']);
     });
 
+    test('an account deletion does not swallow a guest\'s own note', () {
+      final account = VerseNotesState.empty.remove('2:255', DateTime.utc(2027));
+      final guest = VerseNotesState.empty.save(_note(2, 255, text: 'mine'));
+      final merged = account.plus(guest);
+      expect(merged.notes['2:255']?.text, 'mine');
+      expect(merged.removals, isEmpty);
+    });
+
     test('nonsense rows are dropped', () {
       final state = VerseNotesState.fromJson({
         'notes': [
