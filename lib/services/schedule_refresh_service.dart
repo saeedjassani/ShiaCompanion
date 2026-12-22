@@ -46,44 +46,53 @@ class ScheduleRefreshService {
 
   static Future<void> _refresh() async {
     if (!kIsWeb) {
-      await initializeNotificationTimeZone();
-      await ensureNotificationsPlugin();
-      // Only for someone with something to be notified about: the prompt
-      // follows "Turn on azan" or adding a reminder, never a bare launch
-      // (setup's Azan step is where a new install is asked). Costs nothing
-      // once permission is settled - neither OS re-prompts.
-      await ZikrReminderService.instance.load();
-      if (AzaanOptInService.isEnabled ||
-          ZikrReminderService.instance.reminders.isNotEmpty) {
-        await requestNotificationPermissions();
+      try {
+        await _refreshNotifications();
+      } catch (error) {
+        // The widgets, and whatever the caller does next, don't depend on it.
+        debugPrint('Unable to refresh notification schedules: $error');
       }
-      await refreshExactPrayerAlarmPermissionStatus();
-
-      final List<PendingNotificationRequest>? pending =
-          await flutterLocalNotificationsPlugin?.pendingNotificationRequests();
-      for (final request in pending ?? const <PendingNotificationRequest>[]) {
-        debugPrint('${request.id} ${request.title} is scheduled');
-      }
-      needToSchedule = shouldRefreshPrayerNotificationSchedule(pending);
-      if (needToSchedule) {
-        await setUpNotifications();
-      } else {
-        debugPrint('Azan notifications not scheduled');
-        // A force-stop drops the Azan alarms while the notifications above
-        // survive it, and nothing tells the app - so the stored schedule is
-        // simply re-armed every time. Cheap, and harmless when nothing was
-        // lost.
-        await AzanPlaybackService.rearm();
-      }
-      // Cheap once there are no reminders, so this always runs rather than
-      // trying to track whether anything changed.
-      await ZikrReminderService.instance.rescheduleAll();
-      // From today: what was the year's spread-out plan when the app was
-      // last opened becomes every event of the weeks ahead.
-      await EventNotificationService.instance.rescheduleAll();
-      // Tops the prayer times in the phone's calendar up as the days go by.
-      PrayerCalendarService.instance.refresh().ignore();
     }
     await HomeScreenWidgetService.instance.publishAll();
+  }
+
+  static Future<void> _refreshNotifications() async {
+    await initializeNotificationTimeZone();
+    await ensureNotificationsPlugin();
+    // Only for someone with something to be notified about: the prompt
+    // follows "Turn on azan" or adding a reminder, never a bare launch
+    // (setup's Azan step is where a new install is asked). Costs nothing
+    // once permission is settled - neither OS re-prompts.
+    await ZikrReminderService.instance.load();
+    if (AzaanOptInService.isEnabled ||
+        ZikrReminderService.instance.reminders.isNotEmpty) {
+      await requestNotificationPermissions();
+    }
+    await refreshExactPrayerAlarmPermissionStatus();
+
+    final List<PendingNotificationRequest>? pending =
+        await flutterLocalNotificationsPlugin?.pendingNotificationRequests();
+    for (final request in pending ?? const <PendingNotificationRequest>[]) {
+      debugPrint('${request.id} ${request.title} is scheduled');
+    }
+    needToSchedule = shouldRefreshPrayerNotificationSchedule(pending);
+    if (needToSchedule) {
+      await setUpNotifications();
+    } else {
+      debugPrint('Azan notifications not scheduled');
+      // A force-stop drops the Azan alarms while the notifications above
+      // survive it, and nothing tells the app - so the stored schedule is
+      // simply re-armed every time. Cheap, and harmless when nothing was
+      // lost.
+      await AzanPlaybackService.rearm();
+    }
+    // Cheap once there are no reminders, so this always runs rather than
+    // trying to track whether anything changed.
+    await ZikrReminderService.instance.rescheduleAll();
+    // From today: what was the year's spread-out plan when the app was
+    // last opened becomes every event of the weeks ahead.
+    await EventNotificationService.instance.rescheduleAll();
+    // Tops the prayer times in the phone's calendar up as the days go by.
+    PrayerCalendarService.instance.refresh().ignore();
   }
 }

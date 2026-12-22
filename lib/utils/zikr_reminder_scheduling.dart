@@ -27,6 +27,15 @@ const int zikrReminderRelativeOccurrenceCount = 5;
 /// schedule reaches at most twelve days ahead. Two weeks outlasts that.
 const int zikrReminderIosRelativeOccurrenceCount = 2;
 
+/// How many weeks of a prayer-relative reminder to schedule: fewer only where
+/// the Azan needs the room, on iOS with it turned on.
+int zikrReminderRelativeOccurrences({
+  required bool isIos,
+  required bool azanOn,
+}) => isIos && azanOn
+    ? zikrReminderIosRelativeOccurrenceCount
+    : zikrReminderRelativeOccurrenceCount;
+
 /// The most iOS notifications kept free of the Azan for zikr reminders, so
 /// that several daily ones never squeeze it down to a day or two.
 const int zikrReminderIosMaxReservedSlots = 28;

@@ -130,6 +130,14 @@ void main() {
     );
   });
 
+  test('a prayer-relative reminder gives up weeks only to an Azan on iOS', () {
+    int weeks({required bool isIos, required bool azanOn}) =>
+        zikrReminderRelativeOccurrences(isIos: isIos, azanOn: azanOn);
+    expect(weeks(isIos: true, azanOn: true), 2);
+    expect(weeks(isIos: true, azanOn: false), 5);
+    expect(weeks(isIos: false, azanOn: true), 5);
+  });
+
   test('the evening the clocks go back is the next day\'s night', () {
     final london = tz.getLocation('Europe/London');
     final night = resolveKnownNightLunarDay(
