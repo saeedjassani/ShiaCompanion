@@ -120,9 +120,10 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
     مَوْلَيَاهُ), I73 مَقْدِرَةً (had مَقْدُوْرَةً), I50 شَدَدْتُ (had نَدَدْتُ) and
     the dysentery dua's dropped "اَللّٰهُمَّ اِنِّيْ اَعُوْذُ بِكَ اَنْ اَتَّكِلَ
     عَلٰى مَا لَا حَمْدَ لِيْ فِيْهِ", I48 الطَّلْقُ (had الطِّلْقُ), I84 افْتِنَانِ
-    (had افْتِتَانِ), al-Tawhid in I45, and al-Falaq and al-Nas in I42;
-  - readings kept from our history where a source differs: I42 يُخَافُ
-    وَيُحْذَرُ (Urdu: active), I50 شَرَكِهٖ (Urdu: شِرْكِهٖ), I84 فَرَحٌ
+    (had افْتِتَانِ), al-Tawhid in I45, al-Falaq and al-Nas in I42, and I42
+    مَا يَخَافُ وَيَحْذَرُ (had the passive; the Urdu Mafatih and alseraj.net
+    are active);
+  - readings kept from our history where a source differs: I50 شَرَكِهٖ (Urdu: شِرْكِهٖ), I84 فَرَحٌ
     (so the Urdu; a copy of Bihar 82:214 has فرج), I71 تُعْيِيْنِيْ (al-Kafi: تَعْنِينِي);
   - left out: hair-removing powder on warts (I46), writing a non-Muslim's
     name under the fever amulet (I50), and I50's first dua for leprosy (the
@@ -130,8 +131,13 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
   - **I49 (bewitchery) is not restored.** Our history has it for a man
     bewitched into marrying, the Urdu Mafatih for a man unable to be with
     his wife, with 48:1-2 and al-Nasr before our verses and 30:21 misquoted;
-  - I59: our history says 3:83 is recited in the lowest tone with a hand on
-    the head, the Urdu says aloud with both hands; the entry names no tone.
+  - I59: 3:83 is recited aloud with the right hand on the crown of the head,
+    as in Bihar 47:311 and 60:74 ("برفيع صوتك"); our history's "lowest tone"
+    was a mistranslation. The birds and kids kept at home are Bihar 60:74's
+    (Qurb al-Isnad);
+  - I89: "واعقد بيدك اليسرى ثم لا تفارقها" (al-Kafi 3/13/20) is given as
+    keeping the left hand's fingers closed, as the Baqiyat explains it; its
+    other reading, reciting until one leaves, is in the merits.
 - English written fresh because the source had none: the recited lines of
   F36, F37, F42, F61, F63, F65, and the Imam al-Mahdi tab of P1.
 - All transliteration added since 2026-10-03 is machine-drafted then
