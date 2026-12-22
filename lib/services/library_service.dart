@@ -280,9 +280,14 @@ class LibraryService {
       for (final chapter in chapters) {
         // Fetched afresh: a copy left half-done by an earlier version may
         // hold a chapter cut short.
-        final markdown = await _fetchChapterMarkdown(
-          '$bookSlug/${chapter.uid}',
-        );
+        final slug = '$bookSlug/${chapter.uid}';
+        String markdown;
+        try {
+          markdown = await _fetchChapterMarkdown(slug);
+        } catch (_) {
+          // Once more: one dropped request must not cost the whole book.
+          markdown = await _fetchChapterMarkdown(slug);
+        }
         await File('${partDir.path}/${chapter.uid}.md').writeAsString(markdown);
       }
 

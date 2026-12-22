@@ -121,6 +121,26 @@ void main() {
       );
     });
 
+    test('one dropped request does not lose the book', () {
+      seedBook('bumpy-book');
+      var dropped = false;
+      return http.runWithClient(
+        () async {
+          await LibraryService.saveBookForOffline('bumpy-book', 'Bumpy');
+          expect(dropped, isTrue);
+          expect(await LibraryService.isBookSaved('bumpy-book'), isTrue);
+          await LibraryService.removeSavedBook('bumpy-book');
+        },
+        () => MockClient((request) async {
+          if (!dropped && request.url.path.endsWith('two.md')) {
+            dropped = true;
+            return http.Response('', 500);
+          }
+          return http.Response('text', 200);
+        }),
+      );
+    });
+
     test('a download that fails part-way leaves nothing saved', () {
       seedBook('broken-book');
       return http.runWithClient(
