@@ -11,12 +11,12 @@ memory note for the bug-report side of this.
 This doc is the restoration process for bringing an individual UID back with
 real, correctly-formatted content — not just a title.
 
-## Resume here (status as of 2026-11-27)
+## Resume here (status as of 2026-12-22)
 
 **Done:** every favorited missing uid (the eight passes below). Of the 209
 *unfavorited* missing uids listed in
 [unfavorited_missing_zikrs.json](unfavorited_missing_zikrs.json), 7 are
-old menu nodes (skip), 94 are retired, 38 are restored (F16-F65,
+old menu nodes (skip), 118 are retired, 67 are restored (F16-F65,
 E131-E136, P1; and for the Ziyarat Guide, 2026-11-09: AE3, AE17, AM3,
 AP8, AQ2 as tabbed shrine entries, with AE4-AE8, AE16, AM2, AP9, AP11,
 AP13, AQ1, AQ3, AQ4 retired into them; 2026-11-15, Najaf and Kufa: AK4,
@@ -33,16 +33,25 @@ of AP2, AP4 and AP8, AP10 dropped; 2026-11-26, Makkah: AQ6 and AQ7 are new
 uids, not on the list - see `docs/ZIYARAT_GUIDE.md`; Iran: AE14 and G28
 retired into G78's merits, AE18 into AE17's; Mashhad: AE2, AE9-AE13
 retired into AE3's merits; 2026-11-27, travel: B1, Mafatih's etiquette of
-travel in three tabs, with B2 and AE1 retired into it).
-**69 remain** (40 with Arabic, 29 prose-only),
+travel in three tabs, with B2 and AE1 retired into it; 2026-12-22,
+taweez: I42, I45, I46, I48, I50, I59, I71, I73, I84, I89, I91, with I40 and
+I47 retired into I46, I79 into I78, I90 into I89, I92/I93 into I91 and I95
+into I62 - see "I40-I95" below; and funeral rites and aqiqah: I114, Mafatih's
+chapter on death in eight tabs, with I116-I118 and I120-I126 retired into it,
+I102 with I103, and I113 into E81's merits; and the calendar pages: AA24,
+AA36, AA41, AA42, AA44, AA45, AD1, AD5, S3, S6, T1, T3, U1, X12, X17, with S2,
+S4, S8, X16 and AC8 retired into their neighbours).
+**17 remain** (8 with Arabic, 9 prose-only),
 each still marked `has-arabic`/`prose-only` in that JSON. When a batch
 ships, set its uids' `kind` to `restored`/`retired` there and recount
 `counts`.
 
 **Next batches, in the order agreed with the repo owner** (ziyarat last):
 
-1. **Taweez / medicine / funeral rites** - `I40`-`I126` (36 uids). Short,
-   uniform Mafatih/Baqiyat material. Check Step 1.5 duplicates first: `I27`
+1. **Taweez / medicine / funeral rites** - done on 2026-12-22, all but `I49`
+   (its sources disagree, see below) and `I100`, `I101` and `I107`, looked at
+   and left: a folk remedy of camel's urine, a story and a doctrinal note,
+   with nothing to recite. When comparing later batches (Step 1.5), `I27`
    turned out to be `I24`'s tab, and the `I` series has several more
    compilations (`I9`, `I14`, `I17`, `I24`).
 2. **Calendar pages** - done 2026-12-22. Restored: Ramadan `AA24 AA36 AA41
@@ -103,6 +112,36 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    index exists.
 
 **Left for a human reviewer** (not blocking, but nobody has checked these):
+- **I40-I95 (2026-12-22).** Our history had no English or transliteration
+  for these, so all of it is new. Checked against the Urdu Mafatih
+  (mafatih.duas.co), al-Kafi vol. 2 (thaqalayn.net 2/60/4-5, 2/60/32-34 for
+  I71 and I73; 3/13/7-21 for I89 and I91) and the narrations quoted on
+  almerja.com (I42, I45, I46, I48, I50). Quranic lines are the app's own
+  Quran. To look at:
+  - words taken from those sources over our history: I71 مَوْلَاهُ (had
+    مَوْلَيَاهُ), I73 مَقْدِرَةً (had مَقْدُوْرَةً), I50 شَدَدْتُ (had نَدَدْتُ) and
+    the dysentery dua's dropped "اَللّٰهُمَّ اِنِّيْ اَعُوْذُ بِكَ اَنْ اَتَّكِلَ
+    عَلٰى مَا لَا حَمْدَ لِيْ فِيْهِ", I48 الطَّلْقُ (had الطِّلْقُ), I84 افْتِنَانِ
+    (had افْتِتَانِ), al-Tawhid in I45, al-Falaq and al-Nas in I42, and I42
+    مَا يَخَافُ وَيَحْذَرُ (had the passive; the Urdu Mafatih and alseraj.net
+    are active);
+  - readings kept from our history where a source differs: I50 شَرَكِهٖ (Urdu: شِرْكِهٖ), I84 فَرَحٌ
+    (so the Urdu; a copy of Bihar 82:214 has فرج), I71 تُعْيِيْنِيْ (al-Kafi: تَعْنِينِي);
+  - left out: hair-removing powder on warts (I46), writing a non-Muslim's
+    name under the fever amulet (I50), and I50's first dua for leprosy (the
+    only copy found drops words from it; al-Kafi's dua, E59, is linked);
+  - **I49 (bewitchery) is not restored.** Our history has it for a man
+    bewitched into marrying, the Urdu Mafatih for a man unable to be with
+    his wife, with 48:1-2 and al-Nasr before our verses and 30:21 misquoted;
+  - I59: the harmal hadith's words on treating oneself with its seeds are left
+    out on purpose, since the seeds are toxic.
+  - I59: 3:83 is recited aloud with the right hand on the crown of the head,
+    as in Bihar 47:311 and 60:74 ("برفيع صوتك"); our history's "lowest tone"
+    was a mistranslation. The birds and kids kept at home are Bihar 60:74's
+    (Qurb al-Isnad);
+  - I89: "واعقد بيدك اليسرى ثم لا تفارقها" (al-Kafi 3/13/20) is given as
+    keeping the left hand's fingers closed, as the Baqiyat explains it; its
+    other reading, reciting until one leaves, is in the merits.
 - English written fresh because the source had none: the recited lines of
   F36, F37, F42, F61, F63, F65, and the Imam al-Mahdi tab of P1.
 - All transliteration added since 2026-10-03 is machine-drafted then
@@ -114,6 +153,25 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
   fifty times per unit; our history and the Arabic wikishia summary say
   twenty-five, which is what ships.
 - E132, E133, E135 rest on our history alone (no reachable online copy).
+- I114 (funeral rites) and I102 (aqiqah), 2026-12-22, checked against the
+  Urdu Mafatih (mafatih.duas.co: `muhtazar`, `ghusl-kafan`, `wasiyyat`,
+  `namaz-janaza`, `tashee-janaza`, `burial`, `talqeen`, `aqeeqa`) and the
+  Arabic one on alseraj.net. The English is adapted from duas.org's
+  `death.htm` or written fresh. To look at:
+  - *Talqeen for a Woman* is not in Mafatih, but every feminine form in it is
+    printed in the English *Islamic Laws* on sistani.org (book 48, ruling
+    617, checked 2026-12-22), including where two booklets on duas.org have
+    misprints. That edition differs from Mafatih's text for both sexes: the
+    opening line said three times, وَلَا تَحْزَنْ after فَلَا تَخَفْ, and a
+    shorter answer. The tab keeps Mafatih's wording.
+  - alseraj.net has عَرَّفَ اللّٰهُ بَيْنَنَا وَبَيْنَكَ وَبَيْنَ اَوْلِيَاۤئِكَ; the
+    Urdu Mafatih, duas.org and sistani.org have it without بَيْنَنَا, as shipped.
+  - The old text said the shroud is written on with "asba', the soil of a
+    certain mountain"; the Arabic is «أو بالإصبع», "or with the finger". I119
+    (live) has the same kind of slip: "rubbed dry with moss" is «الأشنان»,
+    washing with a little saltwort.
+  - Short talqeen: عَلِيًّا اَمِيْرَ (duas.org, Urdu Mafatih) over the old
+    اَمِيْرُ; the Imams' names, "..." in Mafatih, are duas.org's.
 - `day` tags for the new F/E entries were left off on purpose (master only
   tags a few of these series, e.g. F11, E144); adding them is an editorial
   call.

@@ -600,4 +600,45 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   'S8': RetiredZikrRedirect('S6'),
   'AC8': RetiredZikrRedirect('AC5'),
   'X16': RetiredZikrRedirect('X17'),
+
+  /// Taweez of the Baqiyat al-Salihat, 2026-12-22. I40 (deafness) and I47
+  /// (swellings) were pointers to the last four verses of Surah al-Hashr,
+  /// which I46 (warts) recites too: its first part names all three.
+  'I40': RetiredZikrRedirect('I46'),
+  'I47': RetiredZikrRedirect('I46'),
+
+  /// I79 is the story of Abu al-Salt and Imam al-Reza's amulet, with no text
+  /// of its own. The amulet is I78, and the story closes its merits.
+  'I79': RetiredZikrRedirect('I78'),
+
+  /// I90 is the second half of I89's page on al-Tawhid and short surahs.
+  'I90': RetiredZikrRedirect('I89'),
+
+  /// Imam Ali's narration on verses for safety, one uid per sentence: I91 is
+  /// fire and drowning, I92 the unruly mount, I93 wild beasts. I95 (thieves)
+  /// is the text of I62 (17:110-111); its narration is I62's merits.
+  'I92': RetiredZikrRedirect('I91', tabIndex: 0),
+  'I93': RetiredZikrRedirect('I91', tabIndex: 1),
+  'I95': RetiredZikrRedirect('I62'),
+
+  /// Funeral rites: Mafatih al-Jinan ends with one chapter on death, which
+  /// the old corpus split page by page. I114 is the chapter now, in the order
+  /// a family needs it: the last moments (I117), the shroud (I118, I120), the
+  /// written testimony (I116), carrying the coffin (I121-I123), the burial
+  /// (I124, I125) and the talqeen (I126). I114's slugAliases keep their slugs.
+  'I117': RetiredZikrRedirect('I114'),
+  'I118': RetiredZikrRedirect('I114', tabIndex: 0),
+  'I120': RetiredZikrRedirect('I114', tabIndex: 0),
+  'I116': RetiredZikrRedirect('I114', tabIndex: 1),
+  'I121': RetiredZikrRedirect('I114', tabIndex: 2),
+  'I122': RetiredZikrRedirect('I114', tabIndex: 2),
+  'I123': RetiredZikrRedirect('I114', tabIndex: 2),
+  'I124': RetiredZikrRedirect('I114', tabIndex: 3),
+  'I125': RetiredZikrRedirect('I114', tabIndex: 3),
+  'I126': RetiredZikrRedirect('I114', tabIndex: 4),
+
+  /// I103 (the manners of aqiqah) is the second tab of I102 (its duas), and
+  /// I113 (what brings forgetfulness) the end of E81's merits.
+  'I103': RetiredZikrRedirect('I102', tabIndex: 0),
+  'I113': RetiredZikrRedirect('E81'),
 };

@@ -4,10 +4,10 @@
  "counts": {
   "total": 209,
   "menuCategory": 7,
-  "retired": 94,
-  "restored": 39,
-  "toRestoreHasArabic": 40,
-  "toRestoreProseOnly": 29
+  "retired": 118,
+  "restored": 67,
+  "toRestoreHasArabic": 8,
+  "toRestoreProseOnly": 9
  },
  "uids": [
   {
@@ -974,37 +974,39 @@
   {
    "uid": "I40",
    "title": "Taweez against Deafness",
-   "kind": "prose-only",
-   "itemsBytes": 367
+   "kind": "retired",
+   "itemsBytes": 367,
+   "retiredTo": "I46"
   },
   {
    "uid": "I42",
    "title": "Taweez against Toothache",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 2798
   },
   {
    "uid": "I45",
    "title": "Taweez against Colitis",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1377
   },
   {
    "uid": "I46",
    "title": "Taweez against Warts",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1882
   },
   {
    "uid": "I47",
    "title": "Taweez against all Tumors",
-   "kind": "prose-only",
-   "itemsBytes": 388
+   "kind": "retired",
+   "itemsBytes": 388,
+   "retiredTo": "I46"
   },
   {
    "uid": "I48",
    "title": "Taweez against Dystocia",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1778
   },
   {
@@ -1016,74 +1018,79 @@
   {
    "uid": "I50",
    "title": "Taweez against Fever",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 8919
   },
   {
    "uid": "I59",
    "title": "Harmel",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1995
   },
   {
    "uid": "I71",
    "title": "The all inclusive Supplicatory Prayer یا من اظهر الجمیل",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1513
   },
   {
    "uid": "I73",
    "title": "Incident of Abd al Rahman bin Sayyabah and the will of Imam Sadiq (a)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 9614
   },
   {
    "uid": "I79",
    "title": "Imam Al Rida's Taweez",
-   "kind": "prose-only",
-   "itemsBytes": 1295
+   "kind": "retired",
+   "itemsBytes": 1295,
+   "retiredTo": "I78"
   },
   {
    "uid": "I84",
    "title": "Imam Husayn's dua in prayers",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1036
   },
   {
    "uid": "I89",
    "title": "Unique charateristics of Surah Tawheed & 100 Ayahs from Quran",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 1821
   },
   {
    "uid": "I90",
    "title": "Unique charateristics of Surah Ikhlas & some other Small Surahs",
-   "kind": "prose-only",
-   "itemsBytes": 1489
+   "kind": "retired",
+   "itemsBytes": 1489,
+   "retiredTo": "I89"
   },
   {
    "uid": "I91",
    "title": "Quranic Verses for safety from burning & drowning",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 515
   },
   {
    "uid": "I92",
    "title": "Quranic Verse for controlling the riding animal (mount)",
-   "kind": "has-arabic",
-   "itemsBytes": 312
+   "kind": "retired",
+   "itemsBytes": 312,
+   "retiredTo": "I91 tabs[0]"
   },
   {
    "uid": "I93",
    "title": "Quranic Verse from safety from wild beasts",
-   "kind": "has-arabic",
-   "itemsBytes": 440
+   "kind": "retired",
+   "itemsBytes": 440,
+   "retiredTo": "I91 tabs[1]"
   },
   {
    "uid": "I95",
    "title": "Verse for Security against Thieves",
-   "kind": "has-arabic",
-   "itemsBytes": 553
+   "kind": "retired",
+   "itemsBytes": 553,
+   "retiredTo": "I62"
   },
   {
    "uid": "I100",
@@ -1100,14 +1107,16 @@
   {
    "uid": "I102",
    "title": "Aqiqah (Ritual sacrifice for the newborns)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1232
   },
   {
    "uid": "I103",
    "title": "Manners of Aqiqah",
-   "kind": "prose-only",
-   "itemsBytes": 8053
+   "kind": "retired",
+   "itemsBytes": 8053,
+   "retiredTo": "I102",
+   "note": "Mafatih's text, now I102's second tab, How Aqiqah Is Done (2026-12-22)."
   },
   {
    "uid": "I107",
@@ -1118,74 +1127,96 @@
   {
    "uid": "I113",
    "title": "Things to be kept in mind for Good Memory",
-   "kind": "prose-only",
-   "itemsBytes": 873
+   "kind": "retired",
+   "itemsBytes": 873,
+   "retiredTo": "E81",
+   "note": "The list of things that bring forgetfulness, now the end of E81's merits (2026-12-22)."
   },
   {
    "uid": "I114",
    "title": "Etiquettes and Supplications pertaining to Death",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 4565
   },
   {
    "uid": "I116",
    "title": "The Inscription that should be written and kept with the Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 3393
+   "kind": "retired",
+   "itemsBytes": 3393,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's third tab, Testimony Placed with the Dead (2026-12-22)."
   },
   {
    "uid": "I117",
    "title": "Brief Manners & Talqeen to be recited near Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 877
+   "kind": "retired",
+   "itemsBytes": 877,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's first tab, The Last Moments (2026-12-22)."
   },
   {
    "uid": "I118",
    "title": "Preparing the Shroud (Kafan) of Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 1340
+   "kind": "retired",
+   "itemsBytes": 1340,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's second tab, Shroud (Kafan) & Ghusl, its first steps in the first tab (2026-12-22)."
   },
   {
    "uid": "I120",
    "title": "Shrouding the Dead Body",
-   "kind": "prose-only",
-   "itemsBytes": 1597
+   "kind": "retired",
+   "itemsBytes": 1597,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's second tab, Shroud (Kafan) & Ghusl (2026-12-22)."
   },
   {
    "uid": "I121",
    "title": "Carrying The Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 3587
+   "kind": "retired",
+   "itemsBytes": 3587,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin, its narrations in the merits (2026-12-22)."
   },
   {
    "uid": "I122",
    "title": "Testimony from 40 Faithful Believers",
-   "kind": "has-arabic",
-   "itemsBytes": 797
+   "kind": "retired",
+   "itemsBytes": 797,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin (2026-12-22)."
   },
   {
    "uid": "I123",
    "title": "Manners of Carrying the Dead Person",
-   "kind": "prose-only",
-   "itemsBytes": 488
+   "kind": "retired",
+   "itemsBytes": 488,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin (2026-12-22)."
   },
   {
    "uid": "I124",
    "title": "Burial",
-   "kind": "has-arabic",
-   "itemsBytes": 2789
+   "kind": "retired",
+   "itemsBytes": 2789,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fifth tab, Burial (2026-12-22)."
   },
   {
    "uid": "I125",
    "title": "Laws concerning Burial",
-   "kind": "prose-only",
-   "itemsBytes": 662
+   "kind": "retired",
+   "itemsBytes": 662,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fifth tab, Burial (2026-12-22)."
   },
   {
    "uid": "I126",
    "title": "Prompting The Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 5283
+   "kind": "retired",
+   "itemsBytes": 5283,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's sixth tab, Talqeen for a Man (2026-12-22)."
   },
   {
    "uid": "L4",
