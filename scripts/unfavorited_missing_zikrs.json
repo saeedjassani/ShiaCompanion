@@ -4,10 +4,10 @@
  "counts": {
   "total": 209,
   "menuCategory": 7,
-  "retired": 101,
-  "restored": 50,
-  "toRestoreHasArabic": 27,
-  "toRestoreProseOnly": 24
+  "retired": 113,
+  "restored": 52,
+  "toRestoreHasArabic": 19,
+  "toRestoreProseOnly": 18
  },
  "uids": [
   {
@@ -1106,14 +1106,16 @@
   {
    "uid": "I102",
    "title": "Aqiqah (Ritual sacrifice for the newborns)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1232
   },
   {
    "uid": "I103",
    "title": "Manners of Aqiqah",
-   "kind": "prose-only",
-   "itemsBytes": 8053
+   "kind": "retired",
+   "itemsBytes": 8053,
+   "retiredTo": "I102",
+   "note": "Mafatih's text, now I102's second tab, How Aqiqah Is Done (2026-12-22)."
   },
   {
    "uid": "I107",
@@ -1124,74 +1126,96 @@
   {
    "uid": "I113",
    "title": "Things to be kept in mind for Good Memory",
-   "kind": "prose-only",
-   "itemsBytes": 873
+   "kind": "retired",
+   "itemsBytes": 873,
+   "retiredTo": "E81",
+   "note": "The list of things that bring forgetfulness, now the end of E81's merits (2026-12-22)."
   },
   {
    "uid": "I114",
    "title": "Etiquettes and Supplications pertaining to Death",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 4565
   },
   {
    "uid": "I116",
    "title": "The Inscription that should be written and kept with the Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 3393
+   "kind": "retired",
+   "itemsBytes": 3393,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's third tab, Testimony Placed with the Dead (2026-12-22)."
   },
   {
    "uid": "I117",
    "title": "Brief Manners & Talqeen to be recited near Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 877
+   "kind": "retired",
+   "itemsBytes": 877,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's first tab, The Last Moments (2026-12-22)."
   },
   {
    "uid": "I118",
    "title": "Preparing the Shroud (Kafan) of Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 1340
+   "kind": "retired",
+   "itemsBytes": 1340,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's second tab, Shroud (Kafan) & Ghusl, its first steps in the first tab (2026-12-22)."
   },
   {
    "uid": "I120",
    "title": "Shrouding the Dead Body",
-   "kind": "prose-only",
-   "itemsBytes": 1597
+   "kind": "retired",
+   "itemsBytes": 1597,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's second tab, Shroud (Kafan) & Ghusl (2026-12-22)."
   },
   {
    "uid": "I121",
    "title": "Carrying The Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 3587
+   "kind": "retired",
+   "itemsBytes": 3587,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin, its narrations in the merits (2026-12-22)."
   },
   {
    "uid": "I122",
    "title": "Testimony from 40 Faithful Believers",
-   "kind": "has-arabic",
-   "itemsBytes": 797
+   "kind": "retired",
+   "itemsBytes": 797,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin (2026-12-22)."
   },
   {
    "uid": "I123",
    "title": "Manners of Carrying the Dead Person",
-   "kind": "prose-only",
-   "itemsBytes": 488
+   "kind": "retired",
+   "itemsBytes": 488,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fourth tab, Funeral Prayer & Carrying the Coffin (2026-12-22)."
   },
   {
    "uid": "I124",
    "title": "Burial",
-   "kind": "has-arabic",
-   "itemsBytes": 2789
+   "kind": "retired",
+   "itemsBytes": 2789,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fifth tab, Burial (2026-12-22)."
   },
   {
    "uid": "I125",
    "title": "Laws concerning Burial",
-   "kind": "prose-only",
-   "itemsBytes": 662
+   "kind": "retired",
+   "itemsBytes": 662,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's fifth tab, Burial (2026-12-22)."
   },
   {
    "uid": "I126",
    "title": "Prompting The Dead",
-   "kind": "has-arabic",
-   "itemsBytes": 5283
+   "kind": "retired",
+   "itemsBytes": 5283,
+   "retiredTo": "I114",
+   "note": "Mafatih's text, now I114's sixth tab, Talqeen for a Man (2026-12-22)."
   },
   {
    "uid": "L4",

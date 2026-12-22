@@ -2225,7 +2225,10 @@
   },
   "E81": {
     "title": "Dua & Medicine for Good Memory",
-    "slug": "dua-medicine-for-good-memory"
+    "slug": "dua-medicine-for-good-memory",
+    "slugAliases": [
+      "things-to-be-kept-in-mind-for-good-memory"
+    ]
   },
   "E82": {
     "title": "An Effective Daily Prayer",
@@ -3033,6 +3036,13 @@
     "title": "Aamal between Dawn & Sunrise",
     "slug": "aamal-between-dawn-sunrise"
   },
+  "I102": {
+    "title": "Aqiqah: Duas & Etiquettes",
+    "slug": "aqiqah-ritual-sacrifice-for-the-newborns",
+    "slugAliases": [
+      "manners-of-aqiqah"
+    ]
+  },
   "I104": {
     "title": "Tafa'ul and Istikhara",
     "slug": "tafaaul-and-istekhaarah"
@@ -3060,6 +3070,22 @@
   "I112": {
     "title": "Importance of a Ring of Aqeeq and Looking at It in the Morning and While Praying",
     "slug": "importance-of-a-ring-of-aqeeq-and-looking-at-it-in-the-morning-and-while-praying"
+  },
+  "I114": {
+    "title": "Funeral Rites & Talqeen",
+    "slug": "etiquettes-and-supplications-pertaining-to-death",
+    "slugAliases": [
+      "the-inscription-that-should-be-written-and-kept-with-the-dead",
+      "brief-manners-talqeen-to-be-recited-near-dead",
+      "preparing-the-shroud-kafan-of-dead",
+      "shrouding-the-dead-body",
+      "carrying-the-dead",
+      "testimony-from-40-faithful-believers",
+      "manners-of-carrying-the-dead-person",
+      "burial",
+      "laws-concerning-burial",
+      "prompting-the-dead"
+    ]
   },
   "I115": {
     "title": "Writing a Will before Death",
@@ -3236,7 +3262,7 @@
     "slug": "ayah-al-sakharah"
   },
   "I59": {
-    "title": "Harmal & Protection from Jinn",
+    "title": "Protection from Jinn & Epilepsy",
     "slug": "harmel"
   },
   "I6": {
