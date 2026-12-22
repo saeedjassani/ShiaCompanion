@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../utils/sync_removals.dart';
 import 'zikr_bookmark_store.dart';
 
 /// Every synced zikr bookmark, keyed by [ZikrBookmark.uid] - one per zikr,
@@ -15,15 +16,21 @@ import 'zikr_bookmark_store.dart';
 /// they reach the document in.
 @immutable
 class ZikrBookmarksState {
-  ZikrBookmarksState([Map<String, ZikrBookmark>? bookmarks])
-    : bookmarks = Map.unmodifiable(bookmarks ?? const {});
+  ZikrBookmarksState([
+    Map<String, ZikrBookmark>? bookmarks,
+    Map<String, DateTime>? removals,
+  ]) : bookmarks = Map.unmodifiable(bookmarks ?? const {}),
+       removals = Map.unmodifiable(removals ?? const {});
 
   factory ZikrBookmarksState.fromJson(dynamic value) {
     if (value is! Map) return empty;
     final raw = value['bookmarks'];
-    if (raw is! List) return empty;
+    var state = ZikrBookmarksState(
+      null,
+      syncRemovalsFromJson(value[syncRemovalsField]),
+    );
+    if (raw is! List) return state;
 
-    var state = empty;
     for (final entry in raw.whereType<Map>()) {
       state = state.save(
         ZikrBookmark.fromJson(Map<String, dynamic>.from(entry)),
@@ -36,6 +43,10 @@ class ZikrBookmarksState {
 
   final Map<String, ZikrBookmark> bookmarks;
 
+  /// When each zikr's bookmark was last removed, for those that have none
+  /// now - see [recordSyncRemoval].
+  final Map<String, DateTime> removals;
+
   bool get isEmpty => bookmarks.isEmpty;
 
   ZikrBookmark? operator [](String uid) => bookmarks[uid];
@@ -46,28 +57,37 @@ class ZikrBookmarksState {
       bookmark.uid.isNotEmpty && bookmark.lineIndex != null;
 
   /// Keeps [bookmark] as its zikr's bookmark, unless that zikr already has
-  /// one changed later - a stale save replayed from an offline queue must
-  /// not undo a newer move made on another device.
+  /// one changed later, or had it removed later - a stale save replayed from
+  /// an offline queue must not undo a newer change made on another device.
   ZikrBookmarksState save(ZikrBookmark bookmark) {
     if (!isSyncable(bookmark)) return this;
     final existing = bookmarks[bookmark.uid];
     if (existing != null && bookmark.updatedAt.isBefore(existing.updatedAt)) {
       return this;
     }
-    return ZikrBookmarksState({...bookmarks, bookmark.uid: bookmark});
+    if (isRemovedSince(removals, bookmark.uid, bookmark.updatedAt)) return this;
+    return ZikrBookmarksState({
+      ...bookmarks,
+      bookmark.uid: bookmark,
+    }, {...removals}..remove(bookmark.uid));
   }
 
   /// Removes the bookmark on [uid], unless it was placed after [removedAt] -
   /// then it is a newer bookmark than the one the reader removed.
   ZikrBookmarksState remove(String uid, DateTime removedAt) {
     final existing = bookmarks[uid];
-    if (existing == null || existing.updatedAt.isAfter(removedAt)) return this;
-    return ZikrBookmarksState({...bookmarks}..remove(uid));
+    if (existing != null && existing.updatedAt.isAfter(removedAt)) return this;
+    final nextRemovals = recordSyncRemoval(removals, uid, removedAt);
+    if (existing == null && identical(nextRemovals, removals)) return this;
+    return ZikrBookmarksState({...bookmarks}..remove(uid), nextRemovals);
   }
 
   /// Unions two states by zikr, the later bookmark winning where both have
   /// one. Safe to call with the same addition twice - that is how a
   /// guest-to-user import survives being retried.
+  ///
+  /// Only [other]'s bookmarks come over, not its removals: what a guest
+  /// removed was the guest's own bookmark, never the account's.
   ZikrBookmarksState plus(ZikrBookmarksState other) {
     var state = this;
     for (final bookmark in other.bookmarks.values) {
@@ -81,6 +101,7 @@ class ZikrBookmarksState {
       for (final uid in bookmarks.keys.toList()..sort())
         bookmarks[uid]!.toJson(),
     ],
+    if (removals.isNotEmpty) syncRemovalsField: syncRemovalsToJson(removals),
   };
 }
 

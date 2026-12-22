@@ -19,9 +19,9 @@ SavedVerseOperationKind? savedVerseOperationKindFromKey(String key) {
 /// A save or unsave queued while offline (or while a Firestore write is in
 /// flight), replayed against the remote doc once it succeeds.
 ///
-/// Both are naturally idempotent - saving a verse twice sets the same key
-/// twice, unsaving one already gone is a no-op - so the queue needs no merge
-/// arithmetic.
+/// Both are idempotent and ordered by time - see [SavedVersesState.save] and
+/// [SavedVersesState.unsave] - so replaying one late, or twice, can never undo
+/// something newer.
 ///
 /// Saving and unsaving the same verse share one [id]: the queue keeps only
 /// the newest operation per id, so it holds whichever the reader did last
@@ -31,6 +31,7 @@ class PendingSavedVerseOperation {
     required this.kind,
     required this.verseKey,
     this.verse,
+    this.at,
   });
 
   factory PendingSavedVerseOperation.save(SavedVerse verse) {
@@ -41,10 +42,11 @@ class PendingSavedVerseOperation {
     );
   }
 
-  factory PendingSavedVerseOperation.unsave(String verseKey) {
+  factory PendingSavedVerseOperation.unsave(String verseKey, [DateTime? at]) {
     return PendingSavedVerseOperation._(
       kind: SavedVerseOperationKind.unsave,
       verseKey: verseKey,
+      at: at,
     );
   }
 
@@ -54,12 +56,17 @@ class PendingSavedVerseOperation {
   /// The verse being saved; null for an unsave.
   final SavedVerse? verse;
 
+  /// When the verse was unsaved; null for a save, and for an unsave queued
+  /// before unsaves recorded their time.
+  final DateTime? at;
+
   String get id => 'verse_$verseKey';
 
   Map<String, Object> toJson() => {
     'kind': kind.key,
     'verseKey': verseKey,
     if (verse != null) 'verse': verse!.toJson(),
+    if (at != null) 'at': at!.toUtc().toIso8601String(),
   };
 
   static PendingSavedVerseOperation? fromJson(dynamic value) {
@@ -79,7 +86,10 @@ class PendingSavedVerseOperation {
         if (!verse.isValid) return null;
         return PendingSavedVerseOperation.save(verse);
       case SavedVerseOperationKind.unsave:
-        return PendingSavedVerseOperation.unsave(verseKey);
+        return PendingSavedVerseOperation.unsave(
+          verseKey,
+          DateTime.tryParse(value['at']?.toString() ?? ''),
+        );
     }
   }
 }
@@ -102,6 +112,9 @@ SavedVersesState applyPendingSavedVerseOperation(
   return switch (operation.kind) {
     SavedVerseOperationKind.save =>
       operation.verse == null ? state : state.save(operation.verse!),
-    SavedVerseOperationKind.unsave => state.unsave(operation.verseKey),
+    SavedVerseOperationKind.unsave => state.unsave(
+      operation.verseKey,
+      operation.at,
+    ),
   };
 }

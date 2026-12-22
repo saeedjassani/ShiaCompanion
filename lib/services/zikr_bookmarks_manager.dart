@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../utils/shared_preferences.dart';
+import '../utils/sync_removals.dart';
 import 'zikr_bookmark_store.dart';
 import 'zikr_bookmarks_sync_policy.dart';
 
@@ -199,7 +200,7 @@ class ZikrBookmarksManager extends ChangeNotifier {
     ZikrBookmarksState state,
   ) {
     return _enqueueStorageWrite(() async {
-      if (state.isEmpty) {
+      if (state.isEmpty && state.removals.isEmpty) {
         await SP.prefs.remove(storageKey);
         return;
       }
@@ -282,25 +283,24 @@ class ZikrBookmarksManager extends ChangeNotifier {
     });
   }
 
-  Future<void> _clearPendingOperation(
+  Future<void> _clearPendingOperations(
     String userId,
-    PendingZikrBookmarkOperation operation,
+    List<PendingZikrBookmarkOperation> synced,
   ) {
     return _enqueueStorageWrite(() async {
-      // Only the exact version that was synced: if the reader moved the
-      // same bookmark again while this one was in flight, that newer
-      // operation still has to go up.
-      final synced = jsonEncode(operation.toJson());
+      // Only the exact versions that were synced: if the reader changed the
+      // same item again while these were in flight, that newer operation
+      // still has to go up.
+      final sent = {for (final operation in synced) _encode(operation)};
       final operations = _loadPendingOperations(userId)
-          .where(
-            (pending) =>
-                pending.id != operation.id ||
-                jsonEncode(pending.toJson()) != synced,
-          )
+          .where((pending) => !sent.contains(_encode(pending)))
           .toList(growable: false);
       await _writePendingOperations(userId, operations);
     });
   }
+
+  static String _encode(PendingZikrBookmarkOperation operation) =>
+      jsonEncode(operation.toJson());
 
   Future<void> _writePendingOperations(
     String userId,
@@ -365,24 +365,12 @@ class ZikrBookmarksManager extends ChangeNotifier {
     await _writeRemote(userId, (current) => current.plus(addition));
   }
 
-  /// With [onlyIfPending], skips [operation] if, by the time its turn comes,
-  /// it is no longer the queued version for its item - a replay working from
-  /// an older copy of the queue must not undo a change made since.
   Future<void> _applyRemoteOperationForUser(
     String userId,
-    PendingZikrBookmarkOperation operation, {
-    bool onlyIfPending = false,
-  }) {
-    final synced = jsonEncode(operation.toJson());
+    PendingZikrBookmarkOperation operation,
+  ) {
     return _writeRemote(
       userId,
-      stillWanted: onlyIfPending
-          ? () => _loadPendingOperations(userId).any(
-              (pending) =>
-                  pending.id == operation.id &&
-                  jsonEncode(pending.toJson()) == synced,
-            )
-          : null,
       (current) => applyPendingZikrBookmarkOperation(current, operation),
     );
   }
@@ -448,14 +436,22 @@ class ZikrBookmarksManager extends ChangeNotifier {
     if (_isReplayingPendingOperations || operations.isEmpty) return;
     _isReplayingPendingOperations = true;
     try {
-      for (final operation in operations) {
-        await _applyRemoteOperationForUser(
-          userId,
-          operation,
-          onlyIfPending: true,
-        );
-        await _clearPendingOperation(userId, operation);
-      }
+      // All in one transaction: a queue of thirty costs one read and one
+      // write, not thirty of each. Whatever is no longer queued by the time
+      // its turn comes was changed or sent since, and must not go up again.
+      var stillQueued = const <PendingZikrBookmarkOperation>[];
+      await _writeRemote(
+        userId,
+        stillWanted: () {
+          final queued = _loadPendingOperations(userId).map(_encode).toSet();
+          stillQueued = operations
+              .where((operation) => queued.contains(_encode(operation)))
+              .toList(growable: false);
+          return stillQueued.isNotEmpty;
+        },
+        (current) => applyPendingZikrBookmarkOperations(current, stillQueued),
+      );
+      await _clearPendingOperations(userId, stillQueued);
     } catch (error) {
       debugPrint(
         'ZikrBookmarksManager: Pending operation replay failed: $error',
@@ -498,13 +494,13 @@ class ZikrBookmarksManager extends ChangeNotifier {
 
     // Changed here, now, it is the newest bookmark, even if another device
     // with its clock running ahead stamped the one it replaces later.
-    final existing = _state[bookmark.uid];
-    final stamped =
-        existing != null && !bookmark.updatedAt.isAfter(existing.updatedAt)
-        ? bookmark.copyWith(
-            updatedAt: existing.updatedAt.add(const Duration(milliseconds: 1)),
-          )
-        : bookmark;
+    // The same goes for the removal of the last one.
+    final stamped = bookmark.copyWith(
+      updatedAt: stampAfter(bookmark.updatedAt, [
+        _state[bookmark.uid]?.updatedAt,
+        _state.removals[bookmark.uid],
+      ]),
+    );
     await ZikrBookmarkStore.instance.remove(bookmark.uid);
     await _applyOperation(PendingZikrBookmarkOperation.save(stamped));
   }
@@ -546,7 +542,7 @@ class ZikrBookmarksManager extends ChangeNotifier {
       ]);
       if (!syncRemote) return;
       await _applyRemoteOperationForUser(user.uid, operation);
-      await _clearPendingOperation(user.uid, operation);
+      await _clearPendingOperations(user.uid, [operation]);
     } catch (error) {
       debugPrint('ZikrBookmarksManager: Error syncing: $error');
     }

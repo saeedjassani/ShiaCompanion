@@ -100,6 +100,30 @@ void main() {
       expect(note.updatedAt, DateTime.utc(2026, 10, 13, 12));
     });
 
+    test('an edit made before a deletion does not bring the note back', () {
+      final account = VerseNotesState.fromJson(
+        jsonDecode(
+          jsonEncode(
+            VerseNotesState.empty
+                .save(_note(2, 255, minute: 1))
+                .remove('2:255', DateTime.utc(2026, 10, 13, 12, 5))
+                .toJson(),
+          ),
+        ),
+      );
+      expect(account.save(_note(2, 255, minute: 3)).isEmpty, isTrue);
+
+      final writtenAgain = account.save(_note(2, 255, minute: 6));
+      expect(writtenAgain.notes.keys, ['2:255']);
+      expect(writtenAgain.removals, isEmpty);
+    });
+
+    test('a guest deletion does not touch the account', () {
+      final account = VerseNotesState.empty.save(_note(2, 255));
+      final guest = VerseNotesState.empty.remove('2:255', DateTime.utc(2027));
+      expect(account.plus(guest).notes.keys, ['2:255']);
+    });
+
     test('nonsense rows are dropped', () {
       final state = VerseNotesState.fromJson({
         'notes': [
@@ -180,6 +204,15 @@ void main() {
           .save(_note(2, 255).copyWith(updatedAt: DateTime.utc(2099)));
       await manager().remove(const VerseKey(2, 255));
       expect(manager().noteFor(const VerseKey(2, 255)), isNull);
+    });
+
+    test('a note can be written again after a deletion dated later', () async {
+      await manager().loadNotes();
+      await manager()
+          .save(_note(2, 255).copyWith(updatedAt: DateTime.utc(2099)));
+      await manager().remove(const VerseKey(2, 255));
+      await manager().save(_note(2, 255, text: 'again'));
+      expect(manager().noteFor(const VerseKey(2, 255))!.text, 'again');
     });
 
     test('notes survive a restart', () async {
