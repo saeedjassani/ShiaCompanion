@@ -363,6 +363,31 @@ void main() {
       expect(state.currentStreak, 1);
     });
 
+    // These only bite where the clocks change: run with
+    // TZ=America/New_York as well as UTC.
+    test('streaks and the heatmap keep their days across a clock change', () {
+      for (final change in [DateTime(2026, 11, 1), DateTime(2026, 3, 8)]) {
+        DateTime day(int offset, [int hour = 0]) =>
+            DateTime(change.year, change.month, change.day + offset, hour);
+        var state = RecitationTrackerState.empty;
+        for (var offset = -2; offset <= 1; offset++) {
+          state = state.setEntry(
+            _entry(id: 'day_$offset', recitedAt: day(offset, 12)),
+          );
+        }
+
+        expect(state.longestStreak, 4, reason: '$change');
+        expect(state.currentStreakAt(day(1, 20)), 4, reason: '$change');
+        // Nothing recited yet today: yesterday still holds the streak.
+        expect(state.currentStreakAt(day(2, 8)), 4, reason: '$change');
+        expect(
+          state.dailyVerseCounts(5, now: day(2, 8)).keys,
+          [for (var offset = -2; offset <= 2; offset++) day(offset)],
+          reason: '$change',
+        );
+      }
+    });
+
     test(
         'sessionsSince/versesSince count entries on or after the given local moment',
         () {

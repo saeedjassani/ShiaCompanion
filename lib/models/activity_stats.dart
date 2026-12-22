@@ -345,7 +345,7 @@ class ActivitySummary {
   int get currentStreak {
     var cursor = _now;
     if (!_activeDays.contains(cursor)) {
-      cursor = cursor.subtract(const Duration(days: 1));
+      cursor = _previousDay(cursor);
       if (!_activeDays.contains(cursor)) return 0;
     }
     var streak = 0;
