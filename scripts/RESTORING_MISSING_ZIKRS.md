@@ -45,14 +45,11 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    uniform Mafatih/Baqiyat material. Check Step 1.5 duplicates first: `I27`
    turned out to be `I24`'s tab, and the `I` series has several more
    compilations (`I9`, `I14`, `I17`, `I24`).
-2. **Calendar pages** - Ramadan nights `AA24 AA36 AA41 AA42 AA44 AA45`
-   (AA36-AA44 share a closing with the live AA33/AA35/AA37/AA38 - that is
-   authentic, not a duplicate), `AC8`, Shawwal `AD1 AD5`, Safar `S2 S3 S4
-   S6 S8`, Rabi `T1 T3 U1`, Rajab `X12 X16 X17` (`X9` is retired to G74; `X18`, the day of the
-   Mab'ath, was restored 2026-12-18 - `X17`, the rest of the night's acts,
-   has the Kaf'ami dua X18's merits mention; link the two when it is done). Give each a `day`
-   pattern in `assets/zikr.json` (see `lib/utils/lunar_date_matcher.dart`;
-   only canonical uids carry `day`).
+2. **Calendar pages** - done 2026-12-22. Restored: Ramadan `AA24 AA36 AA41
+   AA42 AA44 AA45`, Shawwal `AD1 AD5`, Safar `S3 S6`, Rabi `T1 T3 U1`,
+   Rajab `X12 X17`. Retired, as pages that only report what happened that
+   day: `S2` into S3's merits, `S4 S8` into S6's, `AC8` into AC5's, `X16`
+   into X17's. X17 is the Kaf'ami dua X18's merits mention; they link.
 3. **Odds and ends** - `E98`, `E145`, `G25 G27 G32`; plus
    `AI17`'s Masjid Sa'sa'ah section, which is not live anywhere (AI17
    itself retired to AI16 in session 6 of the Ziyarat Guide - check).

@@ -13,49 +13,50 @@
   {
    "uid": "AA24",
    "title": "The 6th Of Ramadan",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 377
   },
   {
    "uid": "AA36",
    "title": "Dua for the 24th Night of Ramadhan",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 3270,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "AA41",
    "title": "Dua for the 28th Night of Ramadhan",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 3234,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "AA42",
    "title": "Dua for the 29th Night of Ramadhan",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 2942,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "AA44",
    "title": "Dua for the 30th Night of Ramadhan",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 3466,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "AA45",
    "title": "30th of Ramadhan",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 4048,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "AC8",
    "title": "The 7th Day Of Zilhajj",
-   "kind": "prose-only",
-   "itemsBytes": 230
+   "kind": "retired",
+   "itemsBytes": 230,
+   "retiredTo": "AC5"
   },
   {
    "uid": "AC9",
@@ -67,13 +68,13 @@
   {
    "uid": "AD1",
    "title": "1st Night of Shawwal",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 4760
   },
   {
    "uid": "AD5",
    "title": "The Sermon on the Eid ul Fitr",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 18063
   },
   {
@@ -1324,49 +1325,52 @@
   {
    "uid": "S2",
    "title": "The First Day Of Safar",
-   "kind": "has-arabic",
-   "itemsBytes": 1401
+   "kind": "retired",
+   "itemsBytes": 1401,
+   "retiredTo": "S3"
   },
   {
    "uid": "S3",
    "title": "The Third Of Safar",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 1464
   },
   {
    "uid": "S4",
    "title": "The Seventh Of Safar",
-   "kind": "prose-only",
-   "itemsBytes": 445
+   "kind": "retired",
+   "itemsBytes": 445,
+   "retiredTo": "S6"
   },
   {
    "uid": "S6",
    "title": "28th of Safar",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 5151
   },
   {
    "uid": "S8",
    "title": "The Last Day Of Safar",
-   "kind": "prose-only",
-   "itemsBytes": 497
+   "kind": "retired",
+   "itemsBytes": 497,
+   "retiredTo": "S6"
   },
   {
    "uid": "T1",
    "title": "1st, 8th & 9th of Rabi al Awwal",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 2839
   },
   {
    "uid": "T3",
    "title": "17th of Rabi al Awwal (Birthday of Holy Prophet (s))",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 2676
   },
   {
    "uid": "U1",
    "title": "Aamal of the Month of Rabi al Saani",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 362
   },
   {
@@ -1379,20 +1383,21 @@
   {
    "uid": "X12",
    "title": "(f) Fifteenth of Rajab",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 12370,
    "hasHistoricTransliteration": true
   },
   {
    "uid": "X16",
    "title": "Kalaam Ibn Battutah",
-   "kind": "prose-only",
-   "itemsBytes": 3321
+   "kind": "retired",
+   "itemsBytes": 3321,
+   "retiredTo": "X17"
   },
   {
    "uid": "X17",
    "title": "(i) Remaining Aamal of Laylat al Mab'as",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 10564
   },
   {

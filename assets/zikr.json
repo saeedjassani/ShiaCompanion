@@ -586,6 +586,11 @@
     "slug": "the-1st-day-of-ramadhan",
     "day": "09-01"
   },
+  "AA24": {
+    "title": "The 6th Day of Ramazan",
+    "slug": "the-6th-of-ramadan",
+    "day": "09-06"
+  },
   "AA25": {
     "title": "The 13th Night of Ramazan",
     "slug": "the-13th-night-of-ramadhan",
@@ -656,6 +661,11 @@
     "slug": "dua-for-the-23rd-night-of-ramadhan",
     "day": "N09-23"
   },
+  "AA36": {
+    "title": "Dua for the 24th Night of Ramazan",
+    "slug": "dua-for-the-24th-night-of-ramadhan",
+    "day": "N09-24"
+  },
   "AA37": {
     "title": "Dua for the 25th Night of Ramazan",
     "slug": "dua-for-the-25th-night-of-ramadhan",
@@ -681,12 +691,35 @@
     "slug": "dua-for-the-27th-night-of-ramadhan",
     "day": "N09-27"
   },
+  "AA41": {
+    "title": "Dua for the 28th Night of Ramazan",
+    "slug": "dua-for-the-28th-night-of-ramadhan",
+    "day": "N09-28"
+  },
+  "AA42": {
+    "title": "Dua for the 29th Night of Ramazan",
+    "slug": "dua-for-the-29th-night-of-ramadhan",
+    "day": "N09-29"
+  },
   "AA43": {
     "title": "Last Night of Ramazan",
     "slug": "last-night-of-ramadhan",
     "day": [
       "N09-29",
       "N09-30"
+    ]
+  },
+  "AA44": {
+    "title": "Dua for the 30th Night of Ramazan",
+    "slug": "dua-for-the-30th-night-of-ramadhan",
+    "day": "N09-30"
+  },
+  "AA45": {
+    "title": "The Last Day of Ramazan",
+    "slug": "30th-of-ramadhan",
+    "day": [
+      "09-29",
+      "09-30"
     ]
   },
   "AA46": {
@@ -864,7 +897,8 @@
     "slug": "first-ten-days-of-zilhajj",
     "slugAliases": [
       "zilhajj",
-      "the-fifteenth-of-zilhajj"
+      "the-fifteenth-of-zilhajj",
+      "the-7th-day-of-zilhajj"
     ],
     "day": [
       "12-01",
@@ -904,6 +938,11 @@
     ],
     "day": "12-01"
   },
+  "AD1": {
+    "title": "Aamal of the Night of Eid al-Fitr (1st of Shawwal)",
+    "slug": "1st-night-of-shawwal",
+    "day": "N10-01"
+  },
   "AD2": {
     "title": "Prayers & Duas of the Night of Eid al-Fitr",
     "slug": "prayers-du-as-of-night-of-eid-ul-fitr",
@@ -921,6 +960,11 @@
       "10-01",
       "12-10"
     ]
+  },
+  "AD5": {
+    "title": "Sermon of Eid al-Fitr",
+    "slug": "the-sermon-on-the-eid-ul-fitr",
+    "day": "10-01"
   },
   "AE17": {
     "title": "Ziyarat of Abd al-Azim al-Hasani",
@@ -3573,14 +3617,40 @@
     "slug": "the-month-of-safar",
     "day": "02-*"
   },
+  "S3": {
+    "title": "3rd of Safar",
+    "slug": "the-third-of-safar",
+    "slugAliases": [
+      "the-first-day-of-safar"
+    ],
+    "day": "02-03"
+  },
   "S5": {
     "title": "20th Safar (Arbaeen - 40th Day)",
     "slug": "20th-safar-arbaeen-40th-day",
     "day": "02-20"
   },
+  "S6": {
+    "title": "28th of Safar (Demise of the Holy Prophet (s.a.w.a.))",
+    "slug": "28th-of-safar",
+    "slugAliases": [
+      "the-seventh-of-safar",
+      "the-last-day-of-safar"
+    ],
+    "day": "02-28"
+  },
   "S7|G3": {
     "title": "Ziyarat on the Day of Arbaeen; The Twentieth of Safar",
     "slug": "ziyarah-on-the-day-of-arbaeen-the-twentieth-of-safar"
+  },
+  "T1": {
+    "title": "1st, 8th & 9th of Rabi al-Awwal",
+    "slug": "1st-8th-9th-of-rabi-al-awwal",
+    "day": [
+      "03-01",
+      "03-08",
+      "03-09"
+    ]
   },
   "T2": {
     "title": "Aamal from the 12th to 17th Nights of Rabi al-Awwal",
@@ -3591,9 +3661,19 @@
       "N03-17"
     ]
   },
+  "T3": {
+    "title": "17th of Rabi al-Awwal (Birthday of the Holy Prophet (s.a.w.a.))",
+    "slug": "17th-of-rabi-al-awwal-birthday-of-holy-prophet-s",
+    "day": "03-17"
+  },
   "TR~D1": {
     "title": "Taqibaat of Namaz",
     "slug": "taqeebaat-e-namaz"
+  },
+  "U1": {
+    "title": "Fast of the 10th of Rabi al-Thani",
+    "slug": "aamal-of-the-month-of-rabi-al-saani",
+    "day": "04-10"
   },
   "V2|G52": {
     "title": "Ziyarat of Lady Fatimah al-Zahra (s.a.)",
@@ -3637,6 +3717,14 @@
       "07-13"
     ]
   },
+  "X12": {
+    "title": "Aamal of the 15th of Rajab (Night & Day)",
+    "slug": "f-fifteenth-of-rajab",
+    "day": [
+      "N07-15",
+      "07-15"
+    ]
+  },
   "X13": {
     "title": "Ziyarat on the 15th of Rajab",
     "slug": "ziyarah-on-the-15th-of-rajab",
@@ -3651,6 +3739,17 @@
     "title": "Aamal of Laylat al-Mab'ath (27th Night)",
     "slug": "h-aamal-of-laylat-al-mab-as-27th-night",
     "day": "N07-27"
+  },
+  "X17": {
+    "title": "Dua of the Mab'ath: Bil-Tajalli al-A'zam",
+    "slug": "i-remaining-aamal-of-laylat-al-mab-as",
+    "slugAliases": [
+      "kalaam-ibn-battutah"
+    ],
+    "day": [
+      "N07-27",
+      "07-27"
+    ]
   },
   "X18": {
     "title": "Aamal of the Day of Mab'ath (27th of Rajab)",
