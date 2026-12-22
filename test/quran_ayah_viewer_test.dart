@@ -27,6 +27,8 @@ Future<void> _pump(
   int? bookmarkLineIndex,
   Set<VerseKey> savedVerses = const {},
   Set<VerseKey> notedVerses = const {},
+  EdgeInsets listPadding = EdgeInsets.zero,
+  ValueNotifier<bool>? chromeVisible,
   bool settle = true,
 }) async {
   await tester.pumpWidget(
@@ -46,6 +48,8 @@ Future<void> _pump(
           initialBookmarkLineIndex: bookmarkLineIndex,
           savedVerses: savedVerses,
           notedVerses: notedVerses,
+          listPadding: listPadding,
+          chromeVisible: chromeVisible,
           onAyahPositionChanged: onAyahPosition,
           onAyahAction: onAyahAction,
         ),
@@ -591,6 +595,52 @@ void main() {
             reason: 'the verse the bottom edge cuts has not been read');
       }
     });
+
+    for (final chromeShown in [true, false]) {
+      testWidgets(
+          'a verse behind the bottom bar has not been read, '
+          'with the bars ${chromeShown ? 'showing' : 'hidden'}',
+          (tester) async {
+        final chromeVisible = ValueNotifier(chromeShown);
+        addTearDown(chromeVisible.dispose);
+        final reports = <QuranReadingPosition>[];
+        await _pump(
+          tester,
+          content: _surahContent(ayahs: 40),
+          surahNumber: 1,
+          listPadding: const EdgeInsets.symmetric(vertical: 100),
+          chromeVisible: chromeVisible,
+          onAyahPosition: reports.add,
+        );
+
+        final screenBottom = tester.getRect(find.byType(ListView)).bottom -
+            (chromeShown ? 100 : 0);
+        await tester.drag(find.byType(ListView), const Offset(0, -600));
+        await tester.pumpAndSettle();
+        // Wherever the edge falls in a verse.
+        for (var i = 0; i < 6; i++) {
+          await tester.drag(find.byType(ListView), const Offset(0, -45));
+          await tester.pumpAndSettle();
+          final last = reports.last.lastVisibleVerse.ayah!;
+          expect(
+            tester.getRect(find.text('Translation of ayah $last')).bottom,
+            lessThanOrEqualTo(screenBottom),
+          );
+          if (find.textContaining('(${last + 2})').evaluate().isEmpty) continue;
+          expect(
+            tester.getRect(find.textContaining('(${last + 2})')).top,
+            greaterThan(screenBottom),
+            reason: 'every verse clear of the bar counts',
+          );
+        }
+
+        for (var i = 0; i < 20; i++) {
+          await tester.drag(find.byType(ListView), const Offset(0, -400));
+          await tester.pumpAndSettle();
+        }
+        expect(reports.last.lastVisibleVerse, const VerseKey(1, 40));
+      });
+    }
 
     testWidgets('at the end of the surah every verse has been on screen',
         (tester) async {

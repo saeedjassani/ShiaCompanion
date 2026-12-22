@@ -1388,9 +1388,14 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
     if (ayahIndex == null || !controller.hasClients) return topSpanIndex;
     final lastSpanIndex = ayahIndex.spans.length - 1;
     final position = controller.position;
+    // In the list's own coordinates, which start below its top padding.
+    // Hidden chrome covers nothing at the foot.
+    final covered = widget.chromeVisible?.value ?? true
+        ? widget.listPadding.bottom
+        : 0;
     final bottom = _itemAtScrollOffset(
       tabIndex,
-      position.pixels + position.viewportDimension - widget.listPadding.bottom,
+      position.pixels + position.viewportDimension - _listTopPadding - covered,
     );
 
     int cut;
