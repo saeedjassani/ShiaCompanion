@@ -165,6 +165,25 @@ List<UniversalData> applyFavoriteOrder(
   return [for (final entry in decorated) entry.favorite];
 }
 
+/// What a reorder publishes: the server's own list, so that nothing another
+/// device added or removed meanwhile is undone, with this device's unsent
+/// changes and the order in [orderedKeys] applied. [localFavorites] stand in
+/// when the account has no list yet ([remoteFavorites] is null).
+List<UniversalData> reorderedRemoteFavorites({
+  required Iterable<UniversalData>? remoteFavorites,
+  required Iterable<UniversalData> localFavorites,
+  required Iterable<PendingFavoriteOperation> pendingOperations,
+  required Iterable<String> orderedKeys,
+}) {
+  return applyFavoriteOrder(
+    applyPendingFavoriteOperations(
+      remoteFavorites ?? localFavorites,
+      pendingOperations,
+    ),
+    orderedKeys,
+  );
+}
+
 List<UniversalData> applyPendingFavoriteOperations(
   Iterable<UniversalData> favorites,
   Iterable<PendingFavoriteOperation> operations,

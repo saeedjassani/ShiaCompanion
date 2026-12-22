@@ -62,12 +62,17 @@ class SyncedData {
     ]);
   }
 
+  /// More than any one load should take: its reads give up after 8 seconds.
+  /// One that takes longer carries on behind, but no longer holds up what
+  /// comes after - the Azan schedule, reminders and widgets.
+  static const Duration _loadLimit = Duration(seconds: 15);
+
   static Future<void> _guarded(
     String name,
     Future<void> Function() load,
   ) async {
     try {
-      await load();
+      await load().timeout(_loadLimit);
     } catch (error) {
       debugPrint('Unable to load synced $name: $error');
     }

@@ -89,7 +89,9 @@ class PreferencesSyncService {
           .timeout(const Duration(seconds: 8));
       final data = snapshot.data();
       if (data == null || data.isEmpty) {
-        await _write(userId, _currentValues());
+        // Not waited for, here or below: offline, a write's future never
+        // completes, and start-up waits for this.
+        unawaited(_write(userId, _currentValues()));
         return;
       }
       await _applyRemote(data);
@@ -234,7 +236,7 @@ class PreferencesSyncService {
       await SP.prefs.setString(QuranListenReciter.prefKey, reciter);
     } else if (reciter == null && localReciter != null) {
       // Chosen on this device before the choice synced: share it.
-      await _pushIfSignedIn({_quranReciterField: localReciter});
+      unawaited(_pushIfSignedIn({_quranReciterField: localReciter}));
     }
 
     final shortcuts = data[_homeShortcutsField];
@@ -244,7 +246,7 @@ class PreferencesSyncService {
       );
     } else if (HomeShortcutsStore.instance.isCustomized) {
       // Chosen on this device before shortcuts synced at all: share it.
-      await pushHomeShortcuts(HomeShortcutsStore.instance.ids);
+      unawaited(pushHomeShortcuts(HomeShortcutsStore.instance.ids));
     }
   }
 
