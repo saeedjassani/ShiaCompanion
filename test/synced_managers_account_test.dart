@@ -127,6 +127,89 @@ Future<void> main() async {
     await settle();
   }
 
+  for (final manager in _managers) {
+    group(manager.name, () {
+      setUp(() async {
+        firestore.reset();
+        SharedPreferences.setMockInitialValues({});
+        await SP.init();
+        await switchTo(manager, null);
+        expect(manager.items(), isEmpty);
+
+        // Two accounts, each with something of its own.
+        await switchTo(manager, 'a');
+        await manager.add(1);
+        await settle();
+        await switchTo(manager, 'b');
+        expect(manager.items(), isEmpty);
+        await manager.add(2);
+        await settle();
+        await switchTo(manager, null);
+        expect(manager.items(), isEmpty);
+      });
+
+      test('signing out during a slow load leaves nothing of the account '
+          'behind', () async {
+        auth.userId = 'a';
+        firestore.holdReads();
+        final loading = manager.load(force: true);
+        await settle();
+        auth.userId = null;
+        final afterSignOut = manager.load(force: true);
+        await settle();
+        firestore.releaseReads();
+        await Future.wait([loading, afterSignOut]);
+        await settle();
+
+        expect(manager.items(), isEmpty);
+        await manager.add(3);
+        await settle();
+        expect(manager.items(), {3});
+
+        // What was kept while signed out joins the next account; the first
+        // account's data does not.
+        await switchTo(manager, 'b');
+        expect(manager.items(), {2, 3});
+        await switchTo(manager, 'a');
+        expect(manager.items(), {1});
+      });
+
+      test('a load the account changes under loads the new one', () async {
+        auth.userId = 'a';
+        firestore.holdReads();
+        final loading = manager.load(force: true);
+        await settle();
+        auth.userId = 'b';
+        firestore.releaseReads();
+        await loading;
+        await settle();
+        expect(manager.items(), {2});
+
+        await manager.add(4);
+        await settle();
+        await switchTo(manager, 'a');
+        expect(manager.items(), {1});
+        await switchTo(manager, 'b');
+        expect(manager.items(), {2, 4});
+      });
+
+      test('a forced load during another waits and reads again', () async {
+        await switchTo(manager, 'a');
+        firestore
+          ..reads.clear()
+          ..holdReads();
+        final loading = manager.load(force: true);
+        await settle();
+        final again = [manager.load(force: true), manager.load(force: true)];
+        final joined = manager.load();
+        firestore.releaseReads();
+        await Future.wait([loading, joined, ...again]);
+        expect(firestore.reads, hasLength(2));
+        expect(manager.items(), {1});
+      });
+    });
+  }
+
   group('favorites', () {
     final manager = FavoritesManager.instance;
 

@@ -41,6 +41,7 @@ class FavoritesManager extends ChangeNotifier {
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _listener;
   Map<String, String>? _bookTitleLookup;
   Future<void>? _loadFavoritesFuture;
+  Future<void>? _reloadFuture;
   Future<void> _storageWriteQueue = Future.value();
   List<UniversalData> _favorites = const [];
   List<UniversalData> _pendingGuestFavorites = const [];
@@ -101,8 +102,14 @@ class FavoritesManager extends ChangeNotifier {
   /// Pass [force] after an auth change, or anywhere else the remote document
   /// has to be re-read and merged rather than assumed current.
   Future<void> loadFavorites({bool force = false}) async {
-    if (_loadFavoritesFuture != null) {
-      return _loadFavoritesFuture!;
+    final loading = _loadFavoritesFuture;
+    if (loading != null) {
+      if (!force) return loading;
+      // What is loading may be the account just left: read again after it.
+      return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
+        _reloadFuture = null;
+        return loadFavorites(force: true);
+      });
     }
 
     if (!force && _isLoadedForCurrentUser) {
@@ -163,6 +170,9 @@ class FavoritesManager extends ChangeNotifier {
     }
 
     final remoteRead = await _loadRemoteFavorites(user.uid);
+    // The account changed meanwhile: this one's data must not be shown, or
+    // kept, as the next one's.
+    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
     final legacyRealtimeFavorites = remoteRead.succeeded && remoteRead.exists
         ? const <UniversalData>[]
         : await _loadLegacyRealtimeFavorites(user.uid);

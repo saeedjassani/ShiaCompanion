@@ -40,6 +40,7 @@ class SavedVersesManager extends ChangeNotifier {
 
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _listener;
   Future<void>? _loadFuture;
+  Future<void>? _reloadFuture;
   Future<void> _storageWriteQueue = Future.value();
 
   /// Serializes remote transactions: two in flight at once can commit in
@@ -83,7 +84,15 @@ class SavedVersesManager extends ChangeNotifier {
   }
 
   Future<void> loadSavedVerses({bool force = false}) async {
-    if (_loadFuture != null) return _loadFuture!;
+    final loading = _loadFuture;
+    if (loading != null) {
+      if (!force) return loading;
+      // What is loading may be the account just left: read again after it.
+      return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
+        _reloadFuture = null;
+        return loadSavedVerses(force: true);
+      });
+    }
     if (!force && _isLoadedForCurrentUser) return;
 
     final completer = Completer<void>();
@@ -123,6 +132,9 @@ class SavedVersesManager extends ChangeNotifier {
     if (!cachedState.isEmpty) _updateState(cachedState);
 
     final remoteRead = await _loadRemoteState(user.uid);
+    // The account changed meanwhile: this one's data must not be shown, or
+    // kept, as the next one's.
+    if (_auth.currentUser?.uid != user.uid) return _loadInternal();
     final shouldImportGuestState =
         (isGuestToUserTransition ||
             SP.prefs.getBool(_guestImportPendingKey) == true) &&
@@ -564,6 +576,7 @@ class SavedVersesManager extends ChangeNotifier {
     unawaited(_listener?.cancel());
     _listener = null;
     _loadFuture = null;
+    _reloadFuture = null;
     _storageWriteQueue = Future.value();
     _state = SavedVersesState.empty;
     _pendingGuestImportState = SavedVersesState.empty;

@@ -13,6 +13,9 @@ class _FakeRemote implements ActivityStatsRemote {
   Map<String, DeviceActivity>? stored;
   int fetches = 0;
   int pushes = 0;
+
+  /// When set, fetches hang until it completes.
+  Completer<void>? holdFetch;
   bool failPush = false;
 
   /// When set, pushes hang until it completes - a write on a slow connection
@@ -25,6 +28,7 @@ class _FakeRemote implements ActivityStatsRemote {
   @override
   Future<Map<String, DeviceActivity>?> fetch(String userId) async {
     fetches++;
+    if (holdFetch != null) await holdFetch!.future;
     return stored == null ? null : Map.of(stored!);
   }
 
@@ -458,6 +462,28 @@ void main() {
       await store.pullAndMerge();
       expect(store.otherDevices, isEmpty);
     });
+
+    for (final fails in [false, true]) {
+      test('signing out during a slow pull that ${fails ? 'fails' : 'succeeds'} '
+          'keeps none of the account', () async {
+        remote.userId = 'u1';
+        remote.stored = {
+          'tablet': const DeviceActivity().recordZikr('G3', day1),
+        };
+        await store.pullAndMerge();
+        expect(store.otherDevices, isNotEmpty);
+
+        final fetch = remote.holdFetch = Completer();
+        final pulling = store.pullAndMerge();
+        await pumpEventQueue();
+        remote.userId = null;
+        final afterSignOut = store.pullAndMerge();
+        fails ? fetch.completeError('offline') : fetch.complete();
+        await Future.wait([pulling, afterSignOut]);
+
+        expect(store.otherDevices, isEmpty);
+      });
+    }
   });
 
   group('CommunityStatsService', () {
