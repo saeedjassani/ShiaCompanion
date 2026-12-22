@@ -76,7 +76,7 @@ class _ZikrCounterState extends State<ZikrCounter> {
                 minHeight: ZikrCounter.panelHeight,
               ),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 4, 4, 14),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 14),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

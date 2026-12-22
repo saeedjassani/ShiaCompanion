@@ -114,4 +114,22 @@ void main() {
     // Nothing done yet, so nothing to undo.
     expect(find.text('Undo'), findsNothing);
   });
+
+  testWidgets('a count can be typed in Persian digits', (tester) async {
+    await seed(tester, {QazaEntryType.fajr: (remaining: 1, completed: 0)});
+    await pump(tester);
+
+    await tester.tap(find.bySemanticsLabel('More for Fajr'));
+    await settle(tester);
+    await tester.tap(find.text('Edit count'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).first, '۱۲');
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+
+    expect(
+      QazaTrackerManager.instance.state.countFor(QazaEntryType.fajr).remaining,
+      12,
+    );
+  });
 }

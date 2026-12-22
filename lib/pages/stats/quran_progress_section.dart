@@ -6,7 +6,7 @@ import '../../utils/quran_index.dart';
 import 'stats_widgets.dart';
 import '../../l10n/l10n.dart';
 
-final NumberFormat _count = NumberFormat.decimalPattern();
+NumberFormat get _count => NumberFormat.decimalPattern();
 
 String _surahName(int surah) =>
     surahInfoFor(surah)?.displayName ?? L10n.current.quranSurahNumber(surah);

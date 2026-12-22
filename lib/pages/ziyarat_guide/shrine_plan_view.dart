@@ -301,6 +301,7 @@ class ShrinePlanCard extends StatelessWidget {
       button: true,
       label: l10n.ziyaratGuideOpenMap,
       excludeSemantics: true,
+      onTap: () => _open(context),
       child: Material(
         color: colors.surface,
         shape: RoundedRectangleBorder(
@@ -1608,6 +1609,7 @@ class _HintCard extends StatelessWidget {
       button: true,
       label: '${l10n.ziyaratGuideMapHint} ${l10n.ziyaratGuideMapPlaces}',
       excludeSemantics: true,
+      onTap: onList,
       child: Material(
         type: MaterialType.transparency,
         child: Ink(

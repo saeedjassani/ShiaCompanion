@@ -51,7 +51,7 @@ class _NewsPageState extends State<NewsPage> {
   List<RssItem>? _items;
   bool _failed = false;
 
-  static final DateFormat _dateFormat = DateFormat('d MMM y');
+  static DateFormat get _dateFormat => DateFormat('d MMM y');
 
   @override
   void initState() {

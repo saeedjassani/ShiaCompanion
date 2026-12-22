@@ -370,7 +370,7 @@ class _GoToVersePickerState extends State<GoToVersePicker> {
                   final from = index * _rangeSize + 1;
                   final to = math.min(from + _rangeSize - 1, count);
                   return ChoicePill(
-                    label: '$from–$to',
+                    label: localizeDigits('$from–$to', context.l10n),
                     semanticsLabel: context.l10n.goToVerseRange(from, to),
                     selected: from == _rangeStart,
                     onTap: () => setState(() => _rangeStart = from),

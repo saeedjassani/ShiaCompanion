@@ -38,7 +38,7 @@ class MyStatsPage extends StatefulWidget {
 }
 
 class _MyStatsPageState extends State<MyStatsPage> {
-  static final NumberFormat _count = NumberFormat.decimalPattern();
+  static NumberFormat get _count => NumberFormat.decimalPattern();
 
   CommunityStats? _community;
 
@@ -284,7 +284,7 @@ class _RankedZikrList extends StatelessWidget {
 
   final List<(String uid, String title, int count)> entries;
 
-  static final NumberFormat _count = NumberFormat.decimalPattern();
+  static NumberFormat get _count => NumberFormat.decimalPattern();
 
   @override
   Widget build(BuildContext context) {
@@ -346,8 +346,8 @@ class _TotalsTiles extends StatelessWidget {
   final List<StatsMetric> metrics;
   final ValueChanged<StatsMetric> onSelect;
 
-  static final NumberFormat _count = NumberFormat.decimalPattern();
-  static final NumberFormat _compact = NumberFormat.compact();
+  static NumberFormat get _count => NumberFormat.decimalPattern();
+  static NumberFormat get _compact => NumberFormat.compact();
 
   @override
   Widget build(BuildContext context) {
@@ -615,7 +615,7 @@ class _CommunitySection extends StatelessWidget {
                   values: [for (final day in stats.days) day.recitations],
                   labels: [
                     for (final day in stats.days)
-                      DateFormat('E').format(day.day).substring(0, 1),
+                      shortWeekdayName(day.day.weekday, l10n),
                   ],
                   tooltips: [
                     for (final day in stats.days)

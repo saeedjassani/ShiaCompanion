@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../constants.dart';
+import '../l10n/digits_input_formatter.dart';
 import '../l10n/l10n.dart';
 import '../models/tasbeeh_state.dart';
 import '../services/analytics_service.dart';
@@ -599,7 +600,9 @@ class _TasbeehSettingsState extends State<_TasbeehSettings> {
   late final List<TextEditingController> _controllers = [
     for (var i = 0; i < _fields; i++)
       TextEditingController(
-        text: i < widget.targets.length ? '${widget.targets[i]}' : '',
+        text: i < widget.targets.length
+            ? localizeDigits('${widget.targets[i]}')
+            : '',
       ),
   ];
 
@@ -614,8 +617,8 @@ class _TasbeehSettingsState extends State<_TasbeehSettings> {
   void _targetsChanged() {
     widget.onTargets([
       for (final controller in _controllers)
-        if ((int.tryParse(controller.text.trim()) ?? 0) > 0)
-          int.parse(controller.text.trim()),
+        if (parseTypedInt(controller.text) case final target? when target > 0)
+          target,
     ]);
   }
 
@@ -659,7 +662,7 @@ class _TasbeehSettingsState extends State<_TasbeehSettings> {
                   controller: _controllers[i],
                   keyboardType: TextInputType.number,
                   inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
+                    const DigitsInputFormatter(),
                     LengthLimitingTextInputFormatter(5),
                   ],
                   textAlign: TextAlign.center,

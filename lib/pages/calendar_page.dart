@@ -680,8 +680,8 @@ class _DayCell extends StatelessWidget {
 
     var fill = tone?.tint ?? Colors.transparent;
     var border = tone?.line ?? Colors.transparent;
-    var foreground = inMonth ? colors.text : colors.chevron;
-    var muted = inMonth ? colors.textMuted : colors.chevron;
+    var foreground = inMonth ? colors.text : colors.textMuted;
+    var muted = colors.textMuted;
     if (isToday) border = colors.accent;
     if (isSelected) {
       fill = colors.accent;
