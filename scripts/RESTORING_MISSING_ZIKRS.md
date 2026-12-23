@@ -63,7 +63,9 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    `E145` (release from prison) and `G32` (ziyarat on another's behalf), read
    against Bihar al-Anwar, which quotes E145 from Muhaj al-Da'awat and G32
    from Tahdhib al-Ahkam. Its E98 differs in a few words (لِاَمْرٍ ... مِنَّا,
-   فَاَذَقْتَهٗ); ours keeps Mafatih's, from our history. Retired, as pages that only
+   فَاَذَقْتَهٗ); ours keeps Mafatih's, from our history. In G32 tab 2, two
+   words follow Bihar (بِاَوْلِيَاۤئِكَ, عَلَيْهِ), as our old English did, over the
+   old Arabic (بِاَوْلِيَاۤئِهِ, عَلَيْهِمْ). Retired, as pages that only
    point elsewhere: `G25` into X4 and `G27` into G12. Still to check:
    `AI17`'s Masjid Sa'sa'ah section, which is not live anywhere (AI17
    itself retired to AI16 in session 6 of the Ziyarat Guide - check).
