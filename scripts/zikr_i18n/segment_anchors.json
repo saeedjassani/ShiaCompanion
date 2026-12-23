@@ -8474,6 +8474,9 @@
     "e:onthefirstdayoframazanrecite",
     "a:اللهمانياسالكباسمكالذيدانلهكلشيو"
   ],
+  "AA24": [
+    "e:onthesixthoframazanofferatwounit"
+  ],
   "AA25": [
     "e:13thnight",
     "e:batheatthisnight",
@@ -35142,8 +35145,26 @@
   "S5": [
     "e:onthisdayvisitthetombofimamalhus"
   ],
+  "T1": [
+    "e:onthe1stofrabialawwalfastinthank",
+    "e:visitthembothonthisdayorreciteth",
+    "e:onthe8thvisitimamalhasanalaskari",
+    "e:onthe9thgivecharityfeedthebeliev",
+    "e:spendgenerouslyonyourfamilyonthe"
+  ],
   "T2": [
     "e:onthe12thofrabialawwalofferatwou"
+  ],
+  "T3": [
+    "e:performghuslontheseventeenthofra",
+    "e:fastonthisday",
+    "e:visittheholyprophetsawaorreciteh",
+    "e:recitetheziyaratofimamalionthepr",
+    "e:whenthesuniswellupofferatwounitp",
+    "e:honorthedaygivecharitydogoodbrin"
+  ],
+  "U1": [
+    "e:onthetenthofrabialthanifastintha"
   ],
   "W1": [
     "e:onthisdayholdconsolationceremoni",

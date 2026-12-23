@@ -16,7 +16,7 @@ real, correctly-formatted content — not just a title.
 **Done:** every favorited missing uid (the eight passes below). Of the 209
 *unfavorited* missing uids listed in
 [unfavorited_missing_zikrs.json](unfavorited_missing_zikrs.json), 7 are
-old menu nodes (skip), 113 are retired, 52 are restored (F16-F65,
+old menu nodes (skip), 118 are retired, 67 are restored (F16-F65,
 E131-E136, P1; and for the Ziyarat Guide, 2026-11-09: AE3, AE17, AM3,
 AP8, AQ2 as tabbed shrine entries, with AE4-AE8, AE16, AM2, AP9, AP11,
 AP13, AQ1, AQ3, AQ4 retired into them; 2026-11-15, Najaf and Kufa: AK4,
@@ -38,8 +38,10 @@ taweez: I42, I45, I46, I48, I50, I59, I71, I73, I84, I89, I91, with I40 and
 I47 retired into I46, I79 into I78, I90 into I89, I92/I93 into I91 and I95
 into I62 - see "I40-I95" below; and funeral rites and aqiqah: I114, Mafatih's
 chapter on death in eight tabs, with I116-I118 and I120-I126 retired into it,
-I102 with I103, and I113 into E81's merits).
-**37 remain** (19 with Arabic, 18 prose-only),
+I102 with I103, and I113 into E81's merits; and the calendar pages: AA24,
+AA36, AA41, AA42, AA44, AA45, AD1, AD5, S3, S6, T1, T3, U1, X12, X17, with S2,
+S4, S8, X16 and AC8 retired into their neighbours).
+**17 remain** (8 with Arabic, 9 prose-only),
 each still marked `has-arabic`/`prose-only` in that JSON. When a batch
 ships, set its uids' `kind` to `restored`/`retired` there and recount
 `counts`.
@@ -52,14 +54,11 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    with nothing to recite. When comparing later batches (Step 1.5), `I27`
    turned out to be `I24`'s tab, and the `I` series has several more
    compilations (`I9`, `I14`, `I17`, `I24`).
-2. **Calendar pages** - Ramadan nights `AA24 AA36 AA41 AA42 AA44 AA45`
-   (AA36-AA44 share a closing with the live AA33/AA35/AA37/AA38 - that is
-   authentic, not a duplicate), `AC8`, Shawwal `AD1 AD5`, Safar `S2 S3 S4
-   S6 S8`, Rabi `T1 T3 U1`, Rajab `X12 X16 X17` (`X9` is retired to G74; `X18`, the day of the
-   Mab'ath, was restored 2026-12-18 - `X17`, the rest of the night's acts,
-   has the Kaf'ami dua X18's merits mention; link the two when it is done). Give each a `day`
-   pattern in `assets/zikr.json` (see `lib/utils/lunar_date_matcher.dart`;
-   only canonical uids carry `day`).
+2. **Calendar pages** - done 2026-12-22. Restored: Ramadan `AA24 AA36 AA41
+   AA42 AA44 AA45`, Shawwal `AD1 AD5`, Safar `S3 S6`, Rabi `T1 T3 U1`,
+   Rajab `X12 X17`. Retired, as pages that only report what happened that
+   day: `S2` into S3's merits, `S4 S8` into S6's, `AC8` into AC5's, `X16`
+   into X17's. X17 is the Kaf'ami dua X18's merits mention; they link.
 3. **Odds and ends** - `E98`, `E145`, `G25 G27 G32`; plus
    `AI17`'s Masjid Sa'sa'ah section, which is not live anywhere (AI17
    itself retired to AI16 in session 6 of the Ziyarat Guide - check).

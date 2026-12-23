@@ -586,6 +586,21 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   'B2': RetiredZikrRedirect('B1', tabIndex: 1),
   'AE1': RetiredZikrRedirect('B1', tabIndex: 0),
 
+  /// Calendar pages of Mafatih al-Jinan that only reported what happened on a
+  /// day, with nothing to recite or do. S2 (the 1st of Safar: Siffin, the
+  /// Imam's head brought into Damascus, Zayd ibn Ali) is in the merits of S3
+  /// (3rd of Safar); S4 (the 7th: Imam al-Kazim's birth, the other date for
+  /// Imam al-Hasan's martyrdom) and S8 (the last day: Imam al-Reza's
+  /// martyrdom) are in S6's (28th of Safar); AC8 (7 Dhul Hijjah: Imam
+  /// al-Baqir's martyrdom) is a line of AC5's, as AC9 and AC16 are; and X16
+  /// (Ibn Battutah on the night of the Mab'ath in Najaf) is in X17's (that
+  /// night's dua). Their targets' slugAliases keep the old titles' slugs.
+  'S2': RetiredZikrRedirect('S3'),
+  'S4': RetiredZikrRedirect('S6'),
+  'S8': RetiredZikrRedirect('S6'),
+  'AC8': RetiredZikrRedirect('AC5'),
+  'X16': RetiredZikrRedirect('X17'),
+
   /// Taweez of the Baqiyat al-Salihat, 2026-12-22. I40 (deafness) and I47
   /// (swellings) were pointers to the last four verses of Surah al-Hashr,
   /// which I46 (warts) recites too: its first part names all three.
