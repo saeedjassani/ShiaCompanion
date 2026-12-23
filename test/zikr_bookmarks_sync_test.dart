@@ -91,6 +91,40 @@ void main() {
       expect(restored['B7']!.lineIndex, 0);
     });
 
+    test('a save made before a removal does not bring the bookmark back', () {
+      // Placed offline on one device, removed meanwhile on another, and only
+      // now reaching the account - after a round trip through it.
+      final account = ZikrBookmarksState.fromJson(
+        jsonDecode(
+          jsonEncode(
+            ZikrBookmarksState.empty
+                .save(_bookmark('A1', minute: 1))
+                .remove('A1', DateTime.utc(2026, 9, 30, 12, 5))
+                .toJson(),
+          ),
+        ),
+      );
+      expect(account.save(_bookmark('A1', minute: 3)).isEmpty, isTrue);
+
+      final placedAgain = account.save(_bookmark('A1', line: 8, minute: 6));
+      expect(placedAgain['A1']!.lineIndex, 8);
+      expect(placedAgain.removals, isEmpty);
+    });
+
+    test('a removal counts even where the bookmark has not arrived yet', () {
+      final state = ZikrBookmarksState.empty
+          .remove('A1', DateTime.utc(2026, 9, 30, 12, 5))
+          .save(_bookmark('A1', minute: 3));
+      expect(state.isEmpty, isTrue);
+    });
+
+    test('a guest removal does not touch the account', () {
+      final account = ZikrBookmarksState.empty.save(_bookmark('A1'));
+      final guest = ZikrBookmarksState.empty.remove('A1', DateTime.utc(2027));
+      expect(account.plus(guest)['A1'], isNotNull);
+      expect(account.plus(guest).removals, isEmpty);
+    });
+
     test('nonsense rows are dropped', () {
       final state = ZikrBookmarksState.fromJson({
         'bookmarks': [
@@ -166,6 +200,16 @@ void main() {
       );
       await manager().remove('A1');
       expect(manager().bookmarkFor('A1'), isNull);
+    });
+
+    test('a bookmark can be placed again after a removal dated later', () async {
+      await manager().loadBookmarks();
+      await manager().save(
+        _bookmark('A1').copyWith(updatedAt: DateTime.utc(2099)),
+      );
+      await manager().remove('A1');
+      await manager().save(_bookmark('A1', line: 5));
+      expect(manager().bookmarkFor('A1')!.lineIndex, 5);
     });
 
     test('a bookmark without a line stays on the device only', () async {

@@ -140,24 +140,13 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
-- **Trim Firestore cost of the synced-data managers.** Zikr bookmarks
-  (`lib/services/zikr_bookmarks_manager.dart`, PR #176) copied
-  `SavedVersesManager`'s sync pattern, including two avoidable costs:
-  - **Migration writes one transaction per item.** `_importDeviceBookmarks`
-    (and `SavedVersesManager._importDeviceSavedVerses`) queue each device
-    item separately, and `syncPendingOperations` replays them one
-    transaction each - a user with 30 old bookmarks costs 30 reads + 30
-    writes on first launch. Merge them into the remote doc in a single
-    transaction instead (one read + one write), then clear the queue.
-  - **Each launch reads the doc twice.** `loadX()` does a `get()` and then
-    attaches a snapshot listener whose first server snapshot is billed
-    again. Relying on the listener alone would save one read per manager
-    per launch - but every synced manager (favorites, qaza, recitation
-    tracker, saved verses, bookmarks) does the same, so change them
-    together, not one at a time.
-  - Related correctness gap, not cost: removals leave no tombstone, so a
-    save queued offline on device B resurrects a bookmark (or saved verse)
-    removed meanwhile on device A when B reconnects.
+- **Synced-data managers: one read per launch left on the table, on
+  purpose.** Bookmarks, saved verses and verse notes now replay their queue in
+  one transaction and record removals (`lib/utils/sync_removals.dart`), so a
+  late offline save no longer resurrects an item (2026-12-22). `loadX()` still
+  does a `get()` before attaching its listener: reading through the listener
+  alone would make every offline launch wait out the 8-second timeout, since
+  a listener cannot tell "offline" from "slow" as `get()` does.
 
 - **Use tab-level aliases on the duplicates they were built for.** Links
   can name a tab (`/zikr/<slug>?tab=N`), an alias can show only some tabs

@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import '../models/verse_note.dart';
 import '../utils/quran_index.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/sync_removals.dart';
 import 'verse_notes_sync_policy.dart';
 
 export '../models/verse_note.dart';
@@ -198,7 +199,7 @@ class VerseNotesManager extends ChangeNotifier {
     VerseNotesState state,
   ) {
     return _enqueueStorageWrite(() async {
-      if (state.isEmpty) {
+      if (state.isEmpty && state.removals.isEmpty) {
         await SP.prefs.remove(storageKey);
         return;
       }
@@ -281,25 +282,24 @@ class VerseNotesManager extends ChangeNotifier {
     });
   }
 
-  Future<void> _clearPendingOperation(
+  Future<void> _clearPendingOperations(
     String userId,
-    PendingVerseNoteOperation operation,
+    List<PendingVerseNoteOperation> synced,
   ) {
     return _enqueueStorageWrite(() async {
-      // Only the exact version that was synced: if the reader edited the
-      // same note again while this one was in flight, that newer
-      // operation still has to go up.
-      final synced = jsonEncode(operation.toJson());
+      // Only the exact versions that were synced: if the reader changed the
+      // same item again while these were in flight, that newer operation
+      // still has to go up.
+      final sent = {for (final operation in synced) _encode(operation)};
       final operations = _loadPendingOperations(userId)
-          .where(
-            (pending) =>
-                pending.id != operation.id ||
-                jsonEncode(pending.toJson()) != synced,
-          )
+          .where((pending) => !sent.contains(_encode(pending)))
           .toList(growable: false);
       await _writePendingOperations(userId, operations);
     });
   }
+
+  static String _encode(PendingVerseNoteOperation operation) =>
+      jsonEncode(operation.toJson());
 
   Future<void> _writePendingOperations(
     String userId,
@@ -364,24 +364,12 @@ class VerseNotesManager extends ChangeNotifier {
     await _writeRemote(userId, (current) => current.plus(addition));
   }
 
-  /// With [onlyIfPending], skips [operation] if, by the time its turn comes,
-  /// it is no longer the queued version for its item - a replay working from
-  /// an older copy of the queue must not undo a change made since.
   Future<void> _applyRemoteOperationForUser(
     String userId,
-    PendingVerseNoteOperation operation, {
-    bool onlyIfPending = false,
-  }) {
-    final synced = jsonEncode(operation.toJson());
+    PendingVerseNoteOperation operation,
+  ) {
     return _writeRemote(
       userId,
-      stillWanted: onlyIfPending
-          ? () => _loadPendingOperations(userId).any(
-              (pending) =>
-                  pending.id == operation.id &&
-                  jsonEncode(pending.toJson()) == synced,
-            )
-          : null,
       (current) => applyPendingVerseNoteOperation(current, operation),
     );
   }
@@ -445,14 +433,22 @@ class VerseNotesManager extends ChangeNotifier {
     if (_isReplayingPendingOperations || operations.isEmpty) return;
     _isReplayingPendingOperations = true;
     try {
-      for (final operation in operations) {
-        await _applyRemoteOperationForUser(
-          userId,
-          operation,
-          onlyIfPending: true,
-        );
-        await _clearPendingOperation(userId, operation);
-      }
+      // All in one transaction: a queue of thirty costs one read and one
+      // write, not thirty of each. Whatever is no longer queued by the time
+      // its turn comes was changed or sent since, and must not go up again.
+      var stillQueued = const <PendingVerseNoteOperation>[];
+      await _writeRemote(
+        userId,
+        stillWanted: () {
+          final queued = _loadPendingOperations(userId).map(_encode).toSet();
+          stillQueued = operations
+              .where((operation) => queued.contains(_encode(operation)))
+              .toList(growable: false);
+          return stillQueued.isNotEmpty;
+        },
+        (current) => applyPendingVerseNoteOperations(current, stillQueued),
+      );
+      await _clearPendingOperations(userId, stillQueued);
     } catch (error) {
       debugPrint('VerseNotesManager: Pending operation replay failed: $error');
     } finally {
@@ -481,13 +477,13 @@ class VerseNotesManager extends ChangeNotifier {
 
     // Written here, now, it is the newest note, even if another device with
     // its clock running ahead stamped the one it replaces later.
-    final existing = _state.notes[note.key];
-    final stamped =
-        existing != null && !note.updatedAt.isAfter(existing.updatedAt)
-        ? note.copyWith(
-            updatedAt: existing.updatedAt.add(const Duration(milliseconds: 1)),
-          )
-        : note;
+    // The same goes for the deletion of the last one.
+    final stamped = note.copyWith(
+      updatedAt: stampAfter(note.updatedAt, [
+        _state.notes[note.key]?.updatedAt,
+        _state.removals[note.key],
+      ]),
+    );
     await _applyOperation(PendingVerseNoteOperation.save(stamped));
   }
 
@@ -523,7 +519,7 @@ class VerseNotesManager extends ChangeNotifier {
         _recordPendingOperation(user.uid, operation),
       ]);
       await _applyRemoteOperationForUser(user.uid, operation);
-      await _clearPendingOperation(user.uid, operation);
+      await _clearPendingOperations(user.uid, [operation]);
     } catch (error) {
       debugPrint('VerseNotesManager: Error syncing: $error');
     }

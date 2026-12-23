@@ -141,6 +141,54 @@ void main() {
       expect(unsaved.verses, isEmpty);
     });
 
+    test('a save made before an unsave does not bring the verse back', () {
+      // Saved offline on one device, unsaved meanwhile on another.
+      final save = PendingSavedVerseOperation.save(_verse(2, 255));
+      final unsave = PendingSavedVerseOperation.fromJson(
+        PendingSavedVerseOperation.unsave(
+          '2:255',
+          DateTime.utc(2026, 6, 7, 11),
+        ).toJson(),
+      )!;
+      final account = SavedVersesState.fromJson(
+        applyPendingSavedVerseOperations(
+          SavedVersesState.empty,
+          [save, unsave],
+        ).toJson(),
+      );
+      expect(
+        applyPendingSavedVerseOperation(account, save).verses,
+        isEmpty,
+      );
+      expect(SavedVersesState.empty.plus(account).removals, isEmpty);
+
+      final again = account.save(
+        _verse(2, 255).copyWith(savedAt: DateTime.utc(2026, 6, 7, 12)),
+      );
+      expect(_keys(again), ['2:255']);
+      expect(again.removals, isEmpty);
+    });
+
+    test('an unsave does not undo a later save', () {
+      final state = _saving([_verse(2, 255)]);
+      expect(
+        _keys(state.unsave('2:255', DateTime.utc(2026, 6, 7, 9))),
+        ['2:255'],
+      );
+    });
+
+    test('an unsave queued before unsaves had a time still applies', () {
+      final legacy = PendingSavedVerseOperation.fromJson(
+        {'kind': 'unsave', 'verseKey': '2:255'},
+      )!;
+      final state = applyPendingSavedVerseOperation(
+        _saving([_verse(2, 255)]),
+        legacy,
+      );
+      expect(state.verses, isEmpty);
+      expect(state.removals, isEmpty);
+    });
+
     test('malformed rows are rejected', () {
       expect(
         PendingSavedVerseOperation.fromJson(

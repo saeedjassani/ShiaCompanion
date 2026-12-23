@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../utils/quran_index.dart';
+import '../utils/sync_removals.dart';
 
 const int savedVerseSchemaVersion = 1;
 
@@ -62,6 +63,17 @@ class SavedVerse {
 
   bool get isValid => surah >= 1 && surah <= surahCount && ayah >= 1;
 
+  SavedVerse copyWith({DateTime? savedAt}) {
+    return SavedVerse(
+      version: version,
+      surah: surah,
+      ayah: ayah,
+      surahName: surahName,
+      excerpt: excerpt,
+      savedAt: savedAt ?? this.savedAt,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'version': version,
@@ -81,25 +93,33 @@ class SavedVerse {
 /// deduplication step.
 @immutable
 class SavedVersesState {
-  SavedVersesState([Map<String, SavedVerse>? verses])
-    : verses = Map.unmodifiable(verses ?? const {});
+  SavedVersesState([
+    Map<String, SavedVerse>? verses,
+    Map<String, DateTime>? removals,
+  ]) : verses = Map.unmodifiable(verses ?? const {}),
+       removals = Map.unmodifiable(removals ?? const {});
 
   factory SavedVersesState.fromJson(dynamic value) {
     if (value is! Map) return empty;
     final raw = value['verses'];
-    if (raw is! List) return empty;
+    final removals = syncRemovalsFromJson(value[syncRemovalsField]);
+    if (raw is! List) return SavedVersesState(null, removals);
 
     final verses = <String, SavedVerse>{};
     for (final entry in raw.whereType<Map>()) {
       final verse = SavedVerse.fromJson(Map<String, dynamic>.from(entry));
       if (verse.isValid) verses[verse.key] = verse;
     }
-    return SavedVersesState(verses);
+    return SavedVersesState(verses, removals);
   }
 
   static final empty = SavedVersesState();
 
   final Map<String, SavedVerse> verses;
+
+  /// When each verse was last unsaved, for those not saved now - see
+  /// [recordSyncRemoval].
+  final Map<String, DateTime> removals;
 
   bool get isEmpty => verses.isEmpty;
 
@@ -118,25 +138,48 @@ class SavedVersesState {
   }
 
   /// Keeps [verse], replacing an earlier save of the same one so saving
-  /// twice cannot produce a duplicate row.
+  /// twice cannot produce a duplicate row. One unsaved since it was saved
+  /// stays unsaved: a save replayed late from an offline queue must not bring
+  /// back a verse removed on another device meanwhile.
   SavedVersesState save(SavedVerse verse) {
     if (!verse.isValid) return this;
-    return SavedVersesState({...verses, verse.key: verse});
+    if (isRemovedSince(removals, verse.key, verse.savedAt)) return this;
+    return SavedVersesState({
+      ...verses,
+      verse.key: verse,
+    }, {...removals}..remove(verse.key));
   }
 
-  SavedVersesState unsave(String key) {
-    if (!verses.containsKey(key)) return this;
-    return SavedVersesState({...verses}..remove(key));
+  /// Removes the verse at [key], unless it was saved again after
+  /// [removedAt]. Without a time - an unsave queued by an app version that
+  /// did not record one - it is removed whenever it was saved.
+  SavedVersesState unsave(String key, [DateTime? removedAt]) {
+    final existing = verses[key];
+    if (removedAt == null) {
+      if (existing == null) return this;
+      return SavedVersesState({...verses}..remove(key), removals);
+    }
+    if (existing != null && existing.savedAt.isAfter(removedAt)) return this;
+    final nextRemovals = recordSyncRemoval(removals, key, removedAt);
+    if (existing == null && identical(nextRemovals, removals)) return this;
+    return SavedVersesState({...verses}..remove(key), nextRemovals);
   }
 
   /// Unions two states by verse. Safe to call with the same addition twice -
   /// that is how a guest-to-user import survives being retried.
+  ///
+  /// Only [other]'s verses come over, not its removals: what a guest unsaved
+  /// was the guest's own verse, never the account's.
   SavedVersesState plus(SavedVersesState other) {
-    if (other.isEmpty) return this;
-    return SavedVersesState({...verses, ...other.verses});
+    var state = this;
+    for (final verse in other.verses.values) {
+      state = state.save(verse);
+    }
+    return state;
   }
 
   Map<String, Object> toJson() => {
     'verses': [for (final verse in inMushafOrder) verse.toJson()],
+    if (removals.isNotEmpty) syncRemovalsField: syncRemovalsToJson(removals),
   };
 }
