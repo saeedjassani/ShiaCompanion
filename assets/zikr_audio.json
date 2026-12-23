@@ -2082,5 +2082,41 @@
       "label": "Protection at Sunset",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "AA29": [
+    {
+      "file": "aa29_quran-open_duas-org_96k.mp3",
+      "label": "Qur'an Open (Qadr Nights)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa29_quran-on-head_duas-org_96k.mp3",
+      "label": "Qur'an on Head (Qadr Nights)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa29_amsaytu-laka-abdan_shaikh-hussain_96k.mp3",
+      "label": "Dua Amsaytu Laka Abdan",
+      "reciter": "Shaikh Hussain"
+    }
+  ],
+  "AA43": [
+    {
+      "file": "aa43_ya-mudabbir-al-umur_alwasela_96k.mp3",
+      "label": "Dua Ya Mudabbir al-Umur",
+      "reciter": "Unknown (Alwasela)"
+    },
+    {
+      "file": "aa43_last-friday-farewell_duas-org_96k.mp3",
+      "label": "Short Farewell Dua (Last Friday)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA48": [
+    {
+      "file": "aa48_sahifa44-welcoming-ramazan_uncredited_96k.mp3",
+      "label": "Sahifa Sajjadiya 44: Welcoming Ramazan",
+      "reciter": "Unknown"
+    }
   ]
 }
