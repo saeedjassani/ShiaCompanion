@@ -54,7 +54,6 @@
   vowelled Mafatih (PR #430), and Iqbal's long first-night dua is AA22 tab 6
   (PR #430). Still open, under "Still open after the owner's review" in
   `scripts/RESTORING_MISSING_ZIKRS.md`, in this order:
-  - the lines with no recorded source (item 7: F57, E152, E81, ...);
   - translations (item 6): 15 entries (AA22, AA18, AA49, E42, AA48, AA31,
     E84, E41, F15, X10, E146, AA43, E63, X15, AC6) have **no** translated
     segment in any language, ~1,550 segments each; Urdu can come from the
