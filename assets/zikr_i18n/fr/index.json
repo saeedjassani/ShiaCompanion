@@ -828,7 +828,20 @@
     "AD5": "Sermon de l’Aïd al-Fitr",
     "T1": "1er, 8 et 9 Rabî‘ al-Awwal",
     "T3": "17 Rabî‘ al-Awwal (Naissance du Saint Prophète (s))",
-    "U1": "Jeûne du 10 Rabî‘ al-Thânî"
+    "U1": "Jeûne du 10 Rabî‘ al-Thânî",
+    "I102": "‘Aqîqah : Douas et règles de bienséance",
+    "I114": "Rites funéraires et Talqîn",
+    "I42": "Amulette contre le mal de dents",
+    "I45": "Amulette contre les coliques",
+    "I46": "Amulette contre les verrues, les enflures et la surdité",
+    "I48": "Amulette pour faciliter l’accouchement",
+    "I50": "Amulette contre la fièvre, la dysenterie et la lèpre",
+    "I59": "Protection contre les djinns et l’épilepsie",
+    "I71": "Doua complet : Yâ Man Azhara al-Jamîl",
+    "I73": "Trois Douas tirés d’al-Kâfî",
+    "I84": "Qunût de l’Imam al-Hussein (que la paix soit sur lui)",
+    "I89": "Vertus particulières de Sourate al-Tawhîd et de courtes sourates",
+    "I91": "Versets coraniques pour la protection contre le feu, la noyade et les bêtes"
   },
   "audio": {
     "labels": {
