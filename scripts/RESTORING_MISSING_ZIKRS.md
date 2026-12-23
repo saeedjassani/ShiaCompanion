@@ -808,20 +808,20 @@ below):
    `ramadan-night1` for AA22's tabs 2-5 and 7); AA48/AA49 are Sahifa 44/45,
    so whatever source serves the Sahifa group serves them.
 
-7. **Smaller gaps** (same check, corpus-wide, 2026-10-25) - the next batch
-   of work, not owner questions:
-   - Part of the source's Arabic is nowhere in the app: AK5 "Ziyarat of
-     Imam Ali (a.s.) - Najaf (All Forms)" (~22%), AA21 "Dua No. 43 of Sahifa
-     al-Kamila" (22%), D1 "General Taqibaat" (14%), G52 "Ziyarat of Lady
-     Fatimah al-Zahra (s.a.)" (13%); a short block each in E44 "Dua for
-     Glorifying Allah (s.w.t.)", I94 "Verses to Restore Lost Things", E120
-     "Imam al-Sadiq (a.s.)'s Supplication", F55 "Namaz for Travel".
-   - Lines with no recorded source, to check against Mafatih: F57 "Duas of
-     the Imams (a.s.) to Ward Off Evil" (its source has one dua; the entry
-     has 25 lines in three tabs), E152 "True Incident of Fulfillment of
-     Desires", E81 "Dua & Medicine for Good Memory", I24 "Etiquettes of
-     Bedtime", I14 "General Taqibaat - 2", I17 "Taqibaat of the Dawn (Fajr)
-     Prayer".
+7. **Smaller gaps** (same check, corpus-wide, 2026-10-25) - done
+   (2026-12-23):
+   - D1 "General Taqibaat" is an introduction. Nearly all of Mafatih's
+     general taqibaat were already in I9 and I14 ("General Taqibaat - 1" and
+     "- 2"), I58, E81 and E90; the five pieces found nowhere are now I9's
+     last two tabs and I14's last three. **Search the whole corpus before
+     restoring a text**, not just the entry the source check flags.
+     The others flagged have no real gap: AK5's is a poem Mafatih quotes and
+     the entrance duas (now AK4); AA21, E44, I94, E120 and F55 hold their
+     text in another spelling; G52 has no recorded source and reads complete.
+   - The lines with no recorded source (F57, E152, E81, I24, I14, I17) were
+     compared with Bihar al-Anwar, Mafatih, al-Mahasin and the Quran: nearly
+     all are there, a few in a slightly different wording. One reading is
+     open: F57's وَاسْتَجَارَكَ بِالرَّحِيْمِ الرَّحْمٰنِ (وَاسْتَجَارَ?).
    - Iqbal/Iraq entries (`d11c1f16`) come from a different source, so the
      check flags them without meaning much.
 
@@ -833,9 +833,7 @@ below):
    2026-12-23 (scanner: `scripts/zikr_arabic/silah_ale.py`; its one hit
    left, in M1, is not a pronoun).
 
-**Next:** 7 is ordinary restoration work with `source_check.py` (it is a
-test now - see "The check" above) and can be done in a cloud session; then
-Urdu for 6 from the Urdu Mafatih; then 8. Persian and Gujarati for 6 need a
+**Next:** Urdu for 6 from the Urdu Mafatih; then 8. Persian and Gujarati for 6 need a
 source a cloud session can reach. AA22 tab 6's doubtful readings (item 1)
 wait for a human with the book.
 
