@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../utils/quran_index.dart';
@@ -385,6 +387,11 @@ class _VersePositionPickerState extends State<_VersePositionPicker> {
 String _surahNameOf(int surah) =>
     surahInfoFor(surah)?.displayName ?? L10n.current.quranSurahNumber(surah);
 
+/// A row [extent] tall at the usual text size, grown with larger text so
+/// what is written in it still fits.
+double _textExtent(BuildContext context, double extent) =>
+    extent * math.max(1, MediaQuery.textScalerOf(context).scale(14) / 14);
+
 /// Every surah or every juz, opening onto the one [selected] falls in.
 class _UnitList extends StatefulWidget {
   const _UnitList({
@@ -403,7 +410,7 @@ class _UnitList extends StatefulWidget {
 }
 
 class _UnitListState extends State<_UnitList> {
-  static const double _rowExtent = 64;
+  double get _rowExtent => _textExtent(context, 64);
 
   final _juzList = allJuz();
   final _surahs = allSurahs();
@@ -471,8 +478,12 @@ class _UnitListState extends State<_UnitList> {
               style: const TextStyle(fontSize: 13),
             ),
           ),
-          title: Text(title),
-          subtitle: Text(subtitle, maxLines: 1),
+          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           trailing: arabicName == null
               ? const Icon(Icons.chevron_right)
               : Text(
@@ -510,8 +521,9 @@ class _AyahGrid extends StatefulWidget {
 class _AyahGridState extends State<_AyahGrid> {
   static const double _cellExtent = 48;
   static const double _cellSpacing = 8;
-  static const double _runHeaderExtent = 44;
   static const double _padding = 16;
+
+  double get _runHeaderExtent => _textExtent(context, 44);
 
   final _controller = ScrollController();
   late final List<_AyahRun> _runs = widget.unit.runs;
@@ -589,23 +601,31 @@ class _AyahGridState extends State<_AyahGrid> {
                       padding: const EdgeInsets.symmetric(horizontal: _padding),
                       child: Row(
                         children: [
-                          Text(
-                            '${localizeDigits('${run.surah}')}. '
-                            '${_surahNameOf(run.surah)}',
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
+                          Flexible(
+                            child: Text(
+                              '${localizeDigits('${run.surah}')}. '
+                              '${_surahNameOf(run.surah)}',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            run.from == run.to
-                                ? context.l10n.pickerAyahSingle(run.from)
-                                : context.l10n.pickerAyahRange(
-                                    run.from,
-                                    run.to,
-                                  ),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
+                          Flexible(
+                            child: Text(
+                              run.from == run.to
+                                  ? context.l10n.pickerAyahSingle(run.from)
+                                  : context.l10n.pickerAyahRange(
+                                      run.from,
+                                      run.to,
+                                    ),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -669,6 +689,7 @@ class _AyahCell extends StatelessWidget {
       button: true,
       label: context.l10n.pickerAyahLabel(ayah),
       excludeSemantics: true,
+      onTap: onTap,
       child: Material(
         color: isSelected
             ? colorScheme.primary

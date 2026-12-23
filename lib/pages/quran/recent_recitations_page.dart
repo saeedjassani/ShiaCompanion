@@ -21,7 +21,7 @@ String _surahName(int surah) =>
 class RecentRecitationsPage extends StatelessWidget {
   const RecentRecitationsPage({super.key});
 
-  static final DateFormat _dayTimeFormat = DateFormat('MMM d, h:mm a');
+  static DateFormat get _dayTimeFormat => DateFormat('MMM d, h:mm a');
 
   @override
   Widget build(BuildContext context) {

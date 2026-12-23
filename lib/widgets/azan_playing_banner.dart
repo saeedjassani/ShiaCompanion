@@ -179,6 +179,7 @@ class _AzanPlayingBannerState extends State<AzanPlayingBanner> {
                             label: _paused
                                 ? l10n.playlistResume
                                 : l10n.commonPause,
+                            onTap: _togglePause,
                             excludeSemantics: true,
                             button: true,
                             child: IconButton(
@@ -197,6 +198,7 @@ class _AzanPlayingBannerState extends State<AzanPlayingBanner> {
                           ),
                           Semantics(
                             label: l10n.commonStop,
+                            onTap: _stop,
                             excludeSemantics: true,
                             button: true,
                             child: IconButton(

@@ -373,8 +373,12 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
             children: [
               for (final day in days)
                 _DayButton(
-                  letter: DateFormat('EEEEE')
-                      .format(DateTime(2024, 6, 16 + day % 7)),
+                  // intl has only the English letters for Urdu's narrow
+                  // weekdays, so Urdu shows its short names instead.
+                  letter: l10n.localeName == 'ur'
+                      ? shortWeekdayName(day, l10n)
+                      : DateFormat('EEEEE')
+                            .format(DateTime(2024, 6, 16 + day % 7)),
                   name: weekdayName(day % 7),
                   selected: _selectedDays.contains(day),
                   onTap: () => _toggleDay(day),
@@ -645,12 +649,18 @@ class _DayButton extends StatelessWidget {
           child: SizedBox.square(
             dimension: 44,
             child: Center(
-              child: Text(
-                letter,
-                style: ShiaText.body.copyWith(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? colors.onAccent : colors.text,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    letter,
+                    style: ShiaText.body.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? colors.onAccent : colors.text,
+                    ),
+                  ),
                 ),
               ),
             ),

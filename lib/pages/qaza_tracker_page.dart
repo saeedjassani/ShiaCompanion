@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
-import 'package:flutter/services.dart';
 
 import '../constants.dart';
+import '../l10n/digits_input_formatter.dart';
 import '../models/qaza_tracker_state.dart';
 import '../services/qaza_tracker_manager.dart';
 import '../theme/shia_colors.dart';
@@ -369,10 +369,10 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
 
   Future<void> _showEditDialog(QazaEntryType type, QazaEntryCount count) async {
     final remainingController = TextEditingController(
-      text: count.remaining.toString(),
+      text: localizeDigits('${count.remaining}'),
     );
     final completedController = TextEditingController(
-      text: count.completed.toString(),
+      text: localizeDigits('${count.completed}'),
     );
 
     try {
@@ -387,7 +387,7 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
                 controller: remainingController,
                 autofocus: true,
                 keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: const [DigitsInputFormatter()],
                 decoration: InputDecoration(
                   labelText: context.l10n.qazaRemainingLabel,
                 ),
@@ -396,7 +396,7 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
               TextField(
                 controller: completedController,
                 keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: const [DigitsInputFormatter()],
                 decoration: InputDecoration(
                   labelText: context.l10n.qazaCompletedLabel,
                 ),
@@ -420,8 +420,8 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
                 Navigator.pop(
                   context,
                   _QazaEditResult(
-                    remaining: int.tryParse(remainingController.text) ?? 0,
-                    completed: int.tryParse(completedController.text) ?? 0,
+                    remaining: parseTypedInt(remainingController.text) ?? 0,
+                    completed: parseTypedInt(completedController.text) ?? 0,
                   ),
                 );
               },
@@ -535,7 +535,7 @@ class _QazaEstimateSheetState extends State<_QazaEstimateSheet> {
   }
 
   int _read(TextEditingController controller) =>
-      int.tryParse(controller.text) ?? 0;
+      parseTypedInt(controller.text) ?? 0;
 
   _QazaEstimate get _estimate => _QazaEstimate(
     prayerDays: qazaDaysForSpan(
@@ -550,10 +550,14 @@ class _QazaEstimateSheetState extends State<_QazaEstimateSheet> {
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
-      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      inputFormatters: const [DigitsInputFormatter()],
       onChanged: (_) => setState(() {}),
       style: ShiaText.body.copyWith(color: ShiaColors.of(context).text),
-      decoration: revampFieldDecoration(context, label: label, hint: '0'),
+      decoration: revampFieldDecoration(
+        context,
+        label: label,
+        hint: localizeDigits('0'),
+      ),
     );
   }
 

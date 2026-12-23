@@ -795,6 +795,9 @@ class _SeekBarState extends State<_SeekBar> {
                 child: Slider(
                   max: total <= 0 ? 1 : total,
                   value: total <= 0 ? 0 : value.clamp(0, total),
+                  // The time, not a bare percentage, for a screen reader.
+                  semanticFormatterCallback: (value) =>
+                      formatPlaybackTime(Duration(milliseconds: value.round())),
                   onChanged: total <= 0
                       ? null
                       : (value) => setState(() => _dragValue = value),
@@ -849,7 +852,7 @@ class _SpeedButton extends StatelessWidget {
               child: Text(
                 text,
                 style: ShiaText.caption.copyWith(
-                  color: changed ? colors.accent : colors.chevron,
+                  color: changed ? colors.accent : colors.textMuted,
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
