@@ -841,7 +841,8 @@
     "slug": "aamal-of-the-day-of-eid-e-ghadeer",
     "day": "12-18",
     "slugAliases": [
-      "namaz-on-the-day-of-ghadeer"
+      "namaz-on-the-day-of-ghadeer",
+      "timed-forms-of-ziyarah"
     ]
   },
   "AC2": {
@@ -1033,7 +1034,9 @@
     "title": "Ziyarat Warith — Karbala",
     "slug": "ziyarah-warith-karbala",
     "slugAliases": [
-      "explanations-about-the-additions-in-ziyarah-warith"
+      "explanations-about-the-additions-in-ziyarah-warith",
+      "fabricated-supplications",
+      "denunciation-of-the-presence-of-unworthy-things-in-books-of-hadees-and-duas"
     ]
   },
   "AG18": {
@@ -1062,7 +1065,10 @@
   },
   "AG8": {
     "title": "Ziyarat of Imam Husayn (a.s.) — Karbala (All 6 General Forms)",
-    "slug": "ziyarah-imam-hussain-karbala-all-forms"
+    "slug": "ziyarah-imam-hussain-karbala-all-forms",
+    "slugAliases": [
+      "method-of-visiting-the-holy-shrines-of-imam-husayn-a-al-abbas-a"
+    ]
   },
   "AH2": {
     "title": "Ziyarat of Imam Musa al-Kazim (a.s.) — Kazimayn",
@@ -1120,7 +1126,11 @@
   },
   "AI3": {
     "title": "Recommended Acts (Aamal) of Masjid al-Kufah",
-    "slug": "aamal-masjid-kufah"
+    "slug": "aamal-masjid-kufah",
+    "slugAliases": [
+      "merits-of-al-kufah-city",
+      "merits-of-masjid-al-kufah"
+    ]
   },
   "AI4": {
     "title": "Acts at the Seat of Judgement (Dikkat al-Qadha) & Place of the Wash-Tub — Masjid al-Kufah",
@@ -1176,7 +1186,11 @@
   },
   "AK5": {
     "title": "Ziyarat of Imam Ali (a.s.) — Najaf (All Forms)",
-    "slug": "ziyarah-imam-ali-najaf-all-forms"
+    "slug": "ziyarah-imam-ali-najaf-all-forms",
+    "slugAliases": [
+      "apperance-of-the-grave-of-ameerul-momeneen-a-during-the-time-of-haroon",
+      "the-incident-of-ahmah-as-narrated-by-mujeerul-jarrad"
+    ]
   },
   "AK6": {
     "title": "Duas After Ziyarat of Imam Ali (a.s.) & After Nafilah — Najaf",
@@ -2626,7 +2640,10 @@
   },
   "G12": {
     "title": "Ziyarat Jamia Saghira",
-    "slug": "ziyaarat-e-jaamea-h-sagheerah"
+    "slug": "ziyaarat-e-jaamea-h-sagheerah",
+    "slugAliases": [
+      "visiting-the-tombs-of-the-prophets"
+    ]
   },
   "G13": {
     "title": "Ziyarat Jamia Kabira",
@@ -3856,6 +3873,9 @@
   "X4": {
     "title": "Ziyarat Rajabiyah (الحمد لله الذی اشهدنا)",
     "slug": "ziyarah-rajabiyah",
+    "slugAliases": [
+      "the-comprehensive-ziyarat-can-be-recited-at-any-shrine"
+    ],
     "day": "07-*"
   },
   "X5": {
@@ -4096,5 +4116,17 @@
     "title": "8th Day",
     "slug": "8th-day",
     "day": "09-08"
+  },
+  "E98": {
+    "title": "Dua at Circumcision (Khatna)",
+    "slug": "dua-of-circumcision-khatna"
+  },
+  "E145": {
+    "title": "Dua for Release from Prison",
+    "slug": "supplication-for-release-from-prison"
+  },
+  "G32": {
+    "title": "Ziyarat on Behalf of Others (Niyabat)",
+    "slug": "etiquettes-of-ziyarat-of-niyabat-proxy-representative"
   }
 }

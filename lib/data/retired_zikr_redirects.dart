@@ -189,6 +189,30 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   /// (G13).
   'G24': RetiredZikrRedirect('G13'),
 
+  /// G25 ("The Comprehensive Ziyarat Can be recited at any Shrine") only
+  /// pointed to the ziyarat of Rajab that opens "al-hamdu lillah alladhi
+  /// ashhadana", which is X4. G27 ("Visiting the Tombs of The Prophets") is
+  /// Mafatih al-Jinan's note that the prophets are visited with Ziyarat
+  /// Jamia Saghira, G12.
+  'G25': RetiredZikrRedirect('X4'),
+  'G27': RetiredZikrRedirect('G12'),
+
+  /// The last Karbala, Kufah and Najaf pages with nothing to recite: AG7 is
+  /// one sentence introducing Imam al-Husayn's ziyarats (AG8); AG16 and AG17
+  /// are Mafatih al-Jinan's essay on additions to Ziyarat Warith (AG14); AI2
+  /// is the merits of Masjid al-Kufah, summarised in AI3's merits now, and
+  /// AI1 a few lines on the city's; AK2 and AK3 are stories of Imam Ali's
+  /// shrine (AK5); AK16 introduces his ziyarats for the Day of Ghadir, whose
+  /// narration is in AC18's merits.
+  'AG7': RetiredZikrRedirect('AG8'),
+  'AG16': RetiredZikrRedirect('AG14'),
+  'AG17': RetiredZikrRedirect('AG14'),
+  'AI1': RetiredZikrRedirect('AI3'),
+  'AI2': RetiredZikrRedirect('AI3'),
+  'AK2': RetiredZikrRedirect('AK5'),
+  'AK3': RetiredZikrRedirect('AK5'),
+  'AK16': RetiredZikrRedirect('AC18'),
+
   /// I86 ("Ten duas for fufillment of petitions (requests)") contains only
   /// the introductory hadith narrative without the 10 duas.
   'I86': RetiredZikrRedirect('I83'),
