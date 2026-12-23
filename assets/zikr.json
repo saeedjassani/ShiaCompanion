@@ -2626,7 +2626,10 @@
   },
   "G12": {
     "title": "Ziyarat Jamia Saghira",
-    "slug": "ziyaarat-e-jaamea-h-sagheerah"
+    "slug": "ziyaarat-e-jaamea-h-sagheerah",
+    "slugAliases": [
+      "visiting-the-tombs-of-the-prophets"
+    ]
   },
   "G13": {
     "title": "Ziyarat Jamia Kabira",
@@ -3856,6 +3859,9 @@
   "X4": {
     "title": "Ziyarat Rajabiyah (الحمد لله الذی اشهدنا)",
     "slug": "ziyarah-rajabiyah",
+    "slugAliases": [
+      "the-comprehensive-ziyarat-can-be-recited-at-any-shrine"
+    ],
     "day": "07-*"
   },
   "X5": {
