@@ -25,6 +25,7 @@ import 'package:shia_companion/services/prayer_calendar_service.dart';
 import 'package:shia_companion/pages/calendar_page.dart';
 
 import 'data/live_streaming_data.dart';
+import 'data/retired_zikr_redirects.dart';
 import 'data/uid_title_data.dart';
 import 'pages/chapter_list_page.dart';
 
@@ -1819,7 +1820,11 @@ Future<void> _openZikrReminderNotification(String reminderId) async {
   if (reminder == null) return;
 
   final zikrUid = reminder.zikrUid;
-  final title = zikrUid == null ? null : items[zikrUid];
+  // A zikr folded into another since goes by the title of the one that
+  // replaced it, which is what the reader opens for it.
+  final title = zikrUid == null
+      ? null
+      : items[zikrUid] ?? items[retiredZikrRedirects[zikrUid]?.targetUid];
   if (zikrUid != null && title is String && title.isNotEmpty) {
     pushRootPageRoute(
       ZikrPage(UidTitleData(zikrUid, title), source: ZikrOpenSource.reminder),

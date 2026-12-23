@@ -502,6 +502,15 @@ TextSpan _inlineBookmarkSpan(Color color, double? arabicFontSize) {
   );
 }
 
+/// A tab's list, which the pager throws away once another tab is open: the
+/// next one built for it starts where this one was left.
+class _TabScrollController extends ScrollController {
+  double leftAt = 0;
+
+  @override
+  double get initialScrollOffset => leftAt;
+}
+
 class ZikrContentViewerWidget extends StatefulWidget {
   final List<String> tabContents;
   final int selectedTabIndex;
@@ -671,7 +680,7 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
   /// holds still, so the reader can stop it on a line or drag it back and
   /// let it carry on from there.
   final Set<int> _autoScrollHolds = {};
-  late List<ScrollController> _tabScrollControllers;
+  late List<_TabScrollController> _tabScrollControllers;
   late List<GlobalKey> _tabHeaderKeys;
   late List<GlobalKey> _tabListKeys;
 
@@ -1014,6 +1023,11 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
 
     final tabIndex = _selectedTabIndex;
     if (tabIndex >= _tabScrollControllers.length) return;
+    // The place left in a tab that is not showing is a pixel offset with no
+    // text laid out to read a line off, so it is let go.
+    for (final (i, controller) in _tabScrollControllers.indexed) {
+      if (i != tabIndex) controller.leftAt = 0;
+    }
     final controller = _tabScrollControllers[tabIndex];
     // Still at the top, the top is where it stays.
     if (!controller.hasClients ||
@@ -1152,8 +1166,9 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
   void _syncTabScrollControllers(int count) {
     while (_tabScrollControllers.length < count) {
       final tabIndex = _tabScrollControllers.length;
-      final controller = ScrollController();
+      final controller = _TabScrollController();
       controller.addListener(() {
+        controller.leftAt = controller.offset;
         _reportScrollPosition(tabIndex, controller);
         // The listener runs as the offset changes, before the list is laid
         // out at it, so the items it measures are the previous frame's. The

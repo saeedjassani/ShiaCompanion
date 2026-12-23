@@ -1,4 +1,5 @@
 import '../constants.dart';
+import '../data/retired_zikr_redirects.dart';
 import '../data/uid_title_data.dart';
 import '../utils/deep_links.dart';
 import '../utils/quran_index.dart';
@@ -59,6 +60,13 @@ class DeepLinkResolver {
       if (title is String && title.isNotEmpty) {
         return UidTitleData(cachedUid, title);
       }
+    }
+
+    // A link shared before its zikr was folded into another. The reader opens
+    // a retired uid at the right place in the one that replaced it.
+    final title = items[retiredZikrRedirects[primarySegment]?.targetUid];
+    if (title is String && title.isNotEmpty) {
+      return UidTitleData(primarySegment, title);
     }
 
     return null;
