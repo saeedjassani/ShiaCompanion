@@ -44,6 +44,7 @@ class VerseNotesManager extends ChangeNotifier {
 
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _listener;
   Future<void>? _loadFuture;
+  Future<void>? _reloadFuture;
   Future<void> _storageWriteQueue = Future.value();
 
   /// Serializes remote transactions: two in flight at once can commit in
@@ -54,6 +55,9 @@ class VerseNotesManager extends ChangeNotifier {
   VerseNotesState _pendingGuestImportState = VerseNotesState.empty;
   String? _pendingGuestImportUserId;
   String? _loadedUserId;
+
+  /// Whose data shows, from the start of a load; null is the guest's.
+  String? _shownUserId;
   bool _isImportingGuestState = false;
   bool _isReplayingPendingOperations = false;
   bool _hasLoaded = false;
@@ -87,7 +91,26 @@ class VerseNotesManager extends ChangeNotifier {
   }
 
   Future<void> loadNotes({bool force = false}) async {
-    if (_loadFuture != null) return _loadFuture!;
+    final loading = _loadFuture;
+    if (loading != null) {
+      if (!force) return loading;
+      // What is loading may be the account just left: read again after it.
+      // Until then show what is stored for whoever is signed in now, so that
+      // a change they make is not kept together with that account's data.
+      final userId = _auth.currentUser?.uid;
+      if (userId != _shownUserId) {
+        _shownUserId = userId;
+        _updateState(
+          _loadStateFromStorageKey(
+            userId == null ? _guestStorageKey : _userStorageKey(userId),
+          ),
+        );
+      }
+      return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
+        _reloadFuture = null;
+        return loadNotes(force: true);
+      });
+    }
     if (!force && _isLoadedForCurrentUser) return;
 
     final completer = Completer<void>();
@@ -110,6 +133,7 @@ class VerseNotesManager extends ChangeNotifier {
     await _storageWriteQueue;
     final guestState = _loadStateFromStorageKey(_guestStorageKey);
     final user = _auth.currentUser;
+    _shownUserId = user?.uid;
     final isGuestToUserTransition =
         _hasLoaded && _loadedUserId == null && user != null;
 
@@ -126,6 +150,9 @@ class VerseNotesManager extends ChangeNotifier {
     if (!cachedState.isEmpty) _updateState(cachedState);
 
     final remoteRead = await _loadRemoteState(user.uid);
+    // The account changed meanwhile: this one's data must not be shown, or
+    // kept, as the next one's.
+    if (_auth.currentUser?.uid != user.uid) return _loadInternal();
     final shouldImportGuestState =
         (isGuestToUserTransition ||
             SP.prefs.getBool(_guestImportPendingKey) == true) &&
@@ -160,6 +187,10 @@ class VerseNotesManager extends ChangeNotifier {
     if (shouldImportGuestState) {
       try {
         await _mergeRemoteStateForUser(user.uid, guestState);
+        // Signed out while it went up: what the guest has now is theirs.
+        if (_auth.currentUser?.uid != user.uid) {
+          return await _loadInternal();
+        }
         await _clearGuestState();
         _pendingGuestImportUserId = null;
         _pendingGuestImportState = VerseNotesState.empty;
@@ -395,6 +426,7 @@ class VerseNotesManager extends ChangeNotifier {
           try {
             await _mergeRemoteStateForUser(user.uid, _pendingGuestImportState);
             remoteState = remoteState.plus(_pendingGuestImportState);
+            if (_auth.currentUser?.uid != user.uid) return;
             await _clearGuestState();
             _pendingGuestImportUserId = null;
             _pendingGuestImportState = VerseNotesState.empty;
@@ -408,6 +440,7 @@ class VerseNotesManager extends ChangeNotifier {
         }
 
         await _storageWriteQueue;
+        if (_auth.currentUser?.uid != user.uid) return;
         final pendingOperations = _loadPendingOperations(user.uid);
         final visibleState = applyPendingVerseNoteOperations(
           remoteState,
@@ -546,11 +579,13 @@ class VerseNotesManager extends ChangeNotifier {
     unawaited(_listener?.cancel());
     _listener = null;
     _loadFuture = null;
+    _reloadFuture = null;
     _storageWriteQueue = Future.value();
     _state = VerseNotesState.empty;
     _pendingGuestImportState = VerseNotesState.empty;
     _pendingGuestImportUserId = null;
     _loadedUserId = null;
+    _shownUserId = null;
     _isImportingGuestState = false;
     _isReplayingPendingOperations = false;
     _hasLoaded = false;

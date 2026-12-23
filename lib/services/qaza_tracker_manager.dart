@@ -52,6 +52,7 @@ class QazaTrackerManager extends ChangeNotifier {
 
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _listener;
   Future<void>? _loadQazaFuture;
+  Future<void>? _reloadFuture;
   Future<void> _storageWriteQueue = Future.value();
 
   /// Serializes remote writes, so two flushes never race on the document.
@@ -118,8 +119,26 @@ class QazaTrackerManager extends ChangeNotifier {
   /// Pass [force] after an auth change, where the remote document has to be
   /// re-read and merged rather than assumed current.
   Future<void> loadQaza({bool force = false}) async {
-    if (_loadQazaFuture != null) {
-      return _loadQazaFuture!;
+    final loading = _loadQazaFuture;
+    if (loading != null) {
+      if (!force) return loading;
+      // What is loading may be the account just left: read again after it.
+      // Until then show, and change, what is stored for whoever is signed in
+      // now.
+      final userId = _auth.currentUser?.uid;
+      if (userId != _loadedUserId) {
+        _loadedUserId = userId;
+        _stateReady = true;
+        _updateState(
+          _loadStateFromStorageKey(
+            userId == null ? _guestStorageKey : _userStorageKey(userId),
+          ),
+        );
+      }
+      return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
+        _reloadFuture = null;
+        return loadQaza(force: true);
+      });
     }
 
     if (!force && _isLoadedForCurrentUser) {
@@ -182,7 +201,8 @@ class QazaTrackerManager extends ChangeNotifier {
     }
 
     final remoteRead = await _loadRemoteState(userId);
-    if (_auth.currentUser?.uid != userId) return;
+    // The account changed meanwhile: load the one signed in now.
+    if (_auth.currentUser?.uid != userId) return _loadQazaInternal();
 
     if (!remoteRead.succeeded) {
       // Offline: keep showing the cache; the listener syncs once a server

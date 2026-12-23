@@ -41,11 +41,15 @@ class FavoritesManager extends ChangeNotifier {
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _listener;
   Map<String, String>? _bookTitleLookup;
   Future<void>? _loadFavoritesFuture;
+  Future<void>? _reloadFuture;
   Future<void> _storageWriteQueue = Future.value();
   List<UniversalData> _favorites = const [];
   List<UniversalData> _pendingGuestFavorites = const [];
   String? _pendingGuestImportUserId;
   String? _loadedUserId;
+
+  /// Whose data shows, from the start of a load; null is the guest's.
+  String? _shownUserId;
   bool _isImportingGuestFavorites = false;
   bool _isReplayingPendingOperations = false;
   bool _isReplayingPendingOrder = false;
@@ -101,8 +105,25 @@ class FavoritesManager extends ChangeNotifier {
   /// Pass [force] after an auth change, or anywhere else the remote document
   /// has to be re-read and merged rather than assumed current.
   Future<void> loadFavorites({bool force = false}) async {
-    if (_loadFavoritesFuture != null) {
-      return _loadFavoritesFuture!;
+    final loading = _loadFavoritesFuture;
+    if (loading != null) {
+      if (!force) return loading;
+      // What is loading may be the account just left: read again after it.
+      // Until then show what is stored for whoever is signed in now, so that
+      // a change they make is not kept together with that account's data.
+      final userId = _auth.currentUser?.uid;
+      if (userId != _shownUserId) {
+        _shownUserId = userId;
+        _updateFavoritesData(
+          _loadFavoritesFromStorageKey(
+            userId == null ? _guestStorageKey : _userStorageKey(userId),
+          ),
+        );
+      }
+      return _reloadFuture ??= loading.catchError((Object _) {}).then((_) {
+        _reloadFuture = null;
+        return loadFavorites(force: true);
+      });
     }
 
     if (!force && _isLoadedForCurrentUser) {
@@ -131,6 +152,7 @@ class FavoritesManager extends ChangeNotifier {
     await _storageWriteQueue;
     final guestFavorites = await _loadGuestFavorites();
     final user = _auth.currentUser;
+    _shownUserId = user?.uid;
     final isGuestToUserTransition =
         _hasLoadedFavorites && _loadedUserId == null && user != null;
 
@@ -199,6 +221,9 @@ class FavoritesManager extends ChangeNotifier {
       );
       if (versionBeforeResolution == _mutationVersion) break;
     }
+    // The account changed meanwhile: this one's data must not be shown, or
+    // kept, as the next one's.
+    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
 
     _updateFavoritesData(resolvedFavorites);
     await _saveUserFavoritesToSharedPreferences(user.uid, resolvedFavorites);
@@ -250,6 +275,8 @@ class FavoritesManager extends ChangeNotifier {
       await _clearPendingOrder(user.uid, _mutationVersion);
     }
 
+    // Signed out while it went up: what the guest has now is theirs.
+    if (_auth.currentUser?.uid != user.uid) return _loadFavoritesInternal();
     if (decision.canCleanUpLegacyData && remoteMigrationSucceeded) {
       await _clearGuestFavorites();
       await _deleteLegacyRealtimeFavorites(user.uid);
@@ -763,6 +790,7 @@ class FavoritesManager extends ChangeNotifier {
               ...remoteFavorites,
               ..._pendingGuestFavorites,
             ]);
+            if (_auth.currentUser?.uid != user.uid) return;
             await _clearGuestFavorites();
             _pendingGuestImportUserId = null;
             _pendingGuestFavorites = const [];
@@ -788,7 +816,10 @@ class FavoritesManager extends ChangeNotifier {
           remoteFavorites,
           fallbacks: _favorites,
         );
-        if (versionBeforeResolution != _mutationVersion) return;
+        if (versionBeforeResolution != _mutationVersion ||
+            _auth.currentUser?.uid != user.uid) {
+          return;
+        }
 
         _updateFavoritesData(resolvedFavorites);
         await _saveUserFavoritesToSharedPreferences(

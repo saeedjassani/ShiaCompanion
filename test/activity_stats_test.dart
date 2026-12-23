@@ -13,6 +13,9 @@ class _FakeRemote implements ActivityStatsRemote {
   Map<String, DeviceActivity>? stored;
   int fetches = 0;
   int pushes = 0;
+
+  /// When set, fetches hang until it completes.
+  Completer<void>? holdFetch;
   bool failPush = false;
 
   /// When set, pushes hang until it completes - a write on a slow connection
@@ -25,12 +28,16 @@ class _FakeRemote implements ActivityStatsRemote {
   @override
   Future<Map<String, DeviceActivity>?> fetch(String userId) async {
     fetches++;
+    if (holdFetch != null) await holdFetch!.future;
     return stored == null ? null : Map.of(stored!);
   }
 
   @override
   Future<void> push(
-      String userId, String deviceId, DeviceActivity activity) async {
+    String userId,
+    String deviceId,
+    DeviceActivity activity,
+  ) async {
     if (failPush) throw Exception('offline');
     pushes++;
     if (hold != null) await hold!.future;
@@ -125,9 +132,9 @@ void main() {
 
   group('ActivitySummary', () {
     DeviceActivity activeOn(List<DateTime> days) => days.fold(
-          const DeviceActivity(),
-          (activity, day) => activity.recordZikr('E1', day),
-        );
+      const DeviceActivity(),
+      (activity, day) => activity.recordZikr('E1', day),
+    );
 
     test('sums devices, and counts a day active on either', () {
       final phone = activeOn([day1]);
@@ -202,7 +209,10 @@ void main() {
     late ActivityStatsStore store;
 
     ActivityStatsStore launch() => ActivityStatsStore(
-        remote: remote, clock: () => now, installMarker: marker);
+      remote: remote,
+      clock: () => now,
+      installMarker: marker,
+    );
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
@@ -321,20 +331,22 @@ void main() {
       expect(remote.pushes, 1);
     });
 
-    test('combines other devices and restores this one after a reinstall',
-        () async {
-      remote.userId = 'u1';
-      final deviceId = store.deviceId;
-      remote.stored = {
-        deviceId: const DeviceActivity().recordZikr('E1', day1),
-        'tablet': const DeviceActivity().recordZikr('G3', day1),
-      };
-      await store.pullAndMerge();
-      final summary = store.summary();
-      expect(summary.zikrCounts, {'E1': 1, 'G3': 1});
-      expect(store.own.zikrCounts, {'E1': 1});
-      expect(remote.pushes, 0, reason: 'the account already had it all');
-    });
+    test(
+      'combines other devices and restores this one after a reinstall',
+      () async {
+        remote.userId = 'u1';
+        final deviceId = store.deviceId;
+        remote.stored = {
+          deviceId: const DeviceActivity().recordZikr('E1', day1),
+          'tablet': const DeviceActivity().recordZikr('G3', day1),
+        };
+        await store.pullAndMerge();
+        final summary = store.summary();
+        expect(summary.zikrCounts, {'E1': 1, 'G3': 1});
+        expect(store.own.zikrCounts, {'E1': 1});
+        expect(remote.pushes, 0, reason: 'the account already had it all');
+      },
+    );
 
     group('a phone set up from another\'s backup', () {
       test('an install from before the marker keeps its id', () async {
@@ -360,35 +372,42 @@ void main() {
         expect(restarted.own.zikrCounts, {'E1': 1});
       });
 
-      test('takes a new id and leaves the old phone\'s history under its own',
-          () async {
-        remote.userId = 'u1';
-        await store.recordZikrCompleted('E1');
-        await store.pullAndMerge();
-        final oldId = store.deviceId;
-        final oldHistory = store.own;
+      test(
+        'takes a new id and leaves the old phone\'s history under its own',
+        () async {
+          remote.userId = 'u1';
+          await store.recordZikrCompleted('E1');
+          await store.pullAndMerge();
+          final oldId = store.deviceId;
+          final oldHistory = store.own;
 
-        // The new phone: the same SharedPreferences, no marker.
-        marker.lose();
-        final restored = launch();
-        await restored.pullAndMerge();
+          // The new phone: the same SharedPreferences, no marker.
+          marker.lose();
+          final restored = launch();
+          await restored.pullAndMerge();
 
-        expect(restored.deviceId, isNot(oldId));
-        expect(restored.own.isEmpty, isTrue);
-        expect(restored.summary().totalZikrs, 1, reason: 'not lost');
-        expect(remote.stored![oldId], oldHistory);
-        expect(remote.pushes, 1, reason: 'the account already had it');
+          expect(restored.deviceId, isNot(oldId));
+          expect(restored.own.isEmpty, isTrue);
+          expect(restored.summary().totalZikrs, 1, reason: 'not lost');
+          expect(remote.stored![oldId], oldHistory);
+          expect(remote.pushes, 1, reason: 'the account already had it');
 
-        // Both phones now read on the same day.
-        await restored.recordZikrCompleted('G3');
-        now = now.add(ActivityStatsStore.minPushInterval);
-        await restored.pushIfDue();
-        expect(
-            remote.stored!.keys, unorderedEquals([oldId, restored.deviceId]));
-        expect(remote.stored![oldId], oldHistory,
-            reason: 'the new phone never writes over the old one');
-        expect(restored.summary().totalZikrs, 2);
-      });
+          // Both phones now read on the same day.
+          await restored.recordZikrCompleted('G3');
+          now = now.add(ActivityStatsStore.minPushInterval);
+          await restored.pushIfDue();
+          expect(
+            remote.stored!.keys,
+            unorderedEquals([oldId, restored.deviceId]),
+          );
+          expect(
+            remote.stored![oldId],
+            oldHistory,
+            reason: 'the new phone never writes over the old one',
+          );
+          expect(restored.summary().totalZikrs, 2);
+        },
+      );
 
       test('a reader who never signed in keeps their stats', () async {
         await store.recordZikrCompleted('E1');
@@ -417,26 +436,31 @@ void main() {
         await restored.pullAndMerge();
 
         expect(remote.stored![oldId]!.zikrCounts, {'E1': 1});
-        expect(remote.stored!.containsKey(restored.deviceId), isFalse,
-            reason: 'nothing of its own yet');
+        expect(
+          remote.stored!.containsKey(restored.deviceId),
+          isFalse,
+          reason: 'nothing of its own yet',
+        );
         expect(restored.summary().totalZikrs, 1, reason: 'counted once');
       });
 
-      test('a marker that cannot be written costs one new id, not one a launch',
-          () async {
-        await store.recordZikrCompleted('E1');
-        await store.pullAndMerge();
+      test(
+        'a marker that cannot be written costs one new id, not one a launch',
+        () async {
+          await store.recordZikrCompleted('E1');
+          await store.pullAndMerge();
 
-        marker.lose();
-        marker.failWrites = true;
-        final restored = launch();
-        await restored.pullAndMerge();
-        final newId = restored.deviceId;
+          marker.lose();
+          marker.failWrites = true;
+          final restored = launch();
+          await restored.pullAndMerge();
+          final newId = restored.deviceId;
 
-        expect(launch().deviceId, newId);
-        await launch().pullAndMerge();
-        expect(launch().deviceId, newId);
-      });
+          expect(launch().deviceId, newId);
+          await launch().pullAndMerge();
+          expect(launch().deviceId, newId);
+        },
+      );
 
       test('with nowhere to keep a marker, nothing changes', () async {
         marker.unavailable = true;
@@ -449,15 +473,48 @@ void main() {
 
     test('signing out drops the account’s other devices', () async {
       remote.userId = 'u1';
-      remote.stored = {
-        'tablet': const DeviceActivity().recordZikr('G3', day1),
-      };
+      remote.stored = {'tablet': const DeviceActivity().recordZikr('G3', day1)};
       await store.pullAndMerge();
       expect(store.otherDevices, isNotEmpty);
       remote.userId = null;
       await store.pullAndMerge();
       expect(store.otherDevices, isEmpty);
     });
+
+    test('the account’s other devices go the moment it signs out', () async {
+      remote.userId = 'u1';
+      remote.stored = {'tablet': const DeviceActivity().recordZikr('G3', day1)};
+      await store.pullAndMerge();
+      expect(store.otherDevices, isNotEmpty);
+      // No pull has run since: one may still be waiting for a write.
+      remote.userId = null;
+      expect(store.otherDevices, isEmpty);
+    });
+
+    for (final fails in [false, true]) {
+      test(
+        'signing out during a slow pull that ${fails ? 'fails' : 'succeeds'} '
+        'keeps none of the account',
+        () async {
+          remote.userId = 'u1';
+          remote.stored = {
+            'tablet': const DeviceActivity().recordZikr('G3', day1),
+          };
+          await store.pullAndMerge();
+          expect(store.otherDevices, isNotEmpty);
+
+          final fetch = remote.holdFetch = Completer();
+          final pulling = store.pullAndMerge();
+          await pumpEventQueue();
+          remote.userId = null;
+          final afterSignOut = store.pullAndMerge();
+          fails ? fetch.completeError('offline') : fetch.complete();
+          await Future.wait([pulling, afterSignOut]);
+
+          expect(store.otherDevices, isEmpty);
+        },
+      );
+    }
   });
 
   group('CommunityStatsService', () {
@@ -510,26 +567,28 @@ void main() {
       expect(fetches, 2);
     });
 
-    test('falls back to the cache when offline, and hides when unpublished',
-        () async {
-      var online = true;
-      var now = day1;
-      final service = CommunityStatsService(
-        fetch: () async {
-          if (!online) throw Exception('offline');
-          return published;
-        },
-        clock: () => now,
-      );
-      await service.load();
-      online = false;
-      now = now.add(const Duration(days: 1));
-      expect((await service.load())?.weekRecitations, 5000);
+    test(
+      'falls back to the cache when offline, and hides when unpublished',
+      () async {
+        var online = true;
+        var now = day1;
+        final service = CommunityStatsService(
+          fetch: () async {
+            if (!online) throw Exception('offline');
+            return published;
+          },
+          clock: () => now,
+        );
+        await service.load();
+        online = false;
+        now = now.add(const Duration(days: 1));
+        expect((await service.load())?.weekRecitations, 5000);
 
-      SharedPreferences.setMockInitialValues({});
-      await SP.init();
-      final unpublished = CommunityStatsService(fetch: () async => null);
-      expect(await unpublished.load(), isNull);
-    });
+        SharedPreferences.setMockInitialValues({});
+        await SP.init();
+        final unpublished = CommunityStatsService(fetch: () async => null);
+        expect(await unpublished.load(), isNull);
+      },
+    );
   });
 }
