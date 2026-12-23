@@ -154,6 +154,10 @@ class PlaylistAudioService extends ChangeNotifier {
   /// the last few come up, so the queue never holds the whole Quran.
   static const int dailyWindow = 120;
 
+  /// How many broken recordings in a row are passed over before the queue
+  /// pauses instead: more than that is the connection, not the recordings.
+  static const int maxSkips = 5;
+
   /// Prefix of the id [playZikr] gives the one-zikr queue it plays, which is
   /// not one of the reader's playlists.
   static const String singleZikrIdPrefix = 'zikr:';
@@ -422,11 +426,13 @@ class PlaylistAudioService extends ChangeNotifier {
     _countedZikrUids.clear();
     _queue = List.unmodifiable(queue);
     _lastIndex = null;
+    _skips = 0;
     _dailyClock.reset();
     _stopFollowingSpeed = AudioPlaybackSpeed.follow(player);
     _subscriptions
       ..add(
-        player.playerStateStream.listen((_) {
+        player.playerStateStream.listen((state) {
+          if (state.processingState == ProcessingState.ready) _skips = 0;
           _countPlayingZikr();
           _syncDailyClock();
           notifyListeners();
@@ -438,17 +444,14 @@ class PlaylistAudioService extends ChangeNotifier {
           _handleIndexChange(index);
           notifyListeners();
         }),
-      )
-      ..add(
-        player.playbackEventStream.listen(
-          (_) {},
-          onError: (Object error, StackTrace _) => _skipBrokenTrack(error),
-        ),
       );
 
     await player.setAudioSources([
       for (var i = 0; i < queue.length; i++) _sourceFor(queue[i], '$i'),
     ], initialIndex: startIndex);
+    // Only from here: a queue whose first recording does not load has failed
+    // to start, which the caller says.
+    _subscriptions.add(player.errorStream.listen(_handleBrokenTrack));
     unawaited(player.play());
   }
 
@@ -473,7 +476,8 @@ class PlaylistAudioService extends ChangeNotifier {
   // --- The day-by-day Quran -------------------------------------------------
 
   /// Time spent playing [quranDailyUid] verses since the last one was
-  /// credited to today's listening.
+  /// credited to today's listening. Only while there is sound: not while
+  /// loading, buffering or stopped by an error.
   final Stopwatch _dailyClock = Stopwatch();
   int? _lastIndex;
   bool _extending = false;
@@ -484,7 +488,7 @@ class PlaylistAudioService extends ChangeNotifier {
     final playing =
         player != null &&
         player.playing &&
-        player.processingState != ProcessingState.completed &&
+        player.processingState == ProcessingState.ready &&
         (current?.daily ?? false);
     if (playing && !_dailyClock.isRunning) _dailyClock.start();
     if (!playing && _dailyClock.isRunning) {
@@ -672,16 +676,28 @@ class PlaylistAudioService extends ChangeNotifier {
     );
   }
 
+  /// Broken recordings passed over since the last one that played.
+  int _skips = 0;
+
   /// A recording that has moved or vanished from the bucket should cost that
   /// one track, not stop the whole morning's queue.
-  void _skipBrokenTrack(Object error) {
+  ///
+  /// It pauses there instead, for the reader to play on when they can:
+  /// offline, or after [maxSkips] in a row, where the next would most likely
+  /// fail too; and on a day-by-day verse, as passing over one marks it
+  /// listened.
+  void _handleBrokenTrack(PlayerException error) {
     debugPrint('Playlist track failed: $error');
     final player = _player;
     if (player == null) return;
-    if (player.hasNext) {
-      unawaited(player.seekToNext().then((_) => player.play()));
+    if (NetworkUtils().isOnline &&
+        _skips < maxSkips &&
+        player.hasNext &&
+        !(current?.daily ?? false)) {
+      _skips++;
+      player.seekToNext().ignore();
     } else {
-      unawaited(stop());
+      player.pause().ignore();
     }
   }
 
