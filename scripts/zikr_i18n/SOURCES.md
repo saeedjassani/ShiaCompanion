@@ -3211,6 +3211,11 @@ Sha'ban and Ramadan aamal. Mujeer and Asharat align mostly one row to
 one segment; the Jawshans need care (the book prints each section's
 refrain once).
 
+French for the restored entries (2026-12-23): AA24, AA36, AA41, AA42, AA44,
+AA45, AD1, AD5, I102, I114, I42, I45, I46, I48, I50, I59, I71, I73, I84, I89,
+I91, S3, S6, T1, T3, U1, X12, X17 and X18 are machine-drafted from the Arabic
+and read by independent agents; Quran verses are the app's Fakhri text.
+
 ### Turned down
 
 - Hamidullah (Tanzil's `fr.hamidullah`), Rashid Maash and the other
