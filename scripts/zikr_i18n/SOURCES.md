@@ -3243,7 +3243,7 @@ rewritten this way, and Persian E8 (Dua Alqama) 36, a run shifted by one.
   Partly MT (MT segments / translated segments): none.
 
 Arabic instructions (2026-12-23): the 310 instruction lines and tab labels
-that Arabic readers did not see, in 32 entries (AA18 ... Y11), are
+that Arabic readers did not see, in 33 entries (AA18 ... Y11), are
 machine-drafted from the English and read against the Arabic Mafatih by an
 independent agent. Arabic now lacks only merits.
 
