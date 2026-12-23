@@ -3242,6 +3242,11 @@ rewritten this way, and Persian E8 (Dua Alqama) 36, a run shifted by one.
 - **French**, wholly MT: A3, AL17, AA18, AA22, D3, D12, E1, E8, E10, E11, E17, E20, E26, E27, E28, E29, E33, E36, E37, E44, E45, E55, E85, E87, E90, E93, E101, E141, E144, E146, E150, E154, E155, F2, F3, G2, G64, G67, G68, G81, H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, H14, H15, I1, J3, J6, L3, M1, M3, N1, N3, O3, Q1, X1, X2, X3, X4, X5, X6, X7, X10, X11, X13, X14, X15, Y1, Y2, Y3, Y4, Y5, Y6, Y7, Y9, Y10, Y11.
   Partly MT (MT segments / translated segments): none.
 
+D1 "General Taqibaat" (2026-12-23): Persian, Gujarati and French are
+machine-drafted from the Arabic and reviewed by independent agents; Urdu is
+adapted from the Urdu Mafatih (mafatih.duas.co, `taqibat-*`, `dua-razeet`,
+`dua-after-tasbih`). Its Quran verses are the app's own surah translations.
+
 ### Independent review (2026-12-01)
 
 A reviewer that did not write the batches read about 125 consecutive

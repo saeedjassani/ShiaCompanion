@@ -798,14 +798,14 @@ below):
    `ramadan-night1` for AA22's tabs 2-5 and 7); AA48/AA49 are Sahifa 44/45,
    so whatever source serves the Sahifa group serves them.
 
-7. **Smaller gaps** (same check, corpus-wide, 2026-10-25) - the next batch
-   of work, not owner questions:
-   - Part of the source's Arabic is nowhere in the app: AK5 "Ziyarat of
-     Imam Ali (a.s.) - Najaf (All Forms)" (~22%), AA21 "Dua No. 43 of Sahifa
-     al-Kamila" (22%), D1 "General Taqibaat" (14%), G52 "Ziyarat of Lady
-     Fatimah al-Zahra (s.a.)" (13%); a short block each in E44 "Dua for
-     Glorifying Allah (s.w.t.)", I94 "Verses to Restore Lost Things", E120
-     "Imam al-Sadiq (a.s.)'s Supplication", F55 "Namaz for Travel".
+7. **Smaller gaps** (same check, corpus-wide, 2026-10-25) - the missing
+   text is done (2026-12-23); the unsourced lines are left:
+   - D1 "General Taqibaat" had only its introduction left: its duas are back
+     in Mafatih's order (Urdu adapted from the Urdu Mafatih's `taqibat-*`
+     pages; Persian, Gujarati and French machine-drafted from the Arabic).
+     The others flagged have no real gap: AK5's is a poem Mafatih quotes and
+     the entrance duas (now AK4); AA21, E44, I94, E120 and F55 hold their
+     text in another spelling; G52 has no recorded source and reads complete.
    - Lines with no recorded source, to check against Mafatih: F57 "Duas of
      the Imams (a.s.) to Ward Off Evil" (its source has one dua; the entry
      has 25 lines in three tabs), E152 "True Incident of Fulfillment of
@@ -822,8 +822,7 @@ below):
    in AE3, AE17, AQ2, AK17 and AK19; 87 more cases sit in other
    entries (scanner: `scripts/zikr_arabic/silah_ale.py`).
 
-**Next:** 7 is ordinary restoration work with `source_check.py` (it is a
-test now - see "The check" above) and can be done in a cloud session; then
+**Next:** what is left of 7 is reading the listed lines against Mafatih; then
 Urdu for 6 from the Urdu Mafatih; then 8. Persian and Gujarati for 6 need a
 source a cloud session can reach. AA22 tab 6's doubtful readings (item 1)
 wait for a human with the book.
