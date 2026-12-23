@@ -37,6 +37,8 @@ import 'utils/shared_preferences.dart';
 import 'package:shia_companion/utils/timezone_database.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:shia_companion/utils/prayer_time_entries.dart';
+import 'package:shia_companion/utils/widget_prayer_time_selection.dart'
+    show calendarDayFrom;
 import 'package:shia_companion/utils/prayer_times.dart';
 import 'package:shia_companion/utils/calendar_tradition.dart';
 import 'package:shia_companion/utils/prayer_calculation_method.dart';
@@ -344,7 +346,7 @@ String _scheduledPrayerMinutes(DateTime scheduleDate) {
     for (var day = 0; day < days; day++)
       for (final entry in buildPrayerNotificationEntriesForDay(
         prayerTime: prayers,
-        date: scheduleDate.add(Duration(days: day)),
+        date: calendarDayFrom(scheduleDate, day),
         latitude: lat!,
         longitude: long!,
       ))
@@ -442,7 +444,7 @@ List<PrayerNotificationScheduleEntry> buildPrayerNotificationEntriesForDay({
     );
     final entries = <PrayerNotificationScheduleEntry>[];
     for (var index = 0; index < names.length; index++) {
-      final dateTime = dateTimeForTime24(date, times[index]);
+      final dateTime = prayerDateTimeAt(date, times, index);
       if (dateTime == null) continue;
       entries.add(
         PrayerNotificationScheduleEntry(name: names[index], dateTime: dateTime),
@@ -464,6 +466,39 @@ List<PrayerNotificationScheduleEntry> buildPrayerNotificationEntriesForDay({
     prayerTime.setTimeFormat(originalFormat);
   }
 }
+
+/// The slot in [prayerNotificationIds] of the day before the schedule starts.
+const int _carriedOverDaySlot = 12;
+
+/// Every prayer notification to schedule from [now], [days] days of them,
+/// each under the id [prayerNameForNotificationId] reads back.
+///
+/// Includes what is left of the day before: Shia midnight often falls after
+/// 00:00, so a schedule rebuilt between the two would otherwise cancel that
+/// night's Midnight notification and never put it back.
+List<({int id, PrayerNotificationScheduleEntry entry})>
+upcomingPrayerNotifications({
+  required PrayerTime prayerTime,
+  required DateTime now,
+  required int days,
+  required double latitude,
+  required double longitude,
+}) => [
+  for (var day = -1; day < days; day++)
+    for (final (index, entry) in buildPrayerNotificationEntriesForDay(
+      prayerTime: prayerTime,
+      // By calendar day: 24-hour steps skip or repeat a date when the clocks
+      // change.
+      date: calendarDayFrom(now, day),
+      latitude: latitude,
+      longitude: longitude,
+    ).indexed)
+      if (entry.dateTime.isAfter(now))
+        (
+          id: 100 * (index + 1) + (day < 0 ? _carriedOverDaySlot : day),
+          entry: entry,
+        ),
+];
 
 Map items = {};
 Map<String, double> itemOrder = {};
@@ -1227,14 +1262,17 @@ int prayerNotificationScheduleDays(int enabledPrayerCount) {
   // Reserve one slot for the reminder, and the Islamic events' while they
   // are on - their notifications fire later than these, so they would be the
   // ones dropped.
+  // Zikr reminders take slots too, and are the soonest of all.
   final maxIosPrayerNotifications =
-      63 - EventNotificationService.iosReservedSlots;
+      63 -
+      EventNotificationService.iosReservedSlots -
+      ZikrReminderService.iosReservedSlots;
   final iosDays = maxIosPrayerNotifications ~/ enabledPrayerCount;
   return iosDays.clamp(1, defaultScheduleDays).toInt();
 }
 
 Iterable<int> prayerNotificationIds({
-  int days = 12,
+  int days = _carriedOverDaySlot + 1,
   int prayerCount = 8,
 }) sync* {
   for (int dayOffset = 0; dayOffset < days; dayOffset++) {
@@ -1298,25 +1336,21 @@ Future<void> setUpNotifications() async {
   DateTime now = DateTime.now();
   PrayerTime prayers = getPrayerTimeObject();
   final List<Future<AzanAlarm?>> schedulingTasks = [];
-  for (int i = 0; i < scheduleDays; i++) {
-    DateTime temp = now.add(Duration(days: i));
-    final entries = buildPrayerNotificationEntriesForDay(
-      prayerTime: prayers,
-      date: temp,
-      latitude: lat!,
-      longitude: long!,
+  for (final (:id, :entry) in upcomingPrayerNotifications(
+    prayerTime: prayers,
+    now: now,
+    days: scheduleDays,
+    latitude: lat!,
+    longitude: long!,
+  )) {
+    schedulingTasks.add(
+      schedulePrayerTimeNotification(
+        id,
+        entry.dateTime,
+        entry.name,
+        azaanId: getAzaanOptionForPrayer(entry.name).id,
+      ),
     );
-    entries.asMap().forEach((index, entry) {
-      final prayerAzaan = getAzaanOptionForPrayer(entry.name);
-      schedulingTasks.add(
-        schedulePrayerTimeNotification(
-          (100 * (index + 1)) + i,
-          entry.dateTime,
-          entry.name,
-          azaanId: prayerAzaan.id,
-        ),
-      );
-    });
   }
   final azanAlarms = await Future.wait(schedulingTasks);
   // In one go, after every notification is in place: the native schedule is

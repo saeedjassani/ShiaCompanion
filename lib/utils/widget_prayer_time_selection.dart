@@ -189,7 +189,7 @@ List<WidgetPrayerTimeReading> readWidgetPrayerTimes({
         continue;
       }
 
-      final dateTime = dateTimeForTime24(date, times24[index]);
+      final dateTime = prayerDateTimeAt(date, times24, index);
       if (dateTime == null) continue;
       readings.add(
         WidgetPrayerTimeReading(
@@ -224,7 +224,8 @@ DateTime calendarDayFrom(DateTime start, int dayOffset) {
 }
 
 /// The next [count] occurrences of [times], soonest first, starting from
-/// [now]. Looks at most one day past [now]'s date — enough to roll from
+/// [now]. Starts from the day before, whose Midnight can fall after 00:00 and
+/// so still be ahead. Looks at most one day past [now]'s date — enough to roll from
 /// today's last selected time into tomorrow's first, since a selection is at
 /// most [maxWidgetPrayerTimes] long and every unclaimed slot on day one is
 /// guaranteed to be filled by day two's full selection.
@@ -251,7 +252,7 @@ List<WidgetPrayerTimeReading> nextWidgetPrayerTimeReadings({
 
   final upcoming = <WidgetPrayerTimeReading>[];
   for (
-    var dayOffset = 0;
+    var dayOffset = -1;
     dayOffset < 2 && upcoming.length < count;
     dayOffset++
   ) {

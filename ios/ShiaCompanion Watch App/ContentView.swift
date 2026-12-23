@@ -239,7 +239,7 @@ struct ContentView: View {
 
     private var nextPrayerHeading: String {
         let label = prayerModel.nextPrayerDayLabel
-        guard !label.isEmpty, label != "Today" else { return "Up Next" }
+        guard !label.isEmpty else { return "Up Next" }
         return "Up Next · \(label)"
     }
 }

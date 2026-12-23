@@ -600,7 +600,7 @@ private fun heroScale(innerWidth: Float, innerHeight: Float): Float =
 private fun NextPrayerHero(prayer: PrayerDisplay, scale: Float) {
     val label = buildString {
         append(prayer.title)
-        if (prayer.dateLabel.isNotBlank() && prayer.dateLabel != "Today") {
+        if (prayer.dateLabel.isNotBlank()) {
             append(" · ").append(prayer.dateLabel)
         }
     }
@@ -1555,7 +1555,9 @@ private fun android.content.SharedPreferences.nextPrayer(
             title = title,
             name = next.name,
             time = next.time,
-            dateLabel = next.dateLabel,
+            // Written when the app last ran, in the app language, so whether the
+            // prayer is today is decided from its time and never the label.
+            dateLabel = if (isToday(next.epochMillis)) "" else next.dateLabel,
             location = location,
             secondaryName = next.secondaryName,
             secondaryTime = next.secondaryTime
@@ -1710,6 +1712,9 @@ private fun android.content.SharedPreferences.calendarEvents(): List<CalendarEve
         emptyList()
     }
 }
+
+private fun isToday(epochMillis: Long): Boolean =
+    startOfLocalDayMillis(epochMillis) == startOfLocalDayMillis(System.currentTimeMillis())
 
 private fun startOfLocalDayMillis(epochMillis: Long): Long {
     return Calendar.getInstance().apply {
