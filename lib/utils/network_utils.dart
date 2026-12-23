@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 
 class NetworkUtils {
   static final NetworkUtils _instance = NetworkUtils._internal();
@@ -12,6 +13,13 @@ class NetworkUtils {
   final Connectivity _connectivity = Connectivity();
   StreamSubscription<List<ConnectivityResult>>? _subscription;
   bool _isOnline = true;
+  final StreamController<void> _backOnline = StreamController.broadcast();
+
+  /// Fires each time the device gets a connection back after having none.
+  Stream<void> get onBackOnline => _backOnline.stream;
+
+  @visibleForTesting
+  void debugComeBackOnline() => _backOnline.add(null);
 
   bool get isOnline => _isOnline;
 
@@ -42,9 +50,7 @@ class NetworkUtils {
     _subscription = _connectivity.onConnectivityChanged.listen((results) {
       final wasOffline = !_isOnline;
       _isOnline = results.any((r) => r != ConnectivityResult.none);
-      if (wasOffline && _isOnline) {
-        // Optional: notify listeners when coming back online
-      }
+      if (wasOffline && _isOnline) _backOnline.add(null);
     });
   }
 

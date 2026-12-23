@@ -22,6 +22,7 @@ import 'package:shia_companion/services/activity_stats_store.dart';
 import 'package:shia_companion/services/app_shortcuts_service.dart';
 import 'package:shia_companion/services/azaan_opt_in_service.dart';
 import 'package:shia_companion/services/deep_link_resolver.dart';
+import 'package:shia_companion/services/favorites_manager.dart';
 import 'package:shia_companion/services/library_service.dart';
 import 'package:shia_companion/pages/library_page.dart';
 import 'package:shia_companion/pages/playlists_page.dart';
@@ -913,6 +914,8 @@ class _MyHomePageState extends State<MyHomePage>
       unawaited(_takePendingWidgetUrl());
       unawaited(SmartActionsService.instance.takePendingActions());
       unawaited(_refreshOnResume());
+      // The connection can have come back while the app was suspended.
+      unawaited(FavoritesManager.instance.sendPendingOrder());
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       unawaited(ActivityStatsStore.instance.pushIfDue());
