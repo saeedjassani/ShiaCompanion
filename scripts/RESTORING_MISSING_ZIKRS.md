@@ -73,7 +73,7 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
 4. **Ziyarat sections, last** - done; the last eight uids, prose with nothing
    to recite, were retired on 2026-12-23: `AG7` into AG8, `AG16 AG17` into
    AG14, `AI1 AI2` into AI3 (whose merits now open with the mosque's), `AK2
-   AK3 AK16` into AK5. The sections: Mashhad/Qom `AE*`, Karbala `AG*`, Najaf
+   AK3` into AK5, `AK16` into AC18. The sections: Mashhad/Qom `AE*`, Karbala `AG*`, Najaf
    `AK*`, Samarra `AL*`, Kazimayn `AH*`, Kufa `AI*`, Mada'in `AJ*`, Baghdad
    `AM*`, Madinah `AP*`, Uhud `AQ*`. The owner wants these **checked against
    online sources**, not just restored from history, and laid out like the
