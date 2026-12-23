@@ -168,8 +168,9 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
     Urdu Mafatih, duas.org and sistani.org have it without بَيْنَنَا, as shipped.
   - The old text said the shroud is written on with "asba', the soil of a
     certain mountain"; the Arabic is «أو بالإصبع», "or with the finger". I119
-    (live) has the same kind of slip: "rubbed dry with moss" is «الأشنان»,
-    washing with a little saltwort.
+    had the same kind of slip: "rubbed dry with moss" is «ينجيه بقليل من
+    الأشنان», washing the private parts with a little saltwort (fixed
+    2026-12-22).
   - Short talqeen: عَلِيًّا اَمِيْرَ (duas.org, Urdu Mafatih) over the old
     اَمِيْرُ; the Imams' names, "..." in Mafatih, are duas.org's.
 - `day` tags for the new F/E entries were left off on purpose (master only
