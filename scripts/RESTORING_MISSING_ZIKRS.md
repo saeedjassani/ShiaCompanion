@@ -810,9 +810,11 @@ below):
 
 7. **Smaller gaps** (same check, corpus-wide, 2026-10-25) - done
    (2026-12-23):
-   - D1 "General Taqibaat" had only its introduction left: its duas are back
-     in Mafatih's order (Urdu adapted from the Urdu Mafatih's `taqibat-*`
-     pages; Persian, Gujarati and French machine-drafted from the Arabic).
+   - D1 "General Taqibaat" is an introduction. Nearly all of Mafatih's
+     general taqibaat were already in I9 and I14 ("General Taqibaat - 1" and
+     "- 2"), I58, E81 and E90; the five pieces found nowhere are now I9's
+     last two tabs and I14's last three. **Search the whole corpus before
+     restoring a text**, not just the entry the source check flags.
      The others flagged have no real gap: AK5's is a poem Mafatih quotes and
      the entrance duas (now AK4); AA21, E44, I94, E120 and F55 hold their
      text in another spelling; G52 has no recorded source and reads complete.
