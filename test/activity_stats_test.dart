@@ -193,6 +193,19 @@ void main() {
       expect(summary.longestStreak, 10);
     });
 
+    // These only bite where the clocks change: run with
+    // TZ=America/New_York as well as UTC.
+    test('yesterday still counts the day after the clocks change', () {
+      for (final change in [DateTime(2026, 11, 1), DateTime(2026, 3, 8)]) {
+        final yesterday = change.add(const Duration(hours: 12));
+        final summary = ActivitySummary(
+          devices: [activeOn([yesterday])],
+          now: DateTime(change.year, change.month, change.day + 1, 8),
+        );
+        expect(summary.currentStreak, 1, reason: '$change');
+      }
+    });
+
     test('keeps the best streak a device remembers after it ages out', () {
       final summary = ActivitySummary(
         devices: [const DeviceActivity(bestStreak: 40)],

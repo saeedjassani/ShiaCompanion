@@ -102,6 +102,30 @@ void main() {
       expect(state.daysListened, 2);
     });
 
+    test('parts of a second add up from verse to verse', () {
+      var state = const QuranListeningState();
+      for (var i = 1; i <= 60; i++) {
+        state = state.recordPlayback(
+          playing: i,
+          listened: const Duration(milliseconds: 1900),
+          now: monday,
+        );
+        // As the store reads it back after a restart.
+        state = QuranListeningState.fromJson(state.toJson());
+      }
+      expect(state.secondsToday, 114);
+      expect(state.daysListened, 1);
+      expect(state.recordPlayback(
+        playing: 61,
+        listened: const Duration(milliseconds: 900),
+        now: monday,
+      ).recordPlayback(
+        playing: 61,
+        listened: const Duration(milliseconds: 900),
+        now: tuesday,
+      ).secondsToday, 0, reason: 'a new day starts from nothing');
+    });
+
     test('moving the place without listening is not a day listened', () {
       final state = const QuranListeningState().recordPlayback(
         playing: 30,

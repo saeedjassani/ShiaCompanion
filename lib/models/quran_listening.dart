@@ -163,6 +163,7 @@ class QuranListeningState {
     this.goal = QuranListeningGoal.standard,
     this.day,
     this.secondsToday = 0,
+    this.millisecondsOver = 0,
     this.dayStart = 1,
     this.dayEnd,
     this.goalMetToday = false,
@@ -180,6 +181,7 @@ class QuranListeningState {
       goal: QuranListeningGoal.fromCode(json['goal']?.toString()),
       day: json['day']?.toString(),
       secondsToday: read('secondsToday', 0).clamp(0, 1 << 30),
+      millisecondsOver: read('millisecondsOver', 0).clamp(0, 999),
       dayStart: verse('dayStart'),
       dayEnd: dayEnd?.clamp(1, quranVerseTotal),
       goalMetToday: json['goalMetToday'] == true,
@@ -195,6 +197,10 @@ class QuranListeningState {
   /// [listeningDayKey] of the day [secondsToday] and the rest belong to.
   final String? day;
   final int secondsToday;
+
+  /// The part of a second listened beyond [secondsToday], carried to the next
+  /// verse: a short verse can lose a third of its length to it.
+  final int millisecondsOver;
 
   /// Where that day's listening started, and - for a juz goal - the last
   /// verse of its portion.
@@ -219,6 +225,7 @@ class QuranListeningState {
     return _copy(
       day: today,
       secondsToday: 0,
+      millisecondsOver: 0,
       dayStart: next,
       dayEnd: goal.juz ? juzPortionEnd(next) : null,
       clearDayEnd: !goal.juz,
@@ -236,11 +243,13 @@ class QuranListeningState {
     required DateTime now,
   }) {
     final today = forDay(now);
-    final seconds = today.secondsToday + listened.inMilliseconds ~/ 1000;
+    final milliseconds = today.millisecondsOver + listened.inMilliseconds;
+    final seconds = today.secondsToday + milliseconds ~/ 1000;
     final startedToday = today.secondsToday == 0 && seconds > 0;
     return today._copy(
       next: playing.clamp(1, quranVerseTotal),
       secondsToday: seconds,
+      millisecondsOver: milliseconds % 1000,
       daysListened: today.daysListened + (startedToday ? 1 : 0),
       khatms: today.khatms + (finished == quranVerseTotal ? 1 : 0),
     );
@@ -298,6 +307,7 @@ class QuranListeningState {
     QuranListeningGoal? goal,
     String? day,
     int? secondsToday,
+    int? millisecondsOver,
     int? dayStart,
     int? dayEnd,
     bool clearDayEnd = false,
@@ -310,6 +320,7 @@ class QuranListeningState {
       goal: goal ?? this.goal,
       day: day ?? this.day,
       secondsToday: secondsToday ?? this.secondsToday,
+      millisecondsOver: millisecondsOver ?? this.millisecondsOver,
       dayStart: dayStart ?? this.dayStart,
       dayEnd: clearDayEnd ? null : dayEnd ?? this.dayEnd,
       goalMetToday: goalMetToday ?? this.goalMetToday,
@@ -323,6 +334,7 @@ class QuranListeningState {
     'goal': goal.code,
     if (day != null) 'day': day,
     'secondsToday': secondsToday,
+    if (millisecondsOver > 0) 'millisecondsOver': millisecondsOver,
     'dayStart': dayStart,
     if (dayEnd != null) 'dayEnd': dayEnd,
     'goalMetToday': goalMetToday,

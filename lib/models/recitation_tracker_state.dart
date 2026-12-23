@@ -1200,20 +1200,23 @@ class RecitationTrackerState {
   /// Consecutive days up to and including today (or yesterday, so logging
   /// tonight's recitation tomorrow morning does not reset it to zero) on
   /// which at least one verse was recited, across every label.
-  int get currentStreak {
+  int get currentStreak => currentStreakAt(DateTime.now());
+
+  @visibleForTesting
+  int currentStreakAt(DateTime now) {
     final days = _recitedLocalDays;
     if (days.isEmpty) return 0;
 
-    var cursor = _dateOnly(DateTime.now());
+    var cursor = _dateOnly(now);
     if (!days.contains(cursor)) {
-      cursor = cursor.subtract(const Duration(days: 1));
+      cursor = _addDays(cursor, -1);
       if (!days.contains(cursor)) return 0;
     }
 
     var streak = 0;
     while (days.contains(cursor)) {
       streak++;
-      cursor = cursor.subtract(const Duration(days: 1));
+      cursor = _addDays(cursor, -1);
     }
     return streak;
   }
@@ -1225,7 +1228,7 @@ class RecitationTrackerState {
     var longest = 1;
     var current = 1;
     for (var i = 1; i < days.length; i++) {
-      current = days[i].difference(days[i - 1]).inDays == 1 ? current + 1 : 1;
+      current = _addDays(days[i], -1) == days[i - 1] ? current + 1 : 1;
       if (current > longest) longest = current;
     }
     return longest;
@@ -1261,11 +1264,11 @@ class RecitationTrackerState {
   /// Verses recited per local calendar day for the trailing [days] days
   /// (today included), for a GitHub-style contribution heatmap — a heavy
   /// day of recitation reads darker than a two-verse glance.
-  Map<DateTime, int> dailyVerseCounts(int days) {
-    final today = _dateOnly(DateTime.now());
-    final start = today.subtract(Duration(days: days - 1));
+  Map<DateTime, int> dailyVerseCounts(int days, {DateTime? now}) {
+    final today = _dateOnly(now ?? DateTime.now());
+    final start = _addDays(today, 1 - days);
     final counts = <DateTime, int>{
-      for (var i = 0; i < days; i++) start.add(Duration(days: i)): 0,
+      for (var i = 0; i < days; i++) _addDays(start, i): 0,
     };
 
     for (final entry in entries.values) {
@@ -1286,3 +1289,8 @@ class RecitationTrackerState {
 
 DateTime _dateOnly(DateTime value) =>
     DateTime(value.year, value.month, value.day);
+
+/// Calendar-day arithmetic rather than adding 24 hours, which lands on
+/// another time of day - or another day - across a clock change.
+DateTime _addDays(DateTime day, int days) =>
+    DateTime(day.year, day.month, day.day + days);
