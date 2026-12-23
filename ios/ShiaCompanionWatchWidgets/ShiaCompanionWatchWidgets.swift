@@ -178,7 +178,7 @@ struct NextPrayerProvider: TimelineProvider {
             name: next.name,
             time: next.time,
             prayerDate: next.date,
-            dayLabel: next.dateLabel,
+            dayLabel: next.dayLabel(at: date),
             location: location,
             hasData: true,
             hint: ""

@@ -5,7 +5,6 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/data/live_streaming_data.dart';
@@ -22,9 +21,7 @@ import 'package:shia_companion/utils/quran_portion.dart';
 import 'package:shia_companion/services/activity_stats_store.dart';
 import 'package:shia_companion/services/app_shortcuts_service.dart';
 import 'package:shia_companion/services/azaan_opt_in_service.dart';
-import 'package:shia_companion/services/azan_playback_service.dart';
 import 'package:shia_companion/services/deep_link_resolver.dart';
-import 'package:shia_companion/services/home_screen_widget_service.dart';
 import 'package:shia_companion/services/library_service.dart';
 import 'package:shia_companion/pages/library_page.dart';
 import 'package:shia_companion/pages/playlists_page.dart';
@@ -34,13 +31,11 @@ import 'package:shia_companion/services/zikr_playlist_store.dart';
 import 'package:shia_companion/services/location_service.dart';
 import 'package:shia_companion/services/rating_prompt_service.dart';
 import 'package:shia_companion/services/recitation_tracker_manager.dart';
+import 'package:shia_companion/services/schedule_refresh_service.dart';
 import 'package:shia_companion/services/session_refresh_service.dart';
 import 'package:shia_companion/services/smart_actions_service.dart';
 import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
-import 'package:shia_companion/services/zikr_reminder_service.dart';
-import 'package:shia_companion/services/event_notification_service.dart';
-import 'package:shia_companion/services/prayer_calendar_service.dart';
 import 'package:shia_companion/utils/deep_links.dart';
 import 'package:shia_companion/utils/font_preferences.dart';
 import 'package:shia_companion/utils/hadith_loader.dart';
@@ -772,54 +767,13 @@ class _MyHomePageState extends State<MyHomePage>
     ]);
 
     if (!kIsWeb) {
-      await initializeNotificationTimeZone();
-      await ensureNotificationsPlugin();
-      // Only for someone with something to be notified about: the prompt
-      // follows "Turn on azan" or adding a reminder, never a bare launch
-      // (setup's Azan step is where a new install is asked). Costs nothing
-      // once permission is settled - neither OS re-prompts.
-      await ZikrReminderService.instance.load();
-      if (AzaanOptInService.isEnabled ||
-          ZikrReminderService.instance.reminders.isNotEmpty) {
-        await requestNotificationPermissions();
-      }
-      await refreshExactPrayerAlarmPermissionStatus();
-
       // Only tracks install age here - the rating prompt itself is asked
       // from a real moment of engagement (see zikr_page.dart's
       // _maybeRecordCompletion), not on cold start.
       await RatingPromptService.recordLaunch();
-
-      final List<PendingNotificationRequest>? pendingNotificationRequests =
-          await flutterLocalNotificationsPlugin?.pendingNotificationRequests();
-      pendingNotificationRequests?.forEach((
-        PendingNotificationRequest element,
-      ) {
-        debugPrint("${element.id} ${element.title} is scheduled");
-      });
-      needToSchedule = shouldRefreshPrayerNotificationSchedule(
-        pendingNotificationRequests,
-      );
-      if (needToSchedule) {
-        await setUpNotifications();
-      } else {
-        debugPrint("Azan notifications not scheduled");
-        // A force-stop drops the Azan alarms while the notifications above
-        // survive it, and nothing tells the app - so the stored schedule is
-        // simply re-armed on every launch. Cheap, and harmless when nothing
-        // was lost.
-        await AzanPlaybackService.rearm();
-      }
-      // Cheap once there are no reminders, so this runs on every cold start
-      // rather than trying to track whether anything changed.
-      await ZikrReminderService.instance.rescheduleAll();
-      // From today, every launch: what was the year's spread-out plan when
-      // the app was last opened becomes every event of the weeks ahead.
-      await EventNotificationService.instance.rescheduleAll();
-      // Tops the prayer times in the phone's calendar up as the days go by.
-      unawaited(PrayerCalendarService.instance.refresh());
     }
-    await HomeScreenWidgetService.instance.publishAll();
+    await ScheduleRefreshService.refresh();
+    if (!mounted) return;
     setState(() {});
   }
 
@@ -837,12 +791,19 @@ class _MyHomePageState extends State<MyHomePage>
     }
   }
 
-  Future<void> _refreshLocationOnResume() async {
+  Future<void> _refreshOnResume() async {
     if (kIsWeb || !SP.isInitialized) return;
 
-    // Cheap by design: this returns immediately unless the stored fix has aged
-    // past the freshness window, so flicking away and back costs nothing.
-    await LocationService.instance.refreshIfStale();
+    try {
+      // Cheap by design: this returns immediately unless the stored fix has
+      // aged past the freshness window, so flicking away and back costs
+      // nothing.
+      await LocationService.instance.refreshIfStale();
+    } catch (error) {
+      debugPrint('Unable to refresh location on resume: $error');
+    }
+    // After the location, so a new day's schedule is built from it.
+    await ScheduleRefreshService.refreshIfNewDay();
   }
 
   Future<void> getHadith() async {
@@ -951,7 +912,7 @@ class _MyHomePageState extends State<MyHomePage>
       }
       unawaited(_takePendingWidgetUrl());
       unawaited(SmartActionsService.instance.takePendingActions());
-      _refreshLocationOnResume();
+      unawaited(_refreshOnResume());
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       unawaited(ActivityStatsStore.instance.pushIfDue());

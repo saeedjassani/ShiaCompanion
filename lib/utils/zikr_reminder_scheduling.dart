@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:shia_companion/constants.dart';
+import 'package:shia_companion/models/zikr_reminder.dart';
 import 'package:shia_companion/utils/prayer_time_entries.dart';
 import 'package:shia_companion/utils/prayer_times.dart';
 
@@ -18,6 +21,41 @@ const int zikrReminderIdSlotsPerReminder = 100;
 /// already reschedules on every cold start and on a meaningful location
 /// change, so this only needs to outlast a reasonably long gap between opens.
 const int zikrReminderRelativeOccurrenceCount = 5;
+
+/// The same on iOS, which keeps only an app's soonest 64 notifications: five
+/// weeks of one daily reminder would take 35 of them from the Azan, whose own
+/// schedule reaches at most twelve days ahead. Two weeks outlasts that.
+const int zikrReminderIosRelativeOccurrenceCount = 2;
+
+/// How many weeks of a prayer-relative reminder to schedule: fewer only where
+/// the Azan needs the room, on iOS with it turned on.
+int zikrReminderRelativeOccurrences({
+  required bool isIos,
+  required bool azanOn,
+}) => isIos && azanOn
+    ? zikrReminderIosRelativeOccurrenceCount
+    : zikrReminderRelativeOccurrenceCount;
+
+/// The most iOS notifications kept free of the Azan for zikr reminders, so
+/// that several daily ones never squeeze it down to a day or two.
+const int zikrReminderIosMaxReservedSlots = 28;
+
+/// How many iOS notifications [reminders] take up, for the Azan to leave
+/// free: one for each day of a fixed-time reminder, which repeats by itself,
+/// and [zikrReminderIosRelativeOccurrenceCount] for each day of one that
+/// follows a prayer.
+int zikrReminderIosSlots(Iterable<ZikrReminder> reminders) {
+  var slots = 0;
+  for (final reminder in reminders) {
+    if (!reminder.enabled) continue;
+    slots +=
+        reminder.daysOfWeek.length *
+        (reminder.mode == ZikrReminderTimeMode.fixedTime
+            ? 1
+            : zikrReminderIosRelativeOccurrenceCount);
+  }
+  return math.min(slots, zikrReminderIosMaxReservedSlots);
+}
 
 /// The local-notification id for one occurrence of a reminder.
 ///
@@ -45,11 +83,20 @@ DateTime nextInstanceOfWeekdayAndTime(
   int hour,
   int minute,
 ) {
-  var scheduled = DateTime(now.year, now.month, now.day, hour, minute);
-  while (scheduled.weekday != weekday || !scheduled.isAfter(now)) {
-    scheduled = scheduled.add(const Duration(days: 1));
+  // By calendar day: 24-hour steps across a clock change land an hour off, and
+  // since this anchors a weekly repeat it would stay an hour off.
+  for (var day = 0; ; day++) {
+    final scheduled = DateTime(
+      now.year,
+      now.month,
+      now.day + day,
+      hour,
+      minute,
+    );
+    if (scheduled.weekday == weekday && scheduled.isAfter(now)) {
+      return scheduled;
+    }
   }
-  return scheduled;
 }
 
 /// The next [count] times a given prayer (plus [offsetMinutes]) falls on
@@ -73,7 +120,8 @@ List<DateTime> upcomingPrayerRelativeOccurrences({
   final results = <DateTime>[];
 
   for (
-    var offset = 0;
+    // From the day before: its Midnight can still be ahead, after 00:00.
+    var offset = -1;
     offset < maxDaysToScan && results.length < count;
     offset++
   ) {

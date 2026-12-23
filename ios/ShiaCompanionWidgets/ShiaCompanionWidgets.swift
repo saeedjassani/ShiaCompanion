@@ -152,10 +152,11 @@ struct RecitationProvider: TimelineProvider {
             )
         }
 
+        // Three a day: the list changes at midnight, Fajr and Maghrib.
         let transitionDates = schedule
             .map(\.start)
             .filter { $0 > now }
-            .prefix(8)
+            .prefix(24)
         var entries = [loadEntry(defaults: defaults, schedule: schedule, now: now)]
 
         for date in transitionDates {

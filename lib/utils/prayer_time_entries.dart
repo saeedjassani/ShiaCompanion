@@ -102,7 +102,7 @@ DateTime? shiaMidnightForDate({
       longitude,
       prayerTimeZoneFor(nextDate),
     );
-    final sunset = dateTimeForTime24(date, todayTimes[prayerIndexSunset]);
+    final sunset = prayerDateTimeAt(date, todayTimes, prayerIndexSunset);
     final nextFajr = dateTimeForTime24(nextDate, nextDayTimes[prayerIndexFajr]);
     if (sunset == null || nextFajr == null || !nextFajr.isAfter(sunset)) {
       return null;
@@ -114,6 +114,23 @@ DateTime? shiaMidnightForDate({
   } finally {
     prayerTime.setTimeFormat(originalFormat);
   }
+}
+
+/// When the prayer at [index] of [date]'s [times24] falls, or `null` if the
+/// engine has no time for it.
+///
+/// Far enough north in summer the sun sets after midnight. The clock then
+/// reads "00:04", which belongs to the end of [date], not to its start: a
+/// time after Zuhr that reads earlier than Zuhr is on the next calendar day.
+DateTime? prayerDateTimeAt(DateTime date, List<String> times24, int index) {
+  final time = dateTimeForTime24(date, times24[index]);
+  if (time == null || index <= prayerIndexZuhr) return time;
+  final zuhr = dateTimeForTime24(date, times24[prayerIndexZuhr]);
+  if (zuhr == null || !time.isBefore(zuhr)) return time;
+  return dateTimeForTime24(
+    dateTimeOnClockOf(date, date.year, date.month, date.day + 1),
+    times24[index],
+  );
 }
 
 DateTime? dateTimeForTime24(DateTime date, String time24) {

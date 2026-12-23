@@ -110,11 +110,12 @@ class _PrayerNotificationsPageState extends State<PrayerNotificationsPage> {
 
   @override
   void dispose() {
+    final reschedulePending = _rescheduleTimer?.isActive ?? false;
     _rescheduleTimer?.cancel();
     // A pending rebuild must still happen — the preferences are already
     // written, so dropping it would leave the schedule disagreeing with them
     // until something else rescheduled.
-    if (_rescheduleTimer?.isActive ?? false) {
+    if (reschedulePending) {
       unawaited(setUpNotifications());
     }
     super.dispose();

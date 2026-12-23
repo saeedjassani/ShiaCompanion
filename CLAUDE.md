@@ -40,12 +40,11 @@
   a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
-- **Missing-zikr restoration is mid-way.** 17 unfavorited uids are still
-  missing from the corpus. Before resuming, read the "Resume here" section at
-  the top of `scripts/RESTORING_MISSING_ZIKRS.md`: next batches (odds
-  and ends, then ziyarat last and
-  checked against online sources), the per-batch workflow, and the tools
-  `scripts/zikr_arabic/duas_org.py` and `scripts/zikr_arabic/translit.py`.
+- **Missing-zikr restoration: done (2026-12-23).** Every unfavorited uid is
+  restored or retired except `I49`, `I100`, `I101` and `I107`, left out on
+  purpose; see `scripts/RESTORING_MISSING_ZIKRS.md`, whose tools
+  `scripts/zikr_arabic/duas_org.py` and `scripts/zikr_arabic/translit.py`
+  serve any new entry.
 
 - **Restored zikrs that came back cut down: review done, translations
   and small gaps left.** Pass 7 (`e72d1bb3`) and `4c29a341` shipped stubs;

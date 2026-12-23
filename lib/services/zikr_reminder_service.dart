@@ -8,6 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/models/zikr_reminder.dart';
 import 'package:shia_companion/services/analytics_service.dart';
+import 'package:shia_companion/services/azaan_opt_in_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/utils/zikr_reminder_scheduling.dart';
 
@@ -63,6 +64,10 @@ class ZikrReminderService extends ChangeNotifier {
     _loaded = true;
     notifyListeners();
   }
+
+  /// The iOS notification slots kept free of the Azan for reminders. See
+  /// `prayerNotificationScheduleDays`.
+  static int get iosReservedSlots => zikrReminderIosSlots(instance._reminders);
 
   Future<void> _persist() {
     return SP.prefs.setString(_storageKey, ZikrReminder.encodeList(_reminders));
@@ -308,7 +313,10 @@ class ZikrReminderService extends ChangeNotifier {
         offsetMinutes: reminder.offsetMinutes,
         latitude: lat!,
         longitude: long!,
-        count: zikrReminderRelativeOccurrenceCount,
+        count: zikrReminderRelativeOccurrences(
+          isIos: defaultTargetPlatform == TargetPlatform.iOS,
+          azanOn: AzaanOptInService.isEnabled,
+        ),
       );
 
       for (var index = 0; index < occurrences.length; index++) {

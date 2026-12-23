@@ -16,6 +16,7 @@ import '../services/location_service.dart';
 import '../services/prayer_calendar_service.dart';
 import '../services/preferences_sync_service.dart';
 import '../services/rating_prompt_service.dart';
+import '../services/schedule_refresh_service.dart';
 import '../services/session_refresh_service.dart';
 import '../services/synced_data.dart';
 import '../services/whats_new_service.dart';
@@ -110,7 +111,9 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _refreshAfterAuthChange() async {
     await SessionRefreshService.refreshSessionState();
     await SyncedData.pullAll(force: true);
-    await HomeScreenWidgetService.instance.publishAll();
+    // The account may turn other prayers on or off than this device had, so
+    // the Azan is rescheduled too, along with the widgets.
+    await ScheduleRefreshService.refresh();
     if (!mounted) return;
     setState(() {});
     unawaited(_checkBackup());
