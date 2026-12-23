@@ -4,10 +4,10 @@
  "counts": {
   "total": 209,
   "menuCategory": 7,
-  "retired": 106,
-  "restored": 41,
-  "toRestoreHasArabic": 32,
-  "toRestoreProseOnly": 23
+  "retired": 113,
+  "restored": 52,
+  "toRestoreHasArabic": 19,
+  "toRestoreProseOnly": 18
  },
  "uids": [
   {
@@ -973,37 +973,39 @@
   {
    "uid": "I40",
    "title": "Taweez against Deafness",
-   "kind": "prose-only",
-   "itemsBytes": 367
+   "kind": "retired",
+   "itemsBytes": 367,
+   "retiredTo": "I46"
   },
   {
    "uid": "I42",
    "title": "Taweez against Toothache",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 2798
   },
   {
    "uid": "I45",
    "title": "Taweez against Colitis",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1377
   },
   {
    "uid": "I46",
    "title": "Taweez against Warts",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1882
   },
   {
    "uid": "I47",
    "title": "Taweez against all Tumors",
-   "kind": "prose-only",
-   "itemsBytes": 388
+   "kind": "retired",
+   "itemsBytes": 388,
+   "retiredTo": "I46"
   },
   {
    "uid": "I48",
    "title": "Taweez against Dystocia",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1778
   },
   {
@@ -1015,74 +1017,79 @@
   {
    "uid": "I50",
    "title": "Taweez against Fever",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 8919
   },
   {
    "uid": "I59",
    "title": "Harmel",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1995
   },
   {
    "uid": "I71",
    "title": "The all inclusive Supplicatory Prayer یا من اظهر الجمیل",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1513
   },
   {
    "uid": "I73",
    "title": "Incident of Abd al Rahman bin Sayyabah and the will of Imam Sadiq (a)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 9614
   },
   {
    "uid": "I79",
    "title": "Imam Al Rida's Taweez",
-   "kind": "prose-only",
-   "itemsBytes": 1295
+   "kind": "retired",
+   "itemsBytes": 1295,
+   "retiredTo": "I78"
   },
   {
    "uid": "I84",
    "title": "Imam Husayn's dua in prayers",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 1036
   },
   {
    "uid": "I89",
    "title": "Unique charateristics of Surah Tawheed & 100 Ayahs from Quran",
-   "kind": "prose-only",
+   "kind": "restored",
    "itemsBytes": 1821
   },
   {
    "uid": "I90",
    "title": "Unique charateristics of Surah Ikhlas & some other Small Surahs",
-   "kind": "prose-only",
-   "itemsBytes": 1489
+   "kind": "retired",
+   "itemsBytes": 1489,
+   "retiredTo": "I89"
   },
   {
    "uid": "I91",
    "title": "Quranic Verses for safety from burning & drowning",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 515
   },
   {
    "uid": "I92",
    "title": "Quranic Verse for controlling the riding animal (mount)",
-   "kind": "has-arabic",
-   "itemsBytes": 312
+   "kind": "retired",
+   "itemsBytes": 312,
+   "retiredTo": "I91 tabs[0]"
   },
   {
    "uid": "I93",
    "title": "Quranic Verse from safety from wild beasts",
-   "kind": "has-arabic",
-   "itemsBytes": 440
+   "kind": "retired",
+   "itemsBytes": 440,
+   "retiredTo": "I91 tabs[1]"
   },
   {
    "uid": "I95",
    "title": "Verse for Security against Thieves",
-   "kind": "has-arabic",
-   "itemsBytes": 553
+   "kind": "retired",
+   "itemsBytes": 553,
+   "retiredTo": "I62"
   },
   {
    "uid": "I100",
