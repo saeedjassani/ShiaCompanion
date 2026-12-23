@@ -3220,6 +3220,11 @@ refrain once).
 
 ## Machine translation
 
+Arabic instructions (2026-12-23): the 310 instruction lines and tab labels
+that Arabic readers did not see, in 33 entries (AA18 ... Y11), are
+machine-drafted from the English and read against the Arabic Mafatih by an
+independent agent. Arabic now lacks only merits.
+
 From 2026-11-27 the owner machine-translated zikrs that no published source
 covers, with Gemini 4 Hydrogen (High) via Antigravity, translating each
 segment from its Arabic with the English as a gloss. The batches are PRs
