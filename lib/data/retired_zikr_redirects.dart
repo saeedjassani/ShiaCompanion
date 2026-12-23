@@ -197,6 +197,21 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   'G25': RetiredZikrRedirect('X4'),
   'G27': RetiredZikrRedirect('G12'),
 
+  /// The last Karbala, Kufah and Najaf pages with nothing to recite: AG7 is
+  /// one sentence introducing Imam al-Husayn's ziyarats (AG8); AG16 and AG17
+  /// are Mafatih al-Jinan's essay on additions to Ziyarat Warith (AG14); AI1
+  /// and AI2 are the merits of Kufah and its mosque, in AI3's merits now; AK2
+  /// and AK3 are stories of Imam Ali's shrine, and AK16 introduces his
+  /// ziyarats for particular days (AK5).
+  'AG7': RetiredZikrRedirect('AG8'),
+  'AG16': RetiredZikrRedirect('AG14'),
+  'AG17': RetiredZikrRedirect('AG14'),
+  'AI1': RetiredZikrRedirect('AI3'),
+  'AI2': RetiredZikrRedirect('AI3'),
+  'AK2': RetiredZikrRedirect('AK5'),
+  'AK3': RetiredZikrRedirect('AK5'),
+  'AK16': RetiredZikrRedirect('AK5'),
+
   /// I86 ("Ten duas for fufillment of petitions (requests)") contains only
   /// the introductory hadith narrative without the 10 duas.
   'I86': RetiredZikrRedirect('I83'),

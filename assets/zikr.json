@@ -1033,7 +1033,9 @@
     "title": "Ziyarat Warith — Karbala",
     "slug": "ziyarah-warith-karbala",
     "slugAliases": [
-      "explanations-about-the-additions-in-ziyarah-warith"
+      "explanations-about-the-additions-in-ziyarah-warith",
+      "fabricated-supplications",
+      "denunciation-of-the-presence-of-unworthy-things-in-books-of-hadees-and-duas"
     ]
   },
   "AG18": {
@@ -1062,7 +1064,10 @@
   },
   "AG8": {
     "title": "Ziyarat of Imam Husayn (a.s.) — Karbala (All 6 General Forms)",
-    "slug": "ziyarah-imam-hussain-karbala-all-forms"
+    "slug": "ziyarah-imam-hussain-karbala-all-forms",
+    "slugAliases": [
+      "method-of-visiting-the-holy-shrines-of-imam-husayn-a-al-abbas-a"
+    ]
   },
   "AH2": {
     "title": "Ziyarat of Imam Musa al-Kazim (a.s.) — Kazimayn",
@@ -1120,7 +1125,11 @@
   },
   "AI3": {
     "title": "Recommended Acts (Aamal) of Masjid al-Kufah",
-    "slug": "aamal-masjid-kufah"
+    "slug": "aamal-masjid-kufah",
+    "slugAliases": [
+      "merits-of-al-kufah-city",
+      "merits-of-masjid-al-kufah"
+    ]
   },
   "AI4": {
     "title": "Acts at the Seat of Judgement (Dikkat al-Qadha) & Place of the Wash-Tub — Masjid al-Kufah",
@@ -1176,7 +1185,12 @@
   },
   "AK5": {
     "title": "Ziyarat of Imam Ali (a.s.) — Najaf (All Forms)",
-    "slug": "ziyarah-imam-ali-najaf-all-forms"
+    "slug": "ziyarah-imam-ali-najaf-all-forms",
+    "slugAliases": [
+      "apperance-of-the-grave-of-ameerul-momeneen-a-during-the-time-of-haroon",
+      "the-incident-of-ahmah-as-narrated-by-mujeerul-jarrad",
+      "timed-forms-of-ziyarah"
+    ]
   },
   "AK6": {
     "title": "Duas After Ziyarat of Imam Ali (a.s.) & After Nafilah — Najaf",

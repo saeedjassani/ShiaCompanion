@@ -4,10 +4,10 @@
  "counts": {
   "total": 209,
   "menuCategory": 7,
-  "retired": 120,
+  "retired": 128,
   "restored": 70,
-  "toRestoreHasArabic": 4,
-  "toRestoreProseOnly": 8
+  "toRestoreHasArabic": 2,
+  "toRestoreProseOnly": 2
  },
  "uids": [
   {
@@ -212,7 +212,7 @@
   {
    "uid": "AG7",
    "title": "Method of visiting the Holy Shrines of Imam Husayn (a) & Al Abbas (a)",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 355
   },
   {
@@ -261,13 +261,13 @@
   {
    "uid": "AG16",
    "title": "Fabricated Supplications",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 10404
   },
   {
    "uid": "AG17",
    "title": "Denunciation of the presence of unworthy things in books of hadees and duas",
-   "kind": "has-arabic",
+   "kind": "retired",
    "itemsBytes": 5200
   },
   {
@@ -325,13 +325,13 @@
   {
    "uid": "AI1",
    "title": "Merits of Al Kufah City",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 650
   },
   {
    "uid": "AI2",
    "title": "Merits of Masjid al-Kufah",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 4113
   },
   {
@@ -416,13 +416,13 @@
   {
    "uid": "AK2",
    "title": "Apperance of the Grave of Ameerul Momeneen (a) during the time of Haroon",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 852
   },
   {
    "uid": "AK3",
    "title": "The incident of Ahmah as narrated by Mujeerul Jarrad",
-   "kind": "has-arabic",
+   "kind": "retired",
    "itemsBytes": 4118
   },
   {
@@ -469,7 +469,7 @@
   {
    "uid": "AK16",
    "title": "Timed Forms of Ziyarah",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 998
   },
   {
