@@ -4,10 +4,10 @@
  "counts": {
   "total": 209,
   "menuCategory": 7,
-  "retired": 118,
-  "restored": 67,
-  "toRestoreHasArabic": 8,
-  "toRestoreProseOnly": 9
+  "retired": 120,
+  "restored": 70,
+  "toRestoreHasArabic": 4,
+  "toRestoreProseOnly": 8
  },
  "uids": [
   {
@@ -739,7 +739,7 @@
   {
    "uid": "E98",
    "title": "Dua of Circumcision (Khatna)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 955
   },
   {
@@ -808,7 +808,7 @@
   {
    "uid": "E145",
    "title": "Supplication for Release from Prison",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 2052
   },
   {
@@ -935,13 +935,13 @@
   {
    "uid": "G25",
    "title": "The Comprehensive Ziyarat Can be recited at any Shrine",
-   "kind": "has-arabic",
+   "kind": "retired",
    "itemsBytes": 463
   },
   {
    "uid": "G27",
    "title": "Visiting the Tombs of The Prophets",
-   "kind": "prose-only",
+   "kind": "retired",
    "itemsBytes": 1326
   },
   {
@@ -961,7 +961,7 @@
   {
    "uid": "G32",
    "title": "Etiquettes of Ziyarat of Niyabat (proxy/representative)",
-   "kind": "has-arabic",
+   "kind": "restored",
    "itemsBytes": 13548
   },
   {

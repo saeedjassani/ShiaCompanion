@@ -189,6 +189,14 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   /// (G13).
   'G24': RetiredZikrRedirect('G13'),
 
+  /// G25 ("The Comprehensive Ziyarat Can be recited at any Shrine") only
+  /// pointed to the ziyarat of Rajab that opens "al-hamdu lillah alladhi
+  /// ashhadana", which is X4. G27 ("Visiting the Tombs of The Prophets") is
+  /// Mafatih al-Jinan's note that the prophets are visited with Ziyarat
+  /// Jamia Saghira, G12.
+  'G25': RetiredZikrRedirect('X4'),
+  'G27': RetiredZikrRedirect('G12'),
+
   /// I86 ("Ten duas for fufillment of petitions (requests)") contains only
   /// the introductory hadith narrative without the 10 duas.
   'I86': RetiredZikrRedirect('I83'),

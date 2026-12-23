@@ -16,7 +16,7 @@ real, correctly-formatted content — not just a title.
 **Done:** every favorited missing uid (the eight passes below). Of the 209
 *unfavorited* missing uids listed in
 [unfavorited_missing_zikrs.json](unfavorited_missing_zikrs.json), 7 are
-old menu nodes (skip), 118 are retired, 67 are restored (F16-F65,
+old menu nodes (skip), 120 are retired, 70 are restored (F16-F65,
 E131-E136, P1; and for the Ziyarat Guide, 2026-11-09: AE3, AE17, AM3,
 AP8, AQ2 as tabbed shrine entries, with AE4-AE8, AE16, AM2, AP9, AP11,
 AP13, AQ1, AQ3, AQ4 retired into them; 2026-11-15, Najaf and Kufa: AK4,
@@ -41,7 +41,7 @@ chapter on death in eight tabs, with I116-I118 and I120-I126 retired into it,
 I102 with I103, and I113 into E81's merits; and the calendar pages: AA24,
 AA36, AA41, AA42, AA44, AA45, AD1, AD5, S3, S6, T1, T3, U1, X12, X17, with S2,
 S4, S8, X16 and AC8 retired into their neighbours).
-**17 remain** (8 with Arabic, 9 prose-only),
+**12 remain** (4 with Arabic, 8 prose-only),
 each still marked `has-arabic`/`prose-only` in that JSON. When a batch
 ships, set its uids' `kind` to `restored`/`retired` there and recount
 `counts`.
@@ -59,7 +59,12 @@ ships, set its uids' `kind` to `restored`/`retired` there and recount
    Rajab `X12 X17`. Retired, as pages that only report what happened that
    day: `S2` into S3's merits, `S4 S8` into S6's, `AC8` into AC5's, `X16`
    into X17's. X17 is the Kaf'ami dua X18's merits mention; they link.
-3. **Odds and ends** - `E98`, `E145`, `G25 G27 G32`; plus
+3. **Odds and ends** - done 2026-12-22. Restored: `E98` (circumcision),
+   `E145` (release from prison) and `G32` (ziyarat on another's behalf), read
+   against Bihar al-Anwar, which quotes E145 from Muhaj al-Da'awat and G32
+   from Tahdhib al-Ahkam. Its E98 differs in a few words (لِاَمْرٍ ... مِنَّا,
+   فَاَذَقْتَهٗ); ours keeps Mafatih's, from our history. Retired, as pages that only
+   point elsewhere: `G25` into X4 and `G27` into G12. Still to check:
    `AI17`'s Masjid Sa'sa'ah section, which is not live anywhere (AI17
    itself retired to AI16 in session 6 of the Ziyarat Guide - check).
    (`B5`, `G31` and `AG15` were done in the Karbala batch, 2026-11-22;
