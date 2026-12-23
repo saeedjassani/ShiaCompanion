@@ -126,6 +126,26 @@ void main() {
     expect(favorites, [reordered, untouched, addedElsewhere, addedLater]);
   });
 
+  test('a published reorder keeps what other devices changed meanwhile', () {
+    UniversalData zikr(String uid) => UniversalData(uid, uid, 0);
+    List<String> publish(List<String>? remote) => [
+      for (final favorite in reorderedRemoteFavorites(
+        remoteFavorites: remote?.map(zikr),
+        localFavorites: ['C', 'A', 'B', 'D'].map(zikr),
+        pendingOperations: [
+          PendingFavoriteOperation(favorite: zikr('D'), shouldExist: true),
+          PendingFavoriteOperation(favorite: zikr('X'), shouldExist: false),
+        ],
+        orderedKeys: ['0:C', '0:A', '0:B', '0:D'],
+      ))
+        favorite.uid,
+    ];
+
+    // Another device removed B and added N; X's removal and D are unsent.
+    expect(publish(['A', 'C', 'N', 'X']), ['C', 'A', 'D', 'N']);
+    expect(publish(null), ['C', 'A', 'B', 'D'], reason: 'no list yet');
+  });
+
   test('an empty order leaves the list untouched', () {
     final first = favorite('first');
     final second = favorite('second');

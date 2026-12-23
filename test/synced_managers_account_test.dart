@@ -1,0 +1,266 @@
+import 'package:cloud_firestore_platform_interface/cloud_firestore_platform_interface.dart';
+import 'package:firebase_auth_platform_interface/firebase_auth_platform_interface.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shia_companion/data/universal_data.dart';
+import 'package:shia_companion/models/saved_verse.dart';
+import 'package:shia_companion/services/favorites_manager.dart';
+import 'package:shia_companion/services/recitation_tracker_manager.dart';
+import 'package:shia_companion/services/saved_verses_manager.dart';
+import 'package:shia_companion/services/synced_data.dart';
+import 'package:shia_companion/services/verse_notes_manager.dart';
+import 'package:shia_companion/services/zikr_bookmark_store.dart';
+import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
+import 'package:shia_companion/utils/shared_preferences.dart';
+
+import 'helpers/fake_account.dart';
+import 'ui/firebase_test_doubles.dart';
+
+/// One synced manager, reduced to what these tests ask of all five: load,
+/// keep item [n], and say which items show.
+typedef _Synced = ({
+  String name,
+  Future<void> Function({bool force}) load,
+  Future<void> Function(int n) add,
+  Set<int> Function() items,
+});
+
+final List<_Synced> _managers = [
+  (
+    name: 'favorites',
+    load: FavoritesManager.instance.loadFavorites,
+    add: (n) =>
+        FavoritesManager.instance.addFavorite(UniversalData('E$n', 'E$n', 0)),
+    items: () => {
+      for (final favorite in FavoritesManager.instance.favorites)
+        int.parse(favorite.uid.substring(1)),
+    },
+  ),
+  (
+    name: 'recitations',
+    load: RecitationTrackerManager.instance.loadRecitations,
+    add: (n) => RecitationTrackerManager.instance.logRecitation(
+      label: 'Family',
+      surah: n,
+      fromAyah: 1,
+      toAyah: 3,
+      id: 'r$n',
+    ),
+    items: () => {
+      for (final entry
+          in RecitationTrackerManager.instance.state.entries.values)
+        entry.surah,
+    },
+  ),
+  (
+    name: 'saved verses',
+    load: SavedVersesManager.instance.loadSavedVerses,
+    add: (n) => SavedVersesManager.instance.save(
+      SavedVerse(
+        surah: n,
+        ayah: 1,
+        surahName: 'Surah',
+        excerpt: 'text',
+        savedAt: DateTime.now(),
+      ),
+    ),
+    items: () => {
+      for (final verse in SavedVersesManager.instance.state.verses.values)
+        verse.surah,
+    },
+  ),
+  (
+    name: 'bookmarks',
+    load: ZikrBookmarksManager.instance.loadBookmarks,
+    add: (n) => ZikrBookmarksManager.instance.save(
+      ZikrBookmark(
+        uid: 'E$n',
+        title: 'E$n',
+        tabIndex: 0,
+        scrollOffset: 0,
+        lineIndex: 2,
+        updatedAt: DateTime.now(),
+      ),
+    ),
+    items: () => {
+      for (final uid in ZikrBookmarksManager.instance.state.bookmarks.keys)
+        int.parse(uid.substring(1)),
+    },
+  ),
+  (
+    name: 'notes',
+    load: VerseNotesManager.instance.loadNotes,
+    add: (n) => VerseNotesManager.instance.save(
+      VerseNote(
+        surah: n,
+        ayah: 1,
+        surahName: 'Surah',
+        excerpt: 'text',
+        text: 'note',
+        updatedAt: DateTime.now(),
+      ),
+    ),
+    items: () => {
+      for (final note in VerseNotesManager.instance.state.notes.values)
+        note.surah,
+    },
+  ),
+];
+
+Future<void> main() async {
+  final auth = FakeAuth();
+  final firestore = FakeFirestore();
+
+  /// Lets anything already on its way finish.
+  Future<void> settle() =>
+      Future<void>.delayed(const Duration(milliseconds: 30));
+
+  // Before the managers, which take hold of both as they are made.
+  await setUpFirebaseForRenderTests();
+  FirebaseAuthPlatform.instance = auth;
+  FirebaseFirestorePlatform.instance = firestore;
+
+  /// Signs in [userId] (null signs out) and loads, as Settings does.
+  Future<void> switchTo(_Synced manager, String? userId) async {
+    auth.userId = userId;
+    await manager.load(force: true);
+    await settle();
+  }
+
+  group('favorites', () {
+    final manager = FavoritesManager.instance;
+
+    List<Object?> remoteUids(String userId) => [
+      for (final entry
+          in firestore.docs['users/$userId/favorites/index']!['entries']
+              as List)
+        (entry as Map)['uid'],
+    ];
+
+    setUp(() async {
+      firestore.reset();
+      SharedPreferences.setMockInitialValues({});
+      await SP.init();
+      await switchTo(_managers.first, null);
+      await switchTo(_managers.first, 'a');
+      for (final n in [1, 2, 3]) {
+        await _managers.first.add(n);
+      }
+      await settle();
+    });
+
+    // Offline, a write's future never completes, and Home waits for these
+    // loads before it re-arms azan, reminders and widgets.
+    test(
+      'a change still waiting for the server does not hold up the load',
+      () async {
+        firestore.holdWrites();
+        manager.addFavorite(UniversalData('E4', 'E4', 0)).ignore();
+        manager.moveFavorite(3, 0).ignore();
+        await settle();
+
+        await manager
+            .loadFavorites(force: true)
+            .timeout(const Duration(seconds: 2));
+        expect(manager.favorites.map((f) => f.uid), ['E4', 'E1', 'E2', 'E3']);
+
+        firestore.releaseWrites();
+        await settle();
+        expect(remoteUids('a'), ['E4', 'E1', 'E2', 'E3']);
+      },
+    );
+
+    test('nor does a first write of the account, or a guest import', () async {
+      await switchTo(_managers.first, null);
+      await _managers.first.add(5);
+      firestore.holdWrites();
+
+      auth.userId = 'a';
+      await manager
+          .loadFavorites(force: true)
+          .timeout(const Duration(seconds: 10));
+      expect(manager.favorites.map((f) => f.uid), ['E1', 'E2', 'E3', 'E5']);
+
+      auth.userId = 'new';
+      await manager
+          .loadFavorites(force: true)
+          .timeout(const Duration(seconds: 10));
+      expect(manager.favorites.map((f) => f.uid), ['E5']);
+    });
+
+    test(
+      'a reorder keeps a favorite added on another device meanwhile',
+      () async {
+        // Written by the other device; this one has not heard of it yet.
+        firestore.docs['users/a/favorites/index'] = {
+          'version': 3,
+          'entries': [
+            for (final uid in ['E1', 'E2', 'E3', 'E9']) {'uid': uid, 'type': 0},
+          ],
+        };
+        await manager.moveFavorite(2, 0);
+        await settle();
+
+        expect(remoteUids('a'), ['E3', 'E1', 'E2', 'E9']);
+        expect(manager.favorites.map((f) => f.uid), ['E3', 'E1', 'E2', 'E9']);
+      },
+    );
+
+    test('two reorders in a row land on the last', () async {
+      firestore.holdWrites();
+      final first = manager.moveFavorite(2, 0);
+      final second = manager.moveFavorite(2, 0);
+      await settle();
+      firestore.releaseWrites();
+      await Future.wait([first, second]);
+      await settle();
+      expect(remoteUids('a'), ['E2', 'E3', 'E1']);
+      expect(manager.favorites.map((f) => f.uid), ['E2', 'E3', 'E1']);
+    });
+
+    test('a reorder keeps a change the server does not have yet', () async {
+      firestore.holdWrites();
+      final adding = _managers.first.add(4);
+      final moving = manager.moveFavorite(3, 0);
+      // The server's copy, without the addition.
+      firestore.docs['users/a/favorites/index']!['entries'] = [
+        for (final uid in ['E1', 'E2', 'E3']) {'uid': uid, 'type': 0},
+      ];
+      await settle();
+      firestore.releaseWrites();
+      await Future.wait([adding, moving]);
+      await settle();
+      expect(remoteUids('a'), ['E4', 'E1', 'E2', 'E3']);
+    });
+
+    test('an account whose list is not up yet gets the whole of it', () async {
+      firestore.docs.remove('users/a/favorites/index');
+      await manager.moveFavorite(2, 0);
+      await settle();
+      expect(remoteUids('a'), ['E3', 'E1', 'E2']);
+    });
+  });
+
+  test('one manager that never finishes does not hold up the others', () async {
+    firestore.reset();
+    SharedPreferences.setMockInitialValues({});
+    await SP.init();
+    auth.userId = null;
+    await SyncedData.pullAll(force: true);
+    // A guest import into an account, which waits for its transaction.
+    await VerseNotesManager.instance.save(
+      VerseNote(
+        surah: 1,
+        ayah: 1,
+        surahName: 'Surah',
+        excerpt: 'text',
+        text: 'note',
+        updatedAt: DateTime.now(),
+      ),
+    );
+    auth.userId = 'a';
+    firestore.holdWrites();
+    addTearDown(firestore.releaseWrites);
+    await SyncedData.pullAll(force: true).timeout(const Duration(seconds: 20));
+  });
+}

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -202,10 +203,15 @@ class FavoritesManager extends ChangeNotifier {
     _updateFavoritesData(resolvedFavorites);
     await _saveUserFavoritesToSharedPreferences(user.uid, resolvedFavorites);
 
+    // Nothing here may wait for a write without a limit: offline, its future
+    // never completes, and Home waits for this load.
     var remoteMigrationSucceeded = remoteRead.succeeded;
     if (decision.remoteSeed != null) {
       try {
-        await _saveRemoteFavoritesForUser(user.uid, _favorites);
+        await _saveRemoteFavoritesForUser(
+          user.uid,
+          _favorites,
+        ).timeout(const Duration(seconds: 8));
         for (final operation in pendingOperations) {
           await _clearPendingOperation(
             user.uid,
@@ -222,7 +228,7 @@ class FavoritesManager extends ChangeNotifier {
         await _addRemoteFavoritesForUser(
           user.uid,
           decision.guestFavoritesToImport,
-        );
+        ).timeout(const Duration(seconds: 8));
       } catch (error) {
         remoteMigrationSucceeded = false;
         _pendingGuestImportUserId = user.uid;
@@ -236,9 +242,9 @@ class FavoritesManager extends ChangeNotifier {
 
     if (remoteRead.succeeded && decision.remoteSeed == null) {
       if (pendingOperations.isNotEmpty) {
-        await _replayPendingOperations(user.uid, pendingOperations);
+        unawaited(_replayPendingOperations(user.uid, pendingOperations));
       }
-      await _replayPendingOrder(user.uid);
+      unawaited(_replayPendingOrder(user.uid));
     } else if (decision.remoteSeed != null && remoteMigrationSucceeded) {
       // The seed write already published the current order.
       await _clearPendingOrder(user.uid, _mutationVersion);
@@ -443,21 +449,49 @@ class FavoritesManager extends ChangeNotifier {
     });
   }
 
+  /// Publishes the latest reorder, and any made while that was on its way.
   Future<void> _replayPendingOrder(String userId) async {
     if (_isReplayingPendingOrder) return;
-    await _storageWriteQueue;
-    final pendingOrder = _loadPendingOrder(userId);
-    if (pendingOrder == null) return;
 
     _isReplayingPendingOrder = true;
     try {
-      await _saveRemoteFavoritesForUser(userId, _favorites);
-      await _clearPendingOrder(userId, pendingOrder.version);
+      while (true) {
+        await _storageWriteQueue;
+        if (_auth.currentUser?.uid != userId) return;
+        final pendingOrder = _loadPendingOrder(userId);
+        if (pendingOrder == null) return;
+        await _publishOrder(userId, pendingOrder.orderedKeys, _favorites);
+        await _clearPendingOrder(userId, pendingOrder.version);
+      }
     } catch (error) {
       debugPrint('FavoritesManager: Pending order replay failed: $error');
     } finally {
       _isReplayingPendingOrder = false;
     }
+  }
+
+  Future<void> _publishOrder(
+    String userId,
+    List<String> orderedKeys,
+    List<UniversalData> localFavorites,
+  ) {
+    return _firestore.runTransaction((transaction) async {
+      final ref = _favoritesDoc(userId);
+      final snapshot = await transaction.get(ref);
+      transaction.set(
+        ref,
+        _remoteDocument(
+          reorderedRemoteFavorites(
+            remoteFavorites: snapshot.exists
+                ? _decodeRemoteFavorites(snapshot.data()?['entries'])
+                : null,
+            localFavorites: localFavorites,
+            pendingOperations: _loadPendingOperations(userId),
+            orderedKeys: orderedKeys,
+          ),
+        ),
+      );
+    });
   }
 
   Future<void> _writePendingOperations(
@@ -779,13 +813,14 @@ class FavoritesManager extends ChangeNotifier {
     String userId,
     List<UniversalData> favorites,
   ) async {
-    final normalizedFavorites = _sanitizeFavorites(favorites);
-    await _favoritesDoc(userId).set({
-      'version': 3,
-      'entries': normalizedFavorites.map(_remoteEntry).toList(),
-      'updatedAt': FieldValue.serverTimestamp(),
-    });
+    await _favoritesDoc(userId).set(_remoteDocument(favorites));
   }
+
+  Map<String, Object> _remoteDocument(List<UniversalData> favorites) => {
+    'version': 3,
+    'entries': _sanitizeFavorites(favorites).map(_remoteEntry).toList(),
+    'updatedAt': FieldValue.serverTimestamp(),
+  };
 
   Future<void> _addRemoteFavoritesForUser(
     String userId,
@@ -979,8 +1014,10 @@ class FavoritesManager extends ChangeNotifier {
       return;
     }
 
+    // Newer than one left from an earlier launch, whose counter ran higher.
+    final earlierVersion = _loadPendingOrder(user.uid)?.version ?? 0;
     final pendingOrder = PendingFavoriteOrder(
-      version: _mutationVersion,
+      version: max(_mutationVersion, earlierVersion + 1),
       orderedKeys: [for (final favorite in nextFavorites) favorite.favoriteKey],
     );
 
@@ -989,9 +1026,8 @@ class FavoritesManager extends ChangeNotifier {
         _saveUserFavoritesToSharedPreferences(user.uid, nextFavorites),
         _recordPendingOrder(user.uid, pendingOrder),
       ]);
-      await _saveRemoteFavoritesForUser(user.uid, nextFavorites);
-      await _clearPendingOrder(user.uid, pendingOrder.version);
-      debugPrint('FavoritesManager: Reordered favorites (Firestore)');
+      // One that cannot be sent now stays queued for the next load.
+      await _replayPendingOrder(user.uid);
     } catch (e) {
       debugPrint('FavoritesManager: Error reordering favorites: $e');
       rethrow;
