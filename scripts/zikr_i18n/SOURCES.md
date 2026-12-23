@@ -5078,3 +5078,60 @@ in Urdu, Persian, Gujarati and French (its Arabic merits are not translated).
 - ramadan-day6 prints the year of the allegiance as 102; it is AH 201, as
   our English has it. On the 9th of Rabi al-Awwal, the page's claim about
   the death of Umar ibn Sa'd is left out, as in our English.
+
+### The restored rites, taweez and calendar entries, all four languages (2026-12-22)
+
+I42, I45, I46, I48, I50, I59, I71, I73, I84, I89, I91, I102, I114, AA36,
+AA41, AA42, AA44, AA45, AD1, AD5, S3, S6, X12, X17 and X18, every segment,
+title and merits note (AA36, AA41, AA42 and AA44 have no merits), and the
+paragraph since added to the merits of I78 and E81. Quran verses are the
+app's own translation in each language.
+
+**Urdu** is mostly the published Urdu Mafatih on mafatih.duas.co, aligned by
+hand; the gaps are machine translation.
+
+| uid | Page(s) on mafatih.duas.co | Machine |
+| --- | --- | --- |
+| I42 | taweez-toothache | some merits |
+| I45 | taweez-qolanj | |
+| I46 | taweez-deafness, taweez-swelling, taweez-dahdar | some merits |
+| I48 | taweez-childbirth | |
+| I50 | taweez-fever, taweez-dysentery, taweez-farting, taweez-bars | |
+| I59 | protection-from-jinns, taweez-epilepsy | parts of the merits |
+| I71, I73 | duas-hajaat-1; duas-hajaat-3 | |
+| I84 | qunoot-imam-hussain | |
+| I89 | suras-ayas-merits-p1 | |
+| I91 | misc-purpose-duas | merits |
+| I102 | aqeeqa | 5, 6, 23, 27, parts of the merits |
+| I114 | muhtazar, ghusl-kafan, wasiyyat, namaz-janaza, tashee-janaza, burial, talqeen, death-prep | a few instructions, parts of the merits |
+| AA36, AA41, AA42, AA44 | ramadan-night24, -night28, -night29, -night30-dua | |
+| AA45 | ramadan-day-last | |
+| AD1 | shawal-night1 | |
+| AD5 | eidfitr-khutba1, eidfitr-khutba2 | |
+| S3 | safar-day3, safar-day1 | one line on the poet |
+| S6 | safar-day28, safar-day7, safar-day-last | some merits |
+| X12 | rajab-night15, rajab-day15 | |
+| X17, X18 | rajab-night27; rajab-day27 | some of X18's merits |
+| E81 (new paragraph) | dua-better-memory | a few phrases |
+| I78 (new paragraph) | none | all |
+
+- Tab labels are ours. The woman's talqeen (I114, 181-238) is the man's
+  published text put into the feminine: no published Urdu was found.
+- The published Urdu was corrected where it contradicted its own Arabic or
+  our text: I50, I73, I84, I102 (the midwife), AA36-AA44, AD5 (heavily; the
+  zakat measure is a صاع), S6's couplets, X12, X17, X18.
+
+**Persian** is machine translation; no published Persian Mafatih was
+reachable. AA36, AA41, AA42 and AA44 follow the wording of AA33 and AA38 for
+the formula they share, and lines whose Arabic is elsewhere in the app reuse
+that Persian. **Gujarati** is machine translation, with the same reuse.
+
+**Arabic** (instructions, labels, titles and merits only) mostly shortens the
+Arabic Mafatih on alseraj.net. Our own wording: I48, I50, I59, I84, the
+instruction in AA36, AA41, AA42 and AA44, I114's notes on the woman's
+talqeen, and parts of I45 and I46.
+
+The forty believers' words in I114's merits are al-Kafi's (vol. 3).
+
+Each language was then read whole against the Arabic and English by an agent
+that had not written it. No native speaker has read them.
