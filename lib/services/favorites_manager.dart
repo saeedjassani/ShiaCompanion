@@ -13,6 +13,7 @@ import 'package:shia_companion/services/analytics_service.dart';
 import 'package:shia_companion/services/favorites_sync_policy.dart';
 import 'package:shia_companion/services/home_screen_widget_service.dart';
 import 'package:shia_companion/services/rating_prompt_service.dart';
+import 'package:shia_companion/utils/network_utils.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
 class FavoritesManager extends ChangeNotifier {
@@ -53,6 +54,7 @@ class FavoritesManager extends ChangeNotifier {
   bool _isImportingGuestFavorites = false;
   bool _isReplayingPendingOperations = false;
   bool _isReplayingPendingOrder = false;
+  StreamSubscription<void>? _backOnlineListener;
   int _mutationVersion = 0;
   bool _isLoading = false;
   bool _hasLoadedFavorites = false;
@@ -497,6 +499,27 @@ class FavoritesManager extends ChangeNotifier {
     }
   }
 
+  /// Sends a reorder made offline, if one is still waiting. Left waiting, it
+  /// would go up only with the next change to the list, over whatever order
+  /// another device had given it since.
+  Future<void> sendPendingOrder() async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null || userId != _loadedUserId) return;
+    if (_loadPendingOrder(userId) == null) return;
+    await _replayPendingOrder(userId);
+  }
+
+  /// The first moments of a new connection can still fail, so this tries a
+  /// few times.
+  Future<void> _sendPendingOrderOnceOnline() async {
+    for (final wait in const [0, 5, 20]) {
+      if (wait > 0) await Future<void>.delayed(Duration(seconds: wait));
+      final userId = _auth.currentUser?.uid;
+      if (userId == null || _loadPendingOrder(userId) == null) return;
+      await sendPendingOrder();
+    }
+  }
+
   Future<void> _publishOrder(
     String userId,
     List<String> orderedKeys,
@@ -767,6 +790,13 @@ class FavoritesManager extends ChangeNotifier {
       );
       return;
     }
+
+    // Unlike a plain write, a reorder's transaction is not kept to be sent
+    // later: offline it simply fails, and nothing else tries again once the
+    // connection is back.
+    _backOnlineListener ??= NetworkUtils().onBackOnline.listen(
+      (_) => unawaited(_sendPendingOrderOnceOnline()),
+    );
 
     unawaited(_listener?.cancel());
     _listener = _favoritesDoc(user.uid).snapshots().listen(
@@ -1057,7 +1087,7 @@ class FavoritesManager extends ChangeNotifier {
         _saveUserFavoritesToSharedPreferences(user.uid, nextFavorites),
         _recordPendingOrder(user.uid, pendingOrder),
       ]);
-      // One that cannot be sent now stays queued for the next load.
+      // One that cannot be sent now stays queued until the connection is back.
       await _replayPendingOrder(user.uid);
     } catch (e) {
       debugPrint('FavoritesManager: Error reordering favorites: $e');
@@ -1103,6 +1133,7 @@ class FavoritesManager extends ChangeNotifier {
 
   void dispose() {
     _listener?.cancel();
+    _backOnlineListener?.cancel();
     debugPrint('FavoritesManager: Disposed listener');
     super.dispose();
   }

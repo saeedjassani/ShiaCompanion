@@ -16,6 +16,7 @@ import 'package:shia_companion/services/verse_notes_manager.dart';
 import 'package:shia_companion/services/zikr_bookmark_store.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
 import 'package:shia_companion/utils/quran_index.dart';
+import 'package:shia_companion/utils/network_utils.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
 import 'helpers/fake_account.dart';
@@ -519,6 +520,56 @@ Future<void> main() async {
         expect(manager.favorites.map((f) => f.uid), ['E3', 'E1', 'E2', 'E9']);
       },
     );
+
+    test(
+      'a reorder made offline goes up when the connection is back',
+      () async {
+        firestore.failTransactions = true;
+        await manager.moveFavorite(2, 0);
+        await settle();
+        expect(remoteUids('a'), ['E1', 'E2', 'E3']);
+        expect(manager.favorites.map((f) => f.uid), ['E3', 'E1', 'E2']);
+
+        firestore.failTransactions = false;
+        NetworkUtils().debugComeBackOnline();
+        await settle();
+        expect(remoteUids('a'), ['E3', 'E1', 'E2']);
+      },
+    );
+
+    test(
+      'so does one left from an earlier launch that starts offline',
+      () async {
+        firestore.failTransactions = true;
+        await manager.moveFavorite(2, 0);
+        firestore.failReads = true;
+        await manager.loadFavorites(force: true);
+        await settle();
+
+        firestore.failReads = false;
+        firestore.failTransactions = false;
+        NetworkUtils().debugComeBackOnline();
+        await settle();
+        expect(remoteUids('a'), ['E3', 'E1', 'E2']);
+      },
+    );
+
+    test('an order given on another device after that is kept', () async {
+      firestore.failTransactions = true;
+      await manager.moveFavorite(2, 0);
+      firestore.failTransactions = false;
+      await manager.sendPendingOrder();
+
+      final sent = firestore.transactions;
+      firestore.docs['users/a/favorites/index']!['entries'] = [
+        for (final uid in ['E2', 'E1', 'E3']) {'uid': uid, 'type': 0},
+      ];
+      firestore.releaseWrites(); // Tells the listener.
+      await settle();
+      expect(remoteUids('a'), ['E2', 'E1', 'E3']);
+      expect(manager.favorites.map((f) => f.uid), ['E2', 'E1', 'E3']);
+      expect(firestore.transactions, sent);
+    });
 
     test('two reorders in a row land on the last', () async {
       firestore.holdWrites();
