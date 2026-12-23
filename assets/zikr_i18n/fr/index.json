@@ -1140,7 +1140,21 @@
       "e54_avv2stars_96k.mp3": "Doua pour être soulagé de la pauvreté et des maladies",
       "e91_madinat-alhikma_96k.mp3": "Doua avant de s’endormir",
       "e109_mustafa_alawi_alshula_96k.mp3": "Doua en sortant de la mosquée",
-      "e147_alwasela_96k.mp3": "Invocations pour la guérison"
+      "e147_alwasela_96k.mp3": "Invocations pour la guérison",
+      "e39_by_right_of_quran_abu_hasan_96k.mp3": "Par le droit du Coran",
+      "e42_abu-dharr_irawani_96k.mp3": "Doua d’Abû Dharr",
+      "e63_istighfar-400_sahar-youtube_96k.mp3": "Istighfâr",
+      "e87_morning-zayn-al-abidin_duas-org_96k.mp3": "Doua du matin de l’Imam Zayn al-‘Âbidîn (que la paix soit sur lui)",
+      "e87_entrusting-oneself_duas-org_96k.mp3": "S’en remettre à Dieu",
+      "e87_coming-of-night_duas-org_96k.mp3": "Doua à la tombée de la nuit",
+      "e87_asbahtu-ala-ahdika_duas-org_96k.mp3": "Doua Asbahtu ‘alâ ‘Ahdika",
+      "e87_dawn-dhikr_duas-org_96k.mp3": "Dhikr de l’aube : Tahlîl, Salawât, Tasbîh",
+      "e87_allahu-rabbi_duas-org_96k.mp3": "Doua Allâhu Allâhu Rabbî",
+      "e87_impregnable-shield_youtube-gfovo-a7se8_96k.mp3": "Doua du bouclier imprenable",
+      "e89_before-sleep_yt-7wh5aq_96k.mp3": "Avant de dormir",
+      "e94_dua-as-sun-turns-yellow_duas-org_96k.mp3": "Doua lorsque le soleil jaunit",
+      "e94_sunset-supplication_duas-org_96k.mp3": "Invocation au coucher du soleil",
+      "e94_protection-at-sunset_duas-org_96k.mp3": "Protection au coucher du soleil"
     },
     "reciters": {
       "Husayn Ghareeb": "Husayn Ghareeb",
@@ -1183,7 +1197,12 @@
       "Unknown (Durood-e-Toosi)": "Inconnu (Durood-e-Toosi)",
       "Unknown (Madinat al-Hikma)": "Inconnu (Madinat al-Hikma)",
       "Waleed al-Darraji": "Waleed al-Darraji",
-      "Shahriar Parhizkar": "Shahriar Parhizkar"
+      "Shahriar Parhizkar": "Shahriar Parhizkar",
+      "Abu Hasan al-Ahsa'i": "Abu Hasan al-Ahsa’i",
+      "Muhammad Baqir al-Irawani": "Muhammad Baqir al-Irawani",
+      "Unknown (Sahar)": "Inconnu (Sahar)",
+      "Unknown (YouTube)": "Inconnu (YouTube)",
+      "Unknown (duas.org)": "Inconnu (duas.org)"
     }
   }
 }

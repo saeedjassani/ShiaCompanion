@@ -1153,7 +1153,21 @@
       "e54_avv2stars_96k.mp3": "دعا برای رهایی از فقر و بیماری",
       "e91_madinat-alhikma_96k.mp3": "دعای پیش از خواب",
       "e109_mustafa_alawi_alshula_96k.mp3": "دعای هنگام بیرون رفتن از مسجد",
-      "e147_alwasela_96k.mp3": "دعاهای شفا"
+      "e147_alwasela_96k.mp3": "دعاهای شفا",
+      "e39_by_right_of_quran_abu_hasan_96k.mp3": "به حق قرآن",
+      "e42_abu-dharr_irawani_96k.mp3": "دعای ابوذر",
+      "e63_istighfar-400_sahar-youtube_96k.mp3": "استغفار",
+      "e87_morning-zayn-al-abidin_duas-org_96k.mp3": "دعای صبح امام زین‌العابدین (ع)",
+      "e87_entrusting-oneself_duas-org_96k.mp3": "دعای سپردن خود به خداوند",
+      "e87_coming-of-night_duas-org_96k.mp3": "دعای هنگام فرا رسیدن شب",
+      "e87_asbahtu-ala-ahdika_duas-org_96k.mp3": "دعای اصبحت علی عهدک",
+      "e87_dawn-dhikr_duas-org_96k.mp3": "ذکر سحرگاهی: تهلیل، صلوات، تسبیح",
+      "e87_allahu-rabbi_duas-org_96k.mp3": "دعای الله الله ربی",
+      "e87_impregnable-shield_youtube-gfovo-a7se8_96k.mp3": "دعای سپر نفوذناپذیر",
+      "e89_before-sleep_yt-7wh5aq_96k.mp3": "پیش از خواب",
+      "e94_dua-as-sun-turns-yellow_duas-org_96k.mp3": "دعای هنگام زرد شدن خورشید",
+      "e94_sunset-supplication_duas-org_96k.mp3": "دعای غروب آفتاب",
+      "e94_protection-at-sunset_duas-org_96k.mp3": "دعای حفاظت در هنگام غروب"
     },
     "reciters": {
       "Shahriar Parhizkar": "شهریار پرهیزگار",
@@ -1196,7 +1210,12 @@
       "Unknown (Alwasela)": "ناشناس (الوسیله)",
       "Unknown (Durood-e-Toosi)": "ناشناس (درود طوسی)",
       "Unknown (Madinat al-Hikma)": "ناشناس (مدینة‌الحکمه)",
-      "Waleed al-Darraji": "ولید الدراجی"
+      "Waleed al-Darraji": "ولید الدراجی",
+      "Abu Hasan al-Ahsa'i": "ابوحسن احسایی",
+      "Muhammad Baqir al-Irawani": "محمدباقر ایروانی",
+      "Unknown (Sahar)": "ناشناس (سحر)",
+      "Unknown (YouTube)": "ناشناس (یوتیوب)",
+      "Unknown (duas.org)": "ناشناس (duas.org)"
     }
   }
 }
