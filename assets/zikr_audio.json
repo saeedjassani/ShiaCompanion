@@ -1108,7 +1108,13 @@
   "E34": [
     {
       "file": "dua_nudbah_96k.mp3",
-      "label": "Dua Nudba"
+      "label": "Dua Nudba",
+      "reciter": "AbdulHai Qambar"
+    },
+    {
+      "file": "dua_nudbah_samavati_96k.mp3",
+      "label": "Dua Nudba",
+      "reciter": "Mahdi Samavati"
     }
   ],
   "E35": [
