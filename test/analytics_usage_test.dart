@@ -1,4 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:shia_companion/pages/admin/usage_dashboard_page.dart';
 import 'package:shia_companion/services/app_shortcuts_service.dart';
 import 'package:shia_companion/services/analytics_service.dart';
@@ -72,6 +77,41 @@ void main() {
         expect(AnalyticsService.safeKey(key), key);
         expect(RegExp(r'^[A-Za-z0-9_~-]{1,60}$').hasMatch(key), isTrue);
       });
+    }
+  });
+
+  group('AnalyticsService.dayKey', () {
+    tearDown(() => Intl.defaultLocale = null);
+
+    test('is in ASCII digits whatever the app language', () async {
+      // The rule the write has to pass, from the file that is deployed.
+      final rules = File('database.rules.json').readAsStringSync();
+      expect(json.decode(rules), isA<Map>());
+      expect(rules, contains(r'$day.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)'));
+
+      await initializeDateFormatting();
+      for (final locale in [null, 'ar_EG', 'fa', 'ur', 'gu', 'fr']) {
+        Intl.defaultLocale = locale;
+        expect(
+          AnalyticsService.dayKey(DateTime(2026, 3, 7, 23, 59)),
+          '2026-03-07',
+          reason: '$locale',
+        );
+      }
+    });
+  });
+
+  test('local and preview web builds are not readers', () {
+    for (final host in [
+      'localhost',
+      '127.0.0.1',
+      'shia-companion--pr12-abc-1x2y3z.web.app',
+      'shia-companion--staging-1x2y3z.web.app',
+    ]) {
+      expect(AnalyticsService.isDeveloperHost(host), isTrue, reason: host);
+    }
+    for (final host in ['shiacompanion.app', 'shia-companion.web.app', '']) {
+      expect(AnalyticsService.isDeveloperHost(host), isFalse, reason: host);
     }
   });
 

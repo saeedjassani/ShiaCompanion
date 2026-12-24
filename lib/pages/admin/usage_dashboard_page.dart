@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:firebase_database/firebase_database.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
 
 import '../../constants.dart';
 import '../../services/analytics_service.dart';
@@ -719,8 +718,6 @@ class UsageDashboardPage extends StatefulWidget {
 }
 
 class _UsageDashboardPageState extends State<UsageDashboardPage> {
-  static final DateFormat _dayFormat = DateFormat('yyyy-MM-dd');
-
   UsageRange _range = UsageRange.week;
   late Future<UsageSnapshot> _snapshot;
 
@@ -750,7 +747,7 @@ class _UsageDashboardPageState extends State<UsageDashboardPage> {
     final today = DateTime.now();
     final wanted = List.generate(
       days,
-      (offset) => _dayFormat.format(today.subtract(Duration(days: offset))),
+      (offset) => AnalyticsService.dayKey(today.subtract(Duration(days: offset))),
     ).reversed.toList();
 
     // Started together, not awaited in sequence: the three reads are
@@ -801,11 +798,11 @@ class _UsageDashboardPageState extends State<UsageDashboardPage> {
     int days, {
     required String before,
   }) async {
-    final beforeDate = _dayFormat.parse(before);
+    final beforeDate = DateTime.parse(before);
     final wanted = List.generate(
       days,
       (offset) =>
-          _dayFormat.format(beforeDate.subtract(Duration(days: offset + 1))),
+          AnalyticsService.dayKey(beforeDate.subtract(Duration(days: offset + 1))),
     ).reversed.toList();
 
     final snapshot = await FirebaseDatabase.instance

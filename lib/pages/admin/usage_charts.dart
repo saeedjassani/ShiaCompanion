@@ -40,11 +40,10 @@ Color categoricalColor(int index, Brightness brightness) {
 }
 
 final DateFormat _axisDayFormat = DateFormat('MMM d');
-final DateFormat _isoDayFormat = DateFormat('yyyy-MM-dd');
 
 String _shortDay(String isoDay) {
   try {
-    return _axisDayFormat.format(_isoDayFormat.parse(isoDay));
+    return _axisDayFormat.format(DateTime.parse(isoDay));
   } catch (_) {
     return isoDay;
   }

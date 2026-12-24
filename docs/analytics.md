@@ -41,6 +41,10 @@ them.
 
 Debug builds are excluded on purpose — developer traffic would skew the ranking.
 Flip `AnalyticsService.recordUsageInDebug` to exercise the pipeline locally.
+So are web builds served from localhost or a Hosting preview channel
+(`AnalyticsService.isDeveloperHost`), in both sinks: CI's visual tests open a
+release build, and until 2026-12 made up most of the web users in GA4 and
+nearly all of the "Delete Account Page" and "Deep Link Not Found Page" counts.
 
 ## Events
 
@@ -81,7 +85,7 @@ Quran tab depending on which screen it shows); the profile button on Home
 counts as `home_menu_preferences`, and Home's shortcuts count under the
 feature they open. `home_menu_all_features` is the All features page itself.
 
-**Prayer & azaan** — `azaan_selected` (+`azaan_id`),
+**Prayer & azaan** — `azaan_selected` (+`azaan`),
 `azaan_notifications_toggled` (+`enabled`), `azaan_opt_in` (+`choice`),
 `rakaat_prayer_completed` (+`total_rakaat`), `prayer_times_selection_changed`
 (+`prayer_times`), `prayer_calendar_added` (+`days`, `times`: how many of
@@ -282,6 +286,12 @@ usage/
   labels/{metric}/{key}          -> display string
 ```
 
+The day key comes from `AnalyticsService.dayKey`, always in ASCII digits.
+Until 2026-12 it was a `DateFormat` that followed the app language, and the
+rules refused every counter from readers in Arabic, Persian, Urdu and
+Gujarati (GA4 was not affected). Expect the counters to step up once that
+release is out: that is the fix, not growth.
+
 `{metric}` is one of `zikr`, `screen`, `feature`, `library`, `stream`. Adding a
 metric means adding it to the whitelist in `database.rules.json` too, or the
 writes bounce.
@@ -351,10 +361,13 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Book title | `book_title` |
 | Stream title | `stream_title` |
 | Menu item | `menu_item` |
-| Azaan | `azaan_id` |
+| Azaan | `azaan` |
 | Prayer times shown | `prayer_times` |
 | Sign-in method | `method` |
 | Qibla target | `target` |
+| Setup outcome | `outcome` |
+| Setup step | `step` |
+| Azan opt-in choice | `choice` |
 
 The cap is 50 event-scoped dimensions, so there is plenty of headroom.
 Registration is **not** retroactive — data only appears from the day you create
