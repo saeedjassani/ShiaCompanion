@@ -1783,6 +1783,10 @@
   "searchSourceZikr": "Duas & more",
   "searchSourceQuran": "Quran",
   "searchSourceLibrary": "Library",
+  "searchSourceApp": "Features & settings",
+  "@searchSourceApp": {
+    "description": "Heading in search results over the app's own features (Qibla Finder, Azan) and settings (Theme, Location) that match. Shown in capitals."
+  },
   "searchTitleOrUid": "Search title or UID",
   "searchShow": "Show",
   "widgetPrayerTimesHelp": "Pick {min} to {max} times. Sunrise, Sunset and Midnight are the deadlines a prayer has to be offered before.",

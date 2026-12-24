@@ -465,7 +465,7 @@ class SmartActionsService {
 
   /// What else people call a feature, by its `analyticsId`, beside its
   /// label: "prayer times" is the Calendar, "tasbih" the Tasbeeh Counter.
-  @visibleForTesting
+  /// Search goes by them too (`searchAppDestinations`).
   static const Map<String, List<String>> featureKeywords = {
     'calendar_prayer_times': [
       'prayer times',

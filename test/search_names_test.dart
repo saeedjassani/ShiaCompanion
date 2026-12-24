@@ -54,6 +54,8 @@ void main() {
     ('shab e barat', 'Y9'),
     ('baraat', 'Y9'),
     ('surah baraat', 'A13'),
+    ('سورہ برائت', 'A13'),
+    ('شب برات', 'Y9'),
     ('دعاء كميل', 'E31'),
     ('دعاء العهد', 'E18'),
     ('دعا فرج', 'E20'),
@@ -118,6 +120,20 @@ void main() {
       expect(dropped, isEmpty);
     });
   }
+
+  test('"surah" alone names no surah in particular', () {
+    expect(search('surah').take(3).map((e) => e.uid), isNot(contains('A13')));
+    expect(search('سورہ').take(3).map((e) => e.uid), isNot(contains('A13')));
+  });
+
+  test('"surah baraat" lists At-Tawbah first, "shab e baraat" the night', () {
+    for (final query in ['surah baraat', 'سورہ برائت']) {
+      expect(search(query).first.uid, 'A13', reason: query);
+    }
+    for (final query in ['shab e barat', 'shab e baraat', 'شب برات']) {
+      expect(search(query).first.uid, 'Y9', reason: query);
+    }
+  });
 
   test('the hand-picked names are all of live entries', () {
     for (final uid in otherNameUids) {

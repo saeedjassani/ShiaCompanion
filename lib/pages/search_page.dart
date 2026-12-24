@@ -27,6 +27,7 @@ import '../widgets/now_playing_capsule.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
 import '../widgets/zikr_list_row.dart';
+import '../navigation/app_destinations.dart';
 import 'list_items.dart';
 import 'quran/quran_navigation.dart';
 
@@ -110,7 +111,8 @@ enum SearchSource {
 /// round Close beside it.
 ///
 /// Before anything is typed it offers example searches and the last few
-/// searches made here. Results come as one section per kind - duas & more,
+/// searches made here. The app's own features and settings the query names
+/// come first ("azan", "dark mode"). Results come as one section per kind - duas & more,
 /// the Quran, the Library - best match first, each of which can be folded
 /// to a single row. All start open.
 class SearchPage extends StatefulWidget {
@@ -153,8 +155,10 @@ class _SearchPageState extends State<SearchPage> {
   Set<SearchSource> _folded = _loadFolded();
   List<String> _recent = _loadRecent();
 
-  /// Where each zikr sits in the lists, for its row's sub-line.
+  /// Where each zikr sits in the lists, for its row's sub-line, in the
+  /// language of [_locationsLocale].
   Map<String, String>? _locations;
+  String? _locationsLocale;
 
   @override
   void initState() {
@@ -176,7 +180,10 @@ class _SearchPageState extends State<SearchPage> {
       ),
     );
     final l10n = context.l10n;
-    _locations ??= zikrLocations([
+    // The language can change from here: App language is a search result.
+    if (_locationsLocale == l10n.localeName) return;
+    _locationsLocale = l10n.localeName;
+    _locations = zikrLocations([
       ('E', l10n.menuDuas),
       ('G', l10n.menuZiyarats),
       ('C', l10n.menuAamaal),
@@ -333,6 +340,22 @@ class _SearchPageState extends State<SearchPage> {
     } else {
       handleUniversalDataClick(context, item, source: ZikrOpenSource.search);
     }
+  }
+
+  void _openDestination(AppDestination destination) {
+    _recordSearch();
+    if (destination.countsAsFeatureUse) {
+      unawaited(
+        AnalyticsService.feature(
+          'search_app_opened',
+          label: 'Feature or setting opened from search',
+          parameters: {'item': destination.id},
+        ),
+      );
+    }
+    // A setting's sheet would otherwise open over the keyboard.
+    FocusManager.instance.primaryFocus?.unfocus();
+    destination.open(context);
   }
 
   @override
@@ -551,8 +574,9 @@ class _SearchPageState extends State<SearchPage> {
           : a.index - b.index,
     );
     final verse = _verseQuery(query);
+    final destinations = searchAppDestinations(query);
 
-    if (results.isEmpty && verse == null) {
+    if (results.isEmpty && verse == null && destinations.isEmpty) {
       return [
         SliverPadding(
           padding: gutter,
@@ -589,6 +613,30 @@ class _SearchPageState extends State<SearchPage> {
             ),
           ),
         ),
+      if (destinations.isNotEmpty) ...[
+        SliverPadding(
+          padding: gutter.copyWith(bottom: 8),
+          sliver: SliverToBoxAdapter(
+            child: GroupLabel(l10n.searchSourceApp),
+          ),
+        ),
+        SliverPadding(
+          padding: gutter.copyWith(bottom: 14),
+          sliver: SliverToBoxAdapter(
+            child: CardList(
+              children: [
+                for (final (i, destination) in destinations.indexed)
+                  _AppDestinationRow(
+                    destination: destination,
+                    first: i == 0,
+                    last: i == destinations.length - 1,
+                    onTap: () => _openDestination(destination),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
       for (final source in open) ...[
         SliverPadding(
           padding: gutter.copyWith(bottom: 8),
@@ -944,6 +992,56 @@ class _FoldedSection extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A feature or a setting the query names, which opens there and then.
+class _AppDestinationRow extends StatelessWidget {
+  const _AppDestinationRow({
+    required this.destination,
+    required this.first,
+    required this.last,
+    required this.onTap,
+  });
+
+  final AppDestination destination;
+  final bool first;
+  final bool last;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = ShiaColors.of(context);
+    return CardListRow(
+      first: first,
+      last: last,
+      minHeight: 56,
+      leading: ExcludeSemantics(
+        child: Container(
+          width: 36,
+          height: 36,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: colors.well,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: destination.buildIcon(size: 22, color: colors.accent),
+        ),
+      ),
+      title: Text(destination.nameIn(l10n)),
+      subtitle: destination.isSetting ? Text(l10n.actionSettings) : null,
+      trailing: Padding(
+        padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
+        child: OutlineIcon(
+          OutlineGlyph.chevronRight,
+          size: 16,
+          color: colors.chevron,
+          strokeWidth: 2.4,
+        ),
+      ),
+      onTap: onTap,
     );
   }
 }

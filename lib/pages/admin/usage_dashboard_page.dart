@@ -290,6 +290,8 @@ const Set<String> _readingContentFeatureKeys = {
 const Set<String> _findingContentFeatureKeys = {
   'search',
   'search_opened',
+  // A feature or setting opened from the search results.
+  'search_app_opened',
   // Finding a verse by listening to a recitation, and picking one of its
   // candidate matches.
   'quran_listen_and_follow',

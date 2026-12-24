@@ -738,6 +738,7 @@
   "searchSourceZikr": "دعائیں اور دیگر",
   "searchSourceQuran": "قرآن",
   "searchSourceLibrary": "لائبریری",
+  "searchSourceApp": "سہولیات اور ترتیبات",
   "searchTitleOrUid": "عنوان یا UID تلاش کریں",
   "searchShow": "دکھائیں",
   "widgetPrayerTimesHelp": "{min} سے {max} اوقات منتخب کریں۔ طلوع آفتاب، غروب آفتاب اور نصف شب وہ آخری وقت ہیں جن سے پہلے نماز ادا کرنی ہوتی ہے۔",

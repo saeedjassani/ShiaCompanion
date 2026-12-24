@@ -738,6 +738,7 @@
   "searchSourceZikr": "الأذكار",
   "searchSourceQuran": "القرآن",
   "searchSourceLibrary": "مكتبة",
+  "searchSourceApp": "الميزات والإعدادات",
   "searchTitleOrUid": "بحث بالعنوان أو المعرّف",
   "searchShow": "إظهار",
   "widgetPrayerTimesHelp": "اختر من {min} إلى {max} أوقات. الشروق والغروب ومنتصف الليل هي المواعيد النهائية التي يجب أداء الصلاة قبلها.",

@@ -325,6 +325,12 @@ bar. Results scroll behind it under the same fade.
   sub-line ("Ziyarats", "Aamaal › Muharram", from the list or group its uid
   sits in) and the heart. A **Go to verse** result comes first when the
   query reads as a verse.
+- **Features & settings** come first, after a verse, when the query names
+  one ("azan", "qibla", "dark mode", "font"; `searchAppDestinations`): at
+  most four rows, each opening its page or sheet there and then, a setting
+  with "Settings" under it. They match by their name in any app language or
+  a keyword, from three letters, and more strictly than zikrs do, so an
+  ordinary search ("light", "kumayl") shows none. There is nothing to Hide.
 - No results: "Nothing called “…”", where it looked (duas & more, the
   Quran and the Library, folded or not), a tip to try one word or another
   spelling, and today's request flow as a card, "Still can't find it?" +
