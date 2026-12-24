@@ -72,7 +72,7 @@ const Map<String, List<String>> _otherNames = {
   // The night of mid-Shaban.
   'Y9': ['shab e barat', 'shab e baraat', 'shabe barat', 'شب برات', 'شب برائت'],
   // Surahs with a second name.
-  'A13': ['surah baraat', "bara'ah", 'سوره برائت', 'سورة براءة'],
+  'A13': ['baraat', "bara'ah", 'برائت', 'براءة'],
   'A21': ['bani israil', 'bani israel', 'banee israeel'],
   'A44': ["al-mu'min", 'al-momin'],
   'A45': ['ha mim sajdah', 'ha meem sajda'],
