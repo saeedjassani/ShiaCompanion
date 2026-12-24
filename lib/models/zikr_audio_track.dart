@@ -3,9 +3,9 @@ import '../services/zikr_translations.dart';
 /// Where every zikr recording is hosted: the app's own Cloudflare R2 bucket.
 ///
 /// assets/zikr_audio.json names each track by its path inside the bucket, so
-/// moving the bucket (to a custom domain, say) is this one line.
-const String zikrAudioBaseUrl =
-    'https://pub-ee9041af06e644c2932c50c137c28aef.r2.dev/';
+/// moving the bucket is this one line. The bucket's r2.dev address, which
+/// Cloudflare rate-limits, has to stay enabled for app versions up to 4.4.0.
+const String zikrAudioBaseUrl = 'https://audio.shiacompanion.app/';
 
 /// One recitation recording attached to a zikr.
 ///
