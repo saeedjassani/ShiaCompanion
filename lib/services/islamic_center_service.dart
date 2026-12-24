@@ -159,7 +159,15 @@ class IslamicCenterService extends ChangeNotifier {
       // A directory centre someone follows picks up its edits (a new
       // calendar, a corrected address).
       final byId = {for (final c in centers) c.id: c};
-      final updated = [for (final c in _followed) byId[c.id] ?? c];
+      // One whose calendar the directory no longer has keeps the one it was
+      // followed for: better a message that it can't be read than none.
+      final updated = [
+        for (final c in _followed)
+          if (byId[c.id] case final now?)
+            now.hasCalendar ? now : now.copyWith(calendar: c.calendar)
+          else
+            c,
+      ];
       if (!listEquals(updated, _followed)) {
         _followed = updated;
         await _saveFollowed();
@@ -314,15 +322,17 @@ class IslamicCenterService extends ChangeNotifier {
 
   // --- Suggestion ----------------------------------------------------------
 
-  /// The centre Home offers to follow: the nearest directory centre within
-  /// [suggestionRadiusKm] of the reader, while they follow none and have
+  /// The centre Home offers to follow: the nearest directory centre that
+  /// has a calendar, within [suggestionRadiusKm] of the reader, while they follow none and have
   /// not said "Not now". Null otherwise.
   (IslamicCenter, double)? suggestion({double? latitude, double? longitude}) {
     restore();
     if (_suggestionDismissed || hasFollowed) return null;
     final la = latitude ?? app.lat, lo = longitude ?? app.long;
     if (la == null || lo == null) return null;
-    final nearest = centersByDistance(GeoPoint(la, lo)).firstOrNull;
+    final nearest = centersByDistance(GeoPoint(la, lo))
+        .where((row) => row.$1.hasCalendar)
+        .firstOrNull;
     final distance = nearest?.$2;
     if (nearest == null || distance == null) return null;
     if (distance > suggestionRadiusKm) return null;

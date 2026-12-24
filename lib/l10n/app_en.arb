@@ -5456,5 +5456,13 @@
   "centerSeeAllPrograms": "See all center programs",
   "@centerSeeAllPrograms": {
     "description": "Read out by screen readers for the See all button of Home's center section."
+  },
+  "centerNoCalendar": "No program calendar yet",
+  "@centerNoCalendar": {
+    "description": "In the details line of a listed center (\"Houston, TX · 3 km away · No program calendar yet\") whose calendar the app doesn't have: it can't be followed, only Directions."
+  },
+  "centerLocationsCredit": "Center locations: © OpenStreetMap contributors (openstreetmap.org/copyright)",
+  "@centerLocationsCredit": {
+    "description": "Attribution required by OpenStreetMap's licence, at the foot of the centers page. Keep '© ', 'OpenStreetMap' and 'openstreetmap.org/copyright' as they are."
   }
 }

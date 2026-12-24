@@ -40,12 +40,15 @@
   a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
-- **Islamic centers: on the branch, admin-only, not shipped.** Home
+- **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
   in Firestore, edited in the admin *Centers Directory*). Following a center
   reads its public Google Calendar (iCal) on the device and shows its
-  programs on Home and in *Center Programs*. Left: deploy the rules, fill in
-  the directory, check it on a phone, then ungate `centerProgramsEnabled`.
+  programs on Home and in *Center Programs*. The directory is built by
+  `scripts/islamic_centers/build_directory.py` (326 centers, 18 with working
+  calendars on 2026-12-24) but not uploaded yet. Left: deploy the rules, the
+  owner's review of its `REPORT.md`, `upload.js --write`, a check on a phone,
+  then ungate `centerProgramsEnabled`. More centers go in `seeds.tsv`.
   The steps are under "Shipping it" in `docs/ISLAMIC_CENTERS.md`, with ideas
   for later (reminders, account sync, a shareable center link).
 

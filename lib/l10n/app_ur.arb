@@ -1554,5 +1554,7 @@
   "centerSuggestionTitle": "{name} کے پروگرام",
   "centerSuggestionBody": "{distance}۔ کیا اس کی مجالس، دعاؤں اور کلاسوں کی تازہ معلومات یہیں ایپ میں دیکھنا چاہیں گے؟",
   "centerHomeTitle": "آپ کے مراکز میں",
-  "centerSeeAllPrograms": "مراکز کے تمام پروگرام دیکھیں"
+  "centerSeeAllPrograms": "مراکز کے تمام پروگرام دیکھیں",
+  "centerNoCalendar": "پروگراموں کا کیلنڈر ابھی دستیاب نہیں",
+  "centerLocationsCredit": "مراکز کے مقامات: © OpenStreetMap کے معاونین (openstreetmap.org/copyright)"
 }

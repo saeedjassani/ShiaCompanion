@@ -91,7 +91,7 @@ void main() {
       IslamicCenterService.centersFromDirectoryDoc({
         'centers': [
           _dallas.toJson(),
-          {'id': 'x', 'name': 'No calendar'},
+          {'id': 'x', 'name': 'No calendar and no place'},
           'junk',
           _houston.toJson(),
         ],
@@ -99,6 +99,24 @@ void main() {
       [_dallas, _houston],
     );
     expect(IslamicCenterService.centersFromDirectoryDoc(null), isEmpty);
+  });
+
+  test('a centre without a calendar is listed when it has a place', () {
+    final center = IslamicCenter.fromJson({
+      'id': 'x',
+      'name': 'Imam Ali Center',
+      'calendar': '',
+      'address': '1 Main St, Dallas, TX',
+      'lat': 32.7,
+      'lng': -96.7,
+    });
+    expect(center!.hasCalendar, isFalse);
+    expect(center.feedUrl, isNull);
+    // By address: the coordinates may only be as near as its street.
+    expect(
+      center.mapsUri.queryParameters.values,
+      contains('Imam Ali Center, 1 Main St, Dallas, TX'),
+    );
   });
 
   test('newDirectoryId', () {
@@ -168,6 +186,22 @@ END:VEVENT
       expect(again.suggestionDismissed, isTrue);
     });
 
+    test('suggests only a centre with a calendar to follow', () async {
+      const nearer = IslamicCenter(
+        id: 'nearer',
+        name: 'Nearer',
+        calendar: '',
+        latitude: 29.62,
+        longitude: -95.63,
+      );
+      final service = make(directory: [nearer, _houston]);
+      await service.loadDirectory();
+      expect(
+        service.suggestion(latitude: 29.6197, longitude: -95.6349)?.$1,
+        _houston,
+      );
+    });
+
     test('no suggestion once a centre is followed', () async {
       final service = make();
       await service.loadDirectory();
@@ -233,6 +267,18 @@ END:VEVENT
       final updated = make(directory: [moved])..restore();
       await updated.loadDirectory();
       expect(updated.followed.single.calendar, moved.calendar);
+    });
+
+    test('a followed centre keeps its calendar if the directory loses it',
+        () async {
+      final service = make();
+      await service.follow(_houston);
+      final updated = make(
+        directory: [_houston.copyWith(calendar: '', name: 'IEC')],
+      )..restore();
+      await updated.loadDirectory();
+      expect(updated.followed.single.name, 'IEC');
+      expect(updated.followed.single.calendar, _houston.calendar);
     });
 
     test('custom centres get their own ids', () {

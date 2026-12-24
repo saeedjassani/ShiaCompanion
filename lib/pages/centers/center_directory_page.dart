@@ -9,6 +9,7 @@ import '../../services/analytics_service.dart';
 import '../../services/content_request_service.dart';
 import '../../services/islamic_center_service.dart';
 import '../../theme/shia_colors.dart';
+import '../../utils/external_launch.dart';
 import '../../utils/geo_utils.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/choice_sheet.dart';
@@ -76,6 +77,12 @@ class _CenterDirectoryPageState extends State<CenterDirectoryPage> {
       AnalyticsService.feature('center_unfollowed', label: 'Center unfollowed'),
     );
     await _service.unfollow(center.id);
+  }
+
+  Future<void> _directions(IslamicCenter center) async {
+    if (!await launchExternalUri(center.mapsUri) && mounted) {
+      showToast(context.l10n.newsNoBrowser);
+    }
   }
 
   Future<void> _addByLink() async {
@@ -160,6 +167,7 @@ class _CenterDirectoryPageState extends State<CenterDirectoryPage> {
       final details = [
         if (center.city.isNotEmpty) center.city,
         if (km != null) centerDistance(km, l10n),
+        if (!center.hasCalendar) l10n.centerNoCalendar,
       ].join(' · ');
       return CardListRow(
         first: first,
@@ -171,6 +179,12 @@ class _CenterDirectoryPageState extends State<CenterDirectoryPage> {
                 label: l10n.centerUnfollow,
                 semanticsLabel: l10n.centerUnfollowTitle(center.name),
                 onPressed: () => _unfollow(center),
+              )
+            : !center.hasCalendar
+            ? PageTextAction(
+                label: l10n.centerDirections,
+                semanticsLabel: '${l10n.centerDirections}, ${center.name}',
+                onPressed: () => _directions(center),
               )
             : PageTextAction(
                 label: l10n.centerFollow,
@@ -274,6 +288,16 @@ class _CenterDirectoryPageState extends State<CenterDirectoryPage> {
             ),
           ),
         ),
+        if (_service.directory.isNotEmpty)
+          SliverPadding(
+            padding: gutter.copyWith(top: 24, bottom: 0),
+            sliver: SliverToBoxAdapter(
+              child: Text(
+                l10n.centerLocationsCredit,
+                style: ShiaText.secondary.copyWith(color: colors.textMuted),
+              ),
+            ),
+          ),
         const SliverToBoxAdapter(child: SizedBox(height: 32)),
       ],
     );

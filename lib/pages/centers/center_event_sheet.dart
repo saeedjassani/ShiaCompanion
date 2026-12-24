@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../l10n/hijri_l10n.dart' show civilDayMonth;
 import '../../l10n/l10n.dart';
 import '../../models/islamic_center.dart';
 import '../../services/analytics_service.dart';
@@ -11,6 +11,7 @@ import '../../theme/shia_colors.dart';
 import '../../utils/external_launch.dart';
 import '../../utils/ics_calendar.dart';
 import '../../utils/maps_links.dart';
+import '../../utils/zikr_occasions.dart' show capitalizeFirst;
 import '../../widgets/app_toast.dart';
 import '../../widgets/choice_sheet.dart';
 import '../../widgets/outline_icon.dart';
@@ -46,13 +47,12 @@ class CenterEventDetails extends StatelessWidget {
   }
 
   Future<void> _openMaps(BuildContext context) async {
-    final point = event.center.point;
     final location = event.occurrence.location.trim();
     // The event's own place when it has one: a programme can be held away
     // from the centre (a hall, a park).
-    final uri = location.isEmpty && point != null
-        ? mapsUriFor(point, event.center.name)
-        : mapsUriForQuery(_place());
+    final uri = location.isEmpty
+        ? event.center.mapsUri
+        : mapsUriForQuery(location);
     if (!await launchExternalUri(uri) && context.mounted) {
       showToast(context.l10n.newsNoBrowser);
     }
@@ -66,7 +66,9 @@ class CenterEventDetails extends StatelessWidget {
 
   void _share(BuildContext context) {
     final l10n = context.l10n;
-    final day = DateFormat('EEEE d MMMM').format(event.occurrence.localStart);
+    final day = capitalizeFirst(
+      civilDayMonth(event.occurrence.localStart, l10n, true),
+    );
     final text = [
       event.title,
       '$day · ${centerEventTimeRange(event, l10n)}',

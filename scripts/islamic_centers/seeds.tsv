@@ -1,0 +1,54 @@
+# Centers OpenStreetMap lacks, or has no website for. Each address and website was
+# read from the place named under source (2026-12-24), then geocoded with Nominatim
+# (OpenStreetMap). An empty calendar is looked for on the website.
+name	city	region	country	lat	lng	address	website	calendar	source
+Islamic Education Center (IEC)	Houston	TX	US	29.74192	-95.50011	2313 S Voss Rd, Houston, TX 77057	https://iec-houston.org		own site
+Alghadeer Education Foundation	Houston	TX	US	29.67944	-95.56307	9260 South Course Dr, Houston, TX	https://alghadeer.org		own site
+Metroplex Organization of Muslims in North Texas (MOMIN)	Dallas	TX	US	32.99869	-96.86198	2945 Frankford Rd, Dallas, TX 75287	https://momin.org		own site
+Islamic Ahlul Bayt Association (IABA)	Austin	TX	US	30.43982	-97.76103	12460 Los Indios Trail, Austin, TX	https://iaba-austin.org		own site
+Islamic Center of America	Dearborn	MI	US	42.33059	-83.22902	19500 Ford Rd, Dearborn, MI 48128	https://icofa.com		own site
+Islamic Institute of America	Dearborn Heights	MI	US	42.35246	-83.29401	700 N Beech Daly Rd, Dearborn Heights, MI 48127	https://www.iiofa.org		own site
+Shi'a Ithna'asheri Jamaat of Pennsylvania (SIJPA)	Allentown	PA	US	40.60897	-75.56341	1500 Ridgeview Dr, Allentown, PA 18104	https://www.sijpa.org		own site
+Imam Hassan Center	Philadelphia	PA	US	39.97292	-75.23757	5840 Master St, Philadelphia, PA 19131	https://www.imamhassancenter.org		own site
+Islamic Educational Center of Orange County	Costa Mesa	CA	US	33.68461	-117.86621	3194 Airport Loop Dr, Costa Mesa, CA 92626	https://iecoc.org		own site
+SIIJLA Huseini Imambara	Pico Rivera	CA	US	33.96410	-118.10355	7925 Serapis Ave, Pico Rivera, CA 90660	https://www.lajamaat.org		own site
+Jafaria Islamic Society	Anaheim	CA	US	33.84690	-117.89561	1546 E La Palma Ave, Anaheim, CA 92805	https://jafaria.org		own site
+Islamic Cultural Center of San Diego	San Diego	CA	US	32.89592	-117.13246	8977 Activity Rd, San Diego, CA 92126	https://www.iccsd.org		own site
+Imam Ali Center	Springfield	VA	US	38.76579	-77.18439	7900 Backlick Rd, Springfield, VA 22150	https://imamalicenter.org		own site
+Manassas Mosque	Manassas	VA	US	38.78386	-77.50955	12950 Center Entrance Ct, Manassas, VA 20109	https://www.manassasmosque.org		own site
+Zainabia Center	Indianapolis	IN	US	39.85400	-86.23604	4444 W 56th St, Indianapolis, IN 46254	https://www.zainabiacenter.org		own site
+IMAN Center of Kirkland	Kirkland	WA	US	47.67158	-122.20269	515 State St, Kirkland, WA 98033	https://iman-wa.org		own site
+Husaynia Islamic Society of Seattle	Snohomish	WA	US	47.85874	-122.10473	15231 State St, Snohomish, WA 98296	https://www.husaynia.org	https://www.husaynia.org/?post_type=tribe_events&ical=1&eventDisplay=list	own site
+Bait Al Qayem	Delran	NJ	US	40.01371	-74.93980	337 Conrow Rd, Delran, NJ 08075	https://www.bqnj.org		own site
+Masjid-e-Ali	Somerset	NJ	US	40.53096	-74.51424	47 Cedar Grove Ln, Somerset, NJ 08873	https://www.masjid-e-ali.org		own site
+Imam Al-Khoei Foundation	Jamaica	NY	US	40.70133	-73.81512	89-89 Van Wyck Expy, Jamaica, NY 11435	https://www.al-khoei.org		own site
+Al-Mahdi Islamic Center (SIJNY)	Hicksville	NY	US	40.75834	-73.50896	83 Ludy St, Hicksville, NY 11801	https://sijny.org		own site
+Baitul Ilm Academy	Streamwood	IL	US	42.02410	-88.18069	485 S Bartlett Rd, Streamwood, IL 60107	https://www.baitulilm.org		own site
+IEC Husaini	Glendale Heights	IL	US	41.90583	-88.05715	1269 Goodrich Ave, Glendale Heights, IL 60139	https://www.iechusaini.org		own site
+Husseini Islamic Center	Sanford	FL	US	28.82854	-81.33756	605 S Orange Blvd, Sanford, FL 32771	https://www.orlandocenter.org		own site
+Islamic Education Center of Florida	Orlando	FL	US	28.58611	-81.23625	2221 Harrell Rd, Orlando, FL 32817	https://iecoforlando.org		own site
+Islamic Education Center of Tampa	Tampa	FL	US	28.01309	-82.54818	6450 Rockpointe Dr, Tampa, FL	https://iectampa.org		web search
+Imam Husain Islamic Center (IHIC)	Brooklyn Park	MN	US	45.14953	-93.39641	10301 Jefferson Hwy, Brooklyn Park, MN	https://loveislam.org		own site
+Lady Fatima Center	Denver	CO	US	39.75428	-104.94015	2586 Colorado Blvd, Denver, CO 80207	https://denvermasjid.org		own site
+Islamic Ahlul Bayt Association of Triangle (IABAT)	Durham	NC	US	35.93948	-78.84159	2200 S Miami Blvd, Durham, NC 27703	https://www.iabat.org		own site
+IEC of Arizona	Tempe	AZ	US	33.38251	-111.94150	4625 S Ash Ave, Tempe, AZ 85282	https://iecaz.org		own site
+Al-Hadi Islamic Center	Omaha	NE	US	41.26215	-96.03154	358 N 76th St, Omaha, NE			IMAM list, imam-us.org
+Al-Zahra Islamic Center	Charlotte	NC	US	35.19051	-80.77402	5227 Monroe Rd, Charlotte, NC			IMAM list, imam-us.org
+Dar-e Abbas	Lilburn	GA	US	33.90200	-84.12400	5064 Lawrenceville Hwy, Lilburn, GA	https://dareabbas.com		IMAM list, imam-us.org
+Jaffari Center	Scottdale	GA	US	33.78437	-84.26570	295 Patterson Ave, Scottdale, GA			IMAM list, imam-us.org
+Dar-e-Zehra	West Chester	OH	US	39.32727	-84.41042	7285 Cincinnati Dayton Rd, West Chester, OH			IMAM list, imam-us.org
+Imam Alsadeq Center	Glen Allen	VA	US	37.66253	-77.46072	1201 Old Francis Rd, Glen Allen, VA			IMAM list, imam-us.org
+Islamic Center of Zahra (ICZ)	Pleasanton	CA	US	37.66962	-121.86797	1059 Serpentine Ln, Pleasanton, CA			IMAM list, imam-us.org
+Anjuman-e-Ahlebayt Zainabiya Imambargah	Wildwood	MO	US	38.57842	-90.63003	16801 Manchester Rd, Wildwood, MO			IMAM list, imam-us.org
+Jaffari Community Centre	Thornhill	ON	CA	43.84170	-79.46075	9000 Bathurst St, Thornhill, ON	https://jaffari.org		web search
+Masumeen Islamic Centre	Brampton	ON	CA	43.66344	-79.70642	7580 Kennedy Rd, Brampton, ON	https://jaffari.org/mic/		web search
+Imam Mahdi Islamic Centre	Thornhill	ON	CA	43.81119	-79.40015	7340 Bayview Ave, Thornhill, ON L3T 2R7	https://imammahdi.ca		own site
+Hussaini Association of Calgary	Calgary	AB	CA	51.01208	-113.98444	4755 34 St SE, Calgary, AB T2B 3B3	https://hussainicalgary.com		own site
+KSIMC of London (Hujjat)	Stanmore		GB	51.62691	-0.31695	Wood Lane, Stanmore, HA7 4LQ	https://hujjat.org		web search
+Hyderi Islamic Centre	Croydon		GB	51.34668	-0.03152	6 Pioneer Place, Croydon, CR0 9AW	https://hyderi.org.uk		own site
+Idara-e-Jaaferiya	London		GB	51.42517	-0.16133	18 Church Lane, London, SW17 9PP	https://idara.org.uk		own site
+Islamic Centre of England	London		GB	51.53481	-0.18909	140 Maida Vale, London, W9 1QB	https://ic-el.uk		own site
+Baab-ul-Ilm Centre (KSIMC of Leeds)	Leeds		GB	53.84926	-1.52686	166 Shadwell Lane, Leeds, LS17 8AD	https://www.baabulilm.co.uk		own site
+Babul Murad Centre	Wembley		GB	51.55753	-0.32234	858 Harrow Road, Wembley, HA0 2PX	https://www.babulmurad.org		own site
+Panjtan Society of Victoria	St Albans	VIC	AU	-37.74157	144.79254	23 Adelaide St, St Albans, VIC 3021	https://panjtan.org.au		own site
+KSIJ Dar es Salaam	Dar es Salaam		TZ	-6.82030	39.28464	India Street, Dar es Salaam	https://ksijdar.org		own site

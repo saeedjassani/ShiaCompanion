@@ -120,7 +120,10 @@ class _CenterDirectoryAdminPageState extends State<CenterDirectoryAdminPage> {
                   [
                     if (c.city.isNotEmpty) c.city,
                     if (c.point == null) 'no coordinates - never suggested',
-                    if (c.feedUrl == null) 'calendar link not understood',
+                    if (!c.hasCalendar)
+                      'no calendar'
+                    else if (c.feedUrl == null)
+                      'calendar link not understood',
                   ].join(' · '),
                 ),
                 trailing: const Icon(Icons.chevron_right),
@@ -242,10 +245,18 @@ class _CenterEditorState extends State<_CenterEditor> {
 
   void _save() {
     final draft = _draft();
-    if (draft.name.isEmpty || draft.feedUrl == null) {
+    // Without a calendar it is listed for its directions only.
+    final noWayThere =
+        !draft.hasCalendar && draft.address.isEmpty && _point == null;
+    if (draft.name.isEmpty ||
+        noWayThere ||
+        (draft.hasCalendar && draft.feedUrl == null)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('A name and a calendar link or ID are needed.'),
+          content: Text(
+            'A name is needed, and a calendar link or ID that works; or, '
+            'with no calendar, an address or coordinates.',
+          ),
         ),
       );
       return;

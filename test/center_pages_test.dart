@@ -2,8 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart' as app;
+import 'package:shia_companion/l10n/l10n.dart';
 import 'package:shia_companion/models/islamic_center.dart';
 import 'package:shia_companion/pages/centers/center_directory_page.dart';
+import 'package:shia_companion/pages/centers/center_formatting.dart';
 import 'package:shia_companion/pages/centers/center_programs_page.dart';
 import 'package:shia_companion/pages/home/center_card.dart';
 import 'package:shia_companion/services/islamic_center_service.dart';
@@ -151,6 +153,32 @@ void main() {
     await tester.tap(find.text('Unfollow').last);
     await tester.pumpAndSettle();
     expect(service.followed, isEmpty);
+  });
+
+  test('a day of the month is written as French writes it', () {
+    final l10n = lookupAppLocalizations(const Locale('fr'));
+    final label = centerDayLabel(DateTime(2026, 5), DateTime(2026, 4), l10n);
+    expect(label, contains(' 1er '));
+  });
+
+  testWidgets('Directory: a centre without a calendar has only directions',
+      (tester) async {
+    const noCalendar = IslamicCenter(
+      id: 'x',
+      name: 'Imam Ali Center',
+      calendar: '',
+      city: 'Dallas, TX',
+      address: '1 Main St, Dallas, TX',
+    );
+    final service = IslamicCenterService(
+      directoryLoader: () async => [noCalendar],
+    );
+    await tester.runAsync(service.loadDirectory);
+    await _pump(tester, CenterDirectoryPage(service: service));
+    expect(find.text('Dallas, TX · No program calendar yet'), findsOneWidget);
+    expect(find.text('Directions'), findsOneWidget);
+    expect(find.text('Follow'), findsNothing);
+    expect(find.textContaining('OpenStreetMap contributors'), findsOneWidget);
   });
 
   testWidgets('Directory: adds a centre by its calendar link', (tester) async {

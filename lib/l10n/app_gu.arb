@@ -1554,5 +1554,7 @@
   "centerSuggestionTitle": "{name}ના પ્રોગ્રામ",
   "centerSuggestionBody": "{distance}. શું તેની મજલિસો, દુઆઓ અને ક્લાસની જાણકારી અહીં ઍપમાં જ મેળવવી છે?",
   "centerHomeTitle": "તમારાં સેન્ટરોમાં",
-  "centerSeeAllPrograms": "સેન્ટરોના બધા પ્રોગ્રામ જુઓ"
+  "centerSeeAllPrograms": "સેન્ટરોના બધા પ્રોગ્રામ જુઓ",
+  "centerNoCalendar": "પ્રોગ્રામનું કેલેન્ડર હજી ઉપલબ્ધ નથી",
+  "centerLocationsCredit": "સેન્ટરોનાં સ્થાન: © OpenStreetMap યોગદાનકર્તાઓ (openstreetmap.org/copyright)"
 }

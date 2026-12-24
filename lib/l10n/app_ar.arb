@@ -1554,5 +1554,7 @@
   "centerSuggestionTitle": "برامج {name}",
   "centerSuggestionBody": "{distance}. هل تريد متابعة مجالسه وأدعيته ودروسه هنا في التطبيق؟",
   "centerHomeTitle": "في مراكزك",
-  "centerSeeAllPrograms": "عرض كل برامج المراكز"
+  "centerSeeAllPrograms": "عرض كل برامج المراكز",
+  "centerNoCalendar": "لا يتوفر تقويم للبرامج بعد",
+  "centerLocationsCredit": "مواقع المراكز: © المساهمون في OpenStreetMap (openstreetmap.org/copyright)"
 }

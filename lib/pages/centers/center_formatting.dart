@@ -1,8 +1,10 @@
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
+import '../../l10n/hijri_l10n.dart' show civilDayMonth;
 import '../../l10n/l10n.dart';
 import '../../models/islamic_center.dart';
 import '../../utils/flight_formatting.dart' show formatClock12;
+import '../../utils/zikr_occasions.dart' show capitalizeFirst;
 
 /// "7:30 pm – 9:30 pm", "7:30 pm", or "All day"; and for something
 /// spanning days, the end's date too.
@@ -39,8 +41,8 @@ String centerDayLabel(DateTime day, DateTime now, AppLocalizations l10n) {
   ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
   if (days <= 0) return l10n.commonToday;
   if (days == 1) return l10n.commonTomorrow;
-  return DateFormat(day.year == now.year ? 'EEEE d MMMM' : 'EEEE d MMMM y')
-      .format(day);
+  final date = capitalizeFirst(civilDayMonth(day, l10n, true));
+  return day.year == now.year ? date : '$date ${DateFormat('y').format(day)}';
 }
 
 /// "12 km" (or "800 m" under one), in the app language's digits.

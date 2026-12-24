@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../utils/geo_utils.dart';
 import '../utils/ics_calendar.dart';
+import '../utils/maps_links.dart';
 
 /// A mosque, imambargah or Islamic centre whose programmes the app can show,
 /// from the directory (docs/ISLAMIC_CENTERS.md) or added by the reader from
@@ -28,7 +29,8 @@ class IslamicCenter {
 
   /// What the calendar was given as: a Google Calendar ID, a share or
   /// embed link, or any iCalendar (.ics / webcal) address. See
-  /// [calendarFeedUrl].
+  /// [calendarFeedUrl]. Empty for a directory centre whose calendar is not
+  /// known: it is listed with directions, but can't be followed.
   final String calendar;
 
   /// "Houston, TX": shown under the name.
@@ -46,9 +48,17 @@ class IslamicCenter {
       ? null
       : GeoPoint(latitude!, longitude!);
 
+  bool get hasCalendar => calendar.isNotEmpty;
+
   /// Where its programmes are read from; null when [calendar] is not
   /// something this understands.
   Uri? get feedUrl => calendarFeedUrl(calendar);
+
+  /// Where a maps app finds it: its address when there is one, since the
+  /// directory's coordinates can be only as near as its street.
+  Uri get mapsUri => address.isNotEmpty || point == null
+      ? mapsUriForQuery([name, if (address.isNotEmpty) address].join(', '))
+      : mapsUriFor(point!, name);
 
   IslamicCenter copyWith({
     String? name,
@@ -80,24 +90,32 @@ class IslamicCenter {
     if (website != null && website!.isNotEmpty) 'website': website,
   };
 
-  /// Null for an entry without an id, name or calendar, so one bad row in
-  /// the directory can't hide the rest.
+  /// Null for an entry without an id or name, or with neither a calendar
+  /// nor a place, so one bad row in the directory can't hide the rest.
   static IslamicCenter? fromJson(Map<String, dynamic> json) {
     final id = json['id']?.toString().trim() ?? '';
     final name = json['name']?.toString().trim() ?? '';
     final calendar = json['calendar']?.toString().trim() ?? '';
-    if (id.isEmpty || name.isEmpty || calendar.isEmpty) return null;
     double? number(Object? v) =>
         v is num ? v.toDouble() : double.tryParse(v?.toString() ?? '');
+    final latitude = number(json['lat']);
+    final longitude = number(json['lng']);
+    final address = json['address']?.toString().trim() ?? '';
+    if (id.isEmpty || name.isEmpty) return null;
+    if (calendar.isEmpty &&
+        address.isEmpty &&
+        (latitude == null || longitude == null)) {
+      return null;
+    }
     final website = json['website']?.toString().trim();
     return IslamicCenter(
       id: id,
       name: name,
       calendar: calendar,
       city: json['city']?.toString().trim() ?? '',
-      latitude: number(json['lat']),
-      longitude: number(json['lng']),
-      address: json['address']?.toString().trim() ?? '',
+      latitude: latitude,
+      longitude: longitude,
+      address: address,
       website: website == null || website.isEmpty ? null : website,
     );
   }
@@ -178,9 +196,10 @@ Uri? calendarFeedUrl(String input) {
 
 /// The public iCalendar feed of the Google calendar [calendarId].
 Uri googleCalendarFeedUrl(String calendarId) => Uri.parse(
-    // Built as text: Uri.https would encode the ID's %40 a second time.
-    'https://calendar.google.com/calendar/ical/'
-    '${Uri.encodeComponent(calendarId)}/public/basic.ics');
+  // Built as text: Uri.https would encode the ID's %40 a second time.
+  'https://calendar.google.com/calendar/ical/'
+  '${Uri.encodeComponent(calendarId)}/public/basic.ics',
+);
 
 bool _looksLikeCalendarId(String id) =>
     RegExp(r'^[^\s@/]+@[^\s@/]+\.[^\s@/]+$').hasMatch(id);

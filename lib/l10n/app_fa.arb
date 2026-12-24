@@ -1554,5 +1554,7 @@
   "centerSuggestionTitle": "برنامه‌های {name}",
   "centerSuggestionBody": "{distance}. می‌خواهید از مجالس، دعاها و کلاس‌هایش همین‌جا باخبر شوید؟",
   "centerHomeTitle": "در مراکز شما",
-  "centerSeeAllPrograms": "دیدن همهٔ برنامه‌های مراکز"
+  "centerSeeAllPrograms": "دیدن همهٔ برنامه‌های مراکز",
+  "centerNoCalendar": "هنوز تقویم برنامه‌ها ندارد",
+  "centerLocationsCredit": "مکان مراکز: © مشارکت‌کنندگان OpenStreetMap (openstreetmap.org/copyright)"
 }
