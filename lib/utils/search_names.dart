@@ -69,8 +69,10 @@ const Map<String, List<String>> _otherNames = {
   'G1': ['آل يس'],
   // Aamal & Dua of Umm Dawood.
   'X14': ['umme daood', 'umme daud', 'umme dawood', 'umm dawud', 'ام داوود'],
+  // The night of mid-Shaban.
+  'Y9': ['shab e barat', 'shab e baraat', 'shabe barat', 'شب برات', 'شب برائت'],
   // Surahs with a second name.
-  'A13': ['baraat', "bara'ah"],
+  'A13': ['surah baraat', "bara'ah"],
   'A21': ['bani israil', 'bani israel', 'banee israeel'],
   'A44': ["al-mu'min", 'al-momin'],
   'A45': ['ha mim sajdah', 'ha meem sajda'],
