@@ -2171,7 +2171,8 @@ Future<void> saveAzaanPreference(String azaanId) async {
     AnalyticsService.feature(
       'azaan_selected',
       label: 'Azaan changed',
-      parameters: {'azaan_id': azaanId},
+      // The name GA4 has registered as a custom dimension.
+      parameters: {'azaan': azaanId},
     ),
   );
 }

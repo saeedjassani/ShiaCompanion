@@ -5,7 +5,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
 
 import '../constants.dart' show items;
 
@@ -32,7 +31,16 @@ class AnalyticsService {
   /// ranking this exists to produce. Flip to exercise the pipeline locally.
   static const bool recordUsageInDebug = false;
 
-  static final DateFormat _dayFormat = DateFormat('yyyy-MM-dd');
+  /// [date]'s key under `usage/daily`: "2026-12-22", in ASCII digits.
+  ///
+  /// Never through `DateFormat`: that follows the app language, so in Arabic,
+  /// Persian, Urdu and Gujarati it wrote "٢٠٢٦-١٢-٢٢". `database.rules.json`
+  /// refuses such a key, and with it the whole update, so nothing those
+  /// readers did was counted.
+  static String dayKey(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 
   /// A label is the human-readable name for a key. It does not change between
   /// two views in the same session, so write it once and skip the rest.
@@ -44,7 +52,18 @@ class AnalyticsService {
   /// Widget tests render pages without standing up Firebase. Every entry point
   /// funnels through here so a missing app is a no-op rather than an unhandled
   /// async error that takes the screen down with it.
-  static bool get _isLive => Firebase.apps.isNotEmpty;
+  static bool get _isLive =>
+      Firebase.apps.isNotEmpty && !(kIsWeb && isDeveloperHost(Uri.base.host));
+
+  /// Whether the web app is being served from [host] to us rather than to
+  /// readers: a local build, which is what CI's visual tests (`test_visual/`)
+  /// open, or a Firebase Hosting preview channel (`<site>--<channel>-<hash>`).
+  /// Those are release builds, so [kDebugMode] does not catch them, and the
+  /// tests alone were four fifths of the "web users" in GA4.
+  @visibleForTesting
+  static bool isDeveloperHost(String host) =>
+      const {'localhost', '127.0.0.1', '::1', '[::1]'}.contains(host) ||
+      (host.endsWith('.web.app') && host.contains('--'));
 
   static bool get _shouldCount =>
       _isLive && (!kDebugMode || recordUsageInDebug);
@@ -372,7 +391,7 @@ class AnalyticsService {
     final key = safeKey(rawKey);
     if (key == null) return;
 
-    final day = _dayFormat.format(DateTime.now());
+    final day = dayKey(DateTime.now());
     final updates = <String, Object?>{
       'totals/$metric/$key': ServerValue.increment(1),
       'daily/$day/$metric/$key': ServerValue.increment(1),
