@@ -278,6 +278,12 @@ void main() {
       expect(find.text('Azan starts once you choose a city.'), findsNothing);
     });
 
+    testWidgets('can play the azan, beside the sound it plays',
+        (tester) async {
+      await pumpPage(tester);
+      expect(find.text('Play Azan'), findsOneWidget);
+    });
+
     testWidgets('a switch writes immediately, with no Done button',
         (tester) async {
       await pumpPage(tester);

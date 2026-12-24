@@ -99,6 +99,10 @@ there, and `city_nudge_answered` (+`answer`: `still_there` or `change_city`)
 for the Home card's "Still in X?" when the phone's time zone no longer
 matches the chosen city's.
 
+`azan_played` is Play Azan on the Azan page. Before 2026-12 that was
+`home_menu_play_azan`, which since counts opening the Azan page (on the web
+it still plays).
+
 **Account & tools** — `account_deleted`, `account_signed_in` (+`method`),
 `favorite_added` / `favorite_removed` (+`content_type`), `favorite_reordered`,
 `theme_mode_changed` (+`theme_mode`: `light`, `dark` or `system`; replaced

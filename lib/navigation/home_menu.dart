@@ -19,6 +19,7 @@ import '../pages/list_items.dart';
 import '../pages/my_stats_page.dart';
 import '../pages/news_page.dart';
 import '../pages/prayer_counter_page.dart';
+import '../pages/prayer_notifications_page.dart';
 import '../pages/qaza_tracker_page.dart';
 import '../pages/qibla_finder.dart';
 import '../pages/quran/quran_page.dart';
@@ -263,17 +264,30 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
     icon: Icons.newspaper_rounded,
     pageBuilder: () => const NewsPage(),
   ),
-  HomeMenuItem(
-    label: 'Play Azan',
-    analyticsId: 'play_azan',
-    outlineGlyph: OutlineGlyph.speaker,
-    icon: Icons.volume_up_rounded,
-    pageBuilder: () => const SizedBox.shrink(),
-    // The pinned banner in the app shell shows it playing, with Stop.
-    action: () => AzanPlaybackService.playNow(
-      prayerName: L10n.current.azanPrayerFallback,
+  // The Azan settings, with a button that plays it. The tile only played it
+  // until 2026-12, while readers asked how to change its sound; the id is
+  // from then, so its counter and saved shortcuts carry on. On the web,
+  // where no Azan can go off at prayer time, it still just plays.
+  if (kIsWeb)
+    HomeMenuItem(
+      label: 'Play Azan',
+      analyticsId: 'play_azan',
+      outlineGlyph: OutlineGlyph.speaker,
+      icon: Icons.volume_up_rounded,
+      pageBuilder: () => const SizedBox.shrink(),
+      // The pinned banner in the app shell shows it playing, with Stop.
+      action: () => AzanPlaybackService.playNow(
+        prayerName: L10n.current.azanPrayerFallback,
+      ),
+    )
+  else
+    HomeMenuItem(
+      label: 'Azan',
+      analyticsId: 'play_azan',
+      outlineGlyph: OutlineGlyph.speaker,
+      icon: Icons.volume_up_rounded,
+      pageBuilder: () => const PrayerNotificationsPage(),
     ),
-  ),
   settingsMenuItem,
 ]);
 
@@ -506,6 +520,7 @@ String homeMenuDisplayLabel(String label) {
     'Playlists' => L10n.current.menuPlaylists,
     'My Stats' => L10n.current.menuMyStats,
     'News' => L10n.current.menuNews,
+    'Azan' => L10n.current.azanTitle,
     'Play Azan' => L10n.current.menuPlayAzan,
     _ => label,
   };

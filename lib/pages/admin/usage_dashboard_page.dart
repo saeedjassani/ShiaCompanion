@@ -298,6 +298,7 @@ const Set<String> _findingContentFeatureKeys = {
 
 const Set<String> _prayerAndWorshipFeatureKeys = {
   'azaan_selected',
+  'azan_played',
   'azaan_notifications_toggled',
   'azaan_opt_in',
   'prayer_sound_set',
