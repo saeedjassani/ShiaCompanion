@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,7 @@ import 'package:shia_companion/models/compass_reading.dart';
 import 'package:shia_companion/pages/qibla_finder.dart';
 import 'package:shia_companion/services/compass_service.dart';
 import 'package:shia_companion/services/location_service.dart';
+import 'package:shia_companion/services/precise_position_source.dart';
 import 'package:shia_companion/utils/geo_utils.dart';
 import 'package:shia_companion/utils/geomagnetism.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
@@ -50,6 +52,48 @@ class _FakeCompass implements CompassSource {
   Future<void> close() => _controller.close();
 }
 
+/// A GPS the test walks around by hand.
+class _FakePositions implements PrecisePositionSource {
+  _FakePositions({this.allowed = true});
+
+  bool allowed;
+  int requests = 0;
+  final StreamController<PositionFix> _controller =
+      StreamController<PositionFix>.broadcast();
+
+  bool get isFollowed => _controller.hasListener;
+
+  @override
+  Future<bool> isAllowed() async => allowed;
+
+  @override
+  Future<bool> request() async {
+    requests++;
+    return allowed = true;
+  }
+
+  @override
+  Stream<PositionFix> open() => _controller.stream;
+
+  void emit(GeoPoint point, {double accuracy = 5, Duration? age}) {
+    _controller.add(
+      PositionFix(
+        point: point,
+        accuracyMetres: accuracy,
+        measuredAt: DateTime.now().subtract(age ?? Duration.zero),
+      ),
+    );
+  }
+
+  Future<void> close() => _controller.close();
+}
+
+/// A point [north] and [east] metres from the Kaaba.
+GeoPoint _nearKaaba({double north = 0, double east = 0}) => GeoPoint(
+  kaabaLatitude + north / 111195,
+  kaabaLongitude + east / (111195 * math.cos(kaabaLatitude * math.pi / 180)),
+);
+
 /// Berkeley, California — far enough west that the declination correction is
 /// worth about 13°, and far enough from Makkah that the great-circle bearing
 /// is north-east rather than the south-east a flat map suggests.
@@ -77,6 +121,7 @@ void main() {
     WidgetTester tester, {
     bool available = true,
     bool requiresPermission = false,
+    _FakePositions? positions,
   }) async {
     final compass = _FakeCompass(
       available: available,
@@ -84,7 +129,12 @@ void main() {
     );
     addTearDown(compass.close);
     await tester.pumpWidget(
-      MaterialApp(home: QiblaFinder(compassSource: compass)),
+      MaterialApp(
+        home: QiblaFinder(
+          compassSource: compass,
+          positionSource: positions ?? _FakePositions(allowed: false),
+        ),
+      ),
     );
     await tester.pump();
     return compass;
@@ -286,5 +336,161 @@ void main() {
     // Sharing the location is not the only way out: a city works too, even
     // while a fetch is running.
     expect(find.text('Choose city'), findsOneWidget);
+  });
+
+  group('beside the Kaaba', () {
+    double? needle(WidgetTester tester) => tester
+        .widget<QiblaCompassDial>(find.byType(QiblaCompassDial))
+        .targetBearingDegrees;
+
+    /// What prayer times keep for someone who chose Makkah by name: the one
+    /// point of the city list, 900 m from the Kaaba.
+    void chooseMakkah() {
+      SP.prefs.setBool(LocationService.manualKey, true);
+      LocationService.instance.restore();
+      lat = 21.43;
+      long = 39.83;
+      city = 'Makkah';
+    }
+
+    Future<_FakePositions> open(
+      WidgetTester tester, {
+      bool allowed = true,
+    }) async {
+      final positions = _FakePositions(allowed: allowed);
+      addTearDown(positions.close);
+      final compass = await pumpPage(tester, positions: positions);
+      compass.emit(0, reference: NorthReference.geographic);
+      await tester.pump();
+      return positions;
+    }
+
+    testWidgets('follows the reader all the way round it', (tester) async {
+      chooseMakkah();
+      final positions = await open(tester);
+
+      for (final (north, east, bearing) in [
+        (150.0, 0.0, 180.0),
+        (0.0, 150.0, 270.0),
+        (-150.0, 0.0, 0.0),
+        (0.0, -150.0, 90.0),
+        (106.0, 106.0, 225.0),
+      ]) {
+        positions.emit(_nearKaaba(north: north, east: east));
+        await tester.pump();
+        await tester.pump();
+        expect(
+          relativeBearingDegrees(needle(tester)!, bearing).abs(),
+          lessThan(1),
+        );
+        expect(find.text('150 m'), findsOneWidget);
+      }
+      // Prayer times keep the city they were given.
+      expect(lat, 21.43);
+    });
+
+    testWidgets('does not point from the middle of the city', (tester) async {
+      chooseMakkah();
+      final positions = await open(tester, allowed: false);
+
+      expect(needle(tester), isNull);
+      expect(find.textContaining('Facing'), findsNothing);
+      expect(find.text('Exact location needed'), findsOneWidget);
+
+      await tester.tap(find.text('Use my location'));
+      await tester.pumpAndSettle();
+      expect(positions.requests, 1);
+      positions.emit(_nearKaaba(north: 150));
+      await tester.pumpAndSettle();
+      expect(needle(tester), closeTo(180, 1));
+      expect(find.text('Exact location needed'), findsNothing);
+    });
+
+    testWidgets('says so when the fix is too rough to point from', (
+      tester,
+    ) async {
+      chooseMakkah();
+      final positions = await open(tester);
+      expect(find.text('Finding your exact location'), findsOneWidget);
+
+      positions.emit(_nearKaaba(north: 150), accuracy: 100);
+      await tester.pumpAndSettle();
+      expect(needle(tester), isNull);
+      expect(find.textContaining('to within 100 m'), findsOneWidget);
+      expect(find.text('150 m'), findsNothing);
+
+      positions.emit(_nearKaaba(north: 150), accuracy: 8);
+      await tester.pumpAndSettle();
+      expect(needle(tester), closeTo(180, 1));
+      expect(find.text('Exact location needed'), findsNothing);
+    });
+
+    testWidgets('explains itself when no fix arrives', (tester) async {
+      chooseMakkah();
+      await open(tester);
+      expect(find.text('Exact location needed'), findsNothing);
+      await tester.pump(const Duration(seconds: 11));
+      expect(find.text('Exact location needed'), findsOneWidget);
+    });
+
+    testWidgets('does not trust the position the phone remembered', (
+      tester,
+    ) async {
+      final positions = await open(tester);
+      // Remembered from the hotel, and claiming to be good.
+      positions.emit(_nearKaaba(east: 800), age: const Duration(minutes: 20));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('800 m'), findsNothing);
+
+      positions.emit(_nearKaaba(north: 150));
+      await tester.pump();
+      await tester.pump();
+      expect(needle(tester), closeTo(180, 1));
+      await tester.pump(const Duration(seconds: 6));
+      expect(needle(tester), closeTo(180, 1));
+    });
+
+    testWidgets('still points on a phone whose clock is wrong', (tester) async {
+      chooseMakkah();
+      final positions = await open(tester);
+      positions.emit(_nearKaaba(north: 150), age: const Duration(hours: 3));
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pump();
+      expect(needle(tester), closeTo(180, 1));
+    });
+
+    testWidgets('a Wi-Fi fix does not swing a GPS one about', (tester) async {
+      final positions = await open(tester);
+      positions.emit(_nearKaaba(north: 300));
+      await tester.pump();
+      positions.emit(_nearKaaba(east: 300), accuracy: 40);
+      await tester.pump();
+      await tester.pump();
+      expect(needle(tester), closeTo(180, 1));
+    });
+
+    testWidgets('stops following in the background', (tester) async {
+      final positions = await open(tester);
+      expect(positions.isFollowed, isTrue);
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      expect(positions.isFollowed, isFalse);
+      for (final state in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+      expect(positions.isFollowed, isTrue);
+    });
   });
 }
