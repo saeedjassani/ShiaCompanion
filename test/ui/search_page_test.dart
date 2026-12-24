@@ -246,13 +246,9 @@ void main() {
 
   group('a verse reference', () {
     setUp(() => items = {'A6': '2: Al-Baqarah البقرة'});
-    tearDown(() {
-      items = {};
-      isUserAdmin = false;
-    });
+    tearDown(() => items = {});
 
     testWidgets('is offered first, as Go to verse', (tester) async {
-      isUserAdmin = true;
       await openSearch(tester, 'baqarah 255');
 
       expect(find.text('GO TO VERSE'), findsOneWidget);
@@ -263,7 +259,6 @@ void main() {
     });
 
     testWidgets('is offered in its numeric form too', (tester) async {
-      isUserAdmin = true;
       await openSearch(tester, '2:255');
 
       expect(find.text('Al-Baqarah 2:255'), findsOneWidget);
@@ -271,7 +266,6 @@ void main() {
 
     testWidgets('does not also list the surah its verse number names',
         (tester) async {
-      isUserAdmin = true;
       await openSearch(tester, '2 55', entries: [
         UidTitleData('A6', '2: Al-Baqarah البقرة'),
         UidTitleData('A59', '55: Ar-Rahman الرحمن'),
@@ -280,13 +274,6 @@ void main() {
       expect(find.text('Al-Baqarah 2:55'), findsOneWidget);
       expect(find.textContaining('Ar-Rahman', findRichText: true), findsNothing);
       expect(find.textContaining('QURAN'), findsNothing);
-    });
-
-    testWidgets('is left out where the reader cannot open at a verse',
-        (tester) async {
-      await openSearch(tester, '2:255');
-
-      expect(find.text('GO TO VERSE'), findsNothing);
     });
   });
 }

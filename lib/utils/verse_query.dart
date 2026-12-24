@@ -1,15 +1,16 @@
+import 'data_search_filter.dart' show foldSearchText;
 import 'quran_index.dart';
 
 /// Reads a typed verse reference: `2:255`, `2 255`, `2/255`, or a surah name
 /// and an ayah number - `baqarah 255`, `Al-Baqarah 255`, `surah yasin 1`,
-/// `yaseen:1`.
+/// `yaseen:1`. The numbers may be in Arabic, Persian or Gujarati digits.
 ///
 /// Both parts are needed: a bare `36` or `yasin` is a surah, which search
 /// already finds by its title, not a verse. Null when the text is not a
 /// reference, the name matches no surah (or more than one), or the ayah is
 /// past the end of the surah.
 VerseKey? parseVerseQuery(String input, {List<SurahInfo>? surahs}) {
-  final text = input.trim();
+  final text = foldSearchText(input);
   if (text.isEmpty) return null;
 
   final byNumber = _numericPattern.firstMatch(text);

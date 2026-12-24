@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../constants.dart';
 import '../l10n/app_language.dart';
+import '../utils/data_search_filter.dart' show foldSearchText;
 
 /// Where a language's zikr translations live: `<root>/<code>/index.json` for
 /// the titles and audio labels, and `<root>/<code>/<uid>.json` for each
@@ -278,6 +279,41 @@ class ZikrTranslations extends ChangeNotifier {
     return title == null || title.isEmpty ? null : title;
   }
 
+  /// The languages search matches titles in whatever the app language is:
+  /// those in a script of their own. French titles would only add noise to
+  /// an English search.
+  static const List<String> _searchTitleLanguages = ['ur', 'fa', 'ar', 'gu'];
+
+  Map<String, List<String>> _searchTitles = const {};
+  Future<void>? _searchTitlesLoad;
+
+  /// Loads every language's titles for [searchTitlesFor], once. Search calls
+  /// it as it opens, so a reader who never searches never pays for it.
+  Future<void> loadSearchTitles(AssetBundle bundle) =>
+      _searchTitlesLoad ??= () async {
+        final indexes = await Future.wait([
+          for (final code in _searchTitleLanguages)
+            if (appLanguageFor(code) case final language?)
+              _loadIndex(language, bundle),
+        ]);
+        final titles = <String, Set<String>>{};
+        for (final index in indexes.nonNulls) {
+          index.titles.forEach((key, title) {
+            (titles[key] ??= {}).add(foldSearchText(title));
+          });
+        }
+        _searchTitles = {
+          for (final MapEntry(:key, :value) in titles.entries)
+            key: value.toList(growable: false),
+        };
+        notifyListeners();
+      }();
+
+  /// The titles of `assets/zikr.json` key [key] in every language with a
+  /// script of its own, as `foldSearchText` leaves them; empty until
+  /// [loadSearchTitles] has run.
+  List<String> searchTitlesFor(String key) => _searchTitles[key] ?? const [];
+
   /// [englishTitle], translated when a translation for [key] exists.
   String displayTitle(String key, String englishTitle) =>
       titleFor(key) ?? englishTitle;
@@ -347,6 +383,8 @@ class ZikrTranslations extends ChangeNotifier {
     _titleIndex = null;
     _documents.clear();
     _translationAssets = null;
+    _searchTitles = const {};
+    _searchTitlesLoad = null;
   }
 }
 

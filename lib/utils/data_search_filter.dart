@@ -16,6 +16,11 @@ import 'package:shia_companion/utils/slug_registry.dart';
 /// under in the reader's translation language, so a zikr is found by the name
 /// on screen as well as by its English one.
 ///
+/// [otherNamesFor], when given, gives the other names an entry is known by,
+/// already folded (`searchNamesFor`): "tahajjud" for Namaz-e-Shab, or its
+/// title in a language the app is not in. The query's generic words are left
+/// out for these, so "duae umme daood" finds the name "umme daood".
+///
 /// A book also matches on its author, so someone who remembers who wrote a
 /// book but not what it is called still finds it.
 ///
@@ -32,6 +37,7 @@ List<UidTitleData> filterDataSearchResults(
   bool matchUid = false,
   Iterable<String> Function(String uid)? slugsFor,
   String? Function(String uid)? translatedTitleFor,
+  Iterable<String> Function(UidTitleData entry)? otherNamesFor,
 }) {
   final normalizedQuery = foldSearchText(query);
   if (normalizedQuery.isEmpty) {
@@ -53,6 +59,24 @@ List<UidTitleData> filterDataSearchResults(
   bool matchesTranslatedTitle(UidTitleData entry) =>
       foldedTranslatedTitle(entry)?.contains(normalizedQuery) ?? false;
 
+  final nameQuery = withoutGenericWords(normalizedQuery);
+
+  /// How well the closest of [entry]'s other names matches, or null.
+  int? otherNameRank(UidTitleData entry) {
+    int? best;
+    for (final name in otherNamesFor?.call(entry) ?? const <String>[]) {
+      for (final wanted in {
+        normalizedQuery,
+        if (nameQuery.length > 2) nameQuery,
+      }) {
+        if (!name.contains(wanted)) continue;
+        final rank = searchMatchRank(name, wanted);
+        best = best == null ? rank : min(best, rank);
+      }
+    }
+    return best;
+  }
+
   bool matchesExactly(UidTitleData entry) =>
       entry.title.toLowerCase().contains(normalizedQuery) ||
       (joinedQuery.isNotEmpty &&
@@ -60,6 +84,7 @@ List<UidTitleData> filterDataSearchResults(
       (entry.author?.toLowerCase().contains(normalizedQuery) ?? false) ||
       matchesSlug(entry) ||
       matchesTranslatedTitle(entry) ||
+      otherNameRank(entry) != null ||
       (matchUid && entry.uid.toLowerCase().contains(normalizedQuery));
 
   int rankOf(UidTitleData entry) {
@@ -70,6 +95,7 @@ List<UidTitleData> filterDataSearchResults(
         searchMatchRank(_joinHyphenated(entry.title), joinedQuery),
       );
     }
+    if (otherNameRank(entry) case final other?) english = min(english, other);
     final translated = foldedTranslatedTitle(entry);
     if (translated == null) return english;
     return min(english, searchMatchRank(translated, normalizedQuery));
@@ -96,6 +122,7 @@ List<UidTitleData> filterDataSearchResults(
         entry.title,
         ...?slugsFor?.call(entry.uid),
         foldedTranslatedTitle(entry),
+        ...?otherNamesFor?.call(entry),
       ], allowPrefix: !anyExact);
       if (score == null) continue;
       ranked.add((rank: _fuzzyRank, score: score, index: matches.length));

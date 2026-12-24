@@ -315,6 +315,11 @@ bar. Results scroll behind it under the same fade.
   is) that fill in the field when tapped, so verse and author search are
   discoverable without a help page; then **Recent** (the last 3 searches,
   kept on this device, with Clear).
+- A zikr is found by more than its title (`searchNamesFor`): its titles in
+  Urdu, Persian, Arabic and Gujarati whatever the app language, and other
+  names it goes by ("Tahajjud" for Namaz-e-Shab, "Bani Israil" for
+  Al-Isra). The library's best-known books and authors are found in Arabic
+  script too. The row still shows the title in the app language.
 - A result row has the title with the matched text in bold, a title's
   trailing Arabic on its own line (as in Lists), where it lives on a
   sub-line ("Ziyarats", "Aamaal › Muharram", from the list or group its uid
