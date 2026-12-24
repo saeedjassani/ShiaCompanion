@@ -1,0 +1,293 @@
+{
+  "dua-kumayl": {
+    "uid": "E31",
+    "audio": "dua_kumayl_96k.mp3",
+    "kicker": "Dua Kumayl",
+    "hook": "When <b>hope</b><br>is all you have",
+    "intro": 1.4,
+    "audioFrom": 1681.0,
+    "audioTo": 1704.1,
+    "fadeOut": 1.9,
+    "linesEnd": 1700.6,
+    "swapAt": 1692.5,
+    "length": 24.4,
+    "photos": [
+      {
+        "file": "photos/najaf_imam_ali_morning.jpg",
+        "from": [0.525, 0.41, 0.82],
+        "to": [0.55, 0.385, 0.76]
+      },
+      {
+        "file": "photos/karbala_imam_husayn_night.jpg",
+        "from": [0.55, 0.52, 0.6],
+        "to": [0.565, 0.56, 0.5]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "يَا مَنِ اسْمُهٗ دَوَآءٌ",
+        "en": "O You whose Name is a cure,",
+        "top": 290,
+        "size": 102,
+        "enTop": 475,
+        "words": [1681.5, 1681.9, 1682.3, 1683],
+        "until": 1692.5
+      },
+      {
+        "ar": "وَذِكْرُهٗ شِفَآءٌ",
+        "en": "whose remembrance is healing,",
+        "top": 520,
+        "size": 102,
+        "enTop": 705,
+        "words": [1685, 1686.4],
+        "until": 1692.5
+      },
+      {
+        "ar": "وَطَاعَتُهٗ غِنًى",
+        "en": "and obeying You is true wealth.",
+        "top": 750,
+        "size": 102,
+        "enTop": 935,
+        "words": [1688.6, 1690.2],
+        "until": 1692.5
+      },
+      {
+        "ar": "اِرْحَمْ مَنْ رَأْسُ مَالِهِ الرَّجَآءُ",
+        "en": "Have mercy on the one whose only wealth is hope",
+        "top": 500,
+        "size": 108,
+        "enTop": 725,
+        "words": [1692.7, 1693.3, 1693.6, 1694.5, 1695.5],
+        "until": 1700.6
+      },
+      {
+        "ar": "وَسِلَاحُهُ الْبُكَآءُ",
+        "en": "and whose only weapon is tears.",
+        "top": 940,
+        "size": 128,
+        "enTop": 1175,
+        "words": [1697.1, 1698.6],
+        "until": 1700.6
+      }
+    ]
+  },
+  "rajab-dua": {
+    "uid": "X3",
+    "audio": "rajab_dua_khaab_alwafidun_musawi_96k.mp3",
+    "kicker": "Daily dua of Rajab",
+    "hook": "Your door<br>is <b>open</b>",
+    "intro": 1.5,
+    "audioFrom": 37.2,
+    "audioTo": 65.05,
+    "fadeOut": 1.0,
+    "linesEnd": 64.3,
+    "swapAt": 55.7,
+    "length": 31.333,
+    "photos": [
+      {
+        "file": "photos/najaf_imam_ali_morning.jpg",
+        "from": [0.23, 0.45, 0.9],
+        "to": [0.21, 0.43, 0.84]
+      },
+      {
+        "file": "photos/karbala_imam_husayn_night.jpg",
+        "from": [0.51, 0.42, 0.8],
+        "to": [0.53, 0.45, 0.7]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "بَابُكَ مَفْتُوْحٌ لِلرَّاغِبِيْنَ",
+        "en": "Your door is open to all who long for You,",
+        "top": 290,
+        "size": 106,
+        "enTop": 480,
+        "words": [37.4, 40.6, 42.9],
+        "until": 64.3
+      },
+      {
+        "ar": "وَخَيْرُكَ مَبْذُوْلٌ لِلطَّالِبِيْنَ",
+        "en": "Your goodness is given to those who seek it,",
+        "top": 560,
+        "size": 106,
+        "enTop": 750,
+        "words": [47.1, 49.8, 52.1],
+        "until": 64.3
+      },
+      {
+        "ar": "وَفَضْلُكَ مُبَاحٌ لِلسَّاۤئِلِيْنَ",
+        "en": "and Your grace is open to all who ask.",
+        "top": 870,
+        "size": 106,
+        "enTop": 1060,
+        "words": [56.6, 59.3, 61.5],
+        "until": 64.3
+      }
+    ]
+  },
+  "dua-tawassul": {
+    "uid": "E24",
+    "audio": "dua_tawassul_96k.mp3",
+    "kicker": "Dua Tawassul",
+    "addressee": "To the Holy Prophet (s.a.w.a.)",
+    "hook": "Ask <b>Allah</b><br>on our behalf",
+    "intro": 1.7,
+    "audioFrom": 52.4,
+    "audioTo": 77.1,
+    "fadeOut": 1.8,
+    "linesEnd": 74.8,
+    "swapAt": 59.9,
+    "length": 27.2,
+    "photos": [
+      {
+        "file": "photos/madinah_green_dome.jpg",
+        "from": [0.5, 0.5, 1],
+        "to": [0.5, 0.5, 0.92]
+      },
+      {
+        "file": "photos/madinah_green_dome.jpg",
+        "from": [0.62, 0.46, 0.52],
+        "to": [0.62, 0.44, 0.46]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "وَقَدَّمْنَاكَ بَيْنَ يَدَىْ حَاجَاتِنَا",
+        "en": "We bring our needs to you.",
+        "top": 330,
+        "size": 108,
+        "enTop": 530,
+        "words": [52.7, 54.5, 55.1, 56.5],
+        "until": 59.9
+      },
+      {
+        "ar": "يَا وَجِيْهًا عِنْدَ اللهِ",
+        "en": "O you who are honoured in Allah’s sight,",
+        "top": 290,
+        "size": 118,
+        "enTop": 500,
+        "words": [60.1, 60.7, 63.4, 63.9],
+        "until": 74.8
+      },
+      {
+        "ar": "اشْفَعْ لَنَا عِنْدَ اللهِ",
+        "en": "ask Allah on our behalf.",
+        "top": 690,
+        "size": 118,
+        "enTop": 900,
+        "words": [67, 67.8, 68.6, 70.1],
+        "until": 74.8
+      }
+    ]
+  },
+  "dua-faraj": {
+    "uid": "E19",
+    "audio": "dua_faraj_abather_96k.mp3",
+    "kicker": "Dua Faraj",
+    "addressee": "For Imam al-Mahdi (a.t.f.s.)",
+    "hook": "In this hour<br>and <b>every hour</b>",
+    "outro": "More duas,<br>free, on Shia Companion",
+    "intro": 1.5,
+    "audioFrom": 17.1,
+    "audioTo": 82.7,
+    "fadeOut": 0.6,
+    "linesEnd": 82.5,
+    "swapAt": 50.4,
+    "length": 70,
+    "photos": [
+      {
+        "file": "photos/najaf_imam_ali_morning.jpg",
+        "from": [0.525, 0.41, 0.82],
+        "to": [0.55, 0.385, 0.76]
+      },
+      {
+        "file": "photos/karbala_imam_husayn_night.jpg",
+        "from": [0.5, 0.42, 0.8],
+        "to": [0.56, 0.5, 0.58]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "اَللّٰهُمَّ كُنْ لِّوَلِيِّكَ",
+        "en": "O Allah, be for Your representative,",
+        "top": 330,
+        "size": 112,
+        "enTop": 535,
+        "words": [17.2, 18.3, 20.2],
+        "until": 28.9
+      },
+      {
+        "ar": "الْحُجَّةِ ابْنِ الْحَسَنِ",
+        "en": "the Proof (Hujjat), son of al-Hasan,",
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [22.1, 24.5, 25.9],
+        "until": 28.9
+      },
+      {
+        "ar": "صَلَواتُكَ عَلَيْهِ وَعَلٰى آبَائِهٖ",
+        "en": "Your blessings on him and his forefathers,",
+        "top": 290,
+        "size": 106,
+        "enTop": 480,
+        "words": [29.1, 31.9, 34.3, 35.3],
+        "until": 50.6
+      },
+      {
+        "ar": "فِيْ هٰذِهِ السَّاعَةِ",
+        "en": "in this hour",
+        "top": 520,
+        "size": 106,
+        "enTop": 705,
+        "words": [38.6, 39.1, 39.9],
+        "until": 50.6
+      },
+      {
+        "ar": "وَفِيْ كُلِّ سَاعَةٍ",
+        "en": "and in every hour,",
+        "top": 750,
+        "size": 106,
+        "enTop": 935,
+        "words": [44.5, 45.3, 45.9],
+        "until": 50.6
+      },
+      {
+        "ar": "وَلِيًّا وَّحَافِظًا وَّقَائِدًا",
+        "en": "a guardian, a protector, a leader,",
+        "top": 330,
+        "size": 112,
+        "enTop": 535,
+        "words": [50.9, 53, 57.3],
+        "until": 69.8
+      },
+      {
+        "ar": "وَّنَاصِرًا وَّدَلِيْلًا وَّعَيْنًا",
+        "en": "a helper, a guide and a watchful eye,",
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [59.5, 63.5, 66.2],
+        "until": 69.8
+      },
+      {
+        "ar": "حَتّٰى تُسْكِنَهٗ اَرْضَكَ طَوْعًا",
+        "en": "until You settle him on Your earth, willingly obeyed,",
+        "top": 330,
+        "size": 108,
+        "enTop": 530,
+        "words": [70, 70.6, 72, 74.2],
+        "until": 82.5
+      },
+      {
+        "ar": "وَتُمَتِّعَهٗ فِيْهَا طَوِيْلًا",
+        "en": "and let him enjoy it for a long time.",
+        "top": 730,
+        "size": 112,
+        "enTop": 935,
+        "words": [75.6, 78, 79.9],
+        "until": 82.5
+      }
+    ]
+  }
+}
