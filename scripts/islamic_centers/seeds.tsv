@@ -1,6 +1,8 @@
 # Centers OpenStreetMap lacks, or has no website for. Each address and website was
 # read from the place named under source (2026-12-24), then geocoded with Nominatim
-# (OpenStreetMap). An empty calendar is looked for on the website.
+# (OpenStreetMap). An empty calendar is looked for on the website. "IMAM center finder"
+# is imam-us.org/locations; its rows are here only when a second source, or I.M.A.M.'s
+# own shorter and newer list of authorized organizations, agreed.
 name	city	region	country	lat	lng	address	website	calendar	source
 Islamic Education Center (IEC)	Houston	TX	US	29.74192	-95.50011	2313 S Voss Rd, Houston, TX 77057	https://iec-houston.org		own site
 Alghadeer Education Foundation	Houston	TX	US	29.67944	-95.56307	9260 South Course Dr, Houston, TX	https://alghadeer.org		own site
@@ -11,7 +13,7 @@ Islamic Institute of America	Dearborn Heights	MI	US	42.35246	-83.29401	700 N Bee
 Shi'a Ithna'asheri Jamaat of Pennsylvania (SIJPA)	Allentown	PA	US	40.60897	-75.56341	1500 Ridgeview Dr, Allentown, PA 18104	https://www.sijpa.org		own site
 Imam Hassan Center	Philadelphia	PA	US	39.97292	-75.23757	5840 Master St, Philadelphia, PA 19131	https://www.imamhassancenter.org		own site
 Islamic Educational Center of Orange County	Costa Mesa	CA	US	33.68461	-117.86621	3194 Airport Loop Dr, Costa Mesa, CA 92626	https://iecoc.org		own site
-SIIJLA Huseini Imambara	Pico Rivera	CA	US	33.96410	-118.10355	7925 Serapis Ave, Pico Rivera, CA 90660	https://www.lajamaat.org		own site
+SIIJLA Huseini Imambara	Pico Rivera	CA	US	33.96822	-118.10216	7925 Serapis Ave, Pico Rivera, CA 90660	https://www.lajamaat.org		own site
 Jafaria Islamic Society	Anaheim	CA	US	33.84690	-117.89561	1546 E La Palma Ave, Anaheim, CA 92805	https://jafaria.org		own site
 Islamic Cultural Center of San Diego	San Diego	CA	US	32.89592	-117.13246	8977 Activity Rd, San Diego, CA 92126	https://www.iccsd.org		own site
 Imam Ali Center	Springfield	VA	US	38.76579	-77.18439	7900 Backlick Rd, Springfield, VA 22150	https://imamalicenter.org		own site
@@ -28,7 +30,7 @@ IEC Husaini	Glendale Heights	IL	US	41.90583	-88.05715	1269 Goodrich Ave, Glendal
 Husseini Islamic Center	Sanford	FL	US	28.82854	-81.33756	605 S Orange Blvd, Sanford, FL 32771	https://www.orlandocenter.org		own site
 Islamic Education Center of Florida	Orlando	FL	US	28.58611	-81.23625	2221 Harrell Rd, Orlando, FL 32817	https://iecoforlando.org		own site
 Islamic Education Center of Tampa	Tampa	FL	US	28.01309	-82.54818	6450 Rockpointe Dr, Tampa, FL	https://iectampa.org		web search
-Imam Husain Islamic Center (IHIC)	Brooklyn Park	MN	US	45.14953	-93.39641	10301 Jefferson Hwy, Brooklyn Park, MN	https://loveislam.org		own site
+Imam Husain Islamic Center (IHIC)	Brooklyn Center	MN	US	45.06659	-93.32534	6120 Brooklyn Blvd, Brooklyn Center, MN 55429	https://loveislam.org		own site
 Lady Fatima Center	Denver	CO	US	39.75428	-104.94015	2586 Colorado Blvd, Denver, CO 80207	https://denvermasjid.org		own site
 Islamic Ahlul Bayt Association of Triangle (IABAT)	Durham	NC	US	35.93948	-78.84159	2200 S Miami Blvd, Durham, NC 27703	https://www.iabat.org		own site
 IEC of Arizona	Tempe	AZ	US	33.38251	-111.94150	4625 S Ash Ave, Tempe, AZ 85282	https://iecaz.org		own site
@@ -38,8 +40,8 @@ Dar-e Abbas	Lilburn	GA	US	33.90200	-84.12400	5064 Lawrenceville Hwy, Lilburn, GA
 Jaffari Center	Scottdale	GA	US	33.78437	-84.26570	295 Patterson Ave, Scottdale, GA			IMAM list, imam-us.org
 Dar-e-Zehra	West Chester	OH	US	39.32727	-84.41042	7285 Cincinnati Dayton Rd, West Chester, OH			IMAM list, imam-us.org
 Imam Alsadeq Center	Glen Allen	VA	US	37.66253	-77.46072	1201 Old Francis Rd, Glen Allen, VA			IMAM list, imam-us.org
-Islamic Center of Zahra (ICZ)	Pleasanton	CA	US	37.66962	-121.86797	1059 Serpentine Ln, Pleasanton, CA			IMAM list, imam-us.org
-Anjuman-e-Ahlebayt Zainabiya Imambargah	Wildwood	MO	US	38.57842	-90.63003	16801 Manchester Rd, Wildwood, MO			IMAM list, imam-us.org
+Islamic Center of Zahra (ICZ)	Pleasanton	CA	US	37.66962	-121.86797	1059 Serpentine Ln, Pleasanton, CA 94588	https://www.iczsa.org		IMAM list, imam-us.org
+Anjuman-e-Ahlebayt Zainabiya Imambargah	Wildwood	MO	US	38.57842	-90.63003	16801 Manchester Rd, Wildwood, MO	https://zainabiyastl.org		IMAM list, imam-us.org
 Jaffari Community Centre	Thornhill	ON	CA	43.84170	-79.46075	9000 Bathurst St, Thornhill, ON	https://jaffari.org		web search
 Masumeen Islamic Centre	Brampton	ON	CA	43.66344	-79.70642	7580 Kennedy Rd, Brampton, ON	https://jaffari.org/mic/		web search
 Imam Mahdi Islamic Centre	Thornhill	ON	CA	43.81119	-79.40015	7340 Bayview Ave, Thornhill, ON L3T 2R7	https://imammahdi.ca		own site
@@ -52,3 +54,130 @@ Baab-ul-Ilm Centre (KSIMC of Leeds)	Leeds		GB	53.84926	-1.52686	166 Shadwell Lan
 Babul Murad Centre	Wembley		GB	51.55753	-0.32234	858 Harrow Road, Wembley, HA0 2PX	https://www.babulmurad.org		own site
 Panjtan Society of Victoria	St Albans	VIC	AU	-37.74157	144.79254	23 Adelaide St, St Albans, VIC 3021	https://panjtan.org.au		own site
 KSIJ Dar es Salaam	Dar es Salaam		TZ	-6.82030	39.28464	India Street, Dar es Salaam	https://ksijdar.org		own site
+AIEC of Fatima Zahra	Birmingham	AL	US	33.48078	-86.79320	1736 28th Ave S, Birmingham, AL			IMAM center finder; zabihah.com
+Islamic Education Foundation of Arizona	Mesa	AZ	US	33.39416	-111.77845	2434 E Southern Ave, Mesa, AZ 85204	https://www.iefaz.org		IMAM center finder; own site
+Al Basheer Islamic Foundation	Phoenix	AZ	US	33.53225	-112.11187	6523 N Black Canyon Hwy, Phoenix, AZ 85015	https://albasheeraz.org		IMAM center finder; own site
+Yaseen Educational Foundation	Anaheim	CA	US	33.85024	-117.92010	1139 N Anaheim Blvd, Anaheim, CA 92801	https://yaseened.org		IMAM center finder; own site
+El-Hussein Community Center	Bell	CA	US	33.97851	-118.19090	4313 Gage Ave, Bell, CA 90201			IMAM center finder; causeiq.com, siviq.co
+Fatima Islamic Society	Canoga Park	CA	US	34.20198	-118.60018	7252 Remmet Ave, Canoga Park, CA 91303	https://fatimasociety.org		IMAM center finder; own site
+Resalat Educational Foundation	Canoga Park	CA	US	34.19965	-118.60017	7120 Remmet Ave, Canoga Park, CA 91303	https://resalat.com		IMAM center finder; own site
+Sajjadia Islamic Society	Corona	CA	US	33.87703	-117.56517	425 Corona Mall, Corona, CA 92879			IMAM center finder; IMAM's authorized list
+Dar-E-Butool	Fremont	CA	US	37.50601	-121.93760	44920 Osgood Rd, Fremont, CA 94539	https://dar-e-butool.org		IMAM center finder; own site
+Islamic Cultural Center of Fresno	Fresno	CA	US	36.85198	-119.74643	2111 E. Nees Ave, Fresno, CA			IMAM center finder; zabihah.com
+Mohammadia Islamic & Cultural Center	Hayward	CA	US	37.66825	-122.09099	492 C Street, Hayward, CA 94541			IMAM center finder; zabihah.com
+Imam Ali Masjid	Lakeside	CA	US	32.86506	-116.95670	10390 Mountain View Lane, Lakeside, CA			IMAM center finder; zabihah.com
+Islamic Cultural Center of Northern California	Oakland	CA	US	37.80226	-122.26406	1433 Madison Street, Oakland, CA 94612	https://iccnc.org		IMAM center finder; own site
+Masjid Al-Fatima	Orangevale	CA	US	38.71391	-121.22610	8149 Hazel Ave, Orangevale, CA 95662			IMAM center finder; zabihah.com
+Noor Center	Orangevale	CA	US	38.70003	-121.21341	9144 Oak Ave, Orangevale, CA 95662			IMAM center finder; noorcenter.org/contact shows this address
+Ahlul-Beyt Mosque	Pomona	CA	US	34.07119	-117.79116	2155 Murchison Ave, Pomona, CA 91768	https://ahlulbeyt.net		IMAM center finder; own site
+Zainabia Islamic Society	Pomona	CA	US	34.06351	-117.74170	575 N Towne Ave, Pomona, CA 91767	https://www.zainabia-la.org		IMAM center finder; own site
+Masjid Al-Rasool	Simi Valley	CA	US	34.26091	-118.76125	1206 Erringer Rd, Simi Valley, CA 93065			IMAM center finder; halaltrip.com and masjidplus.com events
+Masjid Al-Zahra	South Gate	CA	US	33.96316	-118.22253	8152 Seville Ave, South Gate, CA 90280			IMAM center finder; halaltrip.com lists this address
+Masjid Imam Hussain	Tracy	CA	US	37.76588	-121.43311	503 W Larch Rd, Tracy, CA 95304			IMAM center finder; cybo.com lists this address
+Masjid Al-Nabi	West Covina	CA	US	34.07281	-117.93768	1505 W Garvey Ave N, West Covina, CA 91790	https://hejrat.org		IMAM center finder; own site
+Al-Mustafa Islamic Center	Aurora	CO	US	39.74581	-104.81667	1880 Eagle St, Aurora, CO			IMAM center finder; zabihah.com shows it 0.0 mi from Imamia Education Society, 1880 Eagle St
+Al-Zahraa Islamic Center	Denver	CO	US	39.66405	-105.01808	2885 S Bryant St, Denver, CO 80236			IMAM center finder; halaltrip.com and cybo.com list this address
+Tri-State Bab-Ul-Ilm Islamic Center	Wilmington	DE	US	39.75816	-75.49491	1413 Lore Ave, Wilmington, DE			IMAM center finder; zabihah.com lists it
+Islamic Jaffaria Association of Miami	Hialeah Gardens	FL	US	25.89295	-80.37104	10554 NW 132 St, Hialeah Gardens, FL 33018	https://ijamiami.org		IMAM center finder; own site
+Al Zahra Islamic Center	Jacksonville	FL	US	30.32662	-81.55956	707 Mill Creek Rd, Jacksonville, FL 32211			IMAM center finder; zabihah.com, 501c3lookup.org
+Jaffaria Islamic Center of Florida	Kissimmee	FL	US	28.30593	-81.45916	1500 Old Vineland Road, Kissimmee, FL 34746			IMAM center finder; zabihah.com
+Ershad Center	Miami	FL	US	25.70908	-80.29038	6669 SW 59 Place, Miami, FL			IMAM center finder; zabihah.com listing at this address
+Masjid Al-Hayy	Sanford	FL	US	28.73619	-81.27616	786 Myrtle St, Sanford, FL			IMAM center finder; zabihah.com, prnewswire.com
+Fourteen Stars Education Center	Thonotosassa	FL	US	28.05801	-82.30801	10320 Main St, Thonotosassa, FL 33592			IMAM center finder; zabihah.com
+Al-Rasoul Masjid & Center	Lilburn	GA	US	33.89536	-84.14577	476 Hillcrest Rd, Lilburn, GA 30047			IMAM center finder; halaltrip.com, zabihah.com
+Sahebozzaman Islamic Center	Roswell	GA	US	34.06895	-84.42293	4853 Old Mountain Park Rd, Roswell, GA 30075			IMAM center finder; halaltrip.com, causeiq.com
+Zainabia Islamic Education Center	Sandy Springs	GA	US	33.98936	-84.35053	1100 Hope Rd, Sandy Springs, GA 30350	https://zainabiacenter.com		own site
+Imam Al-Mahdi Islamic Center	Boise	ID	US	43.64374	-116.33509	4243 N Cloverdale Rd, Boise, ID 83713			IMAM center finder; iecoc.org
+Imam Hussain Islamic Center	Boise	ID	US	43.60786	-116.24270	348 N Orchard St, Boise, ID			IMAM center finder; networks.whyhunger.org food pantry listing
+MASOM	Chicago	IL	US	41.96788	-87.73748	4353 W Lawrence Ave, Chicago, IL 60630	https://masom.com		IMAM center finder; own site
+Sacred Roots	Chicago	IL	US	41.85326	-87.66994	1758 W 21st Pl, Chicago, IL 60608			IMAM center finder; cybo.com, leadstal.com, donorbox.org
+Ahlul Bait Center	Evanston	IL	US	42.03378	-87.70756	2425 Main St, Evanston, IL 60202			IMAM center finder; zabihah.com, halaltrip.com
+Islamic Center of Michigan City	Michigan City	IN	US	41.69070	-86.85583	613 Greentree Dr, Michigan City, IN			IMAM center finder; zabihah.com, theclio.com
+Az-Zahra Islamic Center	Kansas City	KS	US	39.14408	-94.77307	8350 Leavenworth Rd, Kansas City, KS 66109	https://www.az-zahra.org		IMAM center finder; own site
+Ahlul Bayt Islamic Center	Wichita	KS	US	37.67318	-97.35647	1317 W McCormick St, Wichita, KS			IMAM center finder; zabihah.com
+Ahlulbayt Center of Lexington	Lexington	KY	US	38.05973	-84.46702	1451 Bryan Ave, Lexington, KY 40505			IMAM center finder; web.sos.ky.gov 2025 annual report
+Al-Zahrah Islamic Center	Louisville	KY	US	38.18858	-85.69274	4010 Bishop Ln, Louisville, KY 40218			IMAM center finder; web.sos.ky.gov, zabihah.com, lpm.org 2024
+Al-Hablulmateen Islamic Center	Baton Rouge	LA	US	30.43291	-91.06201	11056 N Harrells Ferry Rd, Baton Rouge, LA			IMAM center finder; zabihah.com, causeiq.com
+Islamic Message Foundation	Metairie	LA	US	29.98259	-90.17158	3929 W Metairie Ave, Metairie, LA			IMAM center finder; zabihah.com, rakwa.com
+Islamic Masumeen Center	Hopkinton	MA	US	42.22887	-71.54826	115 Wood St, Hopkinton, MA 01748			IMAM center finder; pluralism.org, hopkintonindependent.com
+Al-Sadiq/Nejaf Islamic Center	Milford	MA	US	42.15170	-71.51007	49 Cedar St, Milford, MA 01757	https://www.nejaf.org		IMAM center finder; own site
+IMAN Islamic Center	Quincy	MA	US	42.24027	-70.98941	5 Altamont Rd, Quincy, MA 02169			IMAM center finder; halaltrip.com
+Idara-e-Jaferia	Burtonsville	MD	US	39.10869	-76.94442	3140 Spencerville Rd, Burtonsville, MD 20866			IMAM center finder; zabihah.com
+Islamic Education Center	Potomac	MD	US	39.05776	-77.16538	7917 Montrose Rd, Potomac, MD 20854			IMAM center finder; zabihah.com, halaltrip.com, en.wikishia.net
+Zainabia Center of Michigan	Commerce Township	MI	US	42.54660	-83.45802	2230 Crumb Rd, Commerce Township, MI 48390	https://zainabia.org		IMAM center finder; own site
+Islamic Council of America	Dearborn	MI	US	42.34185	-83.17711	6941 Schaefer Rd, Dearborn, MI 48126			IMAM center finder; causeiq.com, halaltrip.com
+Islamic Institute of Knowledge	Dearborn	MI	US	42.33619	-83.17662	6345 Schaefer Rd, Dearborn, MI 48126			IMAM center finder; zabihah.com, guidestar.org
+Karbalaa Islamic Education Center	Dearborn	MI	US	42.34377	-83.19450	15332 W Warren Ave, Dearborn, MI			IMAM center finder; zabihah.com, rakwa.com
+Islamic House of Wisdom	Dearborn Heights	MI	US	42.33973	-83.26167	22575 Ann Arbor Trail, Dearborn Heights, MI 48127	https://islamichouseofwisdom.com		IMAM center finder; own site
+West Michigan Islamic Center	Kalamazoo	MI	US	42.29708	-85.64049	611 Northampton Rd, Kalamazoo, MI 49006	https://kwmic.org		IMAM center finder; own site
+American Islamic Community Center	Madison Heights	MI	US	42.49348	-83.08532	27205 Dequindre Rd, Madison Heights, MI 48071			IMAM center finder; startpage.mapquest.com, halalmetropolis
+Anjuman-e-Asghari Jaffery Islamic Center	Brooklyn Park	MN	US	45.14109	-93.40158	10301 Jefferson Hwy, Brooklyn Park, MN 55445			IMAM center finder; IMAM's authorized list
+ALI Center	Colonia	NJ	US	40.59290	-74.29348	15 Prospect Lane, Suite B3, Colonia, NJ 07067	https://www.alicenternj.org		IMAM center finder; own site
+Astaana-e-Zehra	Englishtown	NJ	US	40.28845	-74.36812	14 Mt Vernon Rd, Englishtown, NJ			IMAM center finder; zabihah.com listing gives address, Shia
+Imam-e-Zamana Foundation	Freehold	NJ	US	40.19282	-74.29226	235 Georgia Rd, Freehold, NJ 07728			IMAM center finder; zabihah.com, halaltrip.com, njparcels.com
+Zainabia	Irvington	NJ	US	40.72560	-74.22578	1049 Clinton Ave, Irvington, NJ 07111			IMAM center finder; halaltrip.com only
+Mohammadia Islamic Association	Paterson	NJ	US	40.90915	-74.17225	140 Marshall St, Paterson, NJ 07501			IMAM center finder; directory result and iecoc.org
+Imam Ali Masjid	Pennsauken	NJ	US	39.94179	-75.05205	5801 Magnolia Ave, Pennsauken, NJ 08109			IMAM center finder; halaltrip.com, gofundme.com
+Al-Zahra Islamic Center	Albuquerque	NM	US	35.10886	-106.52079	10810 Menaul Blvd NE, Albuquerque, NM 87112			IMAM center finder; IMAM news, opened 2023
+Ahlulbayt Center of Nevada	Las Vegas	NV	US	36.10231	-115.28019	4785 S Durango Dr, Suite 104, Las Vegas, NV 89147	https://aconlv.org		IMAM center finder; own site
+Al-Fatemah Islamic Center	Albany	NY	US	42.73410	-73.82371	10 South Family Dr, Albany, NY 12205			IMAM center finder; search directories give address, Shia
+Shah-e-Najaf Islamic Center	Brentwood	NY	US	40.77669	-73.24991	124 3rd St, Brentwood, NY 11717	https://shahenajaf.org		IMAM center finder; own site
+Ahlul Bayt Mosque	Brooklyn	NY	US	40.68508	-73.97943	543 Atlantic Ave, Brooklyn, NY 11217			IMAM center finder; archnet.org, gofundme.com, 6tocelebrate.org
+Jaffarya Islamic Center of Buffalo	East Amherst	NY	US	43.05018	-78.69817	10300 Transit Rd, East Amherst, NY 14051	https://jaffarya.org		IMAM center finder; own site
+Al-Mustafa Society of Syracuse	Syracuse	NY	US	43.06389	-76.15607	947 N Salina St, Syracuse, NY 13208			IMAM center finder; zabihah.com lists it here, Shia
+Islamic Institute of New York	Woodside	NY	US	40.74257	-73.90962	55-11 Queens Blvd, Woodside, NY 11377			IMAM center finder; zabihah.com, nyc.gov, en.wikishia.net
+Unity Center	Brecksville	OH	US	41.32539	-81.60968	10909 Chippewa Rd, Brecksville, OH			IMAM center finder; zabihah.com
+Ahlul Bayt Islamic Center	Columbus	OH	US	40.09136	-83.06008	2580 W Dublin Granville Rd, Columbus, OH 43235			IMAM center finder; zabihah.com listing
+Hussainiat Al-Muntadher	Middletown	OH	US	39.48648	-84.33534	6920 DuBois Court, Middletown, OH			IMAM center finder; zabihah.com Shia Islamic Center Hussainiat Al-Muntadher at this address
+Fatemah Islamic Center	Toledo	OH	US	41.67937	-83.68352	3303 Holland Sylvania Rd, Toledo, OH			IMAM center finder; zabihah.com lists suites 1-2, Shia
+Islamic Cultural Center of Erie	Erie	PA	US	42.11602	-80.06609	2426 Parade St, Erie, PA 16503			IMAM center finder; causeiq.com
+Al-Fatimiah of Pittsburgh	Etna	PA	US	40.49506	-79.94442	89 Cherry St, Etna, PA 15223			IMAM center finder; etnaborough.org, causeiq.com
+Mahdieh Islamic Center	Philadelphia	PA	US	39.97224	-75.24904	6502 Haverford Ave, Philadelphia, PA 19151	https://www.mahdieh.org		IMAM center finder; own site
+Imamia Organization of Pittsburgh	Plum	PA	US	40.45843	-79.73571	801 Pierson Run Rd, Plum, PA			IMAM center finder; zabihah.com
+Al-Quran Center	Upper Darby	PA	US	39.96005	-75.26263	53 Long Lane, Upper Darby, PA 19082			IMAM center finder; pa.cair.com lists this address
+Al-Murtaza Center	Inman	SC	US	35.02842	-82.10085	607 Lyman Road, Inman, SC 29349			IMAM center finder; 501c3lookup.org
+Al-Mahdi Islamic Center	Nashville	TN	US	36.13563	-86.76119	404 Wingrove St, Nashville, TN 37203			IMAM center finder; mapquest.com, vanderbilt.edu, disciplepair.com
+Al-Zahra Islamic Center	Nashville	TN	US	36.09450	-86.73511	3720 N Natchez Ct, Nashville, TN			IMAM center finder; mytownview.com lists this address
+Imam Ali Islamic Center	Grand Prairie	TX	US	32.74477	-97.03664	2330 Dalworth St, Grand Prairie, TX 75050			IMAM center finder; zabihah.com
+Al-Murtaza Markazi Imambargah	Houston	TX	US	29.70177	-95.64955	14903-B Bellaire Blvd, Houston, TX 77083	https://al-murtaza.org		IMAM center finder; own site
+Masjid al-Rasool al-Akram	Houston	TX	US	29.67840	-95.56282	9300 S Course Dr, Houston, TX			IMAM center finder; zabihah.com
+Gate of Knowledge	League City	TX	US	29.49108	-95.06323	2619 Kentucky Ave, League City, TX 77573			IMAM center finder; tdlr.texas.gov project at 2619 Kentucky Ave
+Islamic Institute of Learning (IILM)	Plano	TX	US	33.00749	-96.73409	2101 W Plano Pkwy, Plano, TX 75075	https://iilm.org		IMAM center finder; own site
+Hussainiah of San Antonio	San Antonio	TX	US	29.53375	-98.55729	3727 Ticonderoga Dr, San Antonio, TX 78230			IMAM center finder; zabihah.com, halaltrip.com
+Imam Mahdi Masjid	San Antonio	TX	US	29.52251	-98.56676	4139 Gardendale, San Antonio, TX 78229			IMAM center finder; halaltrip.com lists this address
+Islamic Education Center of San Antonio	San Antonio	TX	US	29.52310	-98.62257	6819 Whitby Rd, San Antonio, TX	https://iec-sa.org		IMAM center finder; own site
+Zainabia Islamic Education Center	San Antonio	TX	US	29.48094	-98.62808	5005 Timberhill, San Antonio, TX 78238	https://zainabiasa.org		IMAM center finder; own site
+Alrasool Islamic Center	Taylorsville	UT	US	40.66373	-111.92738	1247 W 4800 South, Taylorsville, UT			IMAM center finder; zabihah.com, preservationutah.org, sltrib.com, fundforsacredplaces.org
+Shah-e Najaf Islamic Center	Alexandria	VA	US	38.80397	-77.16580	5501 Cherokee Ave, Alexandria, VA 22312			IMAM center finder; naicslist.com
+Ahlul-Bayt Islamic Trust of America	Chantilly	VA	US	38.89392	-77.45314	14740 Flint Lee Rd, Chantilly, VA			IMAM center finder; zabihah.com
+Masjid al-Nabi (Crescent Islamic Center)	Chantilly	VA	US	38.91246	-77.46055	14913 Murdock St, Chantilly, VA 20151			IMAM center finder; zabihah.com, adamscenter.org, halalx.org
+Imam Mehdi Center	Manakin Sabot	VA	US	37.70057	-77.75550	2035 Shallow Well Rd, Manakin Sabot, VA 23103	https://imammehdicenter.org		IMAM center finder; own site
+Khatam-Un-Nabyeen Center	Manassas	VA	US	38.80056	-77.52279	7216 Nathan Ct, Manassas, VA 20109			IMAM center finder; halaltrip.com
+Jaffery Center of Roanoke	Roanoke	VA	US	37.31095	-79.94948	3031 Preston Ave, Roanoke, VA 24012	https://www.jafferycenter.org		IMAM center finder; own site
+Mohammadia Center of Virginia	Woodbridge	VA	US	38.65152	-77.29795	4291 Prince William Pkwy, Woodbridge, VA 22192	https://mohammadia.org		IMAM center finder; own site
+Zainab Center	Lynnwood	WA	US	47.81940	-122.30995	5723 198th Street SW, Lynnwood, WA 98036	https://www.zainab.org		IMAM center finder; own site
+Jafaria Community of Spokane	Mead	WA	US	47.76801	-117.35541	12217 N Market St, Mead, WA 99021			IMAM center finder; IMAM's authorized list
+Almahdi Center of Seattle	Renton	WA	US	47.44419	-122.22035	200 SW 41st Street, Renton, WA 98057	https://www.almahdicenterofseattle.com		IMAM center finder; own site
+Al-Ghadeer Islamic Center	Calgary	AB	CA	51.00939	-113.98110	3610 50 Ave SE, Calgary, AB T2B 3N9			IMAM center finder; IMAM's authorized list
+Calgary Towhid Centre	Calgary	AB	CA	51.05000	-113.99905	21A, 416 Meridian Rd SE, Calgary, AB T2A 1X2			IMAM center finder; canadahelps.org
+Hussaini Association of Edmonton (HCECA)	Edmonton	AB	CA	53.42937	-113.44343	6610 4th Ave SW, Edmonton, AB T6X 1A3	https://www.hussainiedmonton.com		IMAM center finder; own site
+Vancouver Muslim Community	Burnaby	BC	CA	49.21675	-122.97016	A1-6420 Beresford St, Burnaby, BC			IMAM center finder; zabihah.com
+Al Kawthar Islamic Association	Surrey	BC	CA	49.15825	-122.88212	8550 123 St, Surrey, BC V3W 3V6			IMAM center finder; IMAM's authorized list
+Fatimia Community Services Society	Surrey	BC	CA	49.20090	-122.87935	10906 Larson Rd, Surrey, BC V3V 3Y8	https://fatimia.org		IMAM center finder; own site
+Al Batool Islamic Society	Halifax	NS	CA	44.67725	-63.64886	249 Bedford Hwy, Halifax, NS B3M 2J9			IMAM center finder; zabihah.com, cybo.com
+Al Rasoul Islamic Society	Halifax	NS	CA	44.72456	-63.66899	1247 Bedford Hwy, Halifax, NS	https://www.alrasoul.org		IMAM center finder; own site
+Islamic Humanitarian Service	Kitchener	ON	CA	43.48047	-80.46260	81 Hollinger Crescent, Kitchener, ON N2K 2Y8	https://www.al-haqq.net		IMAM center finder; own site
+Al-Mahdi Islamic Community Centre	London	ON	CA	42.92130	-81.23106	91 Meg Drive, London, ON N6E 2V2	https://almahdicentre.org		IMAM center finder; own site
+Bab-ul-Ilm (Bani Hashim Society)	Mississauga	ON	CA	43.62643	-79.63071	900 Eglinton Ave E, Mississauga, ON L4W 1K1			IMAM center finder; insauga.com
+Al-Mahdi Learning Institute	Niagara Falls	ON	CA	43.05720	-79.04854	8333 Willoughby Dr, Niagara Falls, ON L2G 6X4			IMAM center finder; canadahelps.org
+Abo Ther Al Ghafari Mosque	Ottawa	ON	CA	45.42833	-75.65684	273 Donald St, Ottawa, ON K1K 1N1			IMAM center finder; canadahelps.org
+Ahlul-Bayt Centre Ottawa	Ottawa	ON	CA	45.37047	-75.65049	3025 Albion Rd N, Ottawa, ON K1V 9V9			IMAM center finder; canadahelps.org registered address
+Al-Huda Muslim Society	Scarborough	ON	CA	43.74598	-79.27345	975 Kennedy Rd, Scarborough, ON M1P 2K5	https://alhudamuslimsociety.com		IMAM center finder; own site
+Imam Ali Centre	Toronto	ON	CA	43.71699	-79.31353	120 Bermondsey Rd, Toronto, ON			IMAM center finder; zabihah.com
+Islamic Community of Afghans in Canada	Toronto	ON	CA	43.72167	-79.31020	22 Hobson Ave, Toronto, ON			IMAM center finder; zabihah.com, leadstal.com
+Imam Hussain Foundation	Windsor	ON	CA	42.29869	-83.03543	1485 Janette Ave, Windsor, ON N8X 1Z2			IMAM center finder; sadaonline.ca
+Ahlillbait Mosque	Montreal	QC	CA	45.50136	-73.64266	4075 De Courtrai Ave, Montreal, QC H3S 4B8	https://ahlillbait.org		IMAM center finder; own site
+Al-Khoei Foundation	Montreal	QC	CA	45.50496	-73.64042	7085 Chemin de la Côte-des-Neiges, Montreal, QC H3R 2M1	https://khoei.ca		IMAM center finder; own site
+Shiane Haidery Islamic Association	Montreal	QC	CA	45.46713	-73.61669	2174 Belgrave Ave, Montreal, QC H4A 2L8			IMAM center finder; canadahelps.org, mrsp.mcgill.ca
+Lebanese Islamic Center	Montréal	QC	CA	45.54747	-73.65618	40 Rue de Port-Royal E, Montréal, QC H3L 1H7	https://cilmontreal.com		IMAM center finder; own site
+Al-Zahra Centre	Montréal-Nord	QC	CA	45.58281	-73.63889	3642 Rue Fleury E, Montréal-Nord, QC H1H 2S4			IMAM center finder; canadahelps.org

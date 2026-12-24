@@ -312,7 +312,7 @@ def read_tsv(name):
 def from_seed(row):
     at = ((float(row['lat']), float(row['lng'])) if row['lat'] else None)
     return {
-        'keys': ['seed:' + website_host(row['website'] or row['name'])],
+        'keys': ['seed:' + name_key(f"{row['name']} {row['city']}")],
         'name': row['name'], 'names': {row['name']},
         'country': row['country'], 'town': row['city'],
         'region': row['region'], 'at': at, 'address': row['address'],
@@ -325,10 +325,22 @@ def name_key(name):
     return re.sub(r'[\W_]+', ' ', name.lower()).strip()
 
 
+def door(address):
+    """House number and the first word of the street: "7925 serapis"."""
+    found = re.match(r'(\d[\d-]*)\s+(?:(?:[NSEW]|North|South|East|West)\.?\s+)?'
+                     r'(\w+)', address, re.I)
+    return f'{found[1]} {found[2].lower()}' if found else ''
+
+
 def same_place(a, b):
     if not a['at'] or not b['at']:
         return False
     km = distance_km(a['at'], b['at'])
+    # One street address under two names ("SIIJLA Huseini Imambara", "Shia
+    # Ithnaasheri Islamic Center"); 5 km allows for a rough geocode.
+    if (km <= 5 and (a['kind'] == 'seed') != (b['kind'] == 'seed') and
+            door(a['address']) and door(a['address']) == door(b['address'])):
+        return True
     names_a = {name_key(n) for n in a['names']} - {''}
     names_b = {name_key(n) for n in b['names']} - {''}
     if km <= 0.3 and names_a & names_b:

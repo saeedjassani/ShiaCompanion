@@ -45,10 +45,11 @@
   in Firestore, edited in the admin *Centers Directory*). Following a center
   reads its public Google Calendar (iCal) on the device and shows its
   programs on Home and in *Center Programs*. The directory is built by
-  `scripts/islamic_centers/build_directory.py` (326 centers, 18 with working
+  `scripts/islamic_centers/build_directory.py` (451 centers, 23 with working
   calendars on 2026-12-24) but not uploaded yet. Left: deploy the rules, the
   owner's review of its `REPORT.md`, `upload.js --write`, a check on a phone,
-  then ungate `centerProgramsEnabled`. More centers go in `seeds.tsv`.
+  then ungate `centerProgramsEnabled`. More centers go in `seeds.tsv`;
+  `to_check.tsv` has 51 from I.M.A.M.'s list that nothing else confirmed.
   The steps are under "Shipping it" in `docs/ISLAMIC_CENTERS.md`, with ideas
   for later (reminders, account sync, a shareable center link).
 

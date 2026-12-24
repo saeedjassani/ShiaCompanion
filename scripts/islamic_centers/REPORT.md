@@ -2,11 +2,11 @@
 
 Built 2026-12-24 by `build_directory.py`. Nothing here has been uploaded. To drop or accept a place, add its key to `decisions.tsv` and run the script again.
 
-- **326 centers to list**, 58 KB of the 1 MB a Firestore document can hold
-- **18 with a working calendar**, so people can follow them
-- 81 with a website
-- 366 tagged Shia, with nothing else to say so, not listed
-- 213 name matches to confirm, not listed
+- **451 centers to list**, 82 KB of the 1 MB a Firestore document can hold
+- **23 with a working calendar**, so people can follow them
+- 123 with a website
+- 362 tagged Shia, with nothing else to say so, not listed
+- 211 name matches to confirm, not listed
 - 117 of another tradition (Ismaili, Bohra, Alevi), not listed
 - 4715 mosques without a calendar left out in Iran (3860), Bahrain (564), Iraq (218), Lebanon (46), Azerbaijan (27)
 
@@ -14,7 +14,9 @@ Built 2026-12-24 by `build_directory.py`. Nothing here has been uploaded. To dro
 
 | Center | City | Events, next 60 days | Calendar |
 | --- | --- | --- | --- |
+| Al Rasoul Islamic Society | Halifax, NS | 23 | `c_04176c7d34271e54ebd5f84d02660e3fc08e213320dd9a12246d00699149473c@group.calendar.google.com` |
 | Al Zahra Shia Association of Waterloo Region | Kitchener, Canada | 6 | `https://www.alzahra.ca/?post_type=tribe_events&ical=1&eventDisplay=list` |
+| Al-Mahdi Islamic Community Centre | London, ON | 16 | `https://almahdicentre.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
 | Hussaini Association of Calgary | Calgary, AB | 214 | `calgaryhussainia@gmail.com` |
 | Islamic Shia Ithna-Asheri Centre | Edmonton, Canada | 29 | `https://jammat.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
 | Jaffari Community Centre | Thornhill, ON | 29 | `https://jaffari.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
@@ -30,8 +32,11 @@ Built 2026-12-24 by `build_directory.py`. Nothing here has been uploaded. To dro
 | Husseini Islamic Center | Sanford, FL | 14 | `orlandocenter.org_d557aip0njen4rml83pik2dg54@group.calendar.google.com` |
 | Imam Al-Khoei Foundation | Jamaica, NY | 7 | `dh4gnma32s9i7deacue8ffj9s4@group.calendar.google.com` |
 | Imam Hassan Center | Philadelphia, PA | 13 | `https://www.imamhassancenter.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
+| Islamic Institute of Learning (IILM) | Plano, TX | 5 | `https://www.iilm.org/calendar/iilm.ics` |
 | Jafaria Association of Connecticut | Middlefield, CT | 0 | `jaoct.org_ksd62omcft8cdcff1g1u3set5s@group.calendar.google.com` |
+| Mahdieh Islamic Center | Philadelphia, PA | 13 | `https://www.mahdieh.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
 | Shi'a Ithna'asheri Jamaat of Pennsylvania (SIJPA) | Allentown, PA | 23 | `https://www.sijpa.org/?post_type=tribe_events&ical=1&eventDisplay=list` |
+| West Michigan Islamic Center | Kalamazoo, MI | 1 | `programs@kwmic.org` |
 
 ## Calendars that did not work
 
@@ -39,23 +44,29 @@ Private: the center has to make its Google calendar public. Stale: nothing in th
 
 | Center | City | Problem | Calendar | Website |
 | --- | --- | --- | --- | --- |
+| Al-Huda Muslim Society | Scarborough, ON | error | `https://alhudamuslimsociety.com/?post_type=tribe_events&ical=1&eventDisplay=list` | https://alhudamuslimsociety.com |
 | Al-Mahdi Islamic Center (SIJNY) | Hicksville, NY | error | `https://sijny.org/?post_type=tribe_events&ical=1&eventDisplay=list` | https://sijny.org |
+| Al-Sadiq/Nejaf Islamic Center | Milford, MA | stale | `c_udoc46di7a10ds06b53k0lchgg@group.calendar.google.com` | https://www.nejaf.org |
+| Az-Zahra Islamic Center | Kansas City, KS | stale | `wm@az-zahra.org` | https://www.az-zahra.org |
 | IEC Husaini | Glendale Heights, IL | stale | `http://www.iechusaini.org/?plugin=all-in-one-event-calendar&controller=ai1ec_exporter_controller&action=export_events` | https://www.iechusaini.org |
 | Islamic Ahlulbayt Foundation of New Zealand | Auckland, New Zealand | error | `https://islam.org.nz/?post_type=tribe_events&ical=1&eventDisplay=list` | https://islam.org.nz |
+| Islamic Jaffaria Association of Miami | Hialeah Gardens, FL | stale | `7ea865bc48191a1c96b9a0db0af478a1cd76c399a51b1b5f5734b57711d0fc49@group.calendar.google.com` | https://ijamiami.org |
+| Masjid Al-Nabi | West Covina, CA | error | `https://hejrat.org/?post_type=tribe_events&ical=1&eventDisplay=list` | https://hejrat.org |
 | Masjid & Imambargah Shuhdae Karbala | London, United Kingdom | error | `https://shuhdaekarbala.org.uk/?post_type=tribe_events&ical=1&eventDisplay=list` | https://shuhdaekarbala.org.uk |
 | Panjtan Society of Victoria | St Albans, Australia | error | `https://panjtan.org.au/?post_type=tribe_events&ical=1&eventDisplay=list` | https://panjtan.org.au |
 | SIIJLA Huseini Imambara | Pico Rivera, CA | error | `https://www.lajamaat.org/?post_type=tribe_events&ical=1&eventDisplay=list` | https://www.lajamaat.org |
+| Yaseen Educational Foundation | Anaheim, CA | error | `https://yaseened.org/?post_type=tribe_events&ical=1&eventDisplay=list` | https://yaseened.org |
 
 ## By country
 
 | Country | Listed | With a website | With a calendar |
 | --- | --- | --- | --- |
 | Pakistan | 181 | 0 | 0 |
-| United States | 51 | 39 | 7 |
+| United States | 153 | 72 | 10 |
+| Canada | 31 | 16 | 7 |
 | United Kingdom | 26 | 15 | 4 |
 | Germany | 14 | 7 | 1 |
 | India | 13 | 0 | 0 |
-| Canada | 8 | 7 | 5 |
 | Tanzania | 4 | 1 | 1 |
 | Austria | 3 | 1 | 0 |
 | Australia | 3 | 2 | 0 |
@@ -76,7 +87,7 @@ Private: the center has to make its Google calendar public. Stale: nothing in th
 | Bangladesh | 1 | 0 | 0 |
 | Turkey | 1 | 1 | 0 |
 
-What the search for calendars found: none 290, ok 18, site down 11, error 5, stale 1, robots 1.
+What the search for calendars found: none 403, ok 23, site down 12, error 8, stale 4, robots 1.
 
 ## Tagged Shia only
 
@@ -149,9 +160,7 @@ OpenStreetMap says Shia, but the name does not and there is no website. Some are
 | Brâhmân | Anderlecht, Belgium |  | `osm:n427877932` | [map](https://www.openstreetmap.org/node/427877932) |
 | Mequita de Guarapuava | Guarapuava, Brazil |  | `osm:n11845059827` | [map](https://www.openstreetmap.org/node/11845059827) |
 | The biggest mosque | Limbe, Cameroon |  | `osm:w370875938` | [map](https://www.openstreetmap.org/way/370875938) |
-| Afghan-Canadian Islamic Community | North York, Canada |  | `osm:n6685168172` | [map](https://www.openstreetmap.org/node/6685168172) |
 | Association Culturelle Islamique de l'Estrie | Sherbrooke, Canada |  | `osm:w360070036` | [map](https://www.openstreetmap.org/way/360070036) |
-| Bab ul Ilm - Bani Hashim Society | Etobicoke, Canada |  | `osm:r1395514` | [map](https://www.openstreetmap.org/relation/1395514) |
 | Iman Ali (As) Masjid | Gloucester, Canada |  | `osm:w483702355` | [map](https://www.openstreetmap.org/way/483702355) |
 | Yaseen Centre of Manitoba | Winnipeg, Canada |  | `osm:w1036047768` | [map](https://www.openstreetmap.org/way/1036047768) |
 | al-Hussain Foundation Centre | Markham, Canada |  | `osm:n6685146763` | [map](https://www.openstreetmap.org/node/6685146763) |
@@ -435,9 +444,7 @@ OpenStreetMap says Shia, but the name does not and there is no website. Some are
 | Imamia Mission | Ilford, United Kingdom |  | `osm:w1022553897` | [map](https://www.openstreetmap.org/way/1022553897) |
 | Masjid-Al-Husayn Mosque | Leicester, United Kingdom |  | `osm:w564076403` | [map](https://www.openstreetmap.org/way/564076403) |
 | Sakina Trust Centre | Walthamstow, United Kingdom |  | `osm:w198717337` | [map](https://www.openstreetmap.org/way/198717337) |
-| Alzahrah Islamic Center | Louisville, United States |  | `osm:w338201774` | [map](https://www.openstreetmap.org/way/338201774) |
 | Anjuman-e-Najmi | Detroit, United States |  | `osm:w318519031` | [map](https://www.openstreetmap.org/way/318519031) |
-| MASOM | Chicago, United States |  | `osm:w162460792` | [map](https://www.openstreetmap.org/way/162460792) |
 | Mountain House Musalla | Mountain House, United States |  | `osm:n14013632056` | [map](https://www.openstreetmap.org/node/14013632056) |
 | Nebraska Islamic Foundation | Lincoln, United States |  | `osm:r19443784` | [map](https://www.openstreetmap.org/relation/19443784) |
 | Cathedral Mosque of KHIYOBON | Bukhara, Uzbekistan |  | `osm:n5292150293` | [map](https://www.openstreetmap.org/node/5292150293) |
@@ -658,8 +665,6 @@ Tagged Muslim, with a name that may be Shia. Many are Sunni. Listed only once `d
 | Masjid Ahl Al-Sunnah | Bolton, United Kingdom |  | `osm:w741950152` | [map](https://www.openstreetmap.org/way/741950152) |
 | Surma Islamic Education Centre Madrassa & Masjid | Birmingham, United Kingdom |  | `osm:w275263095` | [map](https://www.openstreetmap.org/way/275263095) |
 | Al-Mahdi Foundation | Brooklyn, United States |  | `osm:n357624315` | [map](https://www.openstreetmap.org/node/357624315) |
-| Al-Mahdi Islamic Center | Nashville, United States |  | `osm:w628819098` | [map](https://www.openstreetmap.org/way/628819098) |
-| Az-Zahra Islamic Center | Kansas City, United States | https://www.az-zahra.org/wp/ | `osm:w1523838951` | [map](https://www.openstreetmap.org/way/1523838951) |
 | Belleville Masjid & Islamic Education Center | Belleville, United States |  | `osm:n3898324716` | [map](https://www.openstreetmap.org/node/3898324716) |
 | Dar E Hussain | Bordentown Township, United States |  | `osm:w1575911193` | [map](https://www.openstreetmap.org/way/1575911193) |
 | El-Zahra Islamic Center - Midland Park | Midland Park, United States |  | `osm:w332807105` | [map](https://www.openstreetmap.org/way/332807105) |

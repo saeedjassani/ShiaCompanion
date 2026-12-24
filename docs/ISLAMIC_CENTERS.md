@@ -87,6 +87,13 @@ Run it from a Mac: OpenStreetMap's query server refuses cloud sessions.
   Australia, or their websites, so `seeds.tsv` adds those by hand, each from
   the center's own site or a published list. **Adding a row there is the best
   way to get another center in**; its website is enough to find a calendar.
+- **I.M.A.M.'s list** (imam-us.org/locations, 309 rows for the US and Canada)
+  was read once, by hand in a browser, on 2026-12-24. The script does not
+  fetch it. It is years old in places, so each row was looked up elsewhere:
+  the confirmed ones are in `seeds.tsv`, at the address the center uses now,
+  and the unconfirmed ones in `to_check.tsv`, which nothing reads. Schools,
+  cemeteries, charities and PO boxes were left out, and so were addresses
+  that look like private homes.
 - **What is held back.** OpenStreetMap's Shia tag is also on Ismaili, Bohra
   and Alevi places, and on some Sunni mosques. So a place is listed only if
   its name is plainly Shia, or it is tagged Shia and has a website. The rest are

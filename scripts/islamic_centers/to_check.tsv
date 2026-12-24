@@ -1,0 +1,54 @@
+# Centers on imam-us.org/locations that no second source confirmed (2026-12-24). Nothing
+# reads this file. Once one is confirmed, move it to seeds.tsv with its coordinates.
+name	city	region	address	note
+Al Mahdi Islamic Community Centre		ON		almahdi.ca: building a new centre (dome Dec 2026), no address given; directory.durham.ca lists 510 Third Concession Rd, Pickering area (Cherrywood), not confirmed as current; not the London centre (row 25)
+Al-Sader Islamic Center	Scarborough	ON	2220 Midland Ave	zabihah.com names a Shaheed Al Sadr Islamic Centre nearby, no address
+West Jaffari Islamic Center	Toronto	ON	25 Selby Road	nothing found at this address
+Alabama Islamic Educational Center	Huntsville	AL	8200 Memorial Parkway NW	zabihah.com: this address under this name (it labels it Sunni; Shia link via AIEC name is inferred, check)
+Alkawthar Educational Cultural Center	Phoenix	AZ	6602 N Black Canyon Hwy	causeiq.com lists an Al Kawthar in Phoenix, no street
+Imam Hussain Youth Center	Bell	CA	6840 Gage Ave	nothing at this address; may be the same body as El-Hussein Community Center (El Hussein Youth Corporation)
+Quba Islamic Center	Carmichael	CA	4836 Marconi Ave	nothing found for this name or address
+Yusuf-E-Zahra (YOZ) Center	Escondido	CA	2625 Harmony Grove Village Pkwy	nothing confirms it; yozsd.com does not resolve; a design gallery lists an unbuilt YOZ center
+Prophet Muhammad Center	Fresno	CA	320 W. Bedford Ave	nothing found
+Fatimiyya Islamic Center	Hayward	CA	573 Bartlett Ave	zabihah.com and halaltrip.com list Bartlett Ave; mapquest marks it closed there and also lists 25176 Mission Blvd; fatima.center does not resolve
+Masjed Al-Nabi	Highlands	CA	3542 A Street North	nothing found for North Highlands
+Masjid Al-Rasul	Los Angeles	CA	11211 S. Central Ave	locator.lacounty.gov address; directory calls it a Sunni mosque (Islamic Center of Watts)
+Ahlulbait Islamic Center	Sacramento	CA	9261 Folsom Blvd	nothing found
+Imamia Education Center	Santa Ana	CA	2110 E. First St	propublica.org lists the nonprofit, address not shown; zabihah.com puts Yaseen OC at 2110 E First St
+Tawheed Center	Aurora	CO	2620 S Parker Rd	nothing found at this address; VOA mentions a Daral Tawheed in Aurora, no address
+Al-Mehdi Islamic Center	Bakersfield	CA	1400 Easton Dr. Suite 118	causeiq.com lists the nonprofit (EIN 81-1755632), no street address
+Dar-E-Panjetan	Fort Lauderdale	FL	5541 N State Road 7	zabihah.com names a Dar-e-Panjetan Center nearby in Broward, no address shown
+American Islamic Center of Florida	Pompano Beach	FL	507 NE 6th St	causeiq/propublica register it here (latest filing 2022); mapquest marks it closed; also an old Boca Raton listing
+The Ark Institute	Sanford	FL	3900 East FL-46	501c3lookup.org lists The Ark Institute Inc at 2455 Ark Academy Ct, Sanford 32773; not confirmed as the same center
+Ilm Center	Duluth	GA	3672 Oak St	nothing found
+Imam Ali Center	Lilburn	GA	675 Beaver Ruin Rd	nothing found
+Al Hasnain Center	Norcross	GA	6991 Peachtree Industrial Rd	nothing found
+United Muslims of America	Bloomingdale	IL	1 Bloomingdale Place	nothing found at this address
+Maasoom Islamic Center	Chicago	IL	6111 W. Eddison St	nothing found at this address
+Saheb-e-Asr Mission USA	Glendale Heights	IL	179 W Fullerton Ave	501c3lookup.org, projects.propublica.org; registration record only, no activity found
+Imam Ali Mosque	Detroit	MI	15723 W Warren Ave	nothing at this number; halaltrip.com lists an Imam Ali Islamic Center at 15840 W Warren Ave
+Imam Ali Mosque	Lambertville	MI	6361 Whiteford Center Rd	nothing found; halaltrip.com lists Lanour Islamic Education at 6965 Whiteford Center Rd
+Ahlulbayt Islamic Center	Saginaw	MI	3545 Bay Rd	nothing found for this center or address
+Al-Kahf Islamic Center	Kansas City	MO	4206 E 9th St	halaltrip.com lists an Al-Kahf mosque in Kansas City; no address or Shia link found
+Fadak Islamic Center	Rolla	MO	1020 Kingshighway	nothing found
+Dar Al-Zahra Islamic Education Center	Wildwood	MO	721 Strecker Rd	zabihah.com names a Dar al-Zahra Mosque, no address seen
+Al-Mustafa Islamic Center	Garner	NC	1613 Miriam Ave	taxexemptworld.com lists Almustafa Center at address; Shia affiliation not shown
+Mehfil-e-Shah-e-Khorasan	Englewood	NJ	36 Tenafly Rd	fliphtml5.com 2026 anniversary book: active in Englewood; street not confirmed
+Mahdawi Center	Albuquerque	NM	524 Chama St NE	causeiq.com lists a New Mexico Mahdavi Islamic Association, no address seen
+Al-Mahdi Foundation	Brooklyn	NY	779 Coney Island Ave	zabihah.com shows an Al-Mahdi Foundation near 715 Coney Island Ave; number not confirmed
+Jaffaria Association of N.A.	Muttontown	NY	40 Circle Rd	nothing for Muttontown; IRS directories only show Jafria Association in Brentwood
+Islamic Center of Utica	Utica	NY	1004 Cornelius St	nothing found at this address
+Al-Zahra Islamic Center	Voorheesville	NY	71 State Farm Rd	causeiq.com lists AZIC in Albany area; charitynavigator.org shows one in Clifton Park; address not confirmed
+Al-Mahdi Foundation	Broken Arrow	OK	1340 N. Willow Ave	guidestar.org has an Al Mahdi Foundation at 2105 W Greeley St, Broken Arrow; Shia link not shown
+Towheed Foundation of Oklahoma	Moore	OK	105 NE 23rd St	causeiq.com lists the foundation; no street address found
+Tulsa Islamic Foundation	Tulsa	OK	5459 South Mingo	IRS-based pages show other addresses (9723 E 61st St); zabihah.com puts a deli at 5459 S Mingo
+Al-Mahdi Islamic Education Center	El Paso	TX	7201 Orizaba Ave	causeiq.com shows a Mahdi Islamic Center in El Paso, no street
+Ali Center	Sugarland	TX	15505 W Bellfort Ave	imam-us.org (2022 groundbreaking, Sugar Land), wikipedia; no street confirmed
+Al-Vahdat Azerbaijani Society	Fairfax	VA		nothing found
+Imam Mahdi Islamic Center	Lorton	VA	9010 Lorton Station Blvd., Suite T110	nothing found for this suite
+Al-Zahra Islamic Center	Richmond	VA	963 Manakin Rd	nothing found for 963 Manakin Rd
+Bab al-Hawaij Islamic Center	Richmond	VA	7608 Seminary Ave	nothing found
+Siraj Islamic Center	Springfield	VA	7817 Odell St	nothing found
+Dar ul-Hikmah	Milwaukee	WI	11615 W Layton Ave	emke.uwm.edu: Shia mosque on Milwaukee's southwest side; no street found
+Al Zehra Center	Wauwatosa	WI	2200 N Mayfair Rd	nothing found
+Imam Hasan Center	West Allis	WI	2323 S. 109th St	causeiq.com shows Dar Asalam House of Peace Foundation, no address; link unconfirmed

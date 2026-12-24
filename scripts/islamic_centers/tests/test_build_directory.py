@@ -205,6 +205,22 @@ class Merging(unittest.TestCase):
         self.assertEqual(merged[0]['address'], '47 Cedar Grove Ln')
         self.assertEqual(len(merged[0]['keys']), 2)
 
+    def test_one_address_under_two_names(self):
+        seed = place('SIIJLA Huseini Imambara', kind='seed',
+                     address='7925 Serapis Ave, Pico Rivera, CA')
+        near = (29.79, -95.37)  # 3 km: a rough geocode
+        same = place('Shia Ithnaasheri Islamic Center', at=near,
+                     address='7925 S. Serapis Avenue, Pico Rivera')
+        other = place('Al Noor Hall', at=near, address='792 Serapis Ave')
+        self.assertEqual([p['name'] for p in b.merge([same, other, seed])],
+                         ['SIIJLA Huseini Imambara', 'Al Noor Hall'])
+
+    def test_two_seeds_at_one_address_stay_apart(self):
+        address = '10 Main St, Houston'
+        self.assertEqual(len(b.merge([
+            place('Al Hasnain Center', kind='seed', address=address),
+            place('Zahra Community', kind='seed', address=address)])), 2)
+
     def test_a_far_place_with_a_seeds_website_loses_it(self):
         seed = place('NY', (40.7, -73.8), kind='seed',
                      website='https://al-khoei.org')
@@ -223,6 +239,19 @@ class Ids(unittest.TestCase):
                                                     'dallas-center-2']),
                          'dallas-center-3')
         self.assertEqual(b.new_id('مرکز', []), 'center')
+
+    def test_seeds_without_a_website_keep_their_own_ids(self):
+        row = {'region': '', 'country': 'US', 'lat': '1', 'lng': '1',
+               'address': '', 'website': '', 'calendar': ''}
+        omaha, denver = (
+            {**row, 'name': 'Al-Zahra Islamic Center', 'city': city}
+            for city in ('Omaha', 'Denver'))
+        known = b.assign_ids([b.from_seed(omaha), b.from_seed(denver)], {})
+        again = [b.from_seed(denver), b.from_seed(omaha)]
+        b.assign_ids(again, known)
+        self.assertEqual([p['id'] for p in again],
+                         ['al-zahra-islamic-center-2',
+                          'al-zahra-islamic-center'])
 
     def test_kept_when_renamed(self):
         known = b.assign_ids([place('Old name', keys=['osm:n1'])], {})
