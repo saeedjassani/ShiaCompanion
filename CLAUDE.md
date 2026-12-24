@@ -250,7 +250,7 @@
     the Podfile's `post_install`;
   - make sure Crashlytics' dSYM upload still runs.
 
-  It needs a Mac or CI's `iOS build` to verify; a cloud session can only
+  It needs a Mac or the `iOS build` workflow to verify; a cloud session can only
   resolve pods, not build.
 
 - **Drop the material_ui stopgaps once dependencies catch up.** Flutter

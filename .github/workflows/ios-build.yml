@@ -1,0 +1,46 @@
+name: iOS build
+
+# Apart from ci.yml because GitHub has few Macs to lend: most of CI's failure
+# emails were this job never being given one, on PRs that changed only text or
+# audio. So it runs where iOS can break by itself - its own project and the
+# packages - and daily for whatever else reached master.
+on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/ios-build.yml'
+  schedule:
+    # 09:23 UTC, away from the top of the hour, when GitHub is busiest.
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: iOS build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Show selected Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build iOS app
+        run: flutter build ios --release --no-codesign
