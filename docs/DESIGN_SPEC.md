@@ -521,8 +521,11 @@ Calendar (`PrayerCalendarService`):
 - No location: a note and **Choose city** instead of the button.
 
 ### Azan
-Today's prayer notifications page, from Settings → Prayer times → Azan:
-a **Default sound** row ("Full Azan"), then the eight times in one card,
+Today's prayer notifications page, from Settings → Prayer times → Azan and
+from **Azan** in All features (Play Azan until 2026-12, when it only played
+it; on the web it still does):
+a **Default sound** row ("Full Azan") over a **Play Azan** row, then the
+eight times in one card,
 each a split row: the left part opens that time's sound, then a divider,
 then the switch. An on row shows its sound; one with its own sound says
 "Takbir Only · its own sound" in accent. Footnote on per-time sounds and
@@ -566,7 +569,9 @@ today's Quran progress, privacy note and community sections as cards.
   "Thursdays · 15 min after Maghrib" and a switch. Tapping a row edits it;
   Remove moves into the edit page.
 - Form: **What** (a zikr from the library, "From Duas"), **Repeat on** (seven
-  44 px day buttons + "Every day"), **When** (At a set time / Around a
+  44 px day buttons + "Every day"; a new reminder starts on the zikr's own
+  weekdays, else every day, and the first tap on a form still set to every
+  day picks that day alone), **When** (At a set time / Around a
   prayer; the prayer, a minutes stepper in 5s, Before / After), and a
   plain-words summary above the pinned **Add reminder** button: "Thursdays,
   15 minutes after Maghrib (about 6:56 pm this week)".

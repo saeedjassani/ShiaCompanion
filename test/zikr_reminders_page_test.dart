@@ -8,6 +8,7 @@ import 'package:shia_companion/pages/zikr_reminder_form_page.dart';
 import 'package:shia_companion/pages/zikr_reminders_page.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
+import 'package:shia_companion/utils/zikr_occasions.dart';
 
 void main() {
   setUp(() async {
@@ -66,6 +67,78 @@ void main() {
     expect(find.text('Dua Tawassul'), findsOneWidget);
     expect(find.textContaining('Tue'), findsOneWidget);
     expect(ZikrReminderService.instance.reminders, hasLength(1));
+  });
+
+  group('the days a new reminder starts on', () {
+    tearDown(() => itemMetadata = {});
+
+    Future<void> openForm(WidgetTester tester, {String? uid}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ZikrReminderFormPage(
+            initialZikrUid: uid,
+            initialTitle: 'Dua Kumail',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('every day, so it can be saved as it opens', (tester) async {
+      await openForm(tester);
+      expect(find.text('Every day, at 9:00 pm'), findsOneWidget);
+
+      await tester.tap(find.text('Add reminder'));
+      await tester.pumpAndSettle();
+      expect(
+        ZikrReminderService.instance.reminders.single.daysOfWeek,
+        hasLength(7),
+      );
+    });
+
+    testWidgets('the zikr\'s own day, and tapping another adds it',
+        (tester) async {
+      itemMetadata = {
+        'Z2': {
+          'day': ['N08-15', '*-*-4'],
+        },
+      };
+      await openForm(tester, uid: 'Z2');
+      expect(find.text('Thursdays, at 9:00 pm'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Friday'));
+      await tester.tap(find.text('Add reminder'));
+      await tester.pumpAndSettle();
+      expect(ZikrReminderService.instance.reminders.single.daysOfWeek, {
+        DateTime.thursday,
+        DateTime.friday,
+      });
+    });
+
+    testWidgets('once Every day is chosen, a tap leaves a day out',
+        (tester) async {
+      await openForm(tester);
+      await tester.tap(find.text('Every day'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Friday'));
+      await tester.tap(find.text('Add reminder'));
+      await tester.pumpAndSettle();
+      final days = ZikrReminderService.instance.reminders.single.daysOfWeek;
+      expect(days, hasLength(6));
+      expect(days, isNot(contains(DateTime.friday)));
+    });
+  });
+
+  test('reminderWeekdaysFor reads the day patterns', () {
+    const everyDay = {1, 2, 3, 4, 5, 6, 7};
+    expect(reminderWeekdaysFor(['*-*-0']), {DateTime.sunday});
+    // The night leading into Friday is Thursday's.
+    expect(reminderWeekdaysFor(['N*-*-5']), {DateTime.thursday});
+    expect(reminderWeekdaysFor(['N*-*-0']), {DateTime.saturday});
+    expect(reminderWeekdaysFor(['10-01', '*-*-5']), {DateTime.friday});
+    expect(reminderWeekdaysFor(['*-*', '*-*-5']), everyDay);
+    expect(reminderWeekdaysFor(['07-*']), everyDay);
+    expect(reminderWeekdaysFor([]), everyDay);
   });
 
   testWidgets('toggling the switch updates the stored reminder',

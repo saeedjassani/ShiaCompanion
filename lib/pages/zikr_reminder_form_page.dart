@@ -6,6 +6,7 @@ import '../data/uid_title_data.dart';
 import '../models/zikr_reminder.dart';
 import '../services/zikr_reminder_service.dart';
 import '../theme/shia_colors.dart';
+import '../utils/lunar_date_matcher.dart';
 import '../utils/zikr_lists.dart';
 import '../utils/zikr_occasions.dart';
 import '../utils/zikr_reminder_labels.dart';
@@ -58,6 +59,10 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
   late int _offsetMagnitude;
   String? _zikrUid;
   late Set<int> _selectedDays;
+
+  /// Whether the days are the reader's own choice rather than the form's
+  /// starting guess, which gives way to theirs.
+  late bool _daysChosen;
   late ZikrReminderTimeMode _mode;
   late TimeOfDay _time;
   late String _prayerName;
@@ -74,7 +79,13 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
       text: existing?.title ?? widget.initialTitle ?? '',
     );
     _zikrUid = existing?.zikrUid ?? widget.initialZikrUid;
-    _selectedDays = existing != null ? Set.of(existing.daysOfWeek) : <int>{};
+    // A new reminder can be saved as it opens: on the zikr's own days, or
+    // every day. It used to open on no day at all, and of the people who
+    // opened it one in six saved a reminder.
+    _daysChosen = existing != null;
+    _selectedDays = existing != null
+        ? Set.of(existing.daysOfWeek)
+        : _daysFor(_zikrUid);
     _mode = existing?.mode ?? ZikrReminderTimeMode.fixedTime;
     _time = existing != null
         ? TimeOfDay(hour: existing.hour, minute: existing.minute)
@@ -102,6 +113,15 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
     super.dispose();
   }
 
+  static Set<int> _daysFor(String? uid) => reminderWeekdaysFor(
+    uid == null
+        ? const []
+        : lunarPatternsFrom(
+            // An alias carries no `day` of its own; its target's says when.
+            (itemMetadata[uid] ?? itemMetadata[uid.split('|').last])?['day'],
+          ),
+  );
+
   Future<void> _pickZikr() async {
     final picked = await Navigator.push<UidTitleData>(
       context,
@@ -111,6 +131,7 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
     setState(() {
       _zikrUid = picked.uid;
       _titleController.text = picked.displayTitle;
+      if (!_daysChosen) _selectedDays = _daysFor(picked.uid);
     });
   }
 
@@ -119,8 +140,15 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
     if (picked != null) setState(() => _time = picked);
   }
 
+  /// Turns [weekday] on or off - except that the first tap on a form still
+  /// set to every day means "only this day": nobody wanting Tuesdays should
+  /// have to turn off the other six.
   void _toggleDay(int weekday) {
     setState(() {
+      if (!_daysChosen && _selectedDays.length == _weekdays.length) {
+        _selectedDays = {};
+      }
+      _daysChosen = true;
       if (!_selectedDays.remove(weekday)) _selectedDays.add(weekday);
     });
   }
@@ -387,7 +415,10 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
           ),
           action: PageTextAction(
             label: l10n.reminderEveryDayLink,
-            onPressed: () => setState(() => _selectedDays = {..._weekdays}),
+            onPressed: () => setState(() {
+              _daysChosen = true;
+              _selectedDays = {..._weekdays};
+            }),
           ),
         ),
         section(

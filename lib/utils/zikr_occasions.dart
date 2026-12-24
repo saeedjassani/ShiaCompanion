@@ -143,6 +143,23 @@ String capitalizeFirst(String text) =>
 bool isEveryDayOccasion(Iterable<String> patterns) =>
     patterns.map(_Occasion.parse).any((o) => o != null && o.isEveryDay);
 
+/// The days a reminder for a zikr with [patterns] starts on, as `DateTime`
+/// counts them (Monday 1 ... Sunday 7): Thursdays for Dua Kumayl. Every day
+/// for a daily zikr, and for one tied to no weekday - a date of the year is
+/// not something a weekly reminder can keep.
+Set<int> reminderWeekdaysFor(Iterable<String> patterns) {
+  final occasions = patterns.map(_Occasion.parse).nonNulls.toList();
+  final weekly = {
+    if (!occasions.any((o) => o.isEveryDay))
+      for (final o in occasions)
+        if (o.month == null && o.isWeekly && o.ordinal == null)
+          // The night leading into Friday is Thursday's.
+          o.night ? _dayBefore(o.weekday!) : o.weekday!,
+  };
+  if (weekly.isEmpty) return {for (var day = 1; day <= 7; day++) day};
+  return {for (final day in weekly) day == 0 ? DateTime.sunday : day};
+}
+
 /// [items] as one phrase: "Thursdays and Fridays", "11, 15 and 23".
 String joinList(List<String> items, [AppLocalizations? l10n]) {
   final s = l10n ?? L10n.current;

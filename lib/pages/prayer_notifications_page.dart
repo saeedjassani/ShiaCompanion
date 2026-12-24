@@ -9,6 +9,7 @@ import 'package:shia_companion/models/azaan_option.dart';
 import 'package:shia_companion/pages/city_picker.dart';
 import 'package:shia_companion/services/analytics_service.dart';
 import 'package:shia_companion/services/azaan_opt_in_service.dart';
+import 'package:shia_companion/services/azan_playback_service.dart';
 import 'package:shia_companion/services/prayer_preferences_sync_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/theme/shia_colors.dart';
@@ -159,6 +160,18 @@ class _PrayerNotificationsPageState extends State<PrayerNotificationsPage> {
     }
   }
 
+  /// Plays the full azan, or the reader's own file when that is the default
+  /// sound. The banner over the app shows it playing, with Pause and Stop.
+  void _playAzan() {
+    unawaited(AnalyticsService.feature('azan_played', label: 'Azan played'));
+    unawaited(
+      AzanPlaybackService.playNow(
+        prayerName: context.l10n.azanPrayerFallback,
+        customFilePath: getCustomAudioFilePath(),
+      ),
+    );
+  }
+
   /// What a row should say its sound is: the name of whatever will actually
   /// play, which for a prayer following the app default is the default's name.
   String _soundLabel(String prayer) => getAzaanOptionForPrayer(prayer).name;
@@ -245,7 +258,6 @@ class _PrayerNotificationsPageState extends State<PrayerNotificationsPage> {
               children: [
                 CardListRow(
                   first: true,
-                  last: true,
                   leading: _IconTile(
                     child: OutlineIcon(
                       OutlineGlyph.speaker,
@@ -283,6 +295,18 @@ class _PrayerNotificationsPageState extends State<PrayerNotificationsPage> {
                     ],
                   ),
                   onTap: () => _openSound(),
+                ),
+                CardListRow(
+                  last: true,
+                  leading: _IconTile(
+                    child: OutlineIcon(
+                      OutlineGlyph.play,
+                      size: 20,
+                      color: colors.accent,
+                    ),
+                  ),
+                  title: Text(l10n.menuPlayAzan),
+                  onTap: _playAzan,
                 ),
               ],
             ),
