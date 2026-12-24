@@ -1979,6 +1979,13 @@
     "title": "Dua Khatm al-Quran",
     "slug": "dua-khatme-quran"
   },
+  "E160": {
+    "title": "Nad-e-Ali ناد علی",
+    "slug": "nade-ali",
+    "slugAliases": [
+      "nad-e-ali"
+    ]
+  },
   "E16": {
     "title": "Dua during the Occultation of Imam al-Mahdi (a.t.f.s.) - Short اَللّٰهُمَّ عَرِّفْنِىْ نَفْسَكَ",
     "slug": "dua-during-the-occultation-of-imam-mahdi-a-t-f-s-short"
@@ -2605,6 +2612,14 @@
   "F65": {
     "title": "Namaz of the Bedouin (Salat al-A'rabi)",
     "slug": "namaz-of-the-bedouin-salat-al-rabi"
+  },
+  "F66": {
+    "title": "Azan (Adhan) & Iqamah اذان و اقامه",
+    "slug": "azan-iqamah",
+    "slugAliases": [
+      "adhan-iqamah",
+      "azaan-iqamah"
+    ]
   },
   "F7": {
     "title": "Namaz-e-Mayyat",
