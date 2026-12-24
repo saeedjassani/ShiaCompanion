@@ -733,10 +733,15 @@ class _SaveBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (summary != null) ...[
-                Text(
-                  summary!,
-                  textAlign: TextAlign.center,
-                  style: ShiaText.secondary.copyWith(color: colors.textMuted),
+                // Announced as it changes: the first tap on a day can clear
+                // the other six, which a screen reader would not show.
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    summary!,
+                    textAlign: TextAlign.center,
+                    style: ShiaText.secondary.copyWith(color: colors.textMuted),
+                  ),
                 ),
                 const SizedBox(height: 8),
               ],

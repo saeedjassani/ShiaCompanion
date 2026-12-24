@@ -96,6 +96,20 @@ void main() {
       );
     });
 
+    testWidgets('a first tap picks only that day, and says so',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      await openForm(tester);
+      await tester.tap(find.bySemanticsLabel('Friday'));
+      await tester.pumpAndSettle();
+      // Read out as it changes: six days were cleared unseen.
+      expect(
+        tester.getSemantics(find.text('Fridays, at 9:00 pm')),
+        isSemantics(isLiveRegion: true),
+      );
+      semantics.dispose();
+    });
+
     testWidgets('the zikr\'s own day, and tapping another adds it',
         (tester) async {
       itemMetadata = {
