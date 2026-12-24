@@ -51,6 +51,9 @@ void main() {
     ('duwae roze chahar shanba', 'O1'),
     ('surat alm nashra', 'A98'),
     ('bani israil', 'A21'),
+    ('shab e barat', 'Y9'),
+    ('baraat', 'Y9'),
+    ('surah baraat', 'A13'),
     ('دعاء كميل', 'E31'),
     ('دعاء العهد', 'E18'),
     ('دعا فرج', 'E20'),
@@ -76,6 +79,43 @@ void main() {
       final books = search(query).where((e) => e.author != null);
       expect(books, isNotEmpty);
       expect('${books.first.title} ${books.first.author}', contains(wanted));
+    });
+  }
+
+  // The other names only add results: whatever language the reader is in, a
+  // title typed as it is shown stays as high as it was without them. The
+  // prayers and ziyarats are the ones at risk: their generic word says which
+  // entry it is ("نماز امام حسین", not whatever else names him).
+  for (final code in ['ur', 'fa', 'ar', 'gu']) {
+    test('$code titles keep their place', () {
+      final titles =
+          (json.decode(
+                    File('assets/zikr_i18n/$code/index.json').readAsStringSync(),
+                  )
+                  as Map)['titles']
+              as Map;
+      List<String> shown(
+        String query, {
+        Iterable<String> Function(UidTitleData)? names,
+      }) => [
+        for (final entry in filterDataSearchResults(
+          entries,
+          query,
+          slugsFor: slugsFor,
+          translatedTitleFor: (uid) => titles[uid] as String?,
+          otherNamesFor: names,
+        ))
+          entry.uid,
+      ];
+
+      final dropped = <String>[];
+      for (final MapEntry(key: uid, value: title) in titles.entries) {
+        if (!RegExp(r'^[FG]\d+$').hasMatch(uid as String)) continue;
+        final before = shown(title as String).indexOf(uid);
+        final after = shown(title, names: searchNamesFor(title)).indexOf(uid);
+        if (after > before) dropped.add('$uid $title: $before -> $after');
+      }
+      expect(dropped, isEmpty);
     });
   }
 
