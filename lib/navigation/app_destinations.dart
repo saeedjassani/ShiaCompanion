@@ -40,6 +40,7 @@ class AppDestination {
     required this.open,
     required this.buildIcon,
     this.isSetting = false,
+    this.countsAsFeatureUse = true,
     this.keywords = const [],
   });
 
@@ -49,6 +50,7 @@ class AppDestination {
         nameIn: ((l10n) => homeMenuDisplayLabel(item.label, l10n)),
         open: item.open,
         buildIcon: item.buildIcon,
+        countsAsFeatureUse: item.countsAsFeatureUse,
         keywords: [
           item.label,
           ...?SmartActionsService.featureKeywords[item.analyticsId],
@@ -63,6 +65,7 @@ class AppDestination {
     required this.open,
     this.keywords = const [],
   }) : isSetting = true,
+       countsAsFeatureUse = true,
        buildIcon = (({required size, required color}) =>
            OutlineIcon(glyph, size: size, color: color));
 
@@ -77,6 +80,9 @@ class AppDestination {
 
   /// Listed in Settings, which its row says.
   final bool isSetting;
+
+  /// False for admin tools; see [HomeMenuItem.countsAsFeatureUse].
+  final bool countsAsFeatureUse;
 
   /// Other words for it, in English letters or any script.
   final List<String> keywords;
@@ -112,7 +118,8 @@ List<AppDestination> appDestinations() => [
   ..._settings(),
 ];
 
-/// Every row of Settings but the Azan, which is a feature above, and GitHub.
+/// Every row of Settings but the Azan, which is a feature above, GitHub and
+/// the admins' Scheduled notifications.
 List<AppDestination> _settings() => [
   AppDestination._setting(
     'account',

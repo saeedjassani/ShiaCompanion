@@ -155,8 +155,10 @@ class _SearchPageState extends State<SearchPage> {
   Set<SearchSource> _folded = _loadFolded();
   List<String> _recent = _loadRecent();
 
-  /// Where each zikr sits in the lists, for its row's sub-line.
+  /// Where each zikr sits in the lists, for its row's sub-line, in the
+  /// language of [_locationsLocale].
   Map<String, String>? _locations;
+  String? _locationsLocale;
 
   @override
   void initState() {
@@ -178,7 +180,10 @@ class _SearchPageState extends State<SearchPage> {
       ),
     );
     final l10n = context.l10n;
-    _locations ??= zikrLocations([
+    // The language can change from here: App language is a search result.
+    if (_locationsLocale == l10n.localeName) return;
+    _locationsLocale = l10n.localeName;
+    _locations = zikrLocations([
       ('E', l10n.menuDuas),
       ('G', l10n.menuZiyarats),
       ('C', l10n.menuAamaal),
@@ -339,13 +344,15 @@ class _SearchPageState extends State<SearchPage> {
 
   void _openDestination(AppDestination destination) {
     _recordSearch();
-    unawaited(
-      AnalyticsService.feature(
-        'search_app_opened',
-        label: 'Feature or setting opened from search',
-        parameters: {'item': destination.id},
-      ),
-    );
+    if (destination.countsAsFeatureUse) {
+      unawaited(
+        AnalyticsService.feature(
+          'search_app_opened',
+          label: 'Feature or setting opened from search',
+          parameters: {'item': destination.id},
+        ),
+      );
+    }
     // A setting's sheet would otherwise open over the keyboard.
     FocusManager.instance.primaryFocus?.unfocus();
     destination.open(context);
