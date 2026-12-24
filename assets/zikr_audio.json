@@ -2088,5 +2088,40 @@
       "label": "Protection at Sunset",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "AA36": [
+    {
+      "file": "aa36_dua-24th-night-ramazan_mirza-hossein-kazem_96k.mp3",
+      "label": "Dua for the 24th Night of Ramazan",
+      "reciter": "Mirza Hussein Kazim"
+    }
+  ],
+  "AA41": [
+    {
+      "file": "aa41_28th-night-ramazan_mirza-hussein-kazem_96k.mp3",
+      "label": "Dua for the 28th Night of Ramazan",
+      "reciter": "Mirza Hussein Kazim"
+    }
+  ],
+  "AA42": [
+    {
+      "file": "aa42_ramadan-night-29_muhammad-rizwan_96k.mp3",
+      "label": "Dua for the 29th Night of Ramazan",
+      "reciter": "Maulana Muhammad Rizwan"
+    }
+  ],
+  "AA44": [
+    {
+      "file": "aa44_dua-30th-night-ramazan_unknown_96k.mp3",
+      "label": "Dua for the 30th Night of Ramazan",
+      "reciter": "Unknown"
+    }
+  ],
+  "AA45": [
+    {
+      "file": "aa45_last-day-of-ramazan_duas-org_96k.mp3",
+      "label": "The Last Day of Ramazan",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
