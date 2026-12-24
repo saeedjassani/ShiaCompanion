@@ -3257,6 +3257,10 @@ French are machine-drafted from the Arabic and reviewed by independent
 agents; Urdu is adapted from the Urdu Mafatih (mafatih.duas.co, `taqibat-*`,
 `dua-after-tasbih`).
 
+E160 (Nad-e-Ali) and F66 (Azan & Iqamah) (2026-12-23), added for reader
+requests: machine-drafted in all five languages from the Arabic and reviewed by
+an independent agent.
+
 ### Independent review (2026-12-01)
 
 A reviewer that did not write the batches read about 125 consecutive
