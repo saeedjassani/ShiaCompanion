@@ -54,7 +54,7 @@ PY
 DUR=$(python3 -c "import sys; d=[float(x) for x in sys.argv[2:]]; print(round(sum(d) - float(sys.argv[1]) * (len(d) - 1), 3))" "$XF" "${durs[@]}")
 
 [[ -f kumayl.mp3 ]] || curl -sS -r 0-2000000 -o kumayl.mp3 \
-  https://pub-ee9041af06e644c2932c50c137c28aef.r2.dev/dua_kumayl_96k.mp3
+  https://audio.shiacompanion.app/dua_kumayl_96k.mp3
 ffmpeg -y -v error "${inputs[@]}" -i kumayl.mp3 -filter_complex "$FILTER;
 [${#durs[@]}:a]atrim=0:$DUR,asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st=$(python3 -c "print($DUR - 1.2)"):d=1.2[aout]" \
   -map "[vout]" -map "[aout]" -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -r 30 \

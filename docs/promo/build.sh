@@ -26,7 +26,7 @@ fi
 
 # Soundtrack: the app's own Dua Kumayl recitation (same file the in-app player streams).
 [[ -f kumayl.mp3 ]] || curl -sS -r 0-2000000 -o kumayl.mp3 \
-  https://pub-ee9041af06e644c2932c50c137c28aef.r2.dev/dua_kumayl_96k.mp3
+  https://audio.shiacompanion.app/dua_kumayl_96k.mp3
 # Loudness envelope that drives the on-screen waveform.
 "$FFMPEG" -v error -i kumayl.mp3 -t 90 -ac 1 -ar 24000 -f s16le - | python3 -c "
 import sys, json, numpy as np
