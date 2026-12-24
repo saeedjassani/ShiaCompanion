@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8">
+<!-- One dua Short, 1080x1920. make.js calls setup(config) once, then render(t) per frame. -->
+<style>
+@font-face{font-family:Qalam;src:url('../../../assets/fonts/qalam')}
+@font-face{font-family:Inter;src:url('../fonts/Inter.ttf');font-weight:400 900}
+body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fbeee8;font-family:Inter;text-align:center;background:#140c0a}
+.photo{position:absolute;inset:0;overflow:hidden}.photo img{position:absolute;left:0;top:0;transform-origin:0 0}
+#shade{position:absolute;inset:0}
+.s{position:absolute;left:70px;right:70px;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.ar{font-family:Qalam;direction:rtl;color:#f3dfae;white-space:nowrap;line-height:1.7;text-shadow:0 0 30px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.7)}
+.ar span{display:inline-block}
+.en{line-height:1.35;font-weight:500;text-wrap:balance}
+.kick{font-weight:600;letter-spacing:7px;color:#e8c77a;text-transform:uppercase}
+.kick small{display:block;font-size:32px;letter-spacing:1px;font-weight:500;color:#fbeee8;margin-top:10px;text-transform:none}
+b{color:#e8c77a;font-weight:inherit}
+#hook{top:420px}#hook .kick{font-size:40px}
+#hookText{font-size:112px;font-weight:800;line-height:1.12;margin-top:34px;text-wrap:balance}
+#out{top:560px}#out img{width:250px;height:250px}
+#out p{margin:50px 0 0;font-size:62px;font-weight:700;line-height:1.25}#out p+p{font-size:66px;font-weight:800;margin-top:44px;color:#e8c77a}
+</style>
+<div id="stage">
+  <div class="photo"><img id="p0"></div><div class="photo" id="second"><img id="p1"></div><div id="shade"></div>
+  <div class="s" id="hook"><div class="kick"></div><div id="hookText"></div></div>
+  <div class="s kick" id="kick"></div>
+  <div id="lines"></div>
+  <div class="s" id="out"><img src="../logo.png"><p>Read it in full,<br>free, on Shia Companion</p><p>www.shiacompanion.app</p></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const pop = (t, at, d) => 1 - Math.pow(1 - clamp((t - at) / d), 3);
+let C, els, zero;   // zero: the recording time shown at t = 0
+
+async function setup(config) {
+  C = config; zero = C.audioFrom - C.intro;
+  const kick = C.kicker + (C.addressee ? `<small>${C.addressee}</small>` : '');
+  document.querySelectorAll('.kick').forEach(e => e.innerHTML = kick);
+  $('kick').style.cssText = `font-size:38px;top:${C.addressee ? 170 : 205}px`;
+  $('hookText').innerHTML = C.hook;
+  els = C.lines.map(l => {
+    const ar = document.createElement('div'), en = document.createElement('div');
+    ar.className = 's ar'; en.className = 's en';
+    ar.style.cssText = `top:${l.top}px;font-size:${l.size}px`;
+    en.style.cssText = `top:${l.enTop}px;font-size:${l.size >= 108 ? 56 : 50}px`;
+    ar.innerHTML = l.ar.split(' ').map(w => `<span>${w}</span>`).join(' ');
+    en.textContent = l.en;
+    $('lines').append(ar, en);
+    return [ar, en];
+  });
+  C.photos.forEach((p, i) => $('p' + i).src = p.file);
+  await Promise.all([...document.images].map(i => i.decode()));
+  await Promise.all([document.fonts.load('100px Qalam', 'ا'), document.fonts.load('700 50px Inter')]);
+}
+
+// A photo's camera is [centre x, centre y, height] of the visible window, as
+// fractions of the photo, moving from `from` to `to`.
+function camera(img, p, x) {
+  const [cx, cy, h] = p.from.map((a, i) => a + (p.to[i] - a) * x);
+  const W = img.naturalWidth, H = img.naturalHeight, z = 1920 / (h * H);
+  img.style.transform = `translate(${540 - cx * W * z}px,${960 - cy * H * z}px) scale(${z})`;
+}
+
+function render(t) {
+  const swap = C.swapAt - zero, end = C.linesEnd - zero;
+  camera($('p0'), C.photos[0], clamp(t / (swap + .5)));
+  camera($('p1'), C.photos[1], clamp((t - swap + .5) / 13));
+  $('second').style.opacity = clamp(t - swap + .5);
+  const d = clamp((t - 1.2) / .6) * .22;
+  $('shade').style.background = `linear-gradient(180deg,rgba(18,9,6,${.38 + d}),rgba(18,9,6,${.3 + d}) 60%,rgba(18,9,6,${.25 + d * .6}))`;
+  $('hook').style.opacity = 1 - clamp((t - C.intro + .25) / .3);
+  $('kick').style.opacity = clamp((t - C.intro) / .4) * (1 - clamp((t - end) / .3));
+  C.lines.forEach((l, i) => {
+    const [ar, en] = els[i], gone = 1 - clamp((t - (l.until - zero - .3)) / .3);
+    ar.style.opacity = gone;
+    [...ar.children].forEach((w, k) => {
+      const v = pop(t, l.words[k] - zero - .12, .6);
+      w.style.cssText = `opacity:${v};filter:blur(${(1 - v) * 12}px);transform:translateY(${(1 - v) * 24}px)`;
+    });
+    en.style.opacity = gone * pop(t, l.words[0] - zero + .3, .7);
+  });
+  const v = pop(t, end, .6);
+  $('out').style.opacity = v; $('out').style.transform = `translateY(${(1 - v) * 30}px)`;
+}
+</script>
