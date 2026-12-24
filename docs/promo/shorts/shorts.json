@@ -9,7 +9,6 @@
     "audioTo": 1704.1,
     "fadeOut": 1.9,
     "linesEnd": 1700.6,
-    "swapAt": 1692.5,
     "length": 24.4,
     "photos": [
       {
@@ -19,6 +18,7 @@
       },
       {
         "file": "photos/karbala_imam_husayn_night.jpg",
+        "at": 1692.5,
         "from": [0.55, 0.52, 0.6],
         "to": [0.565, 0.56, 0.5]
       }
@@ -26,7 +26,11 @@
     "lines": [
       {
         "ar": "يَا مَنِ اسْمُهٗ دَوَآءٌ",
-        "en": "O You whose Name is a cure,",
+        "en": [
+          ["O You", 0],
+          ["whose Name", 2],
+          ["is a cure,", 3]
+        ],
         "top": 290,
         "size": 102,
         "enTop": 475,
@@ -35,7 +39,10 @@
       },
       {
         "ar": "وَذِكْرُهٗ شِفَآءٌ",
-        "en": "whose remembrance is healing,",
+        "en": [
+          ["whose remembrance", 0],
+          ["is healing,", 1]
+        ],
         "top": 520,
         "size": 102,
         "enTop": 705,
@@ -44,7 +51,10 @@
       },
       {
         "ar": "وَطَاعَتُهٗ غِنًى",
-        "en": "and obeying You is true wealth.",
+        "en": [
+          ["and obeying You", 0],
+          ["is true wealth.", 1]
+        ],
         "top": 750,
         "size": 102,
         "enTop": 935,
@@ -53,7 +63,12 @@
       },
       {
         "ar": "اِرْحَمْ مَنْ رَأْسُ مَالِهِ الرَّجَآءُ",
-        "en": "Have mercy on the one whose only wealth is hope",
+        "en": [
+          ["Have mercy", 0],
+          ["on the one", 1],
+          ["whose only wealth", 2],
+          ["is hope", 4]
+        ],
         "top": 500,
         "size": 108,
         "enTop": 725,
@@ -62,7 +77,10 @@
       },
       {
         "ar": "وَسِلَاحُهُ الْبُكَآءُ",
-        "en": "and whose only weapon is tears.",
+        "en": [
+          ["and whose only weapon", 0],
+          ["is tears.", 1]
+        ],
         "top": 940,
         "size": 128,
         "enTop": 1175,
@@ -81,24 +99,28 @@
     "audioTo": 65.05,
     "fadeOut": 1.0,
     "linesEnd": 64.3,
-    "swapAt": 55.7,
     "length": 31.333,
     "photos": [
       {
-        "file": "photos/najaf_imam_ali_morning.jpg",
-        "from": [0.23, 0.45, 0.9],
-        "to": [0.21, 0.43, 0.84]
+        "file": "photos/karbala_hazrat_abbas.jpg",
+        "from": [0.5, 0.35, 0.7],
+        "to": [0.52, 0.35, 0.62]
       },
       {
-        "file": "photos/karbala_imam_husayn_night.jpg",
-        "from": [0.51, 0.42, 0.8],
-        "to": [0.53, 0.45, 0.7]
+        "file": "photos/kaaba.jpg",
+        "at": 55.7,
+        "from": [0.5, 0.385, 0.76],
+        "to": [0.5, 0.4, 0.7]
       }
     ],
     "lines": [
       {
         "ar": "بَابُكَ مَفْتُوْحٌ لِلرَّاغِبِيْنَ",
-        "en": "Your door is open to all who long for You,",
+        "en": [
+          ["Your door", 0],
+          ["is open", 1],
+          ["to all who long for You,", 2]
+        ],
         "top": 290,
         "size": 106,
         "enTop": 480,
@@ -107,7 +129,11 @@
       },
       {
         "ar": "وَخَيْرُكَ مَبْذُوْلٌ لِلطَّالِبِيْنَ",
-        "en": "Your goodness is given to those who seek it,",
+        "en": [
+          ["Your goodness", 0],
+          ["is given", 1],
+          ["to those who seek it,", 2]
+        ],
         "top": 560,
         "size": 106,
         "enTop": 750,
@@ -116,7 +142,11 @@
       },
       {
         "ar": "وَفَضْلُكَ مُبَاحٌ لِلسَّاۤئِلِيْنَ",
-        "en": "and Your grace is open to all who ask.",
+        "en": [
+          ["and Your grace", 0],
+          ["is open", 1],
+          ["to all who ask.", 2]
+        ],
         "top": 870,
         "size": 106,
         "enTop": 1060,
@@ -136,7 +166,6 @@
     "audioTo": 77.1,
     "fadeOut": 1.8,
     "linesEnd": 74.8,
-    "swapAt": 59.9,
     "length": 27.2,
     "photos": [
       {
@@ -145,15 +174,20 @@
         "to": [0.5, 0.5, 0.92]
       },
       {
-        "file": "photos/madinah_green_dome.jpg",
-        "from": [0.62, 0.46, 0.52],
-        "to": [0.62, 0.44, 0.46]
+        "file": "photos/karbala_hazrat_abbas_dome.jpg",
+        "at": 59.9,
+        "from": [0.49, 0.5, 0.96],
+        "to": [0.5, 0.5, 0.88]
       }
     ],
     "lines": [
       {
         "ar": "وَقَدَّمْنَاكَ بَيْنَ يَدَىْ حَاجَاتِنَا",
-        "en": "We bring our needs to you.",
+        "en": [
+          ["We bring", 0],
+          ["our needs", 3],
+          ["to you.", 3]
+        ],
         "top": 330,
         "size": 108,
         "enTop": 530,
@@ -162,7 +196,10 @@
       },
       {
         "ar": "يَا وَجِيْهًا عِنْدَ اللهِ",
-        "en": "O you who are honoured in Allah’s sight,",
+        "en": [
+          ["O you who are honoured", 1],
+          ["in Allah’s sight,", 2]
+        ],
         "top": 290,
         "size": 118,
         "enTop": 500,
@@ -171,7 +208,10 @@
       },
       {
         "ar": "اشْفَعْ لَنَا عِنْدَ اللهِ",
-        "en": "ask Allah on our behalf.",
+        "en": [
+          ["ask Allah", 0],
+          ["on our behalf.", 1]
+        ],
         "top": 690,
         "size": 118,
         "enTop": 900,
@@ -192,16 +232,22 @@
     "audioTo": 82.7,
     "fadeOut": 0.6,
     "linesEnd": 82.5,
-    "swapAt": 50.4,
     "length": 70,
     "photos": [
       {
-        "file": "photos/najaf_imam_ali_morning.jpg",
-        "from": [0.525, 0.41, 0.82],
-        "to": [0.55, 0.385, 0.76]
+        "file": "photos/jamkaran.jpg",
+        "from": [0.495, 0.31, 0.62],
+        "to": [0.495, 0.32, 0.54]
+      },
+      {
+        "file": "photos/mashhad_courtyard.jpg",
+        "at": 28.9,
+        "from": [0.48, 0.5, 0.97],
+        "to": [0.45, 0.5, 0.9]
       },
       {
         "file": "photos/karbala_imam_husayn_night.jpg",
+        "at": 50.4,
         "from": [0.5, 0.42, 0.8],
         "to": [0.56, 0.5, 0.58]
       }
@@ -209,7 +255,11 @@
     "lines": [
       {
         "ar": "اَللّٰهُمَّ كُنْ لِّوَلِيِّكَ",
-        "en": "O Allah, be for Your representative,",
+        "en": [
+          ["O Allah,", 0],
+          ["be", 1],
+          ["for Your representative,", 2]
+        ],
         "top": 330,
         "size": 112,
         "enTop": 535,
@@ -218,7 +268,11 @@
       },
       {
         "ar": "الْحُجَّةِ ابْنِ الْحَسَنِ",
-        "en": "the Proof (Hujjat), son of al-Hasan,",
+        "en": [
+          ["the Proof (Hujjat),", 0],
+          ["son of", 1],
+          ["al-Hasan,", 2]
+        ],
         "top": 680,
         "size": 112,
         "enTop": 885,
@@ -227,7 +281,12 @@
       },
       {
         "ar": "صَلَواتُكَ عَلَيْهِ وَعَلٰى آبَائِهٖ",
-        "en": "Your blessings on him and his forefathers,",
+        "en": [
+          ["Your blessings", 0],
+          ["on him", 1],
+          ["and", 2],
+          ["his forefathers,", 3]
+        ],
         "top": 290,
         "size": 106,
         "enTop": 480,
@@ -236,7 +295,11 @@
       },
       {
         "ar": "فِيْ هٰذِهِ السَّاعَةِ",
-        "en": "in this hour",
+        "en": [
+          ["in", 0],
+          ["this", 1],
+          ["hour", 2]
+        ],
         "top": 520,
         "size": 106,
         "enTop": 705,
@@ -245,7 +308,11 @@
       },
       {
         "ar": "وَفِيْ كُلِّ سَاعَةٍ",
-        "en": "and in every hour,",
+        "en": [
+          ["and in", 0],
+          ["every", 1],
+          ["hour,", 2]
+        ],
         "top": 750,
         "size": 106,
         "enTop": 935,
@@ -254,7 +321,11 @@
       },
       {
         "ar": "وَلِيًّا وَّحَافِظًا وَّقَائِدًا",
-        "en": "a guardian, a protector, a leader,",
+        "en": [
+          ["a guardian,", 0],
+          ["a protector,", 1],
+          ["a leader,", 2]
+        ],
         "top": 330,
         "size": 112,
         "enTop": 535,
@@ -263,7 +334,11 @@
       },
       {
         "ar": "وَّنَاصِرًا وَّدَلِيْلًا وَّعَيْنًا",
-        "en": "a helper, a guide and a watchful eye,",
+        "en": [
+          ["a helper,", 0],
+          ["a guide", 1],
+          ["and a watchful eye,", 2]
+        ],
         "top": 680,
         "size": 112,
         "enTop": 885,
@@ -272,7 +347,12 @@
       },
       {
         "ar": "حَتّٰى تُسْكِنَهٗ اَرْضَكَ طَوْعًا",
-        "en": "until You settle him on Your earth, willingly obeyed,",
+        "en": [
+          ["until", 0],
+          ["You settle him", 1],
+          ["on Your earth,", 2],
+          ["willingly obeyed,", 3]
+        ],
         "top": 330,
         "size": 108,
         "enTop": 530,
@@ -281,7 +361,10 @@
       },
       {
         "ar": "وَتُمَتِّعَهٗ فِيْهَا طَوِيْلًا",
-        "en": "and let him enjoy it for a long time.",
+        "en": [
+          ["and let him enjoy it", 0],
+          ["for a long time.", 2]
+        ],
         "top": 730,
         "size": 112,
         "enTop": 935,

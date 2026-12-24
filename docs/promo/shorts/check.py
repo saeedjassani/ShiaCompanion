@@ -29,11 +29,14 @@ for name in sys.argv[1:] or shorts:
             print("  NOT THE APP'S TEXT:", l["ar"]); bad += 1
         else:
             app_en = next((a for a in app[at[0] + 2:at[0] + 3]), "")
-            print(f"  {l['ar']}\n    app:   {app_en.strip()}\n    short: {l['en']}")
+            print(f"  {l['ar']}\n    app:   {app_en.strip()}\n    short: {' '.join(p for p, _ in l['en'])}")
         if len(l["words"]) != len(l["ar"].split()):
             print("  WORD TIMES do not match the words:", l["ar"]); bad += 1
         if l["words"] != sorted(l["words"]) or l["words"][0] < last:
             print("  WORD TIMES out of order:", l["ar"]); bad += 1
+        order = [w for _, w in l["en"]]
+        if order != sorted(order) or order[-1] >= len(l["words"]):
+            print("  ENGLISH phrases out of step with the Arabic:", l["ar"]); bad += 1
         last = l["words"][-1]
     if c["lines"][0]["words"][0] < c["audioFrom"]:
         print("  The audio starts after the first word"); bad += 1
