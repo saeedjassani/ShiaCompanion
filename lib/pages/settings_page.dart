@@ -259,7 +259,10 @@ class _SettingsPageState extends State<SettingsPage> {
                         ),
                       ),
                       value: arabicFont,
-                      onTap: _pickArabicFont,
+                      onTap: () async {
+                        await showArabicFontPicker(context);
+                        if (mounted) setState(() {});
+                      },
                     ),
                     _SettingsRow(
                       icon: _RowLetters(l10n.textSizeGlyph, fontSize: 14),
@@ -312,8 +315,11 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.calendar),
                       title: l10n.settingsAdjustHijriDate,
-                      value: _hijriChoiceLabel(_savedHijriChoice()),
-                      onTap: _pickHijriAdjustment,
+                      value: _hijriChoiceLabel(l10n, _savedHijriChoice()),
+                      onTap: () async {
+                        await showHijriAdjustmentPicker(context);
+                        if (mounted) setState(() {});
+                      },
                     ),
                     _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.calendar),
@@ -474,7 +480,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.mail),
                       title: l10n.settingsFeedback,
-                      onTap: _sendFeedback,
+                      onTap: () => sendFeedback(context),
                     ),
                     _SettingsRow(
                       icon: const _RowGlyph(OutlineGlyph.code),
@@ -522,51 +528,6 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       ],
     );
-  }
-
-  static const String _bismillah = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ';
-
-  Future<void> _pickArabicFont() async {
-    final l10n = context.l10n;
-    final colors = ShiaColors.of(context);
-    final picked = await showChoiceSheet<String>(
-      context,
-      title: l10n.settingsArabicFont,
-      current: arabicFont,
-      choices: [
-        for (final font in FontPreferences.validFonts)
-          Choice(
-            font,
-            font,
-            sample: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  font == 'Scheherazade'
-                      ? l10n.setupFontScheherazadeHint
-                      : l10n.setupFontQalamHint,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: Text(
-                    _bismillah,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontFamily: font,
-                      fontSize: 24,
-                      height: 1.9,
-                      color: colors.text,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-    if (picked == null || picked == arabicFont) return;
-    await saveArabicFontChoice(picked);
-    if (mounted) setState(() {});
   }
 
   String _readingSummary(AppLocalizations l10n) {
@@ -618,69 +579,6 @@ class _SettingsPageState extends State<SettingsPage> {
       return Text(l10n.settingsLocationUpdatePrompt);
     }
     return null;
-  }
-
-  /// Automatic, or the manual offset (null in Automatic).
-  int? _savedHijriChoice() {
-    if (hijriAutomatic) return null;
-    final adjustment = SP.prefs.getInt('adjust_hijri_date') ?? hijriDate;
-    return adjustment.clamp(-3, 3);
-  }
-
-  String _hijriChoiceLabel(int? choice) => choice == null
-      ? context.l10n.settingsHijriAutomatic
-      : _hijriAdjustmentLabel(choice);
-
-  String _hijriAdjustmentLabel(int adjustment) {
-    final l10n = context.l10n;
-    if (adjustment == 0) return l10n.settingsHijriNone;
-    final days = adjustment.abs();
-    return adjustment > 0
-        ? l10n.settingsHijriAhead(days)
-        : l10n.settingsHijriBehind(days);
-  }
-
-  Future<void> _pickHijriAdjustment() async {
-    final l10n = context.l10n;
-    final current = _savedHijriChoice();
-    // Records, not int?: the sheet resolves to null when it is dismissed.
-    final picked = await showChoiceSheet<({int? offset})>(
-      context,
-      title: l10n.settingsAdjustHijriDate,
-      body: l10n.settingsHijriBody,
-      current: (offset: current),
-      choices: [
-        Choice(
-          (offset: null),
-          l10n.settingsHijriAutomatic,
-          hint: lat == null || long == null
-              ? l10n.settingsHijriAutomaticNoLocation
-              : l10n.settingsHijriAutomaticHint,
-        ),
-        for (var days = -3; days <= 3; days++)
-          Choice(
-            (offset: days),
-            _hijriAdjustmentLabel(days),
-            hint: days == 0 ? l10n.settingsHijriNoneHint : null,
-          ),
-      ],
-    );
-    if (picked == null || picked.offset == current) return;
-    final offset = picked.offset;
-    hijriAutomatic = offset == null;
-    await SP.prefs.setBool('hijri_automatic', hijriAutomatic);
-    if (offset != null) {
-      hijriDate = offset;
-      await SP.prefs.setInt('adjust_hijri_date', hijriDate);
-    }
-    applyHijriSighting();
-    await SP.prefs.remove('prayerTimes');
-    unawaited(PreferencesSyncService.instance.pushHijriDate());
-    await HomeScreenWidgetService.instance.publishTodaysRecitations();
-    await HomeScreenWidgetService.instance.publishCalendar();
-    // The events fall on other days now.
-    unawaited(EventNotificationService.instance.rescheduleAll());
-    if (mounted) setState(() {});
   }
 
   Future<void> _refreshExactAlarmPermissionStatus() async {
@@ -739,24 +637,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Future<void> _sendFeedback() async {
-    final launched = await launchSupportEmail(
-      subject: "Shia Companion | Feedback",
-    );
-    if (launched) {
-      unawaited(
-        AnalyticsService.feature(
-          'feedback_email_opened',
-          label: 'Feedback email opened',
-        ),
-      );
-      return;
-    }
-    if (mounted) {
-      showToast(context.l10n.settingsNoEmailApp);
-    }
-  }
-
   Future<void> _openGithub() async {
     unawaited(
       AnalyticsService.feature(
@@ -786,6 +666,132 @@ class _SettingsPageState extends State<SettingsPage> {
     await pushPageRoute(context, const AccountPage());
     if (!mounted) return;
     await _refreshAfterAuthChange();
+  }
+}
+
+const String _bismillah = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ';
+
+/// Asks for the Arabic font, each shown in a sample.
+Future<void> showArabicFontPicker(BuildContext context) async {
+  final l10n = context.l10n;
+  final colors = ShiaColors.of(context);
+  final picked = await showChoiceSheet<String>(
+    context,
+    title: l10n.settingsArabicFont,
+    current: arabicFont,
+    choices: [
+      for (final font in FontPreferences.validFonts)
+        Choice(
+          font,
+          font,
+          sample: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                font == 'Scheherazade'
+                    ? l10n.setupFontScheherazadeHint
+                    : l10n.setupFontQalamHint,
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  _bismillah,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: font,
+                    fontSize: 24,
+                    height: 1.9,
+                    color: colors.text,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
+  if (picked == null || picked == arabicFont) return;
+  await saveArabicFontChoice(picked);
+}
+
+/// Automatic, or the manual offset (null in Automatic).
+int? _savedHijriChoice() {
+  if (hijriAutomatic) return null;
+  final adjustment = SP.prefs.getInt('adjust_hijri_date') ?? hijriDate;
+  return adjustment.clamp(-3, 3);
+}
+
+String _hijriChoiceLabel(AppLocalizations l10n, int? choice) => choice == null
+    ? l10n.settingsHijriAutomatic
+    : _hijriAdjustmentLabel(l10n, choice);
+
+String _hijriAdjustmentLabel(AppLocalizations l10n, int adjustment) {
+  if (adjustment == 0) return l10n.settingsHijriNone;
+  final days = adjustment.abs();
+  return adjustment > 0
+      ? l10n.settingsHijriAhead(days)
+      : l10n.settingsHijriBehind(days);
+}
+
+/// Asks how to count Hijri dates: Automatic, or a number of days either way.
+Future<void> showHijriAdjustmentPicker(BuildContext context) async {
+  final l10n = context.l10n;
+  final current = _savedHijriChoice();
+  // Records, not int?: the sheet resolves to null when it is dismissed.
+  final picked = await showChoiceSheet<({int? offset})>(
+    context,
+    title: l10n.settingsAdjustHijriDate,
+    body: l10n.settingsHijriBody,
+    current: (offset: current),
+    choices: [
+      Choice(
+        (offset: null),
+        l10n.settingsHijriAutomatic,
+        hint: lat == null || long == null
+            ? l10n.settingsHijriAutomaticNoLocation
+            : l10n.settingsHijriAutomaticHint,
+      ),
+      for (var days = -3; days <= 3; days++)
+        Choice(
+          (offset: days),
+          _hijriAdjustmentLabel(l10n, days),
+          hint: days == 0 ? l10n.settingsHijriNoneHint : null,
+        ),
+    ],
+  );
+  if (picked == null || picked.offset == current) return;
+  final offset = picked.offset;
+  hijriAutomatic = offset == null;
+  await SP.prefs.setBool('hijri_automatic', hijriAutomatic);
+  if (offset != null) {
+    hijriDate = offset;
+    await SP.prefs.setInt('adjust_hijri_date', hijriDate);
+  }
+  applyHijriSighting();
+  await SP.prefs.remove('prayerTimes');
+  unawaited(PreferencesSyncService.instance.pushHijriDate());
+  await HomeScreenWidgetService.instance.publishTodaysRecitations();
+  await HomeScreenWidgetService.instance.publishCalendar();
+  // The events fall on other days now.
+  unawaited(EventNotificationService.instance.rescheduleAll());
+}
+
+/// Opens an email to the app's support address.
+Future<void> sendFeedback(BuildContext context) async {
+  final launched = await launchSupportEmail(
+    subject: "Shia Companion | Feedback",
+  );
+  if (launched) {
+    unawaited(
+      AnalyticsService.feature(
+        'feedback_email_opened',
+        label: 'Feedback email opened',
+      ),
+    );
+    return;
+  }
+  if (context.mounted) {
+    showToast(context.l10n.settingsNoEmailApp);
   }
 }
 

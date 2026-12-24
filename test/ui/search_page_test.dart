@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
+import 'package:shia_companion/pages/prayer_notifications_page.dart';
 import 'package:shia_companion/pages/search_page.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
@@ -70,6 +71,52 @@ void main() {
 
     expect(find.text('LIBRARY · 1'), findsOneWidget);
     expect(SP.prefs.containsKey(SearchPage.legacySourcesPrefKey), isFalse);
+  });
+
+  testWidgets('a feature the query names comes first and opens',
+      (tester) async {
+    await openSearch(tester, 'azan', entries: [
+      UidTitleData('F40', 'Azan & Iqamah'),
+    ]);
+
+    expect(find.text('FEATURES & SETTINGS'), findsOneWidget);
+    expect(find.text('Azan'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Azan')).dy,
+      lessThan(
+        tester
+            .getTopLeft(find.text('Azan & Iqamah', findRichText: true))
+            .dy,
+      ),
+    );
+
+    await tester.tap(find.text('Azan'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PrayerNotificationsPage), findsOneWidget);
+  });
+
+  testWidgets('a setting opens its sheet over the results', (tester) async {
+    await openSearch(tester, 'hijri date');
+
+    expect(find.text('Settings'), findsOneWidget);
+    await tester.tap(find.text('Adjust Hijri date'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 days ahead'), findsOneWidget);
+    expect(find.byType(SearchPage), findsOneWidget);
+  });
+
+  testWidgets('a query only the app matches is not "Nothing called"',
+      (tester) async {
+    await openSearch(tester, 'qibla');
+
+    expect(find.textContaining('Nothing called'), findsNothing);
+    expect(find.text('Qibla Finder'), findsOneWidget);
+  });
+
+  testWidgets('an ordinary search shows no features', (tester) async {
+    await openSearch(tester, 'light');
+
+    expect(find.text('FEATURES & SETTINGS'), findsNothing);
   });
 
   testWidgets('a hidden library stays hidden and shows again',

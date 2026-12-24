@@ -738,6 +738,7 @@
   "searchSourceZikr": "Douas et plus",
   "searchSourceQuran": "Coran",
   "searchSourceLibrary": "Bibliothèque",
+  "searchSourceApp": "Fonctions et paramètres",
   "searchTitleOrUid": "Rechercher un titre ou un UID",
   "searchShow": "Afficher",
   "widgetPrayerTimesHelp": "Choisissez de {min} à {max} horaires. Lever du soleil, Coucher du soleil et Minuit sont les limites avant lesquelles une prière doit être accomplie.",

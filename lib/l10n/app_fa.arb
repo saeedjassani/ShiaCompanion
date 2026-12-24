@@ -738,6 +738,7 @@
   "searchSourceZikr": "دعا و اذکار",
   "searchSourceQuran": "قرآن",
   "searchSourceLibrary": "کتابخانه",
+  "searchSourceApp": "امکانات و تنظیمات",
   "searchTitleOrUid": "جستجوی عنوان یا شناسه (UID)",
   "searchShow": "نمایش",
   "widgetPrayerTimesHelp": "{min} تا {max} وقت را انتخاب کنید. طلوع آفتاب، غروب آفتاب و نیمه‌شب، مهلت‌هایی هستند که نماز باید پیش از آن‌ها خوانده شود.",

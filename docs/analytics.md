@@ -113,7 +113,9 @@ count under their own keys (`azaan_opt_in`, `arabic_font_changed`,
 `flight_added` / `flight_edited`, `qaza_updated` (+`operation`),
 `tasbeeh_session` (+`count`, `mode`: `zahra` or `free`).
 
-**Search** — `search`, `search_opened`.
+**Search** — `search`, `search_opened`, `search_app_opened` (+`item`: the
+feature or setting opened from the results, e.g. `play_azan`, `theme`; a
+feature also counts its own `home_menu_<id>`).
 
 **Ziyarat Guide** — `ziyarat_guide_city` (+`city`), `ziyarat_guide_site`
 (+`site`), `ziyarat_guide_directions` (+`site`); the shrine plan's
