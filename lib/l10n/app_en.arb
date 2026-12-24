@@ -3171,11 +3171,6 @@
   },
   "searchTryVerseLabel": "A verse",
   "searchTryVerse": "2:255",
-  "searchTryOccasionLabel": "A day's aamaal",
-  "searchTryOccasion": "Ashura",
-  "@searchTryOccasion": {
-    "description": "An example search for the aamaal of a day. Keep it a word the titles contain."
-  },
   "searchTryBookLabel": "A book or author",
   "searchTryBook": "Mutahhari",
   "@searchTryBook": {

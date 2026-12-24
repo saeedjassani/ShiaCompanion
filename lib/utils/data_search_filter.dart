@@ -16,6 +16,12 @@ import 'package:shia_companion/utils/slug_registry.dart';
 /// under in the reader's translation language, so a zikr is found by the name
 /// on screen as well as by its English one.
 ///
+/// [otherNamesFor], when given, gives the other names an entry is known by,
+/// already folded (`searchNamesFor`): "tahajjud" for Namaz-e-Shab, or its
+/// title in a language the app is not in. The query's generic words are left
+/// out for these, so "duae umme daood" finds the name "umme daood"; such a
+/// match comes after every match on the whole query.
+///
 /// A book also matches on its author, so someone who remembers who wrote a
 /// book but not what it is called still finds it.
 ///
@@ -32,6 +38,7 @@ List<UidTitleData> filterDataSearchResults(
   bool matchUid = false,
   Iterable<String> Function(String uid)? slugsFor,
   String? Function(String uid)? translatedTitleFor,
+  Iterable<String> Function(UidTitleData entry)? otherNamesFor,
 }) {
   final normalizedQuery = foldSearchText(query);
   if (normalizedQuery.isEmpty) {
@@ -53,6 +60,25 @@ List<UidTitleData> filterDataSearchResults(
   bool matchesTranslatedTitle(UidTitleData entry) =>
       foldedTranslatedTitle(entry)?.contains(normalizedQuery) ?? false;
 
+  final nameQuery = withoutGenericWords(normalizedQuery);
+
+  /// How well the closest of [entry]'s other names matches [wanted], or null.
+  int? otherNameRank(UidTitleData entry, String wanted) {
+    int? best;
+    for (final name in otherNamesFor?.call(entry) ?? const <String>[]) {
+      if (!name.contains(wanted)) continue;
+      final rank = searchMatchRank(name, wanted);
+      best = best == null ? rank : min(best, rank);
+    }
+    return best;
+  }
+
+  /// As [otherNameRank], for the query without its generic words.
+  int? shortenedNameRank(UidTitleData entry) =>
+      nameQuery.length > 2 && nameQuery != normalizedQuery
+      ? otherNameRank(entry, nameQuery)
+      : null;
+
   bool matchesExactly(UidTitleData entry) =>
       entry.title.toLowerCase().contains(normalizedQuery) ||
       (joinedQuery.isNotEmpty &&
@@ -60,6 +86,7 @@ List<UidTitleData> filterDataSearchResults(
       (entry.author?.toLowerCase().contains(normalizedQuery) ?? false) ||
       matchesSlug(entry) ||
       matchesTranslatedTitle(entry) ||
+      otherNameRank(entry, normalizedQuery) != null ||
       (matchUid && entry.uid.toLowerCase().contains(normalizedQuery));
 
   int rankOf(UidTitleData entry) {
@@ -75,13 +102,27 @@ List<UidTitleData> filterDataSearchResults(
     return min(english, searchMatchRank(translated, normalizedQuery));
   }
 
+  /// [rankOf], or better by another name; `score` puts the title on screen
+  /// first when both match as well.
+  ({int rank, int score}) placeOf(UidTitleData entry) {
+    final rank = rankOf(entry);
+    final other = otherNameRank(entry, normalizedQuery);
+    return other != null && other < rank
+        ? (rank: other, score: 1)
+        : (rank: rank, score: 0);
+  }
+
   final matches = <UidTitleData>[];
   final ranked = <({int rank, int score, int index})>[];
   final unmatched = <UidTitleData>[];
   for (final entry in entries) {
     if (entry.uid.contains('|')) continue;
     if (matchesExactly(entry)) {
-      ranked.add((rank: rankOf(entry), score: 0, index: matches.length));
+      final (:rank, :score) = placeOf(entry);
+      ranked.add((rank: rank, score: score, index: matches.length));
+      matches.add(entry);
+    } else if (shortenedNameRank(entry) case final score?) {
+      ranked.add((rank: _shortenedRank, score: score, index: matches.length));
       matches.add(entry);
     } else {
       unmatched.add(entry);
@@ -96,6 +137,7 @@ List<UidTitleData> filterDataSearchResults(
         entry.title,
         ...?slugsFor?.call(entry.uid),
         foldedTranslatedTitle(entry),
+        ...?otherNamesFor?.call(entry),
       ], allowPrefix: !anyExact);
       if (score == null) continue;
       ranked.add((rank: _fuzzyRank, score: score, index: matches.length));
@@ -127,8 +169,13 @@ List<UidTitleData> filterDataSearchResults(
   return [for (final r in ranked) matches[r.index]];
 }
 
-/// Below [searchMatchRank]'s worst: a match by sound only.
-const int _fuzzyRank = 4;
+/// Below [searchMatchRank]'s worst: only the query without its generic words
+/// matches, so "نماز امام حسین" lists the prayer of that name before whatever
+/// else mentions Imam Husayn.
+const int _shortenedRank = 4;
+
+/// Last of all: a match by sound only.
+const int _fuzzyRank = 5;
 
 /// [text] without hyphens and apostrophes, so "yasin" finds "36: Ya-Sin" and
 /// "ya-sin" finds it too.

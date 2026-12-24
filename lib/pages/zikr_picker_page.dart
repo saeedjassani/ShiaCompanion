@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shia_companion/services/zikr_translations.dart';
 
@@ -5,6 +7,7 @@ import '../constants.dart';
 import '../data/uid_title_data.dart';
 import '../theme/shia_colors.dart';
 import '../utils/data_search_filter.dart';
+import '../utils/search_names.dart';
 import '../utils/zikr_lists.dart';
 import '../widgets/find_field.dart';
 import '../widgets/outline_icon.dart';
@@ -44,11 +47,19 @@ class _ZikrPickerPageState extends State<ZikrPickerPage> {
   void initState() {
     super.initState();
     _controller.addListener(() => setState(() {}));
+    ZikrTranslations.instance.addListener(_onTitlesLoaded);
   }
+
+  void _onTitlesLoaded() => setState(() {});
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    unawaited(
+      ZikrTranslations.instance.loadSearchTitles(
+        DefaultAssetBundle.of(context),
+      ),
+    );
     final l10n = context.l10n;
     _locations ??= zikrLocations([
       ('E', l10n.menuDuas),
@@ -64,6 +75,7 @@ class _ZikrPickerPageState extends State<ZikrPickerPage> {
 
   @override
   void dispose() {
+    ZikrTranslations.instance.removeListener(_onTitlesLoaded);
     _controller.dispose();
     super.dispose();
   }
@@ -78,6 +90,7 @@ class _ZikrPickerPageState extends State<ZikrPickerPage> {
         if (itemSlugs[uid] != null) itemSlugs[uid]!,
         ...?itemSlugAliases[uid],
       ],
+      otherNamesFor: searchNamesFor(_controller.text),
     );
   }
 

@@ -198,14 +198,26 @@ class _Token {
 const Set<String> _stopwords = {
   'a', 'al', 'an', 'and', 'aur', 'e', 'el', 'i', 'ka', 'ke', 'ki', 'ko', //
   'of', 'the', 'for', 'ul', 'ur',
-  'dua', 'duaa', 'duae', 'doa', 'dooa',
+  'dua', 'duaa', 'duae', 'doa', 'dooa', 'duwa', 'duwae',
   'sura', 'surah', 'surat', 'surae', 'soora', 'soorah', 'soreh', 'sureh',
-  'ziyarat', 'ziarat', 'ziyarah', 'ziyaarat', 'zyarat', 'zeyarat',
+  'ziyarat', 'ziarat', 'ziyarah', 'ziyaarat', 'zyarat', 'zeyarat', //
+  'ziyara', 'ziyaara', 'ziara', 'ziyarate', 'ziarate', 'zeyarate',
+  'jiyarat', 'jiyarate', 'jeyarat', 'jeyarate',
   'namaz', 'namaaz', 'nimaz', 'salat', 'salah', 'salaat',
   // Arabic-script "dua", "surah", "ziyarat", "namaz" (as foldSearchText
   // leaves them); Devanagari "दुआ" is spelled "dua" and needs no entry.
   'دعا', 'دعای', 'دعاء', 'دعایی', 'سوره', 'زیارت', 'زیاره', 'نماز',
+  // "Month", as in "month of Rajab": titles name the month without it.
+  'شهر', 'ماه',
 };
+
+/// [folded] (see `foldSearchText`) without the words that only say what kind
+/// of entry it is: "umme daood" of "duae umme daood". Empty when it has no
+/// other word.
+String withoutGenericWords(String folded) => folded
+    .split(' ')
+    .where((word) => !_stopwords.contains(word))
+    .join(' ');
 
 final RegExp _wordSplit = RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true);
 

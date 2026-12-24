@@ -14,6 +14,7 @@ import '../services/zikr_translations.dart';
 import '../theme/shia_colors.dart';
 import '../utils/data_search_filter.dart';
 import '../utils/quran_index.dart';
+import '../utils/search_names.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/verse_query.dart';
 import '../utils/zikr_lists.dart';
@@ -159,11 +160,21 @@ class _SearchPageState extends State<SearchPage> {
   void initState() {
     super.initState();
     _query.addListener(_onQueryChanged);
+    ZikrTranslations.instance.addListener(_onTitlesLoaded);
   }
+
+  /// The titles in other scripts have come in: a query already typed may
+  /// match more.
+  void _onTitlesLoaded() => setState(() {});
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    unawaited(
+      ZikrTranslations.instance.loadSearchTitles(
+        DefaultAssetBundle.of(context),
+      ),
+    );
     final l10n = context.l10n;
     _locations ??= zikrLocations([
       ('E', l10n.menuDuas),
@@ -182,6 +193,7 @@ class _SearchPageState extends State<SearchPage> {
     // A closed search is a finished search: flush whatever is pending
     // instead of leaving a timer to fire for a page nobody is looking at.
     _recordSearch();
+    ZikrTranslations.instance.removeListener(_onTitlesLoaded);
     _query.dispose();
     super.dispose();
   }
@@ -300,18 +312,12 @@ class _SearchPageState extends State<SearchPage> {
       if (itemSlugs[uid] != null) itemSlugs[uid]!,
       ...?itemSlugAliases[uid],
     ],
+    otherNamesFor: searchNamesFor(query),
   );
 
   /// The verse the query names (`2:255`, `baqarah 255`, `yasin 1`), offered
   /// above every other result.
-  ///
-  /// Only where the reader can open at a verse: that is part of the Quran
-  /// revamp dark-launched to admins (see ZikrPage._surahNumber), and for
-  /// everyone else "Go to 2:255" would open al-Baqarah at its first verse.
-  VerseKey? _verseQuery(String query) {
-    if (!isUserAdmin) return null;
-    return parseVerseQuery(query);
-  }
+  VerseKey? _verseQuery(String query) => parseVerseQuery(query);
 
   void _open(UidTitleData entry) {
     // Acting on a result is the clearest evidence a search happened, and
@@ -421,12 +427,7 @@ class _SearchPageState extends State<SearchPage> {
     final examples = [
       (l10n.searchTryDuaLabel, l10n.searchTryDua),
       (l10n.searchTrySurahLabel, l10n.searchTrySurah),
-      // Verse search is admin-only for now (see _verseQuery); for everyone
-      // else "2:255" would find nothing.
-      if (isUserAdmin)
-        (l10n.searchTryVerseLabel, l10n.searchTryVerse)
-      else
-        (l10n.searchTryOccasionLabel, l10n.searchTryOccasion),
+      (l10n.searchTryVerseLabel, l10n.searchTryVerse),
       (l10n.searchTryBookLabel, l10n.searchTryBook),
     ];
 
