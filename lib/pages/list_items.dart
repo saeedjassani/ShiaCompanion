@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/data/universal_data.dart';
@@ -8,6 +10,7 @@ import 'package:shia_companion/pages/search_page.dart';
 import 'package:shia_companion/utils/data_search_filter.dart';
 import 'package:shia_companion/utils/lunar_date_matcher.dart';
 import 'package:shia_companion/utils/quran_index.dart';
+import 'package:shia_companion/utils/search_names.dart';
 import 'package:shia_companion/utils/todays_recitation.dart';
 import 'package:shia_companion/utils/zikr_lists.dart';
 import 'package:shia_companion/utils/zikr_occasions.dart';
@@ -51,11 +54,27 @@ class _ItemListState extends State<ItemList> {
     super.initState();
     trackScreen('List Item Page');
     _refreshWorkingItems();
-    _find.addListener(() => setState(() {}));
+    _find.addListener(_onFindChanged);
+    ZikrTranslations.instance.addListener(_onTitlesLoaded);
   }
+
+  /// The titles in other scripts load once there is something to find, so
+  /// only opening a list costs nothing.
+  void _onFindChanged() {
+    setState(() {});
+    if (_find.text.trim().isEmpty) return;
+    unawaited(
+      ZikrTranslations.instance.loadSearchTitles(
+        DefaultAssetBundle.of(context),
+      ),
+    );
+  }
+
+  void _onTitlesLoaded() => setState(() {});
 
   @override
   void dispose() {
+    ZikrTranslations.instance.removeListener(_onTitlesLoaded);
     _find.dispose();
     super.dispose();
   }
@@ -79,6 +98,7 @@ class _ItemListState extends State<ItemList> {
         if (itemSlugs[uid] != null) itemSlugs[uid]!,
         ...?itemSlugAliases[uid],
       ],
+      otherNamesFor: searchNamesFor(query),
     );
   }
 

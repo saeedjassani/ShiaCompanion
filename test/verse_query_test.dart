@@ -1,7 +1,10 @@
+import 'dart:ui' show Locale;
+
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shia_companion/l10n/l10n.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/utils/quran_index.dart';
 import 'package:shia_companion/utils/verse_query.dart';
@@ -55,6 +58,15 @@ void main() {
       expect(parseVerseQuery('36'), isNull);
       expect(parseVerseQuery('yasin'), isNull);
       expect(parseVerseQuery(''), isNull);
+    });
+
+    test('reads every app language\'s digits, as search\'s example has them',
+        () {
+      for (final code in ['en', 'ar', 'fa', 'fr', 'gu', 'ur']) {
+        final example = lookupAppLocalizations(Locale(code)).searchTryVerse;
+        final verse = parseVerseQuery(example);
+        expect((verse?.surah, verse?.ayah), (2, 255), reason: example);
+      }
     });
 
     test('rejects what is not a verse', () {
