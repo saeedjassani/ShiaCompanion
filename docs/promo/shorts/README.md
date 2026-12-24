@@ -1,6 +1,6 @@
 # Dua Shorts
 
-20-30 second vertical videos (1080×1920) for YouTube Shorts, Reels and
+Vertical videos (20-30 seconds, or a whole short dua) (1080×1920) for YouTube Shorts, Reels and
 WhatsApp: a few lines of one dua over shrine photos, each Arabic word appearing
 as the reciter says it, with plain English under it.
 
@@ -43,7 +43,9 @@ bucket.
   `assets/zikr_i18n/` translations: simple must not mean different
   (لِلرَّاغِبِيْنَ is "long for You", not just "turn to You").
 - End on `www.shiacompanion.app`, with the `www.`, so people see it is a website.
-- Say who is addressed (`addressee`) when it is not Allah.
+- Say who is addressed (`addressee`) when it is not Allah, or whom the dua is for.
+- Set `outro` when the Short has the whole dua, as Dua Faraj does: the default end
+  card says "Read it in full".
 - Confirm we may use the recitation on YouTube before posting.
 
 ## Photos

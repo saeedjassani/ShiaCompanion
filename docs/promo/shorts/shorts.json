@@ -179,5 +179,115 @@
         "until": 74.8
       }
     ]
+  },
+  "dua-faraj": {
+    "uid": "E19",
+    "audio": "dua_faraj_abather_96k.mp3",
+    "kicker": "Dua Faraj",
+    "addressee": "For Imam al-Mahdi (a.t.f.s.)",
+    "hook": "In this hour<br>and <b>every hour</b>",
+    "outro": "More duas,<br>free, on Shia Companion",
+    "intro": 1.5,
+    "audioFrom": 17.1,
+    "audioTo": 82.7,
+    "fadeOut": 0.6,
+    "linesEnd": 82.5,
+    "swapAt": 50.4,
+    "length": 70,
+    "photos": [
+      {
+        "file": "photos/najaf_imam_ali_morning.jpg",
+        "from": [0.525, 0.41, 0.82],
+        "to": [0.55, 0.385, 0.76]
+      },
+      {
+        "file": "photos/karbala_imam_husayn_night.jpg",
+        "from": [0.5, 0.42, 0.8],
+        "to": [0.56, 0.5, 0.58]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "اَللّٰهُمَّ كُنْ لِّوَلِيِّكَ",
+        "en": "O Allah, be for Your representative,",
+        "top": 330,
+        "size": 112,
+        "enTop": 535,
+        "words": [17.2, 18.3, 20.2],
+        "until": 28.9
+      },
+      {
+        "ar": "الْحُجَّةِ ابْنِ الْحَسَنِ",
+        "en": "the Proof (Hujjat), son of al-Hasan,",
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [22.1, 24.5, 25.9],
+        "until": 28.9
+      },
+      {
+        "ar": "صَلَواتُكَ عَلَيْهِ وَعَلٰى آبَائِهٖ",
+        "en": "Your blessings on him and his forefathers,",
+        "top": 290,
+        "size": 106,
+        "enTop": 480,
+        "words": [29.1, 31.9, 34.3, 35.3],
+        "until": 50.6
+      },
+      {
+        "ar": "فِيْ هٰذِهِ السَّاعَةِ",
+        "en": "in this hour",
+        "top": 520,
+        "size": 106,
+        "enTop": 705,
+        "words": [38.6, 39.1, 39.9],
+        "until": 50.6
+      },
+      {
+        "ar": "وَفِيْ كُلِّ سَاعَةٍ",
+        "en": "and in every hour,",
+        "top": 750,
+        "size": 106,
+        "enTop": 935,
+        "words": [44.5, 45.3, 45.9],
+        "until": 50.6
+      },
+      {
+        "ar": "وَلِيًّا وَّحَافِظًا وَّقَائِدًا",
+        "en": "a guardian, a protector, a leader,",
+        "top": 330,
+        "size": 112,
+        "enTop": 535,
+        "words": [50.9, 53, 57.3],
+        "until": 69.8
+      },
+      {
+        "ar": "وَّنَاصِرًا وَّدَلِيْلًا وَّعَيْنًا",
+        "en": "a helper, a guide and a watchful eye,",
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [59.5, 63.5, 66.2],
+        "until": 69.8
+      },
+      {
+        "ar": "حَتّٰى تُسْكِنَهٗ اَرْضَكَ طَوْعًا",
+        "en": "until You settle him on Your earth, willingly obeyed,",
+        "top": 330,
+        "size": 108,
+        "enTop": 530,
+        "words": [70, 70.6, 72, 74.2],
+        "until": 82.5
+      },
+      {
+        "ar": "وَتُمَتِّعَهٗ فِيْهَا طَوِيْلًا",
+        "en": "and let him enjoy it for a long time.",
+        "top": 730,
+        "size": 112,
+        "enTop": 935,
+        "words": [75.6, 78, 79.9],
+        "until": 82.5
+      }
+    ]
   }
 }
