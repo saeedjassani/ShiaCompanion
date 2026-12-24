@@ -476,6 +476,48 @@
   "qiblaAboutCompass": "About this compass",
   "qiblaLocationNeeded": "Location needed",
   "qiblaLocationNeededBody": "The direction depends on where you are. Share your location and the compass will point the moment a fix arrives.",
+  "qiblaExactLocationNeeded": "Exact location needed",
+  "@qiblaExactLocationNeeded": {
+    "description": "Title of the Qibla page's card shown near a shrine when the phone's position is too rough to give a direction."
+  },
+  "qiblaExactLocationNeededBody": "You are close to {place}, so the direction depends on exactly where you stand. Let the app use your exact location to show it.",
+  "@qiblaExactLocationNeededBody": {
+    "description": "Under qiblaExactLocationNeeded, with a 'Use my location' button. {place} is a shrine's name (holySite...).",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Kaaba"
+      }
+    }
+  },
+  "qiblaRoughLocationBody": "You are close to {place}, and your phone only knows where you are to within {distance}. Move to an open area, and allow precise location for the app. If you can see {place}, face it directly.",
+  "@qiblaRoughLocationBody": {
+    "description": "Under qiblaExactLocationNeeded when location is on but rough. {place} is a shrine's name (holySite...); {distance} is a formatted distance such as '300 m'. 'Precise location' is the phone's own permission setting.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Kaaba"
+      },
+      "distance": {
+        "type": "String",
+        "example": "40 m"
+      }
+    }
+  },
+  "qiblaFindingExactLocation": "Finding your exact location",
+  "@qiblaFindingExactLocation": {
+    "description": "Large line under the compass, in place of 'Turn right 20°', while the GPS settles."
+  },
+  "qiblaLiveLocation": "Live location, within {distance}",
+  "@qiblaLiveLocation": {
+    "description": "Small line at the bottom of the Qibla page while the phone's position is being followed; {distance} is how accurate it is, such as '5 m'.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "40 m"
+      }
+    }
+  },
   "qiblaUseMyLocation": "Use my location",
   "qiblaTurnOnCompass": "Turn on the compass",
   "qiblaTurnOnCompassBody": "This browser needs your permission before it will report which way the phone is facing.",

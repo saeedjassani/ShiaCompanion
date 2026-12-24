@@ -12,6 +12,8 @@ import '../models/compass_reading.dart';
 import '../services/analytics_service.dart';
 import '../services/compass_service.dart';
 import '../services/location_service.dart';
+import '../services/precise_position_source.dart';
+import '../utils/bearing_certainty.dart';
 import '../utils/geo_utils.dart';
 import '../utils/geomagnetism.dart';
 import '../utils/shared_preferences.dart';
@@ -35,10 +37,18 @@ import 'city_picker.dart';
 /// so magnetic readings can be compared against true bearings, and a dial to
 /// draw the result on.
 class QiblaFinder extends StatefulWidget {
-  const QiblaFinder({super.key, this.compassSource, this.initialTarget});
+  const QiblaFinder({
+    super.key,
+    this.compassSource,
+    this.positionSource,
+    this.initialTarget,
+  });
 
   /// Injected by tests, which have no magnetometer to read.
   final CompassSource? compassSource;
+
+  /// Injected by tests, which have no GPS either.
+  final PrecisePositionSource? positionSource;
 
   /// What to point at instead of the saved choice: the shrine the Ziyarat
   /// Guide was showing. Not saved; picking another target still is.
@@ -107,7 +117,34 @@ class _QiblaFinderState extends State<QiblaFinder> {
   /// How long readings must stay fine before the card goes away again.
   static const Duration _calibrationHideDelay = Duration(milliseconds: 1500);
 
+  /// How long to wait for an exact position before saying it is not coming.
+  static const Duration _firstFixGrace = Duration(seconds: 10);
+
+  /// The first position a phone hands over is often one it remembered, from
+  /// wherever it last looked. One older than [_rememberedFixAge] is held back
+  /// for [_rememberedFixHold], to give a real one the chance to arrive.
+  static const Duration _rememberedFixAge = Duration(seconds: 15);
+  static const Duration _rememberedFixHold = Duration(seconds: 5);
+
+  /// How long a good position outranks a much rougher one arriving after it.
+  /// Indoors the phone alternates between GPS and Wi-Fi, and following every
+  /// Wi-Fi fix would swing the needle about.
+  static const Duration _goodFixLife = Duration(seconds: 15);
+
   late final CompassSource _compass;
+  late final PrecisePositionSource _positionSource;
+  late final AppLifecycleListener _lifecycle;
+
+  /// The phone's own position, followed while the page is open. Null until it
+  /// is known, when the location stored for prayer times stands in for it.
+  PositionFix? _fix;
+  DateTime? _fixReceivedAt;
+  PositionFix? _heldFix;
+  StreamSubscription<PositionFix>? _positions;
+  bool _startingPositions = false;
+  bool _fixOverdue = false;
+  Timer? _fixTimer;
+  Timer? _heldFixTimer;
   final LocationService _location = LocationService.instance;
 
   /// Heading in degrees clockwise from *true* north, already smoothed.
@@ -148,6 +185,13 @@ class _QiblaFinderState extends State<QiblaFinder> {
     // Quietly, with no dialogs: the screen has plenty to show while this runs,
     // and an unprompted permission sheet on open is hostile.
     unawaited(_location.refreshIfStale());
+    _positionSource = widget.positionSource ?? const DevicePositionSource();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => unawaited(_startPositions()),
+      // GPS is expensive: only while someone is looking.
+      onPause: _stopPositions,
+    );
+    unawaited(_startPositions());
     _start();
   }
 
@@ -156,6 +200,8 @@ class _QiblaFinderState extends State<QiblaFinder> {
     _firstReadingTimer?.cancel();
     _calibrationTimer?.cancel();
     unawaited(_subscription?.cancel());
+    _lifecycle.dispose();
+    _stopPositions();
     _location.removeListener(_onLocationChanged);
     _heading.dispose();
     super.dispose();
@@ -165,6 +211,83 @@ class _QiblaFinderState extends State<QiblaFinder> {
     // Coordinates move the target bearing and the declination, both of which
     // are read during build.
     if (mounted) setState(() {});
+  }
+
+  /// Follows the phone's exact position, if the app is already allowed it.
+  Future<void> _startPositions() async {
+    if (_positions != null || _startingPositions) return;
+    _startingPositions = true;
+    final allowed = await _positionSource.isAllowed();
+    _startingPositions = false;
+    if (!mounted || !allowed) return;
+
+    // Back from the background: they may have walked on since.
+    final receivedAt = _fixReceivedAt;
+    if (receivedAt != null &&
+        DateTime.now().difference(receivedAt) > _goodFixLife) {
+      _fix = null;
+    }
+    final openedAt = DateTime.now();
+    setState(() {
+      _fixOverdue = false;
+      _positions = _positionSource.open().listen(
+        (fix) => _onFix(fix, openedAt),
+        onError: (Object error) {
+          debugPrint('Exact position lost: $error');
+          _stopPositions();
+          if (mounted) setState(() => _fix = null);
+        },
+      );
+    });
+    _fixTimer = Timer(_firstFixGrace, () {
+      if (mounted && _fix == null) setState(() => _fixOverdue = true);
+    });
+  }
+
+  void _stopPositions() {
+    _fixTimer?.cancel();
+    _heldFixTimer?.cancel();
+    _heldFixTimer = null;
+    _heldFix = null;
+    unawaited(_positions?.cancel());
+    _positions = null;
+  }
+
+  void _onFix(PositionFix fix, DateTime openedAt) {
+    if (!mounted) return;
+    final now = DateTime.now();
+    // Only at the start: a phone whose clock is wrong stamps every position
+    // as old, and still has to get a direction.
+    final remembered = now.difference(fix.measuredAt) > _rememberedFixAge;
+    if (remembered && now.difference(openedAt) < _rememberedFixHold) {
+      if (_fix != null) return;
+      _heldFix = fix;
+      _heldFixTimer ??= Timer(_rememberedFixHold, () {
+        final held = _heldFix;
+        if (mounted && _fix == null && held != null) _useFix(held);
+      });
+      return;
+    }
+
+    final current = _fix;
+    final receivedAt = _fixReceivedAt;
+    if (current != null &&
+        receivedAt != null &&
+        fix.accuracyMetres > current.accuracyMetres * 2 &&
+        now.difference(receivedAt) < _goodFixLife) {
+      return;
+    }
+    _useFix(fix);
+  }
+
+  void _useFix(PositionFix fix) {
+    setState(() {
+      _fix = fix;
+      _fixReceivedAt = DateTime.now();
+      _heldFix = null;
+      _fixOverdue = false;
+    });
+    if (_hasHeading) _reportAlignment();
   }
 
   void _start() {
@@ -259,7 +382,10 @@ class _QiblaFinderState extends State<QiblaFinder> {
   /// at prayer height rather than stared at.
   void _reportAlignment() {
     final bearing = _targetBearing;
-    if (bearing == null) return;
+    if (bearing == null) {
+      _wasAligned = false;
+      return;
+    }
 
     final aligned =
         relativeBearingDegrees(_heading.value, bearing).abs() <=
@@ -269,7 +395,11 @@ class _QiblaFinderState extends State<QiblaFinder> {
     if (aligned && !kIsWeb) unawaited(HapticFeedback.mediumImpact());
   }
 
-  GeoPoint? get _here {
+  /// Where the phone is. Its own position wins even over a city chosen by
+  /// name: the heading it is compared with is the phone's, not the city's.
+  GeoPoint? get _here => _fix?.point ?? _storedLocation;
+
+  GeoPoint? get _storedLocation {
     final latitude = lat;
     final longitude = long;
     if (latitude == null || longitude == null) return null;
@@ -284,15 +414,37 @@ class _QiblaFinderState extends State<QiblaFinder> {
     return here == null ? 0 : magneticDeclinationDegrees(here);
   }
 
-  double? get _targetBearing {
-    final here = _here;
-    return here == null ? null : initialBearingDegrees(here, _target.location);
+  /// How far [_here] may be from where the reader really is.
+  double get _accuracyMetres {
+    final fix = _fix;
+    if (fix != null) return fix.accuracyMetres;
+    if (_location.isManual) return chosenCityAccuracyMetres;
+    final updatedAt = _location.updatedAt;
+    return storedFixAccuracyMetres(
+      updatedAt == null ? null : DateTime.now().difference(updatedAt),
+    );
   }
 
-  double? get _qiblaBearing {
+  /// The bearing of [site], or null when we are too unsure of where the
+  /// reader stands to give one (see [bearingUncertaintyDegrees]).
+  double? _bearingOf(HolySite site) {
     final here = _here;
-    if (here == null || _target.id == kaaba.id) return null;
-    return qiblaBearingDegrees(here);
+    if (here == null) return null;
+    final uncertainty = bearingUncertaintyDegrees(
+      distanceMetres: greatCircleDistanceKm(here, site.location) * 1000,
+      accuracyMetres: _accuracyMetres,
+    );
+    if (uncertainty > maxBearingUncertaintyDegrees) return null;
+    return initialBearingDegrees(here, site.location);
+  }
+
+  double? get _targetBearing => _bearingOf(_target);
+
+  /// Whether there is a location, but not one good enough to point from.
+  bool get _needsExactLocation => _here != null && _targetBearing == null;
+
+  double? get _qiblaBearing {
+    return _target.id == kaaba.id ? null : _bearingOf(kaaba);
   }
 
   double? get _distanceKm {
@@ -340,8 +492,13 @@ class _QiblaFinderState extends State<QiblaFinder> {
       await chooseCityFlow(context);
     } else {
       await _location.refresh(context: context);
+      await _startPositions();
     }
     if (mounted) setState(() {});
+  }
+
+  Future<void> _useExactLocation() async {
+    if (await _positionSource.request()) await _startPositions();
   }
 
   @override
@@ -353,6 +510,7 @@ class _QiblaFinderState extends State<QiblaFinder> {
     // Location and permission come first: until they are sorted, the dial
     // below cannot be trusted.
     final notices = _notices();
+    final roughLocation = _roughLocationNotice();
     final calibration = _calibrationNotice();
     final dial = ValueListenableBuilder<double>(
       valueListenable: _heading,
@@ -373,12 +531,15 @@ class _QiblaFinderState extends State<QiblaFinder> {
         headingDegrees: heading,
         isLive: _isLive,
         isAligned: _isAlignedAt(heading),
+        isFindingLocation: _needsExactLocation && _positions != null,
       ),
     );
     final stats = ValueListenableBuilder<double>(
       valueListenable: _heading,
       builder: (context, heading, _) => _StatsRow(
-        distanceKm: _distanceKm,
+        // As unknown as the direction, when that is not known either.
+        distanceKm: _needsExactLocation ? null : _distanceKm,
+        isExact: _fix != null,
         targetBearing: _targetBearing,
         headingDegrees: _isLive ? heading : null,
       ),
@@ -386,6 +547,15 @@ class _QiblaFinderState extends State<QiblaFinder> {
     final locationStrip = _LocationStrip(
       location: _location,
       here: _here,
+      // The stored place name, unless the phone turns out to be elsewhere.
+      placeName:
+          _fix != null &&
+              _storedLocation != null &&
+              greatCircleDistanceKm(_fix!.point, _storedLocation!) >
+                  cityLabelReuseRadiusKm
+          ? null
+          : city,
+      liveAccuracyMetres: _fix?.accuracyMetres,
       onRefresh: _refreshLocation,
     );
 
@@ -442,6 +612,7 @@ class _QiblaFinderState extends State<QiblaFinder> {
                         child: column([
                           target,
                           ...notices,
+                          ?roughLocation,
                           ?calibration,
                           stats,
                           locationStrip,
@@ -463,6 +634,7 @@ class _QiblaFinderState extends State<QiblaFinder> {
                     ),
                   ),
                   instruction,
+                  ?roughLocation,
                   ?calibration,
                   stats,
                   locationStrip,
@@ -502,6 +674,20 @@ class _QiblaFinderState extends State<QiblaFinder> {
       );
     }
 
+    if (_needsExactLocation && _positions == null) {
+      notices.add(
+        _NoticeCard(
+          icon: Icons.location_searching,
+          title: context.l10n.qiblaExactLocationNeeded,
+          body: context.l10n.qiblaExactLocationNeededBody(
+            _target.displayName(context.l10n),
+          ),
+          action: context.l10n.qiblaUseMyLocation,
+          onAction: _useExactLocation,
+        ),
+      );
+    }
+
     switch (_status) {
       case _CompassStatus.permissionRequired:
         notices.add(
@@ -537,6 +723,22 @@ class _QiblaFinderState extends State<QiblaFinder> {
     return notices;
   }
 
+  /// Why there is no direction although the phone's position is being
+  /// followed: it is too rough, or is not arriving. Below the dial for the
+  /// same reason as [_calibrationNotice].
+  Widget? _roughLocationNotice() {
+    if (!_needsExactLocation || _positions == null) return null;
+    if (_fix == null && !_fixOverdue) return null;
+    return _NoticeCard(
+      icon: Icons.location_searching,
+      title: context.l10n.qiblaExactLocationNeeded,
+      body: context.l10n.qiblaRoughLocationBody(
+        _target.displayName(context.l10n),
+        formatDistanceKm(_accuracyMetres / 1000, exact: true),
+      ),
+    );
+  }
+
   /// Asks for a figure of eight when readings have stayed coarse. Kept out of
   /// [_notices], which sit above the dial: this one comes and goes while the
   /// phone is being turned, and above the dial it would shove the dial down
@@ -559,11 +761,18 @@ class _LocationStrip extends StatelessWidget {
   const _LocationStrip({
     required this.location,
     required this.here,
+    required this.placeName,
+    required this.liveAccuracyMetres,
     required this.onRefresh,
   });
 
   final LocationService location;
   final GeoPoint? here;
+  final String? placeName;
+
+  /// Set while the phone's position is being followed, when there is nothing
+  /// to update by hand.
+  final double? liveAccuracyMetres;
   final Future<void> Function() onRefresh;
 
   @override
@@ -572,8 +781,13 @@ class _LocationStrip extends StatelessWidget {
     final label = here == null
         ? context.l10n.qiblaLocationUnknown
         : [
-            city,
-            formatCoordinates(here!),
+            placeName,
+            if (liveAccuracyMetres case final accuracy?)
+              context.l10n.qiblaLiveLocation(
+                formatDistanceKm(accuracy / 1000, exact: true),
+              )
+            else
+              formatCoordinates(here!),
           ].whereType<String>().where((part) => part.isNotEmpty).join(' · ');
 
     return Row(
@@ -594,7 +808,9 @@ class _LocationStrip extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (location.isRefreshing)
+        if (liveAccuracyMetres != null)
+          const SizedBox(height: 44)
+        else if (location.isRefreshing)
           const SizedBox.square(
             dimension: 44,
             child: Center(
@@ -685,6 +901,7 @@ class _TurnInstruction extends StatelessWidget {
     required this.headingDegrees,
     required this.isLive,
     required this.isAligned,
+    required this.isFindingLocation,
   });
 
   final HolySite target;
@@ -692,6 +909,9 @@ class _TurnInstruction extends StatelessWidget {
   final double headingDegrees;
   final bool isLive;
   final bool isAligned;
+
+  /// A location is known, and a more exact one is on its way.
+  final bool isFindingLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -704,7 +924,9 @@ class _TurnInstruction extends StatelessWidget {
     String? hint;
 
     if (bearing == null) {
-      message = l10n.qiblaWaitingForLocation;
+      message = isFindingLocation
+          ? l10n.qiblaFindingExactLocation
+          : l10n.qiblaWaitingForLocation;
       color = colors.textMuted;
     } else if (!isLive) {
       message = l10n.qiblaBearingFromNorth(
@@ -754,11 +976,15 @@ class _TurnInstruction extends StatelessWidget {
 class _StatsRow extends StatelessWidget {
   const _StatsRow({
     required this.distanceKm,
+    required this.isExact,
     required this.targetBearing,
     required this.headingDegrees,
   });
 
   final double? distanceKm;
+
+  /// Whether the distance is good to the metre.
+  final bool isExact;
   final double? targetBearing;
   final double? headingDegrees;
 
@@ -770,7 +996,9 @@ class _StatsRow extends StatelessWidget {
         Expanded(
           child: _Stat(
             label: l10n.qiblaDistance,
-            value: distanceKm == null ? '—' : formatDistanceKm(distanceKm!),
+            value: distanceKm == null
+                ? '—'
+                : formatDistanceKm(distanceKm!, exact: isExact),
           ),
         ),
         const SizedBox(width: 8),
@@ -1110,8 +1338,16 @@ class _AboutCompassDialog extends StatelessWidget {
 }
 
 /// `1,204 km` — whole kilometres, grouped, since nothing here is precise to
-/// better than the width of a city and a decimal would imply otherwise.
-String formatDistanceKm(double kilometres) {
+/// better than the width of a city and a decimal would imply otherwise. Below
+/// one, metres if the position is [exact] and `Here` if it is not.
+String formatDistanceKm(double kilometres, {bool exact = false}) {
+  if (exact && kilometres < 1) {
+    return L10n.current.ziyaratGuideMapMetres(
+      NumberFormat.decimalPattern().format(
+        math.min(999, (kilometres * 1000).round()),
+      ),
+    );
+  }
   if (kilometres < 1) return L10n.current.qiblaDistanceHere;
   return L10n.current.distanceKm(
     NumberFormat.decimalPattern().format(kilometres.round()),
