@@ -4,7 +4,8 @@
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push to `master`, every PR, manual | Analysis, tests, web build + visual checks, Android APK, iOS build |
+| `ci.yml` | push to `master`, every PR, manual | Analysis, tests, web build + visual checks, Android APK |
+| `ios-build.yml` | PRs touching `ios/`, `pubspec.yaml`, `pubspec.lock` or the workflow itself, daily, manual | iOS build, unsigned. See "When iOS is built" below |
 | `web-preview.yml` | push to `master`, every PR, manual | Deploys a Firebase preview channel. Never touches production. |
 | `web-release.yml` | push to `master` that changes the version in `pubspec.yaml`, manual | The only workflow that writes to the live site |
 | `smoke-test.yml` | push to `master` that bumps the version in `pubspec.yaml`, manual | Runs the automated smoke crawler integration test on both an iOS Simulator and an Android emulator |
@@ -368,6 +369,20 @@ with the offending path in the message, rather than an unhelpful
 
 Both settings are applied to all three build configurations of the Runner
 target in `Runner.xcodeproj`, and verified by the `ios-xcode-26` CI job.
+
+### When iOS is built
+
+`ios-build.yml` runs on PRs that touch the iOS project or the app's packages,
+once a day on `master`, and by hand (**Actions → iOS build → Run workflow**,
+with any branch). It was a job in `ci.yml`, on every PR and push, until
+2026-12: of the 40 CI runs that failed last, 38 had an iOS job GitHub never
+found a Mac for ("The job was not acquired by Runner"), most of them on
+PRs that changed only text or audio. Such a run says nothing about the code; re-run
+it.
+
+A Dart change that breaks only iOS now shows up in the daily run rather than
+on its PR. Run the workflow by hand on a branch that might, such as one
+calling a platform channel in a new way.
 
 ### Runner labels
 
