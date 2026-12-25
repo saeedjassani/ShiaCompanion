@@ -58,9 +58,8 @@ class LocalizedHadith {
 /// }
 /// ```
 ///
-/// Every hadith has Urdu and Persian; Gujarati only has the ones a
-/// published Gujarati translation covers, so a Gujarati reader is only ever
-/// shown those.
+/// Every hadith has all five languages; one added without a language is never
+/// shown to that language's readers.
 @immutable
 class LocalizedHadithCollection {
   const LocalizedHadithCollection({
@@ -147,11 +146,9 @@ class LocalizedHadithCollection {
   }
 }
 
-/// The languages [localizedHadithAsset] is written for. Any other language
-/// - English, which has its own collection, and French, whose readers also
-/// read zikrs in English until they are translated - gets the English
+/// The languages [localizedHadithAsset] is written for. English has its own
 /// collection.
-const Set<String> localizedHadithLanguages = {'ar', 'ur', 'fa', 'gu'};
+const Set<String> localizedHadithLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
 
 /// Today's hadith in [languageCode], or null outside
 /// [localizedHadithLanguages] or when the collection cannot be read.

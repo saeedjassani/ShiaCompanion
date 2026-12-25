@@ -69,7 +69,7 @@ void main() {
     });
   });
 
-  for (final code in ['ar', 'ur', 'fa', 'gu']) {
+  for (final code in ['ar', 'ur', 'fa', 'gu', 'fr']) {
     test('$code translates every day of events.json, line for line', () async {
       final translations =
           json.decode(File('assets/events_i18n/$code.json').readAsStringSync())
@@ -87,8 +87,14 @@ void main() {
           '\n\n'.allMatches(source).length,
           reason: '$code $key keeps its paragraphs',
         );
-        expect(RegExp('[A-Za-z]').hasMatch(content + title), isFalse,
-            reason: '$code $key has no English left');
+        // French is in Latin letters, so only an untranslated line shows.
+        expect(
+          code == 'fr'
+              ? content == source
+              : RegExp('[A-Za-z]').hasMatch(content + title),
+          isFalse,
+          reason: '$code $key has no English left',
+        );
       }
     });
 

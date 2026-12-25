@@ -27,7 +27,7 @@
   listing the places pilgrims visit (regions -> cities -> shrines), each
   shrine linking its ziyarats in the zikr corpus, with about, burials,
   tips, directions and tappable shrine plans; the guide's text is in all
-  four languages. Left: the owner's device check, the review items the
+  five languages. Left: the owner's device check, the review items the
   doc lists, translations of the restored entries' merits and verses, the
   remaining missing ziyarats (Makkah, Iran, Madinah's graves without
   uids; Najaf and Kufa done 2026-11-15, Mada'in 11-16, Samarra 11-19,
@@ -115,8 +115,7 @@
     legacy "Gujrati" font, decode pending; E8 not in Jafri catalog;
   - merits notes.
 
-- **French: app text, the Quran and twelve famous duas shipped, other
-  content English.**
+- **French: shipped throughout; most zikrs are machine translation.**
   `app_fr.arb`, the Quran collections' notes, the Sajdah rulings, the city
   picker's names and the Wear OS strings are French (reviewed by
   independent agents), and the Quran is Fakhri's Shia translation
@@ -124,9 +123,10 @@
   2026-11-20). Kumayl, Ashura, Tawassul, Kisa, Nudba, Iftitah, Abu Hamza,
   Sabah, Warith, Aal-e-Yasin, Arbaeen and Jamia Kabira are French from
   lechiisme.com's French Mafatih (2026-11-20; WordPress API, reachable
-  from cloud sessions too). Every other zikr, a juz, calendar events,
-  hadith and the Ziyarat Guide read in English: French
-  `readsEnglishWhereUntranslated` (see "French" in `docs/TRANSLATIONS.md`).
+  from cloud sessions too). The other zikrs, the calendar events, the
+  hadith of the day and the Ziyarat Guide are machine translation
+  (2026-12-25); anything untranslated reads in English
+  (`readsEnglishWhereUntranslated`, "French" in `docs/TRANSLATIONS.md`).
   Left:
   - the owner's call on the rights to Fakhri and to the French Mafatih:
     neither lenoblecoran.fr nor lechiisme.com states a licence, and
@@ -137,8 +137,7 @@
     Adeela, the fifteen Munajat, Arafah, Sahifa Sajjadiya...);
   - a French reader's look at the looser book renderings the drafts kept
     (listed in SOURCES.md);
-  - the surahs' merits notes (113, ~14,000 words): hidden in French, as in
-    every other language, until translated;
+  - French files for E98, E145 and G32;
   - French weekly phrases are lower case (`occasionWeekly`...) and each
     label's clause gets its capital from `capitalizeFirst`; a day of the
     month goes through `dayOfMonthLabel` (`1er` in French), a civil

@@ -68,6 +68,18 @@ void main() {
     }
   });
 
+  test('French reads its own translation, with its reference', () {
+    expect(localizedHadithLanguages, contains('fr'));
+    for (var day = 20000; day < 20000 + collection.general.length; day++) {
+      final hadith =
+          collection.pick('fr', useMuharramQuotes: false, day: day)!;
+      expect(hadith.translation, isNotEmpty);
+      expect(hadith.attribution, isNotEmpty);
+      expect(hadith.source, isNotEmpty);
+      expect(RegExp('[\u0600-\u06ff]').hasMatch(hadith.translation!), isFalse);
+    }
+  });
+
   test('English has no translation here, so keeps its own', () {
     expect(collection.pick('en', useMuharramQuotes: false, day: 1), isNull);
   });
