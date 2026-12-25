@@ -2312,5 +2312,68 @@
       "label": "Dua for the 23rd Night of Ramazan",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "AA32": [
+    {
+      "file": "aa32_audhu-bijalali-wajhik_abdulhai-qambar_96k.mp3",
+      "label": "Dua A'udhu bi-Jalali Wajhik",
+      "reciter": "AbdulHai Qambar"
+    },
+    {
+      "file": "aa32_allahumma-addi-anna_duas-org_96k.mp3",
+      "label": "Allahumma Addi Anna",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa32_allahumma-innaka-qulta_mirza-hussein-kazim_96k.mp3",
+      "label": "Dua Allahumma Innaka Qulta",
+      "reciter": "Mirza Hussein Kazim"
+    },
+    {
+      "file": "aa32_ya-mulayyin-al-hadid_duas-org_96k.mp3",
+      "label": "Dua Ya Mulayyin al-Hadid",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa32_ya-mulij-al-layl_duas-org_96k.mp3",
+      "label": "21st Night: Ya Mulij al-Layl",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA34": [
+    {
+      "file": "aa34_dua-for-imam-mahdi_abather_96k.mp3",
+      "label": "Dua for Imam al-Mahdi",
+      "reciter": "Abather Alhalwachi"
+    },
+    {
+      "file": "aa34_dua-life-provision-fortune_duasorg_96k.mp3",
+      "label": "Dua for Life, Provision & Fortune",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa34_dua-among-pilgrims_duasorg_96k.mp3",
+      "label": "Dua to Be among the Pilgrims",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa34_dua-ya-batinan_duasorg_96k.mp3",
+      "label": "Dua Ya Batinan fi Zuhurihi",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA37": [
+    {
+      "file": "aa37_duas-org_96k.mp3",
+      "label": "Dua for the 25th Night of Ramazan",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA38": [
+    {
+      "file": "aa38_muhammad-rizwan_96k.mp3",
+      "label": "Dua for the 26th Night of Ramazan",
+      "reciter": "Maulana Muhammad Rizwan"
+    }
   ]
 }
