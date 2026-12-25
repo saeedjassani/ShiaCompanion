@@ -10,7 +10,7 @@
 | `web-release.yml` | push to `master` that changes the version in `pubspec.yaml`, manual | The only workflow that writes to the live site |
 | `smoke-test.yml` | push to `master` that bumps the version in `pubspec.yaml`, manual | Runs the automated smoke crawler integration test on both an iOS Simulator and an Android emulator |
 | `internal-testing.yml` | manual only | Builds any branch, commit or PR and uploads it to TestFlight and/or the Play internal testing track, or the Wear OS app to Play's Wear OS internal track. Never submits anything for review. |
-| `android-widgets.yml` | PRs and pushes touching the Android home-screen widgets, manual | Robolectric renders and places every widget on SDK 29-36, then an emulator per API level 29-36 hosts each one in a real `AppWidgetHost`. See "Android home-screen widgets" below |
+| `android-widgets.yml` | PRs and pushes touching the Android home-screen widgets, manual | Robolectric renders and places every widget on SDK 24-36, then an emulator per API level (24, 26 and 28-36) hosts each one in a real `AppWidgetHost`. See "Android home-screen widgets" below |
 | `wear.yml` | PRs and pushes touching the Wear OS app, manual | Tests, lint, screenshots and an unsigned release build of `android/wear`. Uploads nothing; see `docs/WEAR_OS.md` |
 | `rules-deployed.yml` | push to `master`, PRs touching the rules, daily, manual | Fails when the live Firestore rules differ from `firestore.rules`. Read-only, never deploys. |
 
@@ -301,10 +301,10 @@ and a Glance session before `AppWidgetManager.updateAppWidget()` replaces the
 launcher's loading spinner (the `initialLayout`), and each of those steps
 differs between Android versions.
 
-- `WidgetRenderTest` (Robolectric, SDK 29-36): composes every widget at six
+- `WidgetRenderTest` (Robolectric, SDK 24-36): composes every widget at six
   launcher sizes, before and after the app has published data and in a
   published colour palette, and inflates the RemoteViews as a host would.
-- `WidgetPlacementTest` (Robolectric, SDK 29-36): binds widget ids, sends
+- `WidgetPlacementTest` (Robolectric, SDK 24-36): binds widget ids, sends
   each receiver `APPWIDGET_UPDATE` and waits for the spinner to go, then has
   the app publish and refresh (`refreshAll`, as `refreshWidgets` does) and
   checks the placed widgets pick the data up.

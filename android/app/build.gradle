@@ -47,7 +47,7 @@ android {
 
     defaultConfig {
         applicationId "com.developer110.shiacompanion"
-        minSdkVersion 29
+        minSdkVersion 24
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
