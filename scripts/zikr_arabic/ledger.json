@@ -1,10 +1,70 @@
 {
+ "AA11": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AA13": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AG14": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AG18": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AG5": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AG6": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AG8": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AH2": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AH5": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AI3": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AJ2": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AK5": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AK6": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AL15": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
+ "AL6": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
  "E1": {
   "date": "2026-08-22",
   "state": "applied"
  },
  "E10": {
-  "date": "2026-08-22",
+  "date": "2026-12-25",
   "state": "applied"
  },
  "E11": {
@@ -27,12 +87,16 @@
   "date": "2026-08-22",
   "state": "applied"
  },
+ "E155": {
+  "date": "2026-12-25",
+  "state": "applied"
+ },
  "E16": {
   "date": "2026-08-22",
   "state": "applied"
  },
  "E17": {
-  "date": "2026-08-22",
+  "date": "2026-12-25",
   "state": "applied"
  },
  "E18": {
@@ -60,7 +124,7 @@
   "state": "applied"
  },
  "E23": {
-  "date": "2026-08-22",
+  "date": "2026-12-25",
   "state": "applied"
  },
  "E24": {
@@ -152,7 +216,7 @@
   "state": "applied"
  },
  "E45": {
-  "date": "2026-08-22",
+  "date": "2026-12-25",
   "state": "applied"
  },
  "E46": {

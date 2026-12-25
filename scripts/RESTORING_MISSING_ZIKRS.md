@@ -1174,7 +1174,7 @@ Friday prayers), F36, F37, F42, F50, F61, F63, F65.
 - **Pipeline gotchas hit here:** `normalize.py`'s `لاَ -> لَا` rule turns the
   duas.org article `ٱلاَرْض` into `الَارْض` (fatha moved onto the article
   lam) - rewrite those to `الْاَرْض` afterwards; `silah.py` again marked
-  plural pronouns (`لَهٗمْ`), and source text had ṣilah marks before hamzat
+  plural pronouns (`لَهٗمْ`) (both tools fixed 2026-12-25), and source text had ṣilah marks before hamzat
   al-waṣl (`بِهٖ الْجِبَالَ`). Use `batch.py plan` to apply `silah.py`'s fixes -
   its own `--json` output is not in `apply_patch.js`'s format.
 

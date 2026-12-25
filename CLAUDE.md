@@ -86,6 +86,13 @@
   `test/zikr_source_check_test.dart` fails on anything new it flags until
   you accept it with `source_check.py . baseline` (see "The check" there).
 
+- **Zikr Arabic proofreading: 161 entries left.** The `zikr-arabic` skill's
+  pass over the corpus. The 16 worst entries and four that had been restored
+  since their pass were done on 2026-12-25; the Quran surahs are done. Left:
+  mostly entries with a handful of fixes each
+  (`python3 -I scripts/zikr_arabic/batch.py status`, then `next`), and the
+  hamzas with no vowel, which need the owner (49 of them in AL11).
+
 - **Sahifa Sajjadiya (2026-11-12): in the app, a few readings to check.**
   The 54 supplications are a group at the top of Duas (`E~AS0`, opening
   the `AS` list). AS2-AS54 are Arabic and Chittick's English from the
