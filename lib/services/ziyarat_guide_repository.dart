@@ -10,7 +10,7 @@ import '../models/ziyarat_guide.dart';
 const String ziyaratGuideAssetPath = 'assets/ziyarat_guide.json';
 
 /// The languages `assets/ziyarat_guide_i18n/` translates the guide into.
-const Set<String> ziyaratGuideLanguages = {'ar', 'ur', 'fa', 'gu'};
+const Set<String> ziyaratGuideLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
 
 String ziyaratGuideTranslationPath(String languageCode) =>
     'assets/ziyarat_guide_i18n/$languageCode.json';
@@ -51,8 +51,8 @@ class ZiyaratGuideRepository {
   }
 
   static Future<ZiyaratGuide> _load(String language, AssetBundle bundle) async {
-    // A language the guide is not translated into (French) reads it in
-    // English rather than with its prose hidden.
+    // A language the guide is not translated into reads it in English
+    // rather than with its prose hidden.
     final code = ziyaratGuideLanguages.contains(language) ? language : 'en';
     final source =
         json.decode(await bundle.loadString(ziyaratGuideAssetPath)) as Map;
