@@ -55,6 +55,12 @@ class ParsedZikrContent {
   /// marker.
   final Set<int> headingLines;
 
+  /// The short instructions that lead straight into a verse - "Then say 100
+  /// times:" - which the reader draws bolder, so someone reciting does not
+  /// miss them. Longer notes and prose that no verse follows are left out:
+  /// a page of bold is no easier to follow than a page of plain text.
+  final Set<int> leadInLines;
+
   /// The triplet each member line belongs to, keyed by every one of its
   /// member indexes so a lookup works from the Arabic line, its
   /// transliteration or its translation alike. Lines that stand on their own
@@ -94,6 +100,7 @@ class ParsedZikrContent {
     required this.transliCodes,
     required this.translaCodes,
     this.headingLines = const {},
+    this.leadInLines = const {},
     this.groupForLine = const {},
     this.segments = const [],
     this.translatedLines = const {},
@@ -159,6 +166,7 @@ class ParsedZikrContent {
       transliCodes: transliCodes,
       translaCodes: translaCodes,
       headingLines: headingLines,
+      leadInLines: leadInLines,
       groupForLine: groupForLine,
       segments: segments,
       translatedLines: translated,
@@ -174,6 +182,11 @@ class ZikrContentParser {
   /// heading is drawn as one, listed in the reader's Sections menu, and shown
   /// without the marker everywhere. docs/ZIKR_STRUCTURE.md, "Headings".
   static const headingMarker = '## ';
+
+  /// The longest a line can be, as shown, and still count as one of
+  /// [ParsedZikrContent.leadInLines]. Measured on the English, so a line is
+  /// drawn the same way in every language.
+  static const maxLeadInLength = 80;
 
   /// [line] without its [headingMarker], if it has one.
   static String stripHeadingMarker(String line) =>
@@ -257,12 +270,30 @@ class ZikrContentParser {
       }
     }
 
+    final leadInLines = <int>{};
+    for (final arabicIndex in arabicCodes) {
+      var i = arabicIndex - 1;
+      while (i >= 0 && split[i].isEmpty) {
+        i--;
+      }
+      if (i < 0 ||
+          arabicCodes.contains(i) ||
+          transliCodes.contains(i) ||
+          translaCodes.contains(i) ||
+          headingLines.contains(i)) {
+        continue;
+      }
+      final shown = parseLineSegments(split[i]).map((s) => s.text).join();
+      if (shown.length <= maxLeadInLength) leadInLines.add(i);
+    }
+
     return ParsedZikrContent(
       lines: split,
       arabicCodes: arabicCodes,
       transliCodes: transliCodes,
       translaCodes: translaCodes,
       headingLines: headingLines,
+      leadInLines: leadInLines,
       groupForLine: groupForLine,
       segments: segments,
     );
