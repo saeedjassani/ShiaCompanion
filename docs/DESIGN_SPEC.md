@@ -232,7 +232,18 @@ Top to bottom, each section hidden when it has nothing to show:
    loads the zikr index alongside Firebase start-up and restores the Hijri
    adjustment and location before `runApp`, and the index is loaded once
    per run, never reset.
-4. **Continue** — up to 4 cards, newest first: the Khatm read last and a
+4. **Aamaal** — under Today, on a special night or day: a card with its
+   **TONIGHT** or **TODAY** tag, name, "2 of 6 done", up to four of its main
+   acts to tick, and **See all** → Aamaal Tracker. In Rajab, Shaban, Ramazan and
+   the first ten days of Dhul Hijjah, the month's acts for this part of the day
+   instead; nothing the rest of the year. Its close button hides that one
+   night, day or month (with Undo).
+   Then **Daily Aamaal**, only for a reader who started a list: a header
+   (title, "2 of 5 done" or a green "All done", chevron → its page) over 34 px
+   circles with the names under them, five across on a phone, fewer at a large
+   text size, up to eight on a wide screen. A tap ticks or unticks. More than
+   ten end in a "3 more" cell. "Show on Home" on its edit page turns it off.
+5. **Continue** — up to 4 cards, newest first: the Khatm read last and a
    surah left part-way outside any Khatm (`RecitationTrackerManager`, a
    card each), dua bookmark (`ZikrBookmarksManager`), library chapter
    (`LibraryProgressStore`). Under Today. On a phone a sideways strip of
@@ -241,7 +252,7 @@ Top to bottom, each section hidden when it has nothing to show:
    verse), a Quran track's progress a 3px hairline along the card's foot.
    From the tablet breakpoint up, two full cards to a row with caption,
    two-line title, subtitle and progress bar.
-5. **Shortcuts** — no heading. Up to 11 user-picked + fixed **All
+6. **Shortcuts** — no heading. Up to 11 user-picked + fixed **All
    features**, four to a row: two rows for up to 7 picks, a third from 8
    (no rows setting; the grid grows with the picks). Edited from **Edit
    shortcuts** on All features, which opens the editor sheet
@@ -257,15 +268,15 @@ Top to bottom, each section hidden when it has nothing to show:
    the reader's picks first in their order, then the rest in All features
    order, and no All features tile (nothing is left to pick; the order is
    the one saved on a phone or a smaller window).
-6. **Next event** — the prayer card's last row, not a section: the next
+7. **Next event** — the prayer card's last row, not a section: the next
    event from `buildUpcomingCalendarWidgetEvents`, counted from the Islamic
    day in effect. Date box, "In 9 days · 5 Jumada al-Awwal" (or
    "Tomorrow · …"), the title; two events on one day come joined in one
    title. While the event's day is the one in effect the row turns gold
    and says **TODAY**, or **TONIGHT** from Maghrib on its eve. Tap →
    Calendar.
-7. **Hadith of the day** — full text, source, Share button.
-8. **Get the app** — web only: a card with the official App Store and
+8. **Hadith of the day** — full text, source, Share button.
+9. **Get the app** — web only: a card with the official App Store and
    Google Play badges (both, whatever the browser), last on a phone;
    from the tablet breakpoint up it and the hadith each go under whichever
    column is shorter (`BalancedColumns`).
@@ -587,6 +598,84 @@ the iPhone takbir.
   progress shows its bar and Stop; the rest a remove button), the older
   recordings card, and "Remove all downloads" in danger text.
 
+### Aamaal Tracker
+The recommended acts of special nights, days and months, to tick off. The
+content and its rules are in `docs/AAMAAL_TRACKER.md`. No streaks, no scores
+and nothing in red, here or in Daily Aamaal.
+
+- **Page:** tonight's or today's occasion (a gold **TONIGHT** or **TODAY** tag,
+  its name, what it is known for, "2 of 6 done") over its main acts, the rest
+  behind "7 more"; then the month's acts for this part of the day, with
+  **Whole month**; **Coming up** (four, and **All special days and nights**);
+  **Just passed** (the last ten days, still open to tick); links to Daily
+  Aamaal, the reader's Khatm (where it has got to, or **Start a Khatm**),
+  **Past aamaal** once anything was ticked, and Qaza Tracker; the **Show on
+  Home** switch.
+- **A row:** its circle ticks it, the row opens the text or the tab that
+  explains it. An act from under "more" adds to both numbers of "2 of 6", so
+  doing extra never looks like falling short.
+- **Something said many times over** (any act with a number, but for a prayer's
+  rakaat) opens a counter instead of its text: the words, a panel that counts
+  one a tap, "340 of 1,000" with "100 today" where it runs over a month, −1,
+  and **Add 10** or **Add 100** (with Undo) for someone counting on beads.
+  Reaching the number ticks it; the circle still ticks it without counting.
+  Beep and vibration follow the Tasbeeh's settings. **Text and instructions**
+  opens the zikr. What was begun shows its count under it in the list, and
+  stays out of "more".
+- **One in place of another** (the tasbih for a day of Rajab not fasted) sits
+  right under it, never behind "more". Ticking either unticks the other, and
+  the two count as one.
+- **Past aamaal** (also linked from My Stats): by Hijri year, the months
+  ("18 days ticked · 12 fasts kept") and the nights and days something was
+  ticked in, latest first. Each opens as it was and can still be corrected.
+  Nights and months with nothing ticked are not listed.
+- **An occasion's page:** the same list. One to come can be read, not ticked.
+- **A month's page:** the last seven days as rings, the picked day's acts under
+  **Each day**, **Each night** and **Any time in the month**, and how many fasts
+  were kept (a day counted once, whichever list it was ticked in).
+- **When:** a night runs from Maghrib on its eve to Fajr. A day runs from Fajr
+  and stays until midnight, as a fast is ticked once it is over. Months turn
+  at Maghrib.
+- **Ticks** are kept by Hijri year and occasion ("1448/ramazan-19-night"), not
+  by civil date, so two phones whose moon was sighted a day apart agree. They
+  live in, and sync with, Daily Aamaal's document, and are kept some three
+  years. A count is kept per day, so two devices used on different days add up;
+  on the same day the later count wins. Counting
+  is sent once, on leaving the counter, not at every tap.
+
+### Daily Aamaal
+The reader's own list for every day, opened from Aamaal Tracker. **Off until
+they start it**, and nothing on Home offers it (owner, 2026-12-25). **The five
+daily prayers are not on it by themselves**: they are obligatory and taken as
+prayed. A reader who wants them adds them in one tap from the suggestions, and
+Qaza Tracker covers missed ones. A day not finished is only a ring less full.
+
+- **Page:** the date under the title, **Edit** top-right; a card of the last
+  seven days, each its date in a ring that fills with the day, with arrows
+  to the weeks before (a past day can be picked and still ticked); "2 of 5
+  done"; then one card with a row per item: circle, name, chevron. A row
+  with somewhere to go (a dua, the Quran, the tasbeeh, Today's Recitations)
+  opens it and only its circle ticks; any other ticks from anywhere on it.
+  Under the list, one line saying finished readings are ticked by
+  themselves and, signed out, a line offering **Sign in**.
+- **The day runs from Fajr to Fajr** (4 am without a location), so a dua or
+  the night prayer after midnight counts for the evening it belongs to; the
+  page says so between midnight and Fajr.
+- **A new list:** Tasbih al-Zahra, Quran, Dua or ziyarat (any one of Today's
+  Recitations), Salawat, Istighfar.
+- **Edit list:** **Add to my list** (any zikr from the app, the reader's own
+  words, or one-tap suggestions: Night prayer, Sadaqah, Friday ghusl, Dua
+  Ahad, Ziyarat Ashura, Ziyarat Warith, Kumayl on Thursdays, Nudba on
+  Fridays), remove (with Undo), drag to reorder, tap a line to choose its
+  weekdays, and the **Show on Home** switch. Changes save as they are made.
+- **Ticked by the app:** finishing a zikr, reading Quran and counting a full
+  tasbih tick their lines. Never one the reader unticked that day.
+- **Sync:** local first, so it works offline and signed out; signed in, the
+  list is one small document (`users/{uid}/stats/daily_aamaal`), written a
+  few seconds after the last tick and read when the app is opened, at most
+  every ten minutes. Two devices' changes are merged tick by tick, the later
+  one winning; signing in adds what was kept while signed out.
+
 ### My Stats
 Streak card (days in a row, the best, today's state in words with a tick),
 History card (Zikrs / Verses / Qaza chips, one bar per day with its value
@@ -705,7 +794,7 @@ the window:
 
 - **720 — one column** (`largeTitlePageWidth`, the default): forms,
   settings-like lists and tools — Azan, Zikr reminders and their form,
-  Playlists, Downloads, Flights, About, News, Account, All features,
+  Playlists, Downloads, Daily Aamaal, Flights, About, News, Account, All features,
   Tasbeeh, Rakaat. Lines stay readable and a row's switch stays near its
   label.
 - **1120 — wide** (`widePageWidth`, Home's width): pages with more to show
@@ -730,7 +819,7 @@ Recitations' groups).
 **Dashboards go two columns** at the same 880 (`WideColumns`), most-used
 on the left:
 
-- **Home** — prayer card, Today, Continue · Shortcuts, with the hadith
+- **Home** — prayer card, Today, Daily Aamaal, Continue · Shortcuts, with the hadith
   and Get the app (web) each under the shorter column so the two end
   level (from 600 already; see Home).
 - **Settings** — the sign-in card, Appearance, Prayer times · Notifications,

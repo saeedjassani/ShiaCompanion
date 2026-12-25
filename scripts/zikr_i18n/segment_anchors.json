@@ -8523,7 +8523,7 @@
     "e:placeacopyoftheholyquranonthehea",
     "a:اللهمبحقهذاالقرانوبحقمنارسلتهبه",
     "a:وبحقكلمومنمدحتهفيهوبحقكعليهمفلاا",
-    "e:thenrepeattentimes",
+    "e:thensayeachofthesetentimes",
     "a:بكيااللهبمحمدبعليبفاطمهبالحسنبال",
     "e:oneshouldthenprayalmightyallahfo",
     "e:duaamsaytulakaabdan",
@@ -8798,6 +8798,7 @@
     "e:themostfamiliarformoftheprayer",
     "e:asforthefirsttwentynightsoframaz",
     "e:toexplaineightunitsshouldbeoffer",
+    "e:oneachofthelasttennightsthirtyun",
     "e:thetotalisthussevenhundredunitsa",
     "e:thesethreehundredunitsshouldbeof",
     "e:onehundredunitsshouldbeofferedat",
@@ -10450,7 +10451,7 @@
     "a:سبحاناللهوالحمدلله",
     "a:ولاالهالااللهواللهاكبر",
     "e:recitesurahaltawheeda116ayatalku",
-    "e:recite100times",
+    "e:recite10times",
     "a:لاالهالااللهوحدهلاشريكله",
     "a:لهالملكولهالحمديحييويميت",
     "a:ويميتويحييوهوحيلايموت",
@@ -36463,6 +36464,7 @@
   ],
   "X10": [
     "e:1stofrajab",
+    "e:fastandperformghuslonthefirstofr",
     "e:onthefirstofrajaboffertenunitsof",
     "e:ineachunitrecitesurahalfatihaha5",
     "e:afterthetaslimraiseyourhandsandr",
@@ -36490,6 +36492,7 @@
     "a:ولاينفعذاالجدمنكالجد",
     "e:thenpassyourhandsoveryourface",
     "e:lastdayofrajab",
+    "e:fastandperformghuslonthelastdayo",
     "e:onthelastdayofrajabofferthelastt",
     "e:ineachunitrecitesurahalfatihaha5",
     "e:afterthetaslimraiseyourhandsandr",
@@ -37235,7 +37238,7 @@
     "e:fastingprayerstawhid",
     "e:fastonthursdayfridayandsaturdayi",
     "e:inrajabrecitesurahaltawhida11610",
-    "e:ononenightinrajabrecitesurahalta",
+    "e:ononenightinrajabofferatwounitpr",
     "e:onadayyoufastinrajabofferafourun",
     "e:ononenightinrajabofferatenunitpr",
     "e:prayeronfridays",
@@ -37630,7 +37633,7 @@
   ],
   "Y6": [
     "e:observefastingonthefirstdayofsha",
-    "e:observefastingonthreedaysinshaba"
+    "e:observefastingonthefirstthreeday"
   ],
   "Y7": [
     "e:birthdayduaofimamhusaynas",
