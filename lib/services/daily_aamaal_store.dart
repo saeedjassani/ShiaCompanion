@@ -127,6 +127,12 @@ class DailyAamaalStore extends ChangeNotifier {
   static String _pulledKey(String userId) => 'daily_aamaal_pulled_ms_$userId';
 
   static const Duration pushDelay = Duration(seconds: 8);
+
+  /// After a count rather than a tick. A surah said a hundred times is a tap
+  /// every quarter of a minute, and each would be a write of its own: this
+  /// outlasts the longest of them, so that one sitting is one write, sent as
+  /// the counter closes or the app goes to the background.
+  static const Duration countPushDelay = Duration(minutes: 3);
   static const Duration pullInterval = Duration(minutes: 10);
 
   /// How often to look for a list started on another device, for an account
@@ -219,7 +225,10 @@ class DailyAamaalStore extends ChangeNotifier {
     ]);
   }
 
-  Future<void> _apply(DailyAamaal Function(DailyAamaal state) change) async {
+  Future<void> _apply(
+    DailyAamaal Function(DailyAamaal state) change, {
+    Duration pushAfter = pushDelay,
+  }) async {
     if (!SP.isInitialized) return;
     _ensureLoaded();
     final next = change(_state);
@@ -228,7 +237,7 @@ class DailyAamaalStore extends ChangeNotifier {
     _changes++;
     notifyListeners();
     await _save();
-    _schedulePush();
+    _schedulePush(pushAfter);
   }
 
   // ---------------------------------------------------------------------------
@@ -286,7 +295,7 @@ class DailyAamaalStore extends ChangeNotifier {
         return isReached == (before >= goal)
             ? counted
             : _markOccasion(counted, key, act.id, isReached);
-      });
+      }, pushAfter: countPushDelay);
 
   /// How often [act] of [key] has been counted today.
   int occasionCountToday(String key, AamaalAct act) =>

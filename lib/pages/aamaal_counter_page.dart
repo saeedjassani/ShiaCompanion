@@ -58,6 +58,7 @@ class _AamaalCounterPageState extends State<AamaalCounterPage> {
 
   @override
   void dispose() {
+    unawaited(_store.flush());
     if (_countedThisSession > 0) {
       unawaited(
         AnalyticsService.feature(

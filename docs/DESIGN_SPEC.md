@@ -626,7 +626,8 @@ and nothing in red, here or in Daily Aamaal.
   by civil date, so two phones whose moon was sighted a day apart agree. They
   live in, and sync with, Daily Aamaal's document, and are kept some three
   years. A count is kept per day, so two devices used on different days add up;
-  on the same day the later count wins.
+  on the same day the later count wins. Counting
+  is sent once, on leaving the counter, not at every tap.
 
 ### Daily Aamaal
 The reader's own list for every day, opened from Aamaal Tracker. **Off until

@@ -5,6 +5,7 @@ import 'package:firebase_auth_platform_interface/firebase_auth_platform_interfac
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
+import 'package:shia_companion/models/aamaal_plan.dart';
 import 'package:shia_companion/models/daily_aamaal.dart';
 import 'package:shia_companion/services/daily_aamaal_store.dart';
 import 'package:shia_companion/utils/aamaal_day.dart';
@@ -99,6 +100,28 @@ Future<void> main() async {
     final other = await launch(fresh: true);
     await other.sync();
     expect(other.state.occasion('1448/a').isDone('ghusl'), isTrue);
+  });
+
+  testWidgets('a surah counted slowly a hundred times is one write', (
+    tester,
+  ) async {
+    auth.userId = 'a';
+    const act = AamaalAct(id: 'tawhid', kind: AamaalActKind.surah, times: 100);
+    for (var i = 0; i < 100; i++) {
+      await store.countOccasion('1448/a', act, 1);
+      await tester.pump(const Duration(seconds: 20));
+    }
+    expect(firestore.transactions, 0);
+    // As the counter closes.
+    await store.flush();
+    expect(firestore.transactions, 1);
+    await tester.pump(const Duration(minutes: 10));
+    expect(firestore.transactions, 1);
+
+    // Left open and put down, it is sent all the same.
+    await store.countOccasion('1448/a', act, 1);
+    await tester.pump(const Duration(minutes: 4));
+    expect(firestore.transactions, 2);
   });
 
   test('a run of ticks goes up as one write', () async {
