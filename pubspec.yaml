@@ -84,6 +84,8 @@ flutter:
   generate: true
 
   assets:
+    - assets/aamaal_tracker.json
+    - assets/aamaal_tracker_i18n/
     - assets/airports.tsv
     - assets/cities.tsv
     - assets/cities_ar.tsv

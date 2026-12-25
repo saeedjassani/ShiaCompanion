@@ -13,6 +13,7 @@ import 'package:shia_companion/data/retired_zikr_redirects.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/data/universal_data.dart';
 import 'package:shia_companion/services/activity_stats_store.dart';
+import 'package:shia_companion/services/daily_aamaal_store.dart';
 import 'package:shia_companion/services/analytics_service.dart';
 import 'package:shia_companion/services/mistake_report_service.dart';
 import 'package:shia_companion/services/rating_prompt_service.dart';
@@ -608,6 +609,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     unawaited(
       ActivityStatsStore.instance.recordZikrCompleted(widget.item.getUId()),
     );
+    unawaited(DailyAamaalStore.instance.recordRecited(widget.item.getUId()));
   }
 
   /// Records the reader's place in their recitation - but only once they have
@@ -801,6 +803,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// call repeatedly - an unchanged range is a no-op in the manager.
   void _flushRecitationProgress({bool syncRemote = true}) {
     if (_recitedRangesThisSession.isEmpty) return;
+    unawaited(DailyAamaalStore.instance.recordQuranRead());
 
     for (final touched in _recitedRangesThisSession.entries) {
       final surah = touched.key;

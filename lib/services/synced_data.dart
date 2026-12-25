@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'activity_stats_store.dart';
+import 'daily_aamaal_store.dart';
 import 'favorites_manager.dart';
 import 'prayer_preferences_sync_service.dart';
 import 'preferences_sync_service.dart';
@@ -22,7 +23,7 @@ class SyncedData {
   ///
   /// They read separate documents and none waits on another, so side by
   /// side they take as long as the slowest rather than the sum - one after
-  /// another, eight reads of up to 8 seconds each held up the Azan schedule
+  /// another, nine reads of up to 8 seconds each held up the Azan schedule
   /// and the home screen widgets behind them for over a minute on a bad
   /// connection. One that fails is logged and the others carry on.
   static Future<void> pullAll({bool force = false}) async {
@@ -53,6 +54,10 @@ class SyncedData {
       _guarded(
         'verse notes',
         () => VerseNotesManager.instance.loadNotes(force: force),
+      ),
+      _guarded(
+        'daily aamaal',
+        () => DailyAamaalStore.instance.sync(force: force),
       ),
       _guarded('preferences', PreferencesSyncService.instance.pullOrSeed),
       _guarded(

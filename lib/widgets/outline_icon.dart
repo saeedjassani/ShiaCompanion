@@ -64,6 +64,7 @@ enum OutlineGlyph {
   slideshow,
   expand,
   collapse,
+  checklist,
 }
 
 class OutlineIcon extends StatelessWidget {
@@ -666,6 +667,19 @@ class _OutlinePainter extends CustomPainter {
           ..moveTo(4.5, 15)
           ..lineTo(9, 15)
           ..lineTo(9, 19.5);
+      case OutlineGlyph.checklist:
+        // Two ticked lines and one still open.
+        return Path()
+          ..moveTo(3.5, 6)
+          ..lineTo(5.2, 7.7)
+          ..lineTo(8.3, 4.4)
+          ..moveTo(3.5, 12.5)
+          ..lineTo(5.2, 14.2)
+          ..lineTo(8.3, 10.9)
+          ..addPath(_circle(5.8, 19, 1.7), Offset.zero)
+          ..addPath(_line(12, 6, 20.5, 6), Offset.zero)
+          ..addPath(_line(12, 12.5, 20.5, 12.5), Offset.zero)
+          ..addPath(_line(12, 19, 20.5, 19), Offset.zero);
       case OutlineGlyph.pencil:
         return Path()
           ..moveTo(4, 20)
