@@ -840,9 +840,8 @@ class _MyHomePageState extends State<MyHomePage>
       useMuharramQuotes: useMuharramQuotes,
       day: hadithDayNumber(),
     );
-    // Only languages without a collection of their own (English, French)
-    // get the English one: anyone else sees their own language or, if it
-    // cannot be read, no hadith at all.
+    // Only English gets the English collection: anyone else sees their own
+    // language or, if it cannot be read, no hadith at all.
     final english = localizedHadithLanguages.contains(language)
         ? ''
         : await loadDailyHadith(

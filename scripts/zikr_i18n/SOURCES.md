@@ -3228,7 +3228,7 @@ and read by independent agents; Quran verses are the app's Fakhri text.
 Arabic instructions (2026-12-23): the 310 instruction lines and tab labels
 that Arabic readers did not see, in 33 entries (AA18 ... Y11), are
 machine-drafted from the English and read against the Arabic Mafatih by an
-independent agent. Arabic now lacks only merits.
+independent agent. Arabic then lacked only merits (see the 2026-12-25 review).
 
 From 2026-11-27 the owner machine-translated zikrs that no published source
 covers, with Gemini 4 Hydrogen (High) via Antigravity, translating each
@@ -3350,6 +3350,40 @@ wrong person; Najafi's Urdu Mafatih has the same pattern).
 The owner chose the Gujarati house spellings મોહમ્મદ, રહેમત and ઇમામ
 (over મુહમ્મદ, રહમત and ઈમામ); every Gujarati file now uses them (see
 "Gujarati" in `docs/TRANSLATIONS.md`).
+
+### Independent review of batches 49 and 56-84 (2026-12-25)
+
+These batches added Persian merits for A5-A61, Arabic merits for ~300
+entries (173 still have none), the merits of E27 and I62, audio labels in
+every language, and French for the calendar events, the hadith of the day
+and the Ziyarat Guide. French for the 29 restored zikrs is #629's, not
+batch 57's. Automated checks over every merits text found no changed
+segments, and links and numbers that match the English.
+
+Five fresh reviewers (opus) read a sample from every batch: 126 Arabic
+merits texts (~26,000 of 68,000 words), 30 Persian, all the new Gujarati and
+French hadith and all the labels, all 87 French events, and 281 of the
+guide's 999 French entries. About 60 points were fixed. The ones worth
+sweeping for in the next batches:
+
+- **"Thursday night" as «ليلة الخميس»** (A21, A77): it is ليلة الجمعة. The
+  same slip as Urdu A48 above.
+- **Names spelled back from the English**: بزيع (not بزيغ), هلقام (not حلقم),
+  القاسم بن العلاء, العلاء بن رزين, مهج الدعوات (not منهاج), الإشراف.
+- **Well-known Arabic back-translated instead of quoted**: Sudair's lament
+  in E34, the verse in AJ3. Two more of E34's quoted lines after the one
+  fixed are still back-translated: they need a printed Kamal al-Din.
+- **"harem" as حرم** (S5: the Imam's family, not his shrine) and
+  "impregnable shield" as الحصن (E87's dua says دِرْعِكَ الْحَصِينَةِ).
+- **«أن الإمام علي»** for «أن الإمام علياً».
+
+The English was wrong too, and is fixed, in Y11 (124,000 prophets), Y7 and
+G4 (narrators' names), I17 (Hilqam) and the guide (al-Radi was
+al-Murtada's younger brother).
+
+Left open: the reciter "Adel Elsheaf" (AL17) is عادل الشواف in Arabic and
+Persian but «الشیف» in Urdu; the French for أمير المؤمنين varies (Prince,
+Commandeur or Émir des croyants).
 
 ### Urdu for AC3 (2026-12-04, night)
 

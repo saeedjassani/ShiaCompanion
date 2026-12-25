@@ -164,25 +164,22 @@ translation (Ansariyan), built by `scripts/zikr_i18n/quran_fr.py` - see
 "French" in `scripts/zikr_i18n/SOURCES.md`. Twelve famous duas and
 ziyarats (Kumayl, Ashura, Tawassul, Kisa, Nudba, Iftitah, Abu Hamza,
 Sabah, Warith, Aal-e-Yasin, Arbaeen, Jamia Kabira) are French from a
-published French Mafatih (lechiisme.com, same section). `fr/index.json`
-has no titles, so zikr titles stay English. There are no other zikr
-translations, calendar events, hadith collection or Ziyarat Guide of its own:
-`CalendarEvents` and the Ziyarat Guide (`ziyaratGuideLanguages`) fall back
-to English, and the Home hadith uses the English collection, as French is
-not in `localizedHadithLanguages`.
+published French Mafatih (lechiisme.com, same section). The other
+zikrs and their titles, the calendar events, the hadith of the day and the
+Ziyarat Guide are French by machine translation (see "Machine translation"
+in `SOURCES.md`).
 
 **French reads English where nothing is translated.** French is the one
 language whose `AppLanguage` sets `readsEnglishWhereUntranslated`, since its
-readers read Latin letters and only the Quran is in French. So, unlike the
+readers read Latin letters. So, unlike the
 rules below:
 
-- a zikr with no `fr/` file (every dua, ziyarat and juz but the twelve above) is read
+- a zikr with no `fr/` file is read
   exactly as in English - translation, instructions, tab labels, merits
   (`ParsedZikrContent.localizedTo` and `localizedTabHeader` return the
   English when there is no translation);
 - in a zikr that has a French file, untranslated lines and an
-  untranslated merits note are hidden as in any other language (no surah's
-  merits are translated yet, so the Quran has no merits button in French),
+  untranslated merits note are hidden as in any other language,
   but transliteration stays;
 - transliteration can be switched on (`ZikrTranslations.showsTransliteration`);
 - recordings and reciters fall back to their English names;
