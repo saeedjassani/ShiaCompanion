@@ -38,6 +38,13 @@ List<String> _evening(int month, int day) => _at(_eve(month, day));
 List<String> _smallHours(int month, int day) =>
     _at(_civil(month, day).add(const Duration(hours: 3)));
 
+/// A place at Karbala's latitude whose sun keeps this machine's clock, so
+/// Maghrib is known and falls in the evening in any time zone.
+void _locate() {
+  lat = 32.6;
+  long = DateTime(2026, 12, 25).timeZoneOffset.inMinutes / 4;
+}
+
 /// What Home's Today shows from Rajab to Eid, with the app's own index.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -71,8 +78,17 @@ void main() {
   );
 
   test('Rajab leads with what readers open, Ya Man Arjuhu first', () {
-    expect(_noon(7, 18).take(5), rajab);
-    expect(_noon(7, 25).take(6), ['G67', ...rajab]);
+    // The month's first two, the ziyarat of the day, the month's rest, then
+    // every day's.
+    expect(_noon(7, 18), [
+      ...rajab.take(2),
+      'L3',
+      ...rajab.skip(2),
+      'G4',
+      'E18',
+      'G6',
+    ]);
+    expect(_noon(7, 25).take(4), ['G67', ...rajab.take(2), 'L3']);
     expect(_evening(7, 27).take(3), ['X15', 'X17', 'AK19']);
     expect(_noon(7, 27).take(3), ['X18', 'X17', 'G50']);
     expect(_noon(7, 29).first, 'X10');
@@ -84,7 +100,7 @@ void main() {
     expect(eve, containsAllInOrder(shaban));
     expect(eve.toSet().intersection(rajab.toSet()), isEmpty);
     expect(eve, isNot(contains('X20|X5')));
-    expect(_noon(8, 3).take(5), ['Y7', 'G54', ...shaban]);
+    expect(_noon(8, 3).take(6), ['Y7', 'G54', 'Y3', 'Y4', 'M3', 'Y2']);
     expect(_evening(8, 15).take(7), [
       'Y9',
       'E31',
@@ -95,7 +111,8 @@ void main() {
       'X21|X11',
     ]);
     expect(_noon(8, 15).take(3), ['G72', 'Y11', 'G1']);
-    expect(_noon(8, 20).take(4), ['Y13|Y10', ...shaban]);
+    expect(_noon(8, 20).take(3), ['Y13|Y10', 'Y3', 'Y4']);
+    expect(_noon(8, 20), containsAllInOrder(shaban));
   });
 
   test('Ramazan: Iftitah in the evening, suhoor\'s duas after midnight', () {
@@ -146,9 +163,8 @@ void main() {
   });
 
   test('a day\'s acts end at its Maghrib, its ziyarat stays the evening', () {
-    // Karbala. Without a location the day is left whole (4 pm is a guess).
-    lat = 32.6;
-    long = 44.03;
+    // Without a location the day is left whole (4 pm is a guess).
+    _locate();
     addTearDown(() => lat = long = null);
     final evening = _evening(7, 16);
     expect(evening, containsAll(['G73', 'X13', 'G74']));
@@ -156,6 +172,31 @@ void main() {
       expect(evening, isNot(contains(uid)), reason: uid);
     }
     expect(_evening(9, 6), isNot(contains('Z6')));
+  });
+
+  test('the week: what comes with its ziyarat, and when each ends', () {
+    // 21 June 2026 was a Sunday, in Muharram.
+    _locate();
+    addTearDown(() => lat = long = null);
+    List<String> weekdays(int day, int hour) => [
+      for (final uid in _at(DateTime(2026, 6, day, hour)))
+        if (uid.contains(RegExp(r'^[J-Q]\d')) ||
+            const {'E24', 'E31', 'E34', 'E26'}.contains(uid))
+          uid,
+    ];
+
+    // Tawassul and Kumayl are opened more than the ziyarat of their day, and
+    // it more than Nudba and Simat.
+    expect(weekdays(23, 12), ['E24', 'N3']);
+    expect(weekdays(25, 12), ['E31', 'Q3']);
+    expect(weekdays(26, 12), ['J3', 'E34', 'E26']);
+
+    // Tawassul is most recited on Tuesday evening, and Kumayl through
+    // Thursday's night to Fajr; Nudba and Simat end with Friday's daytime.
+    expect(weekdays(23, 22), ['E24', 'N3']);
+    expect(weekdays(25, 22), ['E31', 'Q3']);
+    expect(weekdays(26, 1), ['E31', 'J3', 'E34', 'E26']);
+    expect(weekdays(26, 22), ['J3']);
   });
 
   test('every day from Rajab to Eid has cards, none twice', () {

@@ -88,7 +88,7 @@ List<TodaysRecitationGroup> buildTodaysRecitationGroups({DateTime? now}) {
     // Its fasts, prayers and duas end with the day at Maghrib; a ziyarat for
     // whoever it marks is still recited that evening.
     if (dayIsOver &&
-        _isForOneDay(pattern) &&
+        (_isForOneDay(pattern) || _fridayDaytimeDuas.contains(uid)) &&
         todayRecitationType(entry) != TodayRecitationType.ziyarat) {
       return;
     }
@@ -118,6 +118,11 @@ List<TodaysRecitationGroup> buildTodaysRecitationGroups({DateTime? now}) {
         TodaysRecitationGroup(kind, items..sort(compare)),
   ];
 }
+
+/// Dua Nudba and Dua Simat are for Friday's daytime, and readers stop opening
+/// them at its Maghrib. Not a rule for every weekday dua: Tawassul is recited
+/// most on Tuesday evening. (Kumayl has a night pattern, "N*-*-5".)
+const Set<String> _fridayDaytimeDuas = {'E34', 'E26'};
 
 /// Whether [now] is past today's Maghrib and before midnight. Only where
 /// Maghrib is known: the night's clock fallback begins at 4 pm, too early to

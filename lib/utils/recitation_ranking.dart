@@ -122,13 +122,22 @@ final List<String> rankedRecitations = [
   // The rest of the year, the week and every day.
   'G4', // Ziyarat Ashura
   'AC12', // Dua Arafah
+  // The weekday's. Its ziyarat is opened more than Nudba and Simat, less than
+  // Tawassul on Tuesday and Kumayl (above, with Shaban's) on Thursday.
+  'E24', // Dua Tawassul
+  'K3', // Ziyarat on Saturday
+  'L3', // Ziyarat on Sunday
+  'M3', // Ziyarat on Monday
+  'N3', // Ziyarat on Tuesday
+  'O3', // Ziyarat on Wednesday
+  'Q3', // Ziyarat on Thursday
+  'J3', // Ziyarat on Friday
   'E34', // Dua Nudba
   'E26', // Dua Simat
   'G3', // Ziyarat Arbaeen
   'E8', // Dua Alqama
   'G11', // Ziyarat Nahiya
   'E27', // Dua Mashlool
-  'E24', // Dua Tawassul
   'E18', // Dua Ahad
   'G6', // Ziyarat Warith
 ];

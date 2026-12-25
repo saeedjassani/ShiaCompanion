@@ -76,8 +76,8 @@ void main() {
         }),
       ]);
       // Jawshan Kabir and the rites are left to See all; the day's
-      // ziyarat comes last.
-      expect(_uids(picks), ['E34', 'E26', 'G4', 'E18', 'G6', 'J3']);
+      // ziyarat comes first, the every-day ones last.
+      expect(_uids(picks), ['J3', 'E34', 'E26', 'G4', 'E18', 'G6']);
     });
 
     test('leads with the whole of tonight\'s occasion, Jawshan Kabir first',
@@ -199,7 +199,7 @@ void main() {
       await tester.pumpWidget(app(onSeeAll: () => seeAll++));
 
       expect(find.text('Today'), findsOneWidget);
-      // The every-day recitations centres recite, then Sunday's ziyarat;
+      // Sunday's ziyarat, then the every-day recitations centres recite;
       // its supplication is left to See all.
       for (final title in [
         'Ziyarat Ashura',
@@ -216,8 +216,8 @@ void main() {
       expect(find.text('Every day'), findsNothing);
       // One strip of cards, in order.
       expect(
-        tester.getTopLeft(find.text('Dua Ahad')).dx,
-        lessThan(tester.getTopLeft(find.text('Ziyarat on Sunday')).dx),
+        tester.getTopLeft(find.text('Ziyarat on Sunday')).dx,
+        lessThan(tester.getTopLeft(find.text('Dua Ahad')).dx),
       );
 
       await tester.tap(find.text('See all'));

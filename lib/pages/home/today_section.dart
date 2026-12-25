@@ -45,6 +45,10 @@ const int homeOccasionLimit = 8;
 @visibleForTesting
 const int homeMonthLimit = 6;
 
+/// How many of the month's cards come before the weekday's; the rest follow.
+@visibleForTesting
+const int homeMonthLead = 2;
+
 /// Recitations dated to a day but recited daily for weeks: the dua of each
 /// day of Ramazan (Z2-Z31) and the one for the rest of Shaban. They don't
 /// make the day an occasion that the every-day cards step aside for.
@@ -58,10 +62,14 @@ bool _isSeasonal(UidTitleData entry) =>
 /// 1. Tonight's and today's occasion (the Night of Qadr, 15 Shaban), the
 ///    first [homeOccasionLimit] of each.
 /// 2. The month's best-known recitations (Ya Man Arjuhu, the Daily Salawat
-///    of Shaban, Dua Iftitah), up to [homeMonthLimit].
-/// 3. The weekday's and every day's [homeRoutineRecitations] - but not the
-///    every-day ones when an occasion has a dua or ziyarat of its own.
-/// 4. The weekday's ziyarat (Ziyarat on Thursday), always, last.
+///    of Shaban, Dua Iftitah): the first [homeMonthLead], with the rest, up
+///    to [homeMonthLimit] in all, after the weekday's.
+/// 3. The weekday's ziyarat (Ziyarat on Thursday), always, and its
+///    [homeRoutineRecitations]. Nine in ten opens of that ziyarat come from
+///    Today, so it can't wait at the end of the strip.
+/// 4. Every day's [homeRoutineRecitations], unless an occasion has a dua or
+///    ziyarat of its own. They stay last: readers who want Ziyarat Ashura
+///    find it in its list and their favorites too.
 ///
 /// Aamal outside an occasion that few open, and the less recited weekday and
 /// every-day recitations, are left to See all.
@@ -80,37 +88,43 @@ List<TodayPick> todayPicks(List<TodaysRecitationGroup> groups) {
         group.items.any((entry) => isRecitation(entry) && !_isSeasonal(entry)),
   );
 
-  final shown = <TodayPick>[];
-  final ziyaratOfTheDay = <TodayPick>[];
-  for (final group in groups) {
-    final entries = switch (group.kind) {
-      TodaysRecitationKind.night ||
-      TodaysRecitationKind.date => group.items.take(homeOccasionLimit),
-      TodaysRecitationKind.month =>
-        group.items
-            .where(
-              (entry) => isRankedRecitation(entry.uid) || isRecitation(entry),
-            )
-            .take(homeMonthLimit),
-      TodaysRecitationKind.weekday => group.items.where(isRoutine),
-      TodaysRecitationKind.everyDay =>
-        occasionHasRecitation
-            ? const <UidTitleData>[]
-            : group.items.where(isRoutine),
-    };
-    shown.addAll([
-      for (final entry in entries) (kind: group.kind, entry: entry),
-    ]);
-    if (group.kind == TodaysRecitationKind.weekday) {
-      ziyaratOfTheDay.addAll([
-        for (final entry in group.items)
-          if (!isRoutine(entry) &&
-              todayRecitationType(entry) == TodayRecitationType.ziyarat)
-            (kind: group.kind, entry: entry),
-      ]);
-    }
-  }
-  return [...shown, ...ziyaratOfTheDay];
+  List<TodayPick> picksOf(
+    TodaysRecitationKind kind,
+    Iterable<UidTitleData> Function(List<UidTitleData> items) choose,
+  ) => [
+    for (final group in groups)
+      if (group.kind == kind)
+        for (final entry in choose(group.items)) (kind: kind, entry: entry),
+  ];
+
+  final month = picksOf(
+    TodaysRecitationKind.month,
+    (items) => items
+        .where((entry) => isRankedRecitation(entry.uid) || isRecitation(entry))
+        .take(homeMonthLimit),
+  );
+  return [
+    for (final kind in const [
+      TodaysRecitationKind.night,
+      TodaysRecitationKind.date,
+    ])
+      ...picksOf(kind, (items) => items.take(homeOccasionLimit)),
+    ...month.take(homeMonthLead),
+    ...picksOf(
+      TodaysRecitationKind.weekday,
+      (items) => items.where(
+        (entry) =>
+            isRoutine(entry) ||
+            todayRecitationType(entry) == TodayRecitationType.ziyarat,
+      ),
+    ),
+    ...month.skip(homeMonthLead),
+    if (!occasionHasRecitation)
+      ...picksOf(
+        TodaysRecitationKind.everyDay,
+        (items) => items.where(isRoutine),
+      ),
+  ];
 }
 
 /// "Today": today's recitations as a sideways strip of cards, in
