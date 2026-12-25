@@ -737,6 +737,7 @@
   "requestZikrName": "نام دعا، زیارت و...",
   "requestBookDetails": "نویسنده، مترجم یا پیوند (اختیاری)",
   "requestZikrDetails": "منبع، مناسبت یا پیوند (اختیاری)",
+  "requestMatchesTitle": "آیا منظورتان یکی از این‌هاست؟",
   "commonSend": "ارسال",
   "searchOneMatch": "یک نتیجه در {source}",
   "searchMatches": "{count} نتیجه در {source}",

@@ -1801,6 +1801,10 @@
   "requestZikrName": "Name of dua, ziyarat, etc.",
   "requestBookDetails": "Author, translator or link (optional)",
   "requestZikrDetails": "Source, occasion or link (optional)",
+  "requestMatchesTitle": "Is it one of these?",
+  "@requestMatchesTitle": {
+    "description": "Request form, above up to three duas, surahs, books or features the app already has under the name being typed; tapping one opens it instead of sending a request."
+  },
   "commonSend": "Send",
   "searchOneMatch": "1 match in {source}",
   "@searchOneMatch": {

@@ -737,6 +737,7 @@
   "requestZikrName": "دعا، زیارت وغیرہ کا نام",
   "requestBookDetails": "مصنف، مترجم یا لنک (اختیاری)",
   "requestZikrDetails": "ماخذ، موقع یا لنک (اختیاری)",
+  "requestMatchesTitle": "کیا یہ ان میں سے کوئی ہے؟",
   "commonSend": "بھیجیں",
   "searchOneMatch": "{source} میں ۱ نتیجہ",
   "searchMatches": "{source} میں {count} نتائج",

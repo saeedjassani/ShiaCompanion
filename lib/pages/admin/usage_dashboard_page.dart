@@ -351,6 +351,7 @@ const Set<String> _feedbackAndRatingsFeatureKeys = {
   'home_get_app',
   'zikr_mistake_reported',
   'content_requested',
+  'content_request_matched',
   'zikr_translation_requested',
   // Admins working through those reports and requests.
   'mistake_report_resolved',
