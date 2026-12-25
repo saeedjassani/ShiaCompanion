@@ -49,6 +49,9 @@ bucket.
   the Short's. Then compare each line with the Arabic itself and the
   `assets/zikr_i18n/` translations: simple must not mean different
   (لِلرَّاغِبِيْنَ is "long for You", not just "turn to You").
+- **Dua Tawassul: one Ma'soom per Short**, that section from its first word to
+  its last (the Prophet's opens with the Bismillah), over that Ma'soom's shrine
+  and no other photo.
 - End on `www.shiacompanion.app`, with the `www.`, so people see it is a website.
 - Say who is addressed (`addressee`) when it is not Allah, or whom the dua is
   for, or when it is recited.

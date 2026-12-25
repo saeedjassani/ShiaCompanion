@@ -156,25 +156,162 @@
     "addressee": "To the Holy Prophet (s.a.w.a.)",
     "hook": "Ask <b>Allah</b><br>on our behalf",
     "intro": 1.7,
-    "audioFrom": 52.4,
-    "audioTo": 77.1,
-    "fadeOut": 1.8,
-    "linesEnd": 74.8,
-    "length": 27.2,
+    "audioFrom": 1.3,
+    "audioTo": 75.4,
+    "fadeOut": 0.5,
+    "linesEnd": 74.9,
+    "length": 78.8,
     "photos": [
       {
         "file": "photos/madinah_green_dome_only.jpg",
         "from": [0.5, 0.5, 1],
-        "to": [0.48, 0.53, 0.9]
-      },
-      {
-        "file": "photos/karbala_hazrat_abbas_dome.jpg",
-        "at": 59.9,
-        "from": [0.49, 0.5, 0.96],
-        "to": [0.5, 0.5, 0.88]
+        "to": [0.46, 0.55, 0.8]
       }
     ],
     "lines": [
+      {
+        "ar": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+        "en": [
+          ["In the Name", 0],
+          ["of Allah,", 1],
+          ["the Beneficent,", 2],
+          ["the Merciful.", 3]
+        ],
+        "top": 420,
+        "size": 116,
+        "enTop": 640,
+        "words": [1.46, 1.8, 2.56, 4.2],
+        "until": 8.6
+      },
+      {
+        "ar": "اَللّٰهُمَّ اِنِّىْ اَسْئَلُكَ",
+        "en": [
+          ["O Allah,", 0],
+          ["I", 1],
+          ["ask You", 2]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [8.9, 9.7, 10.17],
+        "until": 19.7
+      },
+      {
+        "ar": "وَاَتَوَجَّهُ اِلَيْكَ",
+        "en": [
+          ["and I turn", 0],
+          ["to You", 1]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [11.94, 13.1],
+        "until": 19.7
+      },
+      {
+        "ar": "بِنَبِيِّكَ نَبِىِّ الرَّحْمَةِ",
+        "en": [
+          ["through Your Prophet,", 0],
+          ["the Prophet", 1],
+          ["of mercy,", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [14.86, 17.8, 18.4],
+        "until": 19.7
+      },
+      {
+        "ar": "مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهٖ",
+        "en": [
+          ["Muhammad,", 0],
+          ["may Allah bless", 2],
+          ["him", 3],
+          ["and his family.", 4]
+        ],
+        "top": 420,
+        "size": 112,
+        "enTop": 630,
+        "words": [19.87, 22.45, 23.0, 23.63, 24.77],
+        "until": 29.2
+      },
+      {
+        "ar": "يَا اَبَا الْقَاسِمِ يَا رَسُوْلَ اللهِ",
+        "en": [
+          ["O", 0],
+          ["Abul-Qasim,", 1],
+          ["O", 3],
+          ["Messenger", 4],
+          ["of Allah,", 5]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [29.46, 29.62, 29.9, 31.9, 32.07, 33.0],
+        "until": 42.7
+      },
+      {
+        "ar": "يَا اِمَامَ الرَّحْمَةِ",
+        "en": [
+          ["O", 0],
+          ["guide", 1],
+          ["of mercy,", 2]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [35.31, 35.49, 36.25],
+        "until": 42.7
+      },
+      {
+        "ar": "يَا سَيِّدَنَا وَمَوْلَانَا",
+        "en": [
+          ["O", 0],
+          ["our chief", 1],
+          ["and our master,", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [38.37, 38.59, 40.05],
+        "until": 42.7
+      },
+      {
+        "ar": "اِنَّا تَوَجَّهْنَا",
+        "en": [
+          ["we", 0],
+          ["turn to you,", 1]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [42.95, 43.4],
+        "until": 52.9
+      },
+      {
+        "ar": "وَاسْتَشْفَعْنَا",
+        "en": [
+          ["we ask you to plead for us,", 0]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [45.8],
+        "until": 52.9
+      },
+      {
+        "ar": "وَتَوَسَّلْنَا بِكَ اِلَى اللهِ",
+        "en": [
+          ["and we take you", 0],
+          ["as our means", 1],
+          ["to Allah.", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [47.8, 49.6, 50.0, 51.1],
+        "until": 52.9
+      },
       {
         "ar": "وَقَدَّمْنَاكَ بَيْنَ يَدَىْ حَاجَاتِنَا",
         "en": [
@@ -182,23 +319,24 @@
           ["our needs", 3],
           ["to you.", 3]
         ],
-        "top": 330,
-        "size": 108,
-        "enTop": 530,
-        "words": [52.7, 54.5, 55.1, 56.5],
-        "until": 59.9
+        "top": 420,
+        "size": 112,
+        "enTop": 630,
+        "words": [53.1, 54.9, 55.45, 57.0],
+        "until": 60.5
       },
       {
         "ar": "يَا وَجِيْهًا عِنْدَ اللهِ",
         "en": [
-          ["O you who are honoured", 1],
+          ["O you", 0],
+          ["who are honoured", 1],
           ["in Allah’s sight,", 2]
         ],
-        "top": 290,
+        "top": 310,
         "size": 118,
-        "enTop": 500,
-        "words": [60.1, 60.7, 63.4, 63.9],
-        "until": 74.8
+        "enTop": 515,
+        "words": [60.65, 60.87, 63.65, 64.07],
+        "until": 74.9
       },
       {
         "ar": "اشْفَعْ لَنَا عِنْدَ اللهِ",
@@ -206,11 +344,11 @@
           ["ask Allah", 0],
           ["on our behalf.", 1]
         ],
-        "top": 690,
+        "top": 710,
         "size": 118,
-        "enTop": 900,
-        "words": [67, 67.8, 68.6, 70.1],
-        "until": 74.8
+        "enTop": 915,
+        "words": [67.2, 68.08, 69.9, 70.4],
+        "until": 74.9
       }
     ]
   },

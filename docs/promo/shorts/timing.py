@@ -5,7 +5,8 @@ known text up with the sound, so unlike a transcription it cannot drop or invent
 a word, and it hears a word that starts after a pause. Prints each line's
 `words` for shorts.json, with a confidence per word, and writes timing.png, the
 spectrogram: check that each line starts where the sound does, and look twice at
-any word marked `?`.
+any word marked `?`. Re-run a doubtful line on its own, with a window that starts
+and ends in a pause (HF_HUB_OFFLINE=1 once the model is downloaded, or it can stall).
 
 Needs torch, torchaudio and transformers (pip, in a venv; 1.2 GB model) and ffmpeg.
 """
