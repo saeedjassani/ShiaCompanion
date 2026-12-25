@@ -166,7 +166,7 @@ void main() {
       ];
       expect(required(PrayerStepKind.openingTakbir), ['takbir']);
       expect(required(PrayerStepKind.fatihah), ['fatihah']);
-      expect(required(PrayerStepKind.surah), ['ikhlas']);
+      expect(required(PrayerStepKind.surah), ['qadr']);
       expect(required(PrayerStepKind.ruku), ['ruku']);
       expect(required(PrayerStepKind.firstSajdah), ['sajdah']);
       expect(required(PrayerStepKind.secondSajdah), ['sajdah']);
@@ -178,6 +178,30 @@ void main() {
       expect(PrayerStepKind.values.where((kind) => kind.recommended), [
         PrayerStepKind.qunut,
       ]);
+    });
+
+    test('al-Qadr in the first rakaat, al-Ikhlas in the second', () {
+      for (final prayer in DailyPrayer.values) {
+        final surahs = [
+          for (final step in prayerSteps(prayer))
+            if (step.kind == PrayerStepKind.surah) step,
+        ];
+        expect(
+          [
+            for (final step in surahs) [for (final r in step.recitations) r.id],
+          ],
+          [
+            ['qadr'],
+            // Said after al-Ikhlas, so only just before qunut.
+            ['ikhlas', 'kadhalika'],
+          ],
+          reason: prayer.name,
+        );
+        expect(surahs.map((step) => step.textKey), [
+          'step.surah.firstText',
+          'step.surah.text',
+        ]);
+      }
     });
 
     test('refuge is sought before the first Fatihah only', () {
@@ -205,6 +229,7 @@ void main() {
       'page.intro',
       'page.source',
       'wudu.intro',
+      'step.surah.firstText',
       for (final kind in PrayerStepKind.values) ...[
         'step.${kind.name}.title',
         'step.${kind.name}.text',

@@ -24,7 +24,8 @@ Buttons and headings are app text (`prayerGuide*` in the ARBs).
   what is said, and how many notes it has. `prayerSteps` only orders them, so
   a correction to ruku reaches every ruku of every prayer. Fajr has 21 steps,
   Maghrib 29, Zuhr, Asr and Isha 37.
-- **Text keys**: `step.<kind>.title`, `.text`, `.note.<n>`; `cue.<name>` says
+- **Text keys**: `step.<kind>.title`, `.text`, `.note.<n>` (the first
+  rakaat's second surah reads `step.surah.firstText`); `cue.<name>` says
   when a line is said; `recite.<id>.<line>` is a line's meaning; `wudu.*`,
   `before.*`, `know.*` and `page.*` are the rest. `{prayer}` is the prayer's
   name. The number of notes is in both `PrayerStepKind.notes` and the JSON;
@@ -33,8 +34,8 @@ Buttons and headings are app text (`prayerGuide*` in the ARBs).
   (`recite.*`) in the translation language, as in the reader. Arabic has no
   `recite.*`: it shows the Arabic alone. Any other language must have every
   key, which a test checks.
-- **The Quran is never retyped.** Surah al-Fatihah (`A5`) and al-Ikhlas
-  (`A116`) are read from `assets/zikr/`, with their translations. The other
+- **The Quran is never retyped.** Surah al-Fatihah (`A5`), al-Qadr (`A101`)
+  and al-Ikhlas (`A116`) are read from `assets/zikr/`, with their translations. The other
   recitations were checked letter by letter against the corpus (`I7`, `I114`
   and others) or, where the corpus lacks them, the pages below.
 - **The photos are not mirrored** in right-to-left languages: they show real
@@ -119,7 +120,9 @@ his *al-Wajiz* (`https://www.sistani.org/arabic/book/24/1848/`).
   needed, except the second salam, whose own line says it is optional. Rulings given as an *obligatory precaution* are stated plainly, as
   obligatory: the guide does not explain the term.
 - **One way through.** Where several choices are valid, one is shown and the
-  others go in a note: al-Ikhlas as the second surah, the four tasbihs rather
+  others go in a note: al-Qadr then al-Ikhlas as the second surah (1004), the
+  recommended pair, with al-Ikhlas alone for whoever knows only that; so
+  كَذٰلِكَ اللّٰهُ رَبِّيْ comes once, before qunut. The four tasbihs rather
   than Fatihah in rakaat three and four, the long dhikr of ruku and sajdah.
 - **Wudu says "once is enough, do not wash a third time".** Ayatollah Sistani
   recommends the second washing; Ayatollah Makarem's obligatory precaution is

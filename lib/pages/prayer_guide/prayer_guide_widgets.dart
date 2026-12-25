@@ -64,16 +64,17 @@ class PrayerGuideContent {
 
   static Future<PrayerGuideContent> load(AssetBundle bundle) async {
     final translations = ZikrTranslations.instance;
-    final (guide, meanings, fatihah, ikhlas) = await (
+    final (guide, meanings, fatihah, qadr, ikhlas) = await (
       PrayerGuideRepository.load(),
       PrayerGuideRepository.load(languageCode: translations.language.code),
       GuideSurah.load('A5', bundle),
+      GuideSurah.load('A101', bundle),
       GuideSurah.load('A116', bundle),
     ).wait;
     return PrayerGuideContent(
       guide: guide,
       meanings: meanings,
-      surahs: {'A5': fatihah, 'A116': ikhlas},
+      surahs: {'A5': fatihah, 'A101': qadr, 'A116': ikhlas},
     );
   }
 }

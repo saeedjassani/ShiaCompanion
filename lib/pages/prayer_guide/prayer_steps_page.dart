@@ -353,7 +353,7 @@ class PrayerStepView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        Text(guide.text('$id.text', prayer: prayer), style: body),
+        Text(guide.text(step.textKey, prayer: prayer), style: body),
         if (voice != null) ...[
           const SizedBox(height: 10),
           Row(

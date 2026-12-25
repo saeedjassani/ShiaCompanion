@@ -209,7 +209,8 @@ enum PrayerStepKind {
   final bool recommended;
   final PrayerVoice? voice;
 
-  /// What is said, in order. The same in every rakaat but for [fatihah].
+  /// What is said, in order. The same in every rakaat but for [fatihah] and
+  /// [surah], whose first rakaat [PrayerStep] knows.
   final List<PrayerRecitation> recitations;
 }
 
@@ -219,6 +220,10 @@ const _afterFatihah = PrayerRecitation(
   recommended: true,
   cue: 'afterFatihah',
 );
+
+/// Recommended as the first rakaat's second surah, with al-Ikhlas in the
+/// second (Ruling 1004).
+const _qadr = PrayerRecitation('qadr', surahUid: 'A101');
 
 /// One screen of a prayer: a [kind] in its [rakaat].
 class PrayerStep {
@@ -231,6 +236,12 @@ class PrayerStep {
   final PrayerStepKind kind;
 
   PrayerPosture get posture => kind.posture;
+
+  bool get _isFirstSurah => kind == PrayerStepKind.surah && rakaat == 1;
+
+  /// The guide's key for what to do.
+  String get textKey =>
+      _isFirstSurah ? 'step.surah.firstText' : 'step.${kind.name}.text';
 
   PrayerVoice? get voice => switch (kind) {
     PrayerStepKind.fatihah || PrayerStepKind.surah =>
@@ -250,6 +261,8 @@ class PrayerStep {
           _fatihah,
           _afterFatihah,
         ]
+      : _isFirstSurah
+      ? const [_qadr]
       : kind.recitations;
 }
 
