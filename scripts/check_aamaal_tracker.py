@@ -39,6 +39,7 @@ def check(doc):
                 if '|' in (a.get('uid') or ''): E.append(at+': alias uid')
                 if a.get('auto') and (a['kind'] not in('read','surah') or a.get('n') or IDX.get(a.get('uid'),{}).get('title','').startswith(('Namaz','Prayer','Salat'))): E.append(at+': auto not allowed')
                 if len(a.get('label') or '')>40 or a['kind']=='custom' and not a.get('label'): E.append(at+': label')
+                if a.get('insteadOf') and a['insteadOf'] not in {b.get('id') for b in o['acts']}: E.append(at+': insteadOf names no act')
                 op=a.get('open')
                 if op:
                     if op['uid'] not in IDX: E.append(at+': unknown open uid')
@@ -56,10 +57,9 @@ def check(doc):
                     l=f['line'].lower().replace(',','')
                     l=re.sub(r'\(\w+\)','',l)
                     if not re.search(rf'(?<!\d){n}(?!\d)',l) and not re.search(W.get(n,'\0'),l): E.append(at+f': {n} not in source line')
-                if a['kind']=='dhikr':
-                    ar=a.get('ar')
-                    if not ar: E.append(at+': dhikr needs ar')
-                    elif ar not in tab(op['uid'],op.get('tab',0)): E.append(at+': ar not in the open tab')
+                ar=a.get('ar')
+                if a['kind']=='dhikr' and not ar: E.append(at+': dhikr needs ar')
+                if ar and any(l not in tab(op['uid'],op.get('tab',0)) for l in ar.split('\n')): E.append(at+': ar not in the open tab')
             if not main and len(o['acts'])>2: E.append(w+': no main acts')
             if main>6: E.append(w+f': {main} main acts')
     return E

@@ -18,7 +18,8 @@ import 'outline_icon.dart';
 import 'page_chrome.dart';
 
 /// How much of [acts] is done, against its main ones: one more from under
-/// More adds to both, so doing extra never looks like falling short.
+/// More adds to both, so doing extra never looks like falling short. An act
+/// done in another's place counts as that one.
 ({int done, int total}) aamaalProgressOf(
   List<AamaalAct> acts,
   AamaalDay marks,
@@ -27,13 +28,25 @@ import 'page_chrome.dart';
       ? acts
       : acts.where((act) => act.main);
   final extra = acts.where(
-    (act) => !main.contains(act) && marks.isDone(act.id),
+    (act) =>
+        act.insteadOf == null && !main.contains(act) && marks.isDone(act.id),
   );
+  bool isDone(AamaalAct act) =>
+      marks.isDone(act.id) || aamaalDoneInstead(acts, act, marks) != null;
   return (
-    done: main.where((act) => marks.isDone(act.id)).length + extra.length,
+    done: main.where(isDone).length + extra.length,
     total: main.length + extra.length,
   );
 }
+
+/// What of [acts] was done in place of [act], if anything.
+AamaalAct? aamaalDoneInstead(
+  List<AamaalAct> acts,
+  AamaalAct act,
+  AamaalDay marks,
+) => acts
+    .where((other) => other.insteadOf == act.id && marks.isDone(other.id))
+    .firstOrNull;
 
 void toggleAamaalAct(String key, AamaalAct act, bool done) {
   unawaited(HapticFeedback.selectionClick());
@@ -129,11 +142,22 @@ class _AamaalActsCardState extends State<AamaalActsCard> {
     final hasMain = widget.acts.any((act) => act.main);
     // One or two left over are simply shown: a line to open them would take
     // as much room.
-    final rest = widget.acts.where((act) => hasMain && !act.main).toList();
+    //
+    // What can be done in place of another is always beside it, and what has
+    // been begun stays in sight.
+    final rest = widget.acts.where(
+      (act) => hasMain && !act.main && act.insteadOf == null,
+    );
     final folds = rest.length > 2;
     final shown = [
       for (final act in widget.acts)
-        if (!folds || _open || act.main || marks.isDone(act.id)) act,
+        if (!folds ||
+            _open ||
+            act.main ||
+            act.insteadOf != null ||
+            marks.isDone(act.id) ||
+            marks.countOf(act.id) > 0)
+          act,
     ];
     final hidden = widget.acts.length - shown.length;
     final showsToggle = folds && (_open || hidden > 0);
@@ -144,16 +168,10 @@ class _AamaalActsCardState extends State<AamaalActsCard> {
           AamaalActRow(
             key: ValueKey(act.id),
             act: act,
-            done: marks.isDone(act.id),
+            storeKey: widget.storeKey,
+            canTick: widget.canTick,
             first: i == 0,
             last: i == shown.length - 1 && !showsToggle,
-            onToggle: widget.canTick
-                ? () => toggleAamaalAct(
-                    widget.storeKey,
-                    act,
-                    !marks.isDone(act.id),
-                  )
-                : null,
           ),
         if (showsToggle)
           Semantics(

@@ -12,14 +12,18 @@ import '../services/zikr_translations.dart';
 import '../utils/aamaal_occasions.dart';
 import '../widgets/aamaal_plan_card.dart';
 import '../widgets/aamaal_widgets.dart';
+import '../widgets/khatm_row.dart';
 import '../widgets/page_chrome.dart';
 
 /// A month with daily aamaal: the last days as rings, the picked day's acts
 /// and its night's, and what is for any time in the month.
 class AamaalPeriodPage extends StatefulWidget {
-  const AamaalPeriodPage({super.key, required this.planId});
+  const AamaalPeriodPage({super.key, required this.planId, this.end});
 
   final String planId;
+
+  /// The last day of a month gone by; null for the one that is on.
+  final DateTime? end;
 
   @override
   State<AamaalPeriodPage> createState() => _AamaalPeriodPageState();
@@ -67,7 +71,9 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
           return const LargeTitlePage(title: '', slivers: []);
         }
         final today = _store.today;
-        final date = _picked ?? today;
+        final end = widget.end ?? today;
+        final isPast = end != today;
+        final date = _picked ?? end;
         final day = aamaalPeriodDay(plan, date);
 
         Widget section(String label, List<AamaalAct> acts, String key) =>
@@ -93,19 +99,21 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
             ? aamaalFastsKept(
                 repository.plans,
                 plan,
-                today,
+                end,
                 _store.state.occasion,
               )
             : 0;
         // Whether the week before the one on show has a day of the month.
         final earlier = DateTime(
-          today.year,
-          today.month,
-          today.day - _weeksBack * 7 - 7,
+          end.year,
+          end.month,
+          end.day - _weeksBack * 7 - 7,
         );
 
         return LargeTitlePage(
-          title: plan.name,
+          title: isPast && day != null
+              ? '${plan.name} ${localizeDigits('${day.hijri.hYear}', l10n)}'
+              : plan.name,
           subtitle: civilDayMonth(date, l10n, true),
           slivers: [
             SliverPadding(
@@ -119,10 +127,11 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
                         _store.state.occasion(day.key).marks.isNotEmpty;
                   },
                   today: today,
+                  end: end,
                   picked: date,
                   weeksBack: _weeksBack,
                   onPick: (date) =>
-                      setState(() => _picked = date == today ? null : date),
+                      setState(() => _picked = date == end ? null : date),
                   onEarlier: aamaalPeriodDay(plan, earlier) == null
                       ? null
                       : () => setState(() => _weeksBack++),
@@ -147,6 +156,16 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
               if (day.monthActs.isNotEmpty)
                 section(l10n.aamaalAnyTime, day.monthActs, day.monthKey),
             ],
+            // Reading the Quran through is what many set out to do in a month.
+            if (!isPast)
+              SliverPadding(
+                padding: gutter.copyWith(bottom: 18),
+                sliver: const SliverToBoxAdapter(
+                  child: CardList(
+                    children: [KhatmRow(first: true, last: true)],
+                  ),
+                ),
+              ),
             SliverPadding(
               padding: gutter,
               sliver: SliverToBoxAdapter(
@@ -155,7 +174,12 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
                   children: [
                     if (fasts > 0)
                       AamaalNote(
-                        localizeDigits(l10n.aamaalFastsKept(fasts), l10n),
+                        localizeDigits(
+                          isPast
+                              ? l10n.aamaalHistoryFasts(fasts)
+                              : l10n.aamaalFastsKept(fasts),
+                          l10n,
+                        ),
                       ),
                     AamaalNote(l10n.aamaalRecommendedNote),
                   ],

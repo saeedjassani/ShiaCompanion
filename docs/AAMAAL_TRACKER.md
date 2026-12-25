@@ -33,6 +33,10 @@ both: a night is `N09-19`, the evening before the 19th) and `periods`. An act:
 - `kind`: `ghusl`, `fast`, `vigil`, `prayer` (`n` rakaat), `read` and `surah`
   (`uid`), `dhikr` (`ar`), `istighfar`, `salawat`, `sadaqah` or `custom`
   (`label`). `n` is how many times; the source line must state it.
+- `insteadOf`: the `id` of an act of the same plan this one stands in for when
+  that cannot be done. Only where the source says so. Put it right after it.
+- `ar`: the words, a line to each line in the zikr. Shown on the counter, which
+  any act with an `n` (but a prayer) opens.
 - `main`: one of the few shown first. The rest wait under "more".
 - `label`: a custom act's name; under any other kind, a second line that tells
   two alike apart ("Half an hour before Zuhr").

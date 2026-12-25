@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hijri/hijri_calendar.dart';
 
 import '../constants.dart';
-import '../models/activity_stats.dart' show activityDayKey;
+import '../models/activity_stats.dart' show activityDayKey, parseActivityDay;
 import '../models/aamaal_plan.dart';
 import '../models/daily_aamaal.dart' show AamaalDay;
 import 'aamaal_day.dart';
@@ -209,6 +209,78 @@ AamaalPeriodDay? aamaalPeriodDay(AamaalPlan plan, DateTime date) {
     hasDay: hasDay,
     hasNight: hasNight,
   );
+}
+
+/// The first civil day of [month] in the Hijri [year], or its [day]th, give
+/// or take a day or two: by the calendar's own table, whichever month starts
+/// are in effect.
+DateTime _roughCivilDate(int year, int month, int day) =>
+    civilDateOf(HijriCalendar().hijriToGregorian(year, month, day));
+
+/// Whether the calendar's table covers the Hijri [year]: ticks come from the
+/// account, where an odd one must not break the page.
+bool _hasTable(int year) => year >= 1400 && year < 1500;
+
+/// The month and day of a plan's pattern; the first day of a month for a
+/// pattern of all its days.
+(int, int) _monthAndDay(String pattern) {
+  final parts = pattern.replaceFirst('N', '').split('-');
+  return (int.parse(parts[0]), int.tryParse(parts[1]) ?? 1);
+}
+
+/// The occasion whose ticks [key] holds, with its date; null when [key] is a
+/// month's, or this build does not have it.
+AamaalOccurrence? aamaalOccurrenceOf(AamaalPlans plans, String key) {
+  final parts = key.split('/');
+  final year = int.tryParse(parts.first);
+  final plan = plans.planOf(key);
+  if (year == null ||
+      !_hasTable(year) ||
+      plan == null ||
+      !plans.occasions.contains(plan)) {
+    return null;
+  }
+  final alone = AamaalPlans(occasions: [plan]);
+  final day = parts.length > 2 ? parseActivityDay(parts[2]) : null;
+  final from = [
+    if (day != null)
+      day
+    else
+      for (final pattern in plan.when)
+        () {
+          final (month, day) = _monthAndDay(pattern);
+          return _roughCivilDate(year, month, day);
+        }(),
+  ];
+  for (final start in from) {
+    // A month long for a pattern that is a weekday of it.
+    for (var i = -3; i <= 32; i++) {
+      for (final occurrence in _occurrencesOn(
+        alone,
+        _addDays(start, i),
+        night: plan.isNight,
+      )) {
+        if (occurrence.key == key) return occurrence;
+      }
+    }
+  }
+  return null;
+}
+
+/// The last day of [plan]'s month in the Hijri [year], or [today] while it
+/// is on; null when there is none.
+DateTime? aamaalPeriodEnd(AamaalPlan plan, int year, DateTime today) {
+  if (!_hasTable(year)) return null;
+  final (month, first) = _monthAndDay(plan.when.first);
+  final start = _roughCivilDate(year, month, first);
+  DateTime? end;
+  for (var i = -3; i <= 33; i++) {
+    final date = _addDays(start, i);
+    if (date.isAfter(today)) break;
+    final day = aamaalPeriodDay(plan, date);
+    if (day != null && day.hijri.hYear == year) end = day.date;
+  }
+  return end;
 }
 
 /// The months with daily aamaal at [now]. On the eve of one, from Maghrib;

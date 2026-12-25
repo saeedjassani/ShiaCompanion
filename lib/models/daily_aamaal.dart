@@ -9,6 +9,10 @@ import 'activity_stats.dart' show activityDayKey, parseActivityDay;
 /// dropped, so the synced document stops growing after about a year.
 const int aamaalRetentionDays = 400;
 
+/// The same for special nights, days and months: some three Hijri years, so
+/// that a reader can look back at the last Rajab in this one.
+const int aamaalOccasionRetentionDays = 1200;
+
 /// The most things a list can hold. Far more than anyone ticks in a day; it
 /// only keeps the synced document small.
 const int aamaalMaxItems = 40;
@@ -175,8 +179,12 @@ class AamaalItem {
 /// back after it was undone.
 @immutable
 class AamaalDay {
-  AamaalDay({Map<String, int> marks = const {}, this.planned = 0})
-    : marks = Map.unmodifiable(marks);
+  AamaalDay({
+    Map<String, int> marks = const {},
+    Map<AamaalCountKey, AamaalCount> counts = const {},
+    this.planned = 0,
+  }) : marks = Map.unmodifiable(marks),
+       counts = Map.unmodifiable(counts);
 
   static AamaalDay fromJson(dynamic value) {
     if (value is! Map) return AamaalDay();
@@ -184,13 +192,31 @@ class AamaalDay {
     value.forEach((key, mark) {
       if (key != _plannedKey && mark is int && mark != 0) marks['$key'] = mark;
     });
-    return AamaalDay(marks: marks, planned: _int(value[_plannedKey]));
+    return AamaalDay(
+      marks: marks,
+      counts: {
+        if (value[_countsKey] case final Map acts)
+          for (final MapEntry(key: act, value: days) in acts.entries)
+            if (days is Map)
+              for (final MapEntry(key: day, value: count) in days.entries)
+                if (count case [final int times, final int at])
+                  (act: '$act', day: '$day'): (times: times, at: at),
+      },
+      planned: _int(value[_plannedKey]),
+    );
   }
 
-  /// No item's id starts with this.
+  /// No item's id starts with these.
   static const String _plannedKey = '#';
+  static const String _countsKey = '+';
 
   final Map<String, int> marks;
+
+  /// How often an act said many times over has been, by the day it was
+  /// counted on: a thousand over a month are said a few at a time, and two
+  /// devices used on different days then add up. On the same day the later
+  /// count wins.
+  final Map<AamaalCountKey, AamaalCount> counts;
 
   /// How many things were on the list when the day was last changed, so that
   /// adding something next month does not make this day look incomplete.
@@ -200,8 +226,49 @@ class AamaalDay {
 
   int get doneCount => marks.values.where((mark) => mark > 0).length;
 
-  int get _lastChange =>
-      marks.values.fold(0, (latest, mark) => math.max(latest, mark.abs()));
+  /// Whether nothing was ever ticked or counted.
+  bool get isEmpty => marks.isEmpty && counts.isEmpty;
+
+  /// Whether something is ticked, or has been begun by counting.
+  bool get hasAnyDone =>
+      doneCount > 0 || counts.values.any((count) => count.times > 0);
+
+  /// How often [act] has been said in all.
+  int countOf(String act) => counts.entries.fold(
+    0,
+    (sum, entry) => entry.key.act == act ? sum + entry.value.times : sum,
+  );
+
+  /// How often on [day] (`yyyy-MM-dd`).
+  int countOn(String act, String day) =>
+      counts[(act: act, day: day)]?.times ?? 0;
+
+  int get _lastChange => [
+    for (final mark in marks.values) mark.abs(),
+    for (final count in counts.values) count.at,
+  ].fold(0, math.max);
+
+  /// [by] more on [day], or fewer, but never below none.
+  AamaalDay withCount(
+    String act, {
+    required String day,
+    required int by,
+    required int at,
+  }) {
+    final key = (act: act, day: day);
+    final current = counts[key];
+    return AamaalDay(
+      marks: marks,
+      counts: {
+        ...counts,
+        key: (
+          times: math.max(0, (current?.times ?? 0) + by),
+          at: math.max(at, (current?.at ?? 0) + 1),
+        ),
+      },
+      planned: planned,
+    );
+  }
 
   AamaalDay withMark(
     String id, {
@@ -213,6 +280,7 @@ class AamaalDay {
     final stamp = math.max(at, (marks[id]?.abs() ?? 0) + 1);
     return AamaalDay(
       marks: {...marks, id: done ? stamp : -stamp},
+      counts: counts,
       planned: planned,
     );
   }
@@ -227,25 +295,50 @@ class AamaalDay {
         merged[id] = mark;
       }
     });
+    final mergedCounts = Map<AamaalCountKey, AamaalCount>.of(counts);
+    other.counts.forEach((key, count) {
+      final mine = mergedCounts[key];
+      if (mine == null ||
+          count.at > mine.at ||
+          (count.at == mine.at && count.times > mine.times)) {
+        mergedCounts[key] = count;
+      }
+    });
     final change = _lastChange.compareTo(other._lastChange);
     return AamaalDay(
       marks: merged,
+      counts: mergedCounts,
       planned: change == 0
           ? math.max(planned, other.planned)
           : (change > 0 ? planned : other.planned),
     );
   }
 
-  Map<String, int> toJson() => {
-    if (planned > 0) _plannedKey: planned,
-    for (final id in marks.keys.toList()..sort()) id: marks[id]!,
-  };
+  Map<String, Object> toJson() {
+    final byAct = <String, Map<String, List<int>>>{};
+    for (final MapEntry(:key, value: count) in counts.entries) {
+      (byAct[key.act] ??= {})[key.day] = [count.times, count.at];
+    }
+    return {
+      if (planned > 0) _plannedKey: planned,
+      if (byAct.isNotEmpty)
+        _countsKey: {
+          for (final act in byAct.keys.toList()..sort())
+            act: {
+              for (final day in byAct[act]!.keys.toList()..sort())
+                day: byAct[act]![day]!,
+            },
+        },
+      for (final id in marks.keys.toList()..sort()) id: marks[id]!,
+    };
+  }
 
   @override
   bool operator ==(Object other) =>
       other is AamaalDay &&
       other.planned == planned &&
-      mapEquals(other.marks, marks);
+      mapEquals(other.marks, marks) &&
+      mapEquals(other.counts, counts);
 
   @override
   int get hashCode => Object.hash(
@@ -253,8 +346,17 @@ class AamaalDay {
     Object.hashAllUnordered(
       marks.entries.map((e) => Object.hash(e.key, e.value)),
     ),
+    Object.hashAllUnordered(
+      counts.entries.map((e) => Object.hash(e.key, e.value)),
+    ),
   );
 }
+
+/// The act counted, and the day it was on (`yyyy-MM-dd`).
+typedef AamaalCountKey = ({String act, String day});
+
+/// How often, and when that last changed, in seconds since 1970.
+typedef AamaalCount = ({int times, int at});
 
 /// The reader's whole checklist: what is on it, and what was ticked when.
 ///
@@ -316,7 +418,7 @@ class DailyAamaal {
         if (value['occasions'] case final Map raw)
           for (final MapEntry(:key, value: marks) in raw.entries)
             if (AamaalDay.fromJson(marks) case final parsed
-                when parsed.marks.isNotEmpty)
+                when !parsed.isEmpty)
               '$key': parsed,
       },
     );
@@ -358,6 +460,21 @@ class DailyAamaal {
       },
     );
   }
+
+  /// Counts [act] of [key] [by] more times on [day], or fewer.
+  DailyAamaal countOccasion(
+    String key,
+    String act, {
+    required int by,
+    required DateTime day,
+    required DateTime now,
+  }) => _copyWith(
+    occasions: {
+      ...occasions,
+      key: occasion(key)
+          .withCount(act, day: activityDayKey(day), by: by, at: _seconds(now)),
+    },
+  );
 
   /// What is on the list, in the reader's order.
   List<AamaalItem> get list {
@@ -531,8 +648,9 @@ class DailyAamaal {
 
   static Map<String, AamaalDay> _onlyDone(Map<String, AamaalDay> days) => {
     for (final MapEntry(:key, value: day) in days.entries)
-      if (day.doneCount > 0)
+      if (day.hasAnyDone)
         key: AamaalDay(
+          counts: day.counts,
           marks: {
             for (final MapEntry(key: id, value: mark) in day.marks.entries)
               if (mark > 0) id: mark,
@@ -541,8 +659,9 @@ class DailyAamaal {
         ),
   };
 
-  /// Without days past [aamaalRetentionDays], nor the oldest of a long list
-  /// of removed items.
+  /// Without days past [aamaalRetentionDays], occasions past
+  /// [aamaalOccasionRetentionDays], nor the oldest of a long list of removed
+  /// items.
   DailyAamaal pruned(DateTime now) {
     // Keys sort as dates do.
     final oldest = activityDayKey(
@@ -558,7 +677,8 @@ class DailyAamaal {
     };
     // Their keys are Hijri, so these go by when they were last changed.
     final oldestChange =
-        _seconds(now) - const Duration(days: aamaalRetentionDays).inSeconds;
+        _seconds(now) -
+        const Duration(days: aamaalOccasionRetentionDays).inSeconds;
     bool isOld(AamaalDay day) => day._lastChange < oldestChange;
     if (forgotten.isEmpty &&
         !days.keys.any((k) => k.compareTo(oldest) < 0) &&

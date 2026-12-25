@@ -60,9 +60,7 @@ String _zikrTitle(String uid) {
 /// [act] of a special night, day or month, in the app language.
 String aamaalActTitle(AamaalAct act, AppLocalizations l10n) {
   final times = act.times;
-  final count = times == null
-      ? ''
-      : localizeDigits(NumberFormat.decimalPattern().format(times), l10n);
+  final count = times == null ? '' : aamaalNumber(times, l10n);
   final name = switch (act.kind) {
     AamaalActKind.ghusl => l10n.aamaalActGhusl,
     AamaalActKind.fast => l10n.aamaalActFast,
@@ -83,6 +81,20 @@ String aamaalActTitle(AamaalAct act, AppLocalizations l10n) {
       ? name
       : l10n.aamaalActTimes(name, times, count);
 }
+
+/// "1,000", with the app language's own digits.
+String aamaalNumber(int number, AppLocalizations l10n) =>
+    localizeDigits(NumberFormat.decimalPattern().format(number), l10n);
+
+/// "340 of 1,000 · 100 today"; without its end when none were [today].
+String aamaalCountText(int count, int goal, int today, AppLocalizations l10n) =>
+    [
+      l10n.aamaalCountProgress(
+        aamaalNumber(count, l10n),
+        aamaalNumber(goal, l10n),
+      ),
+      if (today > 0) l10n.aamaalCountToday(aamaalNumber(today, l10n)),
+    ].join(' · ');
 
 /// "2 of 5 done", with the app language's own digits.
 String aamaalProgressText(int done, int total, AppLocalizations l10n) =>

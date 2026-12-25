@@ -8,7 +8,8 @@ import 'aamaal_tick.dart';
 import 'outline_icon.dart';
 import 'page_chrome.dart';
 
-/// Seven days as rings, today last, with arrows to the weeks before.
+/// Seven days as rings, the last of them today or [end], with arrows to the
+/// weeks before.
 class AamaalWeekCard extends StatelessWidget {
   const AamaalWeekCard({
     super.key,
@@ -20,6 +21,7 @@ class AamaalWeekCard extends StatelessWidget {
     required this.onPick,
     required this.onEarlier,
     required this.onLater,
+    this.end,
   });
 
   final ({int done, int total}) Function(DateTime date) progressOn;
@@ -27,6 +29,9 @@ class AamaalWeekCard extends StatelessWidget {
   /// Whether anything was ticked on a day at all.
   final bool Function(DateTime date) isStartedOn;
   final DateTime today;
+
+  /// The last day there is, when that is not [today]: of a month gone by.
+  final DateTime? end;
   final DateTime picked;
   final int weeksBack;
   final ValueChanged<DateTime> onPick;
@@ -37,9 +42,10 @@ class AamaalWeekCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = ShiaColors.of(context);
     final l10n = context.l10n;
+    final end = this.end ?? today;
     final days = [
       for (var i = 6; i >= 0; i--)
-        DateTime(today.year, today.month, today.day - weeksBack * 7 - i),
+        DateTime(end.year, end.month, end.day - weeksBack * 7 - i),
     ];
 
     Widget arrow(OutlineGlyph glyph, String label, VoidCallback? onTap) =>
@@ -67,7 +73,7 @@ class AamaalWeekCard extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  weeksBack == 0
+                  weeksBack == 0 && end == today
                       ? l10n.aamaalLastSevenDays
                       : '${civilDayMonth(days.first, l10n)} – '
                             '${civilDayMonth(days.last, l10n)}',

@@ -8,6 +8,8 @@ import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/l10n/l10n.dart';
 import 'package:shia_companion/models/aamaal_plan.dart';
 import 'package:shia_companion/pages/aamaal_calendar_page.dart';
+import 'package:shia_companion/pages/aamaal_counter_page.dart';
+import 'package:shia_companion/pages/aamaal_history_page.dart';
 import 'package:shia_companion/pages/aamaal_occasion_page.dart';
 import 'package:shia_companion/pages/aamaal_period_page.dart';
 import 'package:shia_companion/pages/aamaal_tracker_page.dart';
@@ -180,6 +182,67 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a long dhikr is counted, a tap at a time', (tester) async {
+    await show(tester, const AamaalPeriodPage(planId: 'rajab'), now: _rajab);
+    final row = find.text('Istighfar Dhal Jalali wal-Ikram, 1,000 times');
+    // One of the lesser ones, or simply there.
+    if (row.evaluate().isEmpty) {
+      await tester.tap(find.textContaining(' more').last);
+      await tester.pump();
+    }
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.byType(AamaalCounterPage), findsOneWidget);
+    await tester.tap(find.text('Tap anywhere'));
+    await tester.pump();
+    await tester.tap(find.text('Add 100'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('101'), findsOneWidget);
+    expect(find.text('of 1,000'), findsOneWidget);
+    await tester.tap(find.text('Undo'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('101'), findsNothing);
+
+    await tester.tap(find.text('−1'));
+    await tester.pump();
+    await tester.tap(find.text('Tap anywhere'));
+    await tester.pump();
+    Navigator.of(tester.element(find.byType(AamaalCounterPage))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('1 of 1,000 · 1 today'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('past aamaal are listed by year, and open as they were', (
+    tester,
+  ) async {
+    DailyAamaalStore.debugNow = () => _qadr;
+    final rajab = plans.periods.firstWhere((plan) => plan.id == 'rajab');
+    for (final day in [20, 21]) {
+      await store.setOccasionDone(
+        aamaalPeriodDay(rajab, DateTime(2026, 12, day))!.key,
+        'fast',
+        true,
+      );
+    }
+    await store.setOccasionDone('1447/dhul-hijjah-18-day', 'ghusl', true);
+    await show(tester, const AamaalHistoryPage(), now: _qadr);
+    expect(find.text('1448 AH'), findsOneWidget);
+    expect(find.text('1447 AH'), findsOneWidget);
+    await tester.tap(find.text('2 days ticked · 2 fasts kept'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rajab 1448'), findsWidgets);
+    expect(find.text('Last 7 days'), findsNothing);
+    expect(find.text('2 fasts kept'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('before anything is ticked, the past says so', (tester) async {
+    await show(tester, const AamaalHistoryPage(), now: _qadr);
+    expect(find.text('Nothing here yet'), findsOneWidget);
+    await close(tester);
+  });
+
   for (final code in ['en', ...aamaalPlansLanguages]) {
     testWidgets('lays out in $code, on a small phone and a wide screen', (
       tester,
@@ -187,6 +250,13 @@ void main() {
       final translated = plansIn(code);
       AamaalPlansRepository.instance.debugPlans = translated;
       final occurrence = currentAamaalOccasions(translated, _qadr).first;
+      final rajab = translated.periods.firstWhere((p) => p.id == 'rajab');
+      final tahlil = rajab.acts.firstWhere((act) => act.id == 'tahlil-1000');
+      final tasbih = rajab.acts.firstWhere((act) => act.insteadOf != null);
+      DailyAamaalStore.debugNow = () => _rajab;
+      final rajabDay = aamaalPeriodDay(rajab, store.today)!.key;
+      await store.countOccasion('1448/rajab', tahlil, 340);
+      await store.countOccasion(rajabDay, tasbih, 100);
       for (final (size, scale) in [
         (const Size(320, 640), 1.6),
         (const Size(1280, 900), 1.0),
@@ -198,6 +268,10 @@ void main() {
           (const AamaalPeriodPage(planId: 'ramazan'), _qadr),
           (AamaalOccasionPage(occurrence: occurrence), _qadr),
           (const AamaalCalendarPage(), _rajab),
+          (const AamaalPeriodPage(planId: 'rajab'), _rajab),
+          (AamaalCounterPage(act: tahlil, storeKey: '1448/rajab'), _rajab),
+          (AamaalCounterPage(act: tasbih, storeKey: rajabDay), _rajab),
+          (const AamaalHistoryPage(), _qadr),
         ]) {
           await show(
             tester,

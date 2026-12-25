@@ -4851,7 +4851,9 @@
     {
      "id": "tasbih-instead-of-fast",
      "kind": "custom",
+     "insteadOf": "fast",
      "n": 100,
+     "ar": "سُبْحَانَ الْاِلٰهِ الْجَلِيْلِ\nسُبْحَانَ مَنْ لَا يَنْبَغِيْ التَّسْبِيْحُ اِلَّا لَهٗ\nسُبْحَانَ الْاَعَزِّ الْاَكْرَمِ\nسُبْحَانَ مَنْ لَبِسَ الْعِزَّ وَهُوَ لَهٗ اَهْلٌ.",
      "label": "Tasbih, if you are not able to fast",
      "open": {
       "uid": "X1"
@@ -4879,12 +4881,30 @@
      }
     },
     {
-     "id": "istighfar-70",
-     "kind": "dhikr",
+     "id": "istighfar-70-morning",
+     "kind": "istighfar",
      "main": true,
      "n": 70,
      "ar": "اَسْتَغْفِرُ اللّٰهَ وَاَتُوْبُ اِلَيْهِ",
-     "label": "Morning and evening, 70 times each",
+     "label": "Morning",
+     "open": {
+      "uid": "X5",
+      "tab": 1
+     },
+     "every": "day",
+     "from": {
+      "uid": "X5",
+      "tab": 1,
+      "line": "Each morning and each evening in Rajab, repeat 70 times:"
+     }
+    },
+    {
+     "id": "istighfar-70-evening",
+     "kind": "istighfar",
+     "main": true,
+     "n": 70,
+     "ar": "اَسْتَغْفِرُ اللّٰهَ وَاَتُوْبُ اِلَيْهِ",
+     "label": "Evening",
      "open": {
       "uid": "X5",
       "tab": 1
@@ -5055,6 +5075,7 @@
      "id": "istighfar-1000",
      "kind": "custom",
      "n": 1000,
+     "ar": "اَسْتَغْفِرُ اللّٰهَ ذَا الْجَلَالِ وَالْاِكْرَامِ\nمِنْ جَمِيْعِ الذُّنُوْبِ وَالْآثَامِ",
      "label": "Istighfar Dhal Jalali wal-Ikram",
      "open": {
       "uid": "X5",

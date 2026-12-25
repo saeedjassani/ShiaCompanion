@@ -3781,6 +3781,92 @@
       }
     }
   },
+  "aamaalCountProgress": "{count} of {goal}",
+  "@aamaalCountProgress": {
+    "description": "How often a dhikr has been said, of the times it is for: '340 of 1,000'. Both are formatted numbers.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "aamaalCountOf": "of {goal}",
+  "@aamaalCountOf": {
+    "description": "Under the big number on the counter of a dhikr said many times over: 'of 1,000'. {goal} is a formatted number.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "aamaalCountToday": "{count} today",
+  "@aamaalCountToday": {
+    "description": "How many of a dhikr counted over a whole month were said today, after aamaalCountProgress: '340 of 1,000 · 100 today'. {count} is a formatted number.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "aamaalCountAdd": "Add {count}",
+  "@aamaalCountAdd": {
+    "description": "Button on the counter, for someone who counted on their own beads: adds 10 or 100 at once.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aamaalCountAdded": "{count} added",
+  "@aamaalCountAdded": {
+    "description": "Toast after aamaalCountAdd, with Undo. {count} is 10 or 100 repetitions of a dhikr.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aamaalCountRead": "Text and instructions",
+  "@aamaalCountRead": {
+    "description": "Link on the counter to the zikr's own page: its full text, translation and how it is done."
+  },
+  "aamaalHistoryTitle": "Past aamaal",
+  "@aamaalHistoryTitle": {
+    "description": "Page and link in Aamaal Tracker: the special nights, days and months the reader ticked something in, by year. Use the word aamaalTrackerTitle uses for aamaal."
+  },
+  "aamaalHistorySubtitle": "The nights, days and months you ticked",
+  "@aamaalHistorySubtitle": {
+    "description": "Under aamaalHistoryTitle, on its link and on the page. 'Ticked' as in ticked off on the checklist."
+  },
+  "aamaalHistoryDays": "{count, plural, =1{{count} day ticked} other{{count} days ticked}}",
+  "@aamaalHistoryDays": {
+    "description": "Under a month on the Past aamaal page: on how many of its days the reader ticked something.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aamaalHistoryFasts": "{count, plural, =1{{count} fast kept} other{{count} fasts kept}}",
+  "@aamaalHistoryFasts": {
+    "description": "How many days of a past month were fasted, after aamaalHistoryDays: '18 days ticked · 12 fasts kept'. Never shown for 0.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aamaalHistoryEmptyTitle": "Nothing here yet",
+  "@aamaalHistoryEmptyTitle": {
+    "description": "On the Past aamaal page before anything was ticked."
+  },
+  "aamaalHistoryEmptyBody": "What you tick on special nights and days is kept here.",
+  "@aamaalHistoryEmptyBody": {
+    "description": "Under aamaalHistoryEmptyTitle."
+  },
   "aamaalNotYet": "You can tick these once it begins.",
   "@aamaalNotYet": {
     "description": "On the page of a special night or day still to come: its acts can be read already."

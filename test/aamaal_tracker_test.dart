@@ -11,6 +11,7 @@ import 'package:shia_companion/services/daily_aamaal_store.dart';
 import 'package:shia_companion/utils/aamaal_occasions.dart';
 import 'package:shia_companion/utils/hijri_date.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
+import 'package:shia_companion/widgets/aamaal_plan_card.dart';
 
 /// Dates here are Umm al-Qura's, without a location: nights run from 4 pm to
 /// 8 am by the clock fallback, and a day begins at 4 am.
@@ -96,7 +97,9 @@ void main() {
           expect(tab, lessThan(tabs.length), reason: '$plan/${act['id']}');
         }
         if (act['ar'] case final String arabic) {
-          expect(tabs[tab ?? 0], contains(arabic), reason: '$plan/$act');
+          for (final line in arabic.split('\n')) {
+            expect(tabs[tab ?? 0], contains(line), reason: '$plan/$act');
+          }
         }
       }
     });
@@ -285,7 +288,7 @@ void main() {
       );
     });
 
-    test('stay off the daily list, and are dropped after a year', () {
+    test('stay off the daily list, and are dropped after three years', () {
       final state = DailyAamaal.empty.markOccasion(
         '1448/a',
         'ghusl',
@@ -295,8 +298,11 @@ void main() {
       expect(state.isStarted, isFalse);
       expect(state.isUnused, isFalse);
       expect(state.forImport().occasion('1448/a').isDone('ghusl'), isTrue);
-      expect(state.pruned(now.add(const Duration(days: 390))), state);
-      expect(state.pruned(now.add(const Duration(days: 410))).isUnused, isTrue);
+      expect(state.pruned(now.add(const Duration(days: 1100))), state);
+      expect(
+        state.pruned(now.add(const Duration(days: 1210))).isUnused,
+        isTrue,
+      );
     });
 
     test('are made by finishing a text, unless taken back', () async {
@@ -326,6 +332,132 @@ void main() {
       // Reading how a prayer is offered is not offering it.
       await store.recordRecited('AA29');
       expect(store.state.occasion(jawshan.key).doneCount, 0);
+    });
+
+    test('counts add up over days and devices, the later winning a day', () {
+      final day1 = DateTime(2026, 12, 20);
+      final day2 = DateTime(2026, 12, 21);
+      DailyAamaal count(DailyAamaal state, int by, DateTime day, int minute) =>
+          state.countOccasion(
+            '1448/rajab',
+            'tahlil',
+            by: by,
+            day: day,
+            now: now.add(Duration(minutes: minute)),
+          );
+      final phone = count(DailyAamaal.empty, 100, day1, 0);
+      final tablet = count(DailyAamaal.empty, 30, day2, 1);
+      final both = phone.merge(tablet);
+      expect(both, tablet.merge(phone));
+      expect(both.merge(phone), both);
+      expect(both.occasion('1448/rajab').countOf('tahlil'), 130);
+      expect(both.occasion('1448/rajab').countOn('tahlil', '2026-12-21'), 30);
+
+      // Taken back on one, and not brought back by the other's older copy.
+      final less = count(both, -500, day2, 2);
+      expect(less.occasion('1448/rajab').countOf('tahlil'), 100);
+      expect(less.merge(both), less);
+      // Counted and not ticked: still something to keep and to sign in with.
+      expect(phone.isUnused, isFalse);
+      expect(phone.forImport().occasion('1448/rajab').countOf('tahlil'), 100);
+      expect(DailyAamaal.fromJson(jsonDecode(jsonEncode(less.toJson()))), less);
+    });
+
+    group('in the store', () {
+      final rajab = plans.periods.firstWhere((plan) => plan.id == 'rajab');
+      final noon = at(civil(7, 10), 12);
+      final store = DailyAamaalStore.instance;
+      late String key;
+
+      setUp(() async {
+        SharedPreferences.setMockInitialValues({});
+        await SP.init();
+        store.resetForTesting();
+        DailyAamaalStore.debugNow = () => noon;
+        AamaalPlansRepository.instance.debugPlans = plans;
+        key = aamaalPeriodDay(rajab, civil(7, 10))!.key;
+      });
+      tearDown(() {
+        DailyAamaalStore.debugNow = DateTime.now;
+        AamaalPlansRepository.instance.debugPlans = null;
+        store.resetForTesting();
+      });
+
+      test(
+        'reaching the number ticks it, and falling back unticks it',
+        () async {
+          final act = rajab.acts.firstWhere((act) => act.id == 'tahlil-1000');
+          const month = '1448/rajab';
+          await store.countOccasion(month, act, 999);
+          expect(store.state.occasion(month).isDone(act.id), isFalse);
+          await store.countOccasion(month, act, 1);
+          expect(store.state.occasion(month).isDone(act.id), isTrue);
+          await store.countOccasion(month, act, 5);
+          expect(store.state.occasion(month).isDone(act.id), isTrue);
+          await store.countOccasion(month, act, -6);
+          expect(store.state.occasion(month).isDone(act.id), isFalse);
+          expect(store.occasionCountToday(month, act), 999);
+        },
+      );
+
+      test('a day is fasted or its tasbih said, not both', () async {
+        final acts = aamaalPeriodDay(rajab, civil(7, 10))!.dayActs;
+        final none = aamaalProgressOf(acts, store.state.occasion(key));
+        await store.setOccasionDone(key, 'tasbih-instead-of-fast', true);
+        var marks = store.state.occasion(key);
+        expect(aamaalProgressOf(acts, marks), (
+          done: none.done + 1,
+          total: none.total,
+        ));
+        await store.setOccasionDone(key, 'fast', true);
+        marks = store.state.occasion(key);
+        expect(marks.isDone('fast'), isTrue);
+        expect(marks.isDone('tasbih-instead-of-fast'), isFalse);
+        expect(aamaalProgressOf(acts, marks).done, 1);
+
+        // Counting the tasbih to its end is saying it, too.
+        await store.countOccasion(
+          key,
+          acts.firstWhere((act) => act.insteadOf == 'fast'),
+          100,
+        );
+        marks = store.state.occasion(key);
+        expect(marks.isDone('fast'), isFalse);
+        expect(marks.isDone('tasbih-instead-of-fast'), isTrue);
+      });
+    });
+
+    test('every key finds its night, day or month again', () {
+      final start = DateTime(2025, 6, 1);
+      final seen = <String>{};
+      for (var i = 0; i < 740; i++) {
+        final date = DateTime(start.year, start.month, start.day + i);
+        for (final occurrence in [
+          ...currentAamaalOccasions(plans, at(date, 12)),
+          ...currentAamaalOccasions(plans, at(date, 21)),
+        ]) {
+          if (!seen.add(occurrence.key)) continue;
+          final found = aamaalOccurrenceOf(plans, occurrence.key);
+          expect(found?.date, occurrence.date, reason: occurrence.key);
+        }
+      }
+      expect(
+        {for (final key in seen) key.split('/')[1]},
+        {for (final plan in plans.occasions) plan.id},
+      );
+      for (final plan in plans.periods) {
+        final end = aamaalPeriodEnd(plan, 1448, DateTime(2028))!;
+        expect(aamaalPeriodDay(plan, end)!.hijri.hYear, 1448);
+        expect(
+          aamaalPeriodDay(plan, DateTime(end.year, end.month, end.day + 1)),
+          isNull,
+          reason: plan.id,
+        );
+      }
+      // What an account should never hold is left out rather than fatal.
+      for (final key in ['9/rajab-1-day', '1448/gone', 'x', '']) {
+        expect(aamaalOccurrenceOf(plans, key), isNull);
+      }
     });
 
     test('count each day fasted once', () {

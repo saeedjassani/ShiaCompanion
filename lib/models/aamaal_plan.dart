@@ -42,6 +42,7 @@ class AamaalAct {
     this.weekdays = const {},
     this.when = const [],
     this.isDoneByReading = false,
+    this.insteadOf,
   });
 
   factory AamaalAct.fromJson(
@@ -75,6 +76,7 @@ class AamaalAct {
           for (final pattern in patterns) pattern as String,
       ],
       isDoneByReading: json['auto'] == true,
+      insteadOf: json['insteadOf'] as String?,
     );
   }
 
@@ -89,7 +91,7 @@ class AamaalAct {
   final String? uid;
   final int? times;
 
-  /// The words of a dhikr.
+  /// The words of a dhikr, a line to each of its lines in the zikr.
   final String? arabic;
 
   /// The name of a [AamaalActKind.custom] act; a second line under any other,
@@ -116,6 +118,13 @@ class AamaalAct {
   /// app can tick it. Instructions read are not the act done, nor is one
   /// reading of something said a hundred times.
   final bool isDoneByReading;
+
+  /// The act of the same plan this one stands in for, when that cannot be
+  /// done: the tasbih of a day in Rajab not fasted. Either is enough.
+  final String? insteadOf;
+
+  /// Whether it is something said many times over, and so can be counted.
+  bool get isCounted => (times ?? 0) > 1 && kind != AamaalActKind.prayer;
 
   String? get opensUid => openUid ?? uid;
 
@@ -218,6 +227,23 @@ class AamaalPlans {
   final List<AamaalPlan> periods;
 
   bool get isEmpty => occasions.isEmpty && periods.isEmpty;
+
+  /// The plan whose ticks [key] holds; null for one this build does not have.
+  AamaalPlan? planOf(String key) {
+    final id = key.split('/').elementAtOrNull(1);
+    return [
+      ...occasions,
+      ...periods,
+    ].where((plan) => plan.id == id).firstOrNull;
+  }
+
+  /// What [act] is an alternative to in [key]'s plan, either way round.
+  Iterable<String> alternativesTo(String key, String act) sync* {
+    for (final other in planOf(key)?.acts ?? const <AamaalAct>[]) {
+      if (other.insteadOf == act) yield other.id;
+      if (other.id == act && other.insteadOf != null) yield other.insteadOf!;
+    }
+  }
 }
 
 /// The translation key of an act's label: by its English, so that the same

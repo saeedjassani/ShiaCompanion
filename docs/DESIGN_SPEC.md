@@ -594,10 +594,27 @@ and nothing in red, here or in Daily Aamaal.
   behind "7 more"; then the month's acts for this part of the day, with
   **Whole month**; **Coming up** (four, and **All special days and nights**);
   **Just passed** (the last ten days, still open to tick); links to Daily
-  Aamaal and Qaza Tracker; the **Show on Home** switch.
+  Aamaal, the reader's Khatm (where it has got to, or **Start a Khatm**),
+  **Past aamaal** once anything was ticked, and Qaza Tracker; the **Show on
+  Home** switch.
 - **A row:** its circle ticks it, the row opens the text or the tab that
   explains it. An act from under "more" adds to both numbers of "2 of 6", so
   doing extra never looks like falling short.
+- **Something said many times over** (any act with a number, but for a prayer's
+  rakaat) opens a counter instead of its text: the words, a panel that counts
+  one a tap, "340 of 1,000" with "100 today" where it runs over a month, −1,
+  and **Add 10** or **Add 100** (with Undo) for someone counting on beads.
+  Reaching the number ticks it; the circle still ticks it without counting.
+  Beep and vibration follow the Tasbeeh's settings. **Text and instructions**
+  opens the zikr. What was begun shows its count under it in the list, and
+  stays out of "more".
+- **One in place of another** (the tasbih for a day of Rajab not fasted) sits
+  right under it, never behind "more". Ticking either unticks the other, and
+  the two count as one.
+- **Past aamaal** (also linked from My Stats): by Hijri year, the months
+  ("18 days ticked · 12 fasts kept") and the nights and days something was
+  ticked in, latest first. Each opens as it was and can still be corrected.
+  Nights and months with nothing ticked are not listed.
 - **An occasion's page:** the same list. One to come can be read, not ticked.
 - **A month's page:** the last seven days as rings, the picked day's acts under
   **Each day**, **Each night** and **Any time in the month**, and how many fasts
@@ -607,7 +624,9 @@ and nothing in red, here or in Daily Aamaal.
   at Maghrib.
 - **Ticks** are kept by Hijri year and occasion ("1448/ramazan-19-night"), not
   by civil date, so two phones whose moon was sighted a day apart agree. They
-  live in, and sync with, Daily Aamaal's document.
+  live in, and sync with, Daily Aamaal's document, and are kept some three
+  years. A count is kept per day, so two devices used on different days add up;
+  on the same day the later count wins.
 
 ### Daily Aamaal
 The reader's own list for every day, opened from Aamaal Tracker. **Off until

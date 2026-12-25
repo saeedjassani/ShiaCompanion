@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_aamaal_tracker import check  # noqa: E402
 
-ORDER = ["id", "kind", "main", "auto", "uid", "n", "ar", "label", "open",
+ORDER = ["id", "kind", "insteadOf", "main", "auto", "uid", "n", "ar", "label", "open",
          "every", "weekdays", "when", "from"]
 
 

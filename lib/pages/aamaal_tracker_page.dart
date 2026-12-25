@@ -14,9 +14,11 @@ import '../utils/aamaal_labels.dart';
 import '../utils/aamaal_occasions.dart';
 import '../widgets/aamaal_plan_card.dart';
 import '../widgets/aamaal_widgets.dart';
+import '../widgets/khatm_row.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
 import 'aamaal_calendar_page.dart';
+import 'aamaal_history_page.dart';
 import 'aamaal_period_page.dart';
 import 'daily_aamaal_page.dart';
 import 'qaza_tracker_page.dart';
@@ -173,6 +175,18 @@ class _AamaalTrackerPageState extends State<AamaalTrackerPage> {
                       pushPageRoute(context, const DailyAamaalPage()),
                     ),
                   ),
+                  const KhatmRow(),
+                  if (_store.state.occasions.values.any(
+                    (marks) => marks.hasAnyDone,
+                  ))
+                    _LinkRow(
+                      glyph: OutlineGlyph.history,
+                      title: l10n.aamaalHistoryTitle,
+                      subtitle: l10n.aamaalHistorySubtitle,
+                      onTap: () => unawaited(
+                        pushPageRoute(context, const AamaalHistoryPage()),
+                      ),
+                    ),
                   _LinkRow(
                     glyph: OutlineGlyph.calendar,
                     title: l10n.menuQazaTracker,

@@ -6,8 +6,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
-import '../models/daily_aamaal.dart';
 import '../models/aamaal_plan.dart';
+import '../models/activity_stats.dart' show activityDayKey;
+import '../models/daily_aamaal.dart';
 import '../utils/aamaal_day.dart';
 import '../utils/aamaal_occasions.dart';
 import '../utils/shared_preferences.dart';
@@ -248,9 +249,48 @@ class DailyAamaalStore extends ChangeNotifier {
       _apply((state) => state.mark(id, day, done: done, now: _clock()));
 
   /// Ticks or unticks [act] of the special night, day or month [key].
-  Future<void> setOccasionDone(String key, String act, bool done) => _apply(
-    (state) => state.markOccasion(key, act, done: done, now: _clock()),
-  );
+  Future<void> setOccasionDone(String key, String act, bool done) =>
+      _apply((state) => _markOccasion(state, key, act, done));
+
+  /// Ticking an act takes back the tick of what it stands in for: a day is
+  /// fasted, or its tasbih said instead.
+  DailyAamaal _markOccasion(
+    DailyAamaal state,
+    String key,
+    String act,
+    bool done,
+  ) =>
+      [
+        if (done)
+          ...AamaalPlansRepository.instance.plans.alternativesTo(key, act),
+      ].fold(
+        state.markOccasion(key, act, done: done, now: _clock()),
+        (state, other) =>
+            state.markOccasion(key, other, done: false, now: _clock()),
+      );
+
+  /// Counts [act] of [key] [by] more times today, or fewer. Reaching its
+  /// number ticks it, and falling back below it takes that back.
+  Future<void> countOccasion(String key, AamaalAct act, int by) =>
+      _apply((state) {
+        final before = state.occasion(key).countOf(act.id);
+        final counted = state.countOccasion(
+          key,
+          act.id,
+          by: by,
+          day: today,
+          now: _clock(),
+        );
+        final goal = act.times!;
+        final isReached = counted.occasion(key).countOf(act.id) >= goal;
+        return isReached == (before >= goal)
+            ? counted
+            : _markOccasion(counted, key, act.id, isReached);
+      });
+
+  /// How often [act] of [key] has been counted today.
+  int occasionCountToday(String key, AamaalAct act) =>
+      state.occasion(key).countOn(act.id, activityDayKey(today));
 
   /// Adds [item], or saves a change to it. False when the list is full.
   Future<bool> put(AamaalItem item) async {

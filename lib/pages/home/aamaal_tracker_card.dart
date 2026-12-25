@@ -157,6 +157,8 @@ class _Card extends StatelessWidget {
     final main = shown.acts.where((act) => act.main).toList();
     final acts = (main.isEmpty ? shown.acts : main)
         .take(AamaalTrackerCard.maxActs)
+        // A day not fasted shows the tasbih said instead.
+        .map((act) => aamaalDoneInstead(shown.acts, act, marks) ?? act)
         .toList();
 
     return HomeCard(
@@ -233,10 +235,8 @@ class _Card extends StatelessWidget {
             AamaalActRow(
               key: ValueKey(act.id),
               act: act,
-              done: marks.isDone(act.id),
+              storeKey: shown.key,
               minHeight: 48,
-              onToggle: () =>
-                  toggleAamaalAct(shown.key, act, !marks.isDone(act.id)),
             ),
           CardListRow(
             last: true,
