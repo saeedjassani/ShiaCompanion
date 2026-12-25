@@ -111,6 +111,7 @@ const Map<String, List<String>> _moreFeatureKeywords = {
   'tasbeeh_counter': ['tasbeh', 'dhikr counter', 'zikr counter'],
   'calendar_prayer_times': ['salah', 'salat', 'fajr time', 'maghrib time'],
   'qaza_tracker': ['kazaa', 'qadha'],
+  'daily_aamaal': ['habit tracker', 'to do', 'todo', 'tick off', 'routine'],
   'prayer_times_in_flight': ['airplane', 'plane'],
   'playlists': ['audio', 'listen'],
 };

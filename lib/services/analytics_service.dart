@@ -504,4 +504,7 @@ class ZikrOpenSource {
   /// Tapped in the Today section on Home. Apart from [todaysRecitation] so
   /// the section can be weighed against the full page it leads to.
   static const String homeToday = 'home_today';
+
+  /// Opened from a line of the Daily Aamaal checklist.
+  static const String dailyAamaal = 'daily_aamaal';
 }

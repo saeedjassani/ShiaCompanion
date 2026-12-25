@@ -3661,6 +3661,219 @@
     }
   },
   "downloadsRemoveAllButton": "Remove all downloads",
+  "dailyAamaalTitle": "Daily Aamaal",
+  "@dailyAamaalTitle": {
+    "description": "The reader's own checklist of daily worship (prayers, tasbih, Quran, duas): its card on Home, its page and its place in All features. Aamaal are acts of worship; the word is the one menuAamaal uses."
+  },
+  "aamaalInviteTitle": "Your list for each day",
+  "@aamaalInviteTitle": {
+    "description": "Title on the Daily Aamaal page before the reader has started a list; aamaalInviteBody is under it."
+  },
+  "aamaalInviteBody": "Tick off your prayers, tasbih, Quran and duas each day.",
+  "@aamaalInviteBody": {
+    "description": "What Daily Aamaal is for, on Home's card offering it and on its page before it is started."
+  },
+  "aamaalInviteStart": "Start my list",
+  "@aamaalInviteStart": {
+    "description": "Button that starts the Daily Aamaal checklist."
+  },
+  "aamaalStartedToast": "Your list is ready. Tap a circle when something is done.",
+  "@aamaalStartedToast": {
+    "description": "Shown once the checklist is started; each thing on it has an empty circle."
+  },
+  "aamaalProgress": "{done} of {total} done",
+  "@aamaalProgress": {
+    "description": "How much of a day's checklist is ticked: '3 of 8 done'.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "8"
+      }
+    }
+  },
+  "aamaalAllDone": "All done",
+  "@aamaalAllDone": {
+    "description": "Beside the checklist's title on Home once everything is ticked. Keep it short."
+  },
+  "aamaalAllDoneLine": "All done. May Allah accept it from you.",
+  "@aamaalAllDoneLine": {
+    "description": "Over the day's checklist once everything on it is ticked."
+  },
+  "aamaalMore": "{count} more",
+  "@aamaalMore": {
+    "description": "Last circle of a long checklist on Home; it opens the whole list. '+3', in words.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "3"
+      }
+    }
+  },
+  "aamaalItemTasbihShort": "Tasbih",
+  "@aamaalItemTasbihShort": {
+    "description": "Tasbih al-Zahra (tasbeehModeZahra) in one word, under a circle on Home."
+  },
+  "aamaalItemDua": "Dua or ziyarat",
+  "@aamaalItemDua": {
+    "description": "A line of the checklist: any one dua or ziyarat of today's. Also shown under a circle on Home, so keep it short."
+  },
+  "aamaalItemDuaHint": "Any one of today's recitations",
+  "@aamaalItemDuaHint": {
+    "description": "Under aamaalItemDua on the checklist's page. 'Today's recitations' is the page it opens (menuTodaysRecitations)."
+  },
+  "aamaalItemNightPrayer": "Night prayer",
+  "@aamaalItemNightPrayer": {
+    "description": "A line that can be added to the checklist: Salat al-Layl (Namaz-e-Shab)."
+  },
+  "aamaalItemSalawat": "Salawat",
+  "@aamaalItemSalawat": {
+    "description": "A line that can be added to the checklist: sending blessings on the Prophet and his family."
+  },
+  "aamaalItemIstighfar": "Istighfar",
+  "@aamaalItemIstighfar": {
+    "description": "A line that can be added to the checklist: asking Allah's forgiveness."
+  },
+  "aamaalItemSadaqah": "Sadaqah",
+  "@aamaalItemSadaqah": {
+    "description": "A line that can be added to the checklist: giving charity."
+  },
+  "aamaalItemFridayGhusl": "Friday ghusl",
+  "@aamaalItemFridayGhusl": {
+    "description": "A line that can be added to the checklist, for Fridays: the recommended ghusl of Friday."
+  },
+  "aamaalLastSevenDays": "Last 7 days",
+  "@aamaalLastSevenDays": {
+    "description": "Over the checklist's row of seven days ending today."
+  },
+  "aamaalEarlierDays": "Earlier days",
+  "@aamaalEarlierDays": {
+    "description": "Arrow beside the row of seven days: shows the seven before."
+  },
+  "aamaalLaterDays": "Later days",
+  "@aamaalLaterDays": {
+    "description": "Arrow beside the row of seven days: shows the seven after."
+  },
+  "aamaalDaySemantics": "{day}, {progress}",
+  "@aamaalDaySemantics": {
+    "description": "Read out by screen readers for one of the seven days: 'Thursday 24 December, 3 of 8 done'. {progress} is aamaalProgress.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Thursday 24 December"
+      },
+      "progress": {
+        "type": "String",
+        "example": "3 of 8 done"
+      }
+    }
+  },
+  "aamaalEmptyTitle": "Nothing on this day's list",
+  "@aamaalEmptyTitle": {
+    "description": "On the checklist's page when the picked day has nothing on it."
+  },
+  "aamaalEmptyBody": "Add the things you'd like to do each day.",
+  "@aamaalEmptyBody": {
+    "description": "Under aamaalEmptyTitle, over a button to aamaalEditTitle."
+  },
+  "aamaalUntilFajr": "This day's list stays open until Fajr.",
+  "@aamaalUntilFajr": {
+    "description": "Note on the checklist after midnight, when it still shows the day before."
+  },
+  "aamaalAutoNote": "What you finish reading in the app is ticked for you.",
+  "@aamaalAutoNote": {
+    "description": "Note under the checklist: duas, ziyarats and Quran read in the app tick themselves."
+  },
+  "aamaalPrayersAreHidden": "The five prayers are hidden.",
+  "@aamaalPrayersAreHidden": {
+    "description": "Note under the checklist while aamaalHidePrayers is on; aamaalShowPrayers is the button beside it."
+  },
+  "aamaalShowPrayers": "Show",
+  "@aamaalShowPrayers": {
+    "description": "Button beside aamaalPrayersAreHidden: puts the five prayers back on the list."
+  },
+  "aamaalOnThisDevice": "Your list is only on this device. Sign in to keep it safe and on all your devices.",
+  "@aamaalOnThisDevice": {
+    "description": "Note under the checklist while signed out; aamaalBackUp is the button beside it."
+  },
+  "aamaalBackUp": "Sign in",
+  "@aamaalBackUp": {
+    "description": "Button beside aamaalOnThisDevice; opens Settings, where signing in is."
+  },
+  "aamaalEditTitle": "Edit list",
+  "@aamaalEditTitle": {
+    "description": "The page where the checklist is changed, and the button to it."
+  },
+  "aamaalEditHint": "Tap a line to choose its days. Drag to change the order.",
+  "@aamaalEditHint": {
+    "description": "Under aamaalEditTitle."
+  },
+  "aamaalAdd": "Add to my list",
+  "@aamaalAdd": {
+    "description": "Button, and the title of the sheet it opens."
+  },
+  "aamaalAddZikr": "Choose a dua, ziyarat or surah",
+  "@aamaalAddZikr": {
+    "description": "In the aamaalAdd sheet: opens a search of everything to recite in the app."
+  },
+  "aamaalAddOwn": "Write your own",
+  "@aamaalAddOwn": {
+    "description": "In the aamaalAdd sheet: add something in the reader's own words. Also the title of the sheet for it."
+  },
+  "aamaalAddOwnHint": "For example: Call my parents",
+  "@aamaalAddOwnHint": {
+    "description": "Placeholder of the field for aamaalAddOwn."
+  },
+  "aamaalSuggestions": "Suggestions",
+  "@aamaalSuggestions": {
+    "description": "Heading over ready-made lines in the aamaalAdd sheet."
+  },
+  "aamaalFull": "Your list is full. Remove something first.",
+  "@aamaalFull": {
+    "description": "Shown when the checklist already holds as many lines as it can (40)."
+  },
+  "aamaalRemove": "Remove {title}",
+  "@aamaalRemove": {
+    "description": "Read out by screen readers for the remove button beside a line of the checklist.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Dua Ahad"
+      }
+    }
+  },
+  "aamaalRemoved": "{title} removed",
+  "@aamaalRemoved": {
+    "description": "Shown after a line is taken off the checklist, with Undo (commonUndo).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Dua Ahad"
+      }
+    }
+  },
+  "aamaalWhichDays": "Which days?",
+  "@aamaalWhichDays": {
+    "description": "Heading over the days of the week a line of the checklist is for."
+  },
+  "aamaalHidePrayers": "Hide the five prayers",
+  "@aamaalHidePrayers": {
+    "description": "Switch on the page where the checklist is changed."
+  },
+  "aamaalHidePrayersHint": "For days when you don't pray. Your ticks are kept.",
+  "@aamaalHidePrayersHint": {
+    "description": "Under aamaalHidePrayers. Mostly for women during menstruation; said discreetly, without naming it."
+  },
+  "aamaalShowOnHome": "Show on Home",
+  "@aamaalShowOnHome": {
+    "description": "Switch on the page where the checklist is changed: whether its card shows on the Home tab."
+  },
   "statsStreakDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@statsStreakDays": {
     "description": "The streak, in large type: how many days in a row.",

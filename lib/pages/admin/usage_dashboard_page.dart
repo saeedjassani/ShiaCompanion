@@ -321,6 +321,10 @@ const Set<String> _prayerAndWorshipFeatureKeys = {
   'qibla_target_changed',
   'qaza_updated',
   'tasbeeh_session',
+  'daily_aamaal_started',
+  'daily_aamaal_invite_dismissed',
+  'daily_aamaal_item_added',
+  'daily_aamaal_item_removed',
   'flight_added',
   'flight_edited',
 };
@@ -617,6 +621,7 @@ const Map<String, String> _zikrSourceOtherLabels = {
   'zikr_source_home_widget_recitation': "Today's Recitation widget",
   'zikr_source_home_widget_favorites': 'Favorites widget',
   'zikr_source_my_stats': 'My Stats',
+  'zikr_source_daily_aamaal': 'Daily Aamaal',
   'zikr_source_zikr_reminder': 'A reminder notification',
   'zikr_source_playlist': 'A playlist',
   'zikr_source_library': 'The library',

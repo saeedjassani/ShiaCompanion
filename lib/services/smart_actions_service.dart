@@ -489,6 +489,15 @@ class SmartActionsService {
     'prayer_times_in_flight': ['flight prayer times', 'flights'],
     'play_azan': ['azan', 'adhan', 'azaan', 'athan'],
     'preferences': ['settings', 'preferences'],
+    'daily_aamaal': [
+      'daily aamal',
+      'daily amal',
+      'daily amaal',
+      'aamal checklist',
+      'checklist',
+      'prayer tracker',
+      'namaz tracker',
+    ],
     'my_stats': ['stats', 'statistics'],
   };
 
