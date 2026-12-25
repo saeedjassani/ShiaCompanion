@@ -95,6 +95,9 @@ flutter:
     - assets/events.json
     - assets/events_i18n/
     - assets/logo.png
+    - assets/prayer_guide.json
+    - assets/prayer_guide_i18n/
+    - assets/prayer_guide_photos/
     - assets/retired_slugs.json
     - assets/zikr.json
     - assets/zikr_audio.json

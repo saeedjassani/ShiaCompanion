@@ -7,6 +7,9 @@ enum HomeGlyphType {
   /// Muslim worshipper seated in prayer posture (Tashahhud / Jalsah).
   namaz,
 
+  /// The prayer's first posture: a figure with both hands raised in takbir.
+  prayerGuide,
+
   /// Cupped hands raised in supplication (Dua / Qunoot).
   duas,
 
@@ -106,6 +109,8 @@ class _HomeGlyphPainter extends CustomPainter {
     switch (type) {
       case HomeGlyphType.namaz:
         _paintNamaz(canvas, strokePaint, detailPaint, fillPaint);
+      case HomeGlyphType.prayerGuide:
+        _paintPrayerGuide(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.duas:
         _paintDuas(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.surahs:
@@ -342,6 +347,34 @@ class _HomeGlyphPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(path, outlinePaint);
+  }
+
+  /// PRAYER GUIDE: a figure from the front, hands raised in takbir.
+  void _paintPrayerGuide(
+    Canvas canvas,
+    Paint stroke,
+    Paint detail,
+    Paint fill,
+  ) {
+    canvas.drawCircle(const Offset(12, 4.6), 2.6, fill);
+    canvas.drawPath(
+      Path()
+        ..moveTo(9.4, 10.2)
+        ..lineTo(14.6, 10.2)
+        ..lineTo(16.2, 21.2)
+        ..lineTo(7.8, 21.2)
+        ..close(),
+      stroke,
+    );
+    for (final side in const [-1.0, 1.0]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(12 + side * 3, 10.4)
+          ..lineTo(12 + side * 7, 11.6)
+          ..lineTo(12 + side * 6, 4.8),
+        stroke,
+      );
+    }
   }
 
   /// 2. DUAS: Cupped hands raised in supplication (Dua / Qunoot).

@@ -507,6 +507,16 @@ language covers exactly the entries there are, with no English left: add,
 change or remove an entry in one of the data files and do the same for each
 language.
 
+## Learn Namaz (`assets/prayer_guide_i18n/<code>.json`)
+
+The prayer guide's text, by the keys of the English
+`assets/prayer_guide.json`. Every language needs every key
+(`test/prayer_guide_test.dart`), except that Arabic has no `recite.*`: those
+are the meanings of the Arabic, shown in the translation language while the
+instructions follow the app language. It is religious instruction, so a
+changed line follows its source in `docs/PRAYER_GUIDE.md`, not only the
+English.
+
 ## Place names (`assets/cities_<code>.tsv`)
 
 The city picker's list (`assets/cities.tsv`, ~6,000 cities, offline) has a

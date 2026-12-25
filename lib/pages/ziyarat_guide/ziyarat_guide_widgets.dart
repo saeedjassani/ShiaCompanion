@@ -44,10 +44,18 @@ class GuideSection extends StatelessWidget {
 /// A card of text: a paragraph or a list of tips, links in it opening the
 /// zikr they name.
 class GuideTextCard extends StatelessWidget {
-  const GuideTextCard({super.key, this.paragraph, this.bullets = const []});
+  const GuideTextCard({
+    super.key,
+    this.paragraph,
+    this.bullets = const [],
+    this.source = ZikrOpenSource.ziyaratGuide,
+  });
 
   final String? paragraph;
   final List<String> bullets;
+
+  /// What a link's tap counts as; Learn Namaz shows its text in this too.
+  final String source;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +70,7 @@ class GuideTextCard extends StatelessWidget {
         rawLine: raw,
         baseStyle: style,
         linkStyle: linkStyle,
-        onLinkTap: (href) => openGuideZikrLink(context, href),
+        onLinkTap: (href) => openGuideZikrLink(context, href, source: source),
       ),
     );
 
@@ -178,7 +186,11 @@ Future<void> openGuideZikr(BuildContext context, ZiyaratRef ref) {
 
 /// A `[text](uid)` link in the guide's prose: a zikr uid or slug, with an
 /// optional `?tab=N`.
-Future<void> openGuideZikrLink(BuildContext context, String href) async {
+Future<void> openGuideZikrLink(
+  BuildContext context,
+  String href, {
+  String source = ZikrOpenSource.ziyaratGuide,
+}) async {
   final target = extractZikrLinkTarget(href);
   if (target == null || target.segments.isEmpty) return;
   final segment = target.segments.first;
@@ -188,7 +200,7 @@ Future<void> openGuideZikrLink(BuildContext context, String href) async {
     context,
     ZikrPage(
       UidTitleData(uid, items[uid]?.toString() ?? uid),
-      source: ZikrOpenSource.ziyaratGuide,
+      source: source,
       initialTab: zikrDeepLinkTab(target),
     ),
   );
