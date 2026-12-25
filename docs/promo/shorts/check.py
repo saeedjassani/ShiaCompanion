@@ -1,6 +1,7 @@
 """Checks shorts.json: python3 check.py [name]. make.js runs it before every build.
 
-Each Arabic line must be the app's own text, vowel marks included; each word
+No photo may be in two Shorts, and each must be in the README's list with its
+licence (the page itself refuses one that would be enlarged). Each Arabic line must be the app's own text, vowel marks included; each word
 needs a start time, in order. Prints the app's English and its other
 translations beside the Short's plain English, to compare by eye.
 """
@@ -17,11 +18,21 @@ ARABIC = re.compile("[\u0600-\u06ff]")
 
 shorts = json.loads((HERE / "shorts.json").read_text(encoding="utf-8"))
 bad = 0
+used = {}
+for n, c in shorts.items():
+    for f in {p["file"] for p in c["photos"]}:
+        used.setdefault(f, []).append(n)
+readme = (HERE / "README.md").read_text(encoding="utf-8")
 for name in sys.argv[1:] or shorts:
     c = shorts[name]
     raw = json.dumps(json.loads((ASSETS / "zikr" / c["uid"]).read_text(encoding="utf-8")), ensure_ascii=False)
     app = nfc(raw).replace("\\n", "\n").split("\n")
     last = 0
+    for f in dict.fromkeys(p["file"] for p in c["photos"]):
+        if len(used[f]) > 1:
+            print(f"  PHOTO USED TWICE: {f} is in {', '.join(used[f])}"); bad += 1
+        if f"`{f.split('/')[-1]}`" not in readme:
+            print("  PHOTO NOT IN THE README's list:", f); bad += 1
     print(f"== {name} ({c['uid']})")
     for l in c["lines"]:
         at = [i for i, a in enumerate(app) if nfc(l["ar"]) in a]

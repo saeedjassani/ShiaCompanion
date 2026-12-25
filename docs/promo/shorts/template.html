@@ -32,6 +32,19 @@ const clamp = x => Math.max(0, Math.min(1, x));
 const pop = (t, at, d) => 1 - Math.pow(1 - clamp((t - at) / d), 3);
 let C, els, zero;   // zero: the recording time shown at t = 0
 
+// English comes one word at a time, like the Arabic: a phrase starts with the
+// Arabic word it translates, and its words follow each other while that word
+// (and any the phrase also covers) is recited, before the next phrase begins.
+const STEP = .42;   // seconds between English words, when the reciter leaves room
+function englishTimes(l) {
+  return l.en.flatMap(([phrase, k], i) => {
+    const words = phrase.split(' '), from = l.words[k];
+    const next = l.en[i + 1] ? l.words[l.en[i + 1][1]] : l.until;
+    const step = Math.min(STEP, (next - from) / words.length);
+    return words.map((_, n) => from + n * step);
+  });
+}
+
 async function setup(config) {
   C = config; zero = C.audioFrom - C.intro;
   const kick = C.kicker + (C.addressee ? `<small>${C.addressee}</small>` : '');
@@ -46,14 +59,16 @@ async function setup(config) {
     en.style.cssText = `top:${l.enTop}px;font-size:${l.size >= 108 ? 56 : 50}px`;
     ar.innerHTML = l.ar.split(' ').map(w => `<span>${w}</span>`).join(' ');
     en.innerHTML = l.en.map(([phrase]) => phrase.split(' ').map(w => `<span>${w}</span>`).join(' ')).join(' ');
-    // Every English word appears with the Arabic word its phrase belongs to.
-    l.enWords = l.en.flatMap(([phrase, k]) => phrase.split(' ').map(() => l.words[k]));
+    l.enWords = englishTimes(l);
     $('lines').append(ar, en);
     return [ar, en];
   });
   $('photos').innerHTML = C.photos.map(p => `<div class="photo"><img src="${p.file}"></div>`).join('');
   await Promise.all([...document.images].map(i => i.decode()));
   await Promise.all([document.fonts.load('100px Qalam', 'ا'), document.fonts.load('700 50px Inter')]);
+  els.forEach(([ar], i) => {
+    if (ar.scrollWidth > ar.clientWidth) throw new Error(`Too wide at size ${C.lines[i].size}: ${C.lines[i].ar}`);
+  });
 }
 
 // A photo's camera is [centre x, centre y, height] of the visible window, as
@@ -64,6 +79,9 @@ function camera(img, p, x) {
   const w = h * H * .5625 / W, over = 1e-3;
   if (cx - w / 2 < -over || cx + w / 2 > 1 + over || cy - h / 2 < -over || cy + h / 2 > 1 + over)
     throw new Error(`${p.file}: the camera at [${cx}, ${cy}, ${h}] looks past the photo's edge`);
+  if (z > 1.001)
+    throw new Error(`${p.file}: enlarged ${z.toFixed(2)} times at height ${h}, so it would look soft. ` +
+      `Use a photo at least ${Math.ceil(1920 / h)} px tall, or show more of it`);
   img.style.transform = `translate(${540 - cx * W * z}px,${960 - cy * H * z}px) scale(${z})`;
 }
 
@@ -76,7 +94,8 @@ function render(t) {
     camera(box.firstChild, p, clamp((t - from + .5) / (to - from + .5)));
   });
   const d = clamp((t - 1.2) / .6) * .22;
-  $('shade').style.background = `linear-gradient(180deg,rgba(18,9,6,${.38 + d}),rgba(18,9,6,${.3 + d}) 60%,rgba(18,9,6,${.25 + d * .6}))`;
+  // Dark behind the words, clear below them, so the photo keeps its colour.
+  $('shade').style.background = `linear-gradient(180deg,rgba(18,9,6,${.36 + d}),rgba(18,9,6,${.32 + d}) 48%,rgba(18,9,6,.08) 78%)`;
   $('hook').style.opacity = 1 - clamp((t - C.intro + .25) / .3);
   $('kick').style.opacity = clamp((t - C.intro) / .4) * (1 - clamp((t - end) / .3));
   C.lines.forEach((l, i) => {
