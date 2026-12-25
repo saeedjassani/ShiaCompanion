@@ -2291,5 +2291,26 @@
       "label": "Ramadan - 30th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
+  ],
+  "AA17": [
+    {
+      "file": "aa17_duas-org_96k.mp3",
+      "label": "Tasbeehat at the Time of Sahar",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA33": [
+    {
+      "file": "aa33_mirza-hussein-kazim_96k.mp3",
+      "label": "Dua on the 22nd Night of Ramazan",
+      "reciter": "Mirza Hussein Kazim"
+    }
+  ],
+  "AA35": [
+    {
+      "file": "aa35_duas-org_96k.mp3",
+      "label": "Dua for the 23rd Night of Ramazan",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
