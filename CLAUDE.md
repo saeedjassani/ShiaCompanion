@@ -180,6 +180,23 @@
   `assets/zikr_i18n/` translations are checked against the compilation's,
   which then serve both).
 
+- **A Taqibaat tile in Home's Today: waiting for room (owner, 2026-12-25).**
+  One tile that follows the prayer times ("Taqibaat of Namaz-e-Fajr" in the
+  morning, and so on). Held because the phone's strip is already crowded:
+  first find a way to show more of Today's tiles on a phone, then add it.
+  What the usage says (GA4 `zikr_view` by `source` and hour):
+  - 85-95% of the opens of D3, D5, D7, D9 and D10 (Fajr, Zuhr, Asr, Maghrib,
+    Isha) come from the lists, almost none from favorites or Today: about 45
+    a day for Fajr's, 23-30 for each of the others. D2 (after Fajr, ~40) and
+    D12 (sustenance, ~32) are the same.
+  - They are opened at prayer time. In India and Pakistan (14 Oct - 24 Dec)
+    61% of Fajr's opens were from 5 to 8 am, Zuhr's and Asr's both mostly
+    from noon to 4 pm, Maghrib's and Isha's both mostly from 5 to 8 pm. So
+    readers pray Zuhr with Asr and Maghrib with Isha: offer each pair
+    together, not Asr's only from Asr and Isha's only from Isha.
+  - Today's order and its reasons are in `docs/DESIGN_SPEC.md`, "Home",
+    Today (`todayPicks` in `lib/pages/home/today_section.dart`).
+
 - **Prayer calculation method: follow-ups.** Settings' Calculation method
   (`lib/utils/prayer_calculation_method.dart`) is Automatic by the prayer
   location's country: Iraq gets the holy shrines' 18° Fajr / 4° Maghrib
