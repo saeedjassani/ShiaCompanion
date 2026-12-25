@@ -40,12 +40,14 @@
   a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
-- **Daily Aamaal: built, not tried on a phone yet.** A checklist of
-  recommended acts on Home with its own page ("Daily Aamaal" in
-  `docs/DESIGN_SPEC.md`). The five daily prayers stay off it: the owner
-  decided they are obligatory, not something to tick off (2026-12-24). Left:
-  a check on two signed-in devices (tick on one, open the other). Ideas not
-  built: an evening reminder, a What's new entry, a home screen widget.
+- **Aamaal Tracker: built, not tried on a phone yet.** Checklists for the
+  special nights, days and months, with a card on Home when one is on, plus
+  the reader's own daily list (off until started; the five prayers only if
+  added, owner 2026-12-25). Read `docs/AAMAAL_TRACKER.md` before touching its
+  content: every act quotes a line of the app and was checked against
+  Mafatih. Left: the owner's look at the content, and a check on two signed-in
+  devices (tick on one, open the other). Ideas not built: a reminder on
+  the night, a What's new entry, a home screen widget.
 
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`

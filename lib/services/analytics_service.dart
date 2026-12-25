@@ -509,4 +509,8 @@ class ZikrOpenSource {
 
   /// Opened from a line of the Daily Aamaal checklist.
   static const String dailyAamaal = 'daily_aamaal';
+
+  /// Opened from an act of a special night, day or month in Aamaal Tracker,
+  /// or of its card on Home.
+  static const String aamaalTracker = 'aamaal_tracker';
 }

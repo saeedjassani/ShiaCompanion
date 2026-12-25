@@ -98,12 +98,12 @@ void main() {
   bool done(String id) => store.state.day(store.today).isDone(id);
 
   group('on Home', () {
-    testWidgets('offers a list, then is one, each circle a tap', (
+    testWidgets('is there once a list is started, each circle a tap', (
       tester,
     ) async {
       await pump(tester, card());
       expect(find.byType(AamaalTick), findsNothing);
-      await tester.tap(find.text('Start my list'));
+      await store.start();
       await tester.pumpAndSettle();
       expect(find.byType(AamaalTick), findsNWidgets(5));
       expect(find.text('0 of 5 done'), findsOneWidget);
@@ -125,13 +125,9 @@ void main() {
       expect(top('Istighfar'), top('Tasbih al-Zahra'));
     });
 
-    testWidgets('goes away when closed, or turned off', (tester) async {
-      await pump(tester, card());
-      await tester.tap(find.byType(IconButton));
-      await tester.pumpAndSettle();
-      expect(find.text('Daily Aamaal'), findsNothing);
+    testWidgets('goes away when turned off', (tester) async {
       await store.start();
-      await tester.pumpAndSettle();
+      await pump(tester, card());
       expect(find.text('Daily Aamaal'), findsOneWidget);
       await store.setShownOnHome(false);
       await tester.pumpAndSettle();
@@ -257,6 +253,29 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.state.list.last.name, 'Call my parents');
       expect(find.text('Call my parents'), findsOneWidget);
+    });
+
+    testWidgets('has the five prayers only for a reader who adds them', (
+      tester,
+    ) async {
+      await store.start();
+      expect(
+        store.state.list.any((item) => aamaalPrayerIds.contains(item.id)),
+        isFalse,
+      );
+      await pump(
+        tester,
+        const DailyAamaalEditPage(),
+        size: const Size(400, 1400),
+      );
+      await tester.tap(find.text('Add to my list'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('The five daily prayers'));
+      await tester.pumpAndSettle();
+      expect(
+        [for (final item in store.state.list) item.id],
+        [...defaultAamaalIds, ...aamaalPrayerIds],
+      );
     });
 
     testWidgets('chooses the days a line is for', (tester) async {

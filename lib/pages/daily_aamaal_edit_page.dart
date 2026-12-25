@@ -271,6 +271,12 @@ class _AddSheet extends StatelessWidget {
     return true;
   }
 
+  static Future<void> _putPrayers() async {
+    for (final id in aamaalPrayerIds) {
+      if (!await _put(AamaalItem(id: id))) return;
+    }
+  }
+
   Future<void> _chooseZikr(BuildContext context) async {
     Navigator.of(context).pop();
     final picked = await Navigator.of(page).push<UidTitleData>(
@@ -324,6 +330,8 @@ class _AddSheet extends StatelessWidget {
             if (items[uid] case final String title) _itemForZikr(uid, title),
         ];
 
+        final hasPrayers = aamaalPrayerIds.every(onList.contains);
+
         Widget trailing(OutlineGlyph glyph, Color color) => Padding(
           padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
           child: OutlineIcon(glyph, size: 20, color: color, strokeWidth: 2.2),
@@ -361,12 +369,36 @@ class _AddSheet extends StatelessWidget {
             const SizedBox(height: 8),
             CardList(
               children: [
+                MergeSemantics(
+                  child: Semantics(
+                    selected: hasPrayers,
+                    child: CardListRow(
+                      first: true,
+                      minHeight: 48,
+                      title: Text(l10n.aamaalDailyPrayers),
+                      subtitle: Text(
+                        joinList([
+                          for (final id in aamaalPrayerIds)
+                            aamaalTitle(AamaalItem(id: id), l10n),
+                        ], l10n),
+                      ),
+                      trailing: hasPrayers
+                          ? trailing(OutlineGlyph.check, colors.success)
+                          : trailing(OutlineGlyph.plus, colors.accent),
+                      onTap: hasPrayers
+                          ? null
+                          : () {
+                              unawaited(HapticFeedback.selectionClick());
+                              unawaited(_putPrayers());
+                            },
+                    ),
+                  ),
+                ),
                 for (final (i, item) in suggestions.indexed)
                   MergeSemantics(
                     child: Semantics(
                       selected: onList.contains(item.id),
                       child: CardListRow(
-                        first: i == 0,
                         last: i == suggestions.length - 1,
                         minHeight: 48,
                         title: Text(aamaalTitle(item, l10n)),

@@ -35,9 +35,18 @@ const String aamaalIstighfar = 'istighfar';
 const String aamaalSadaqah = 'sadaqah';
 const String aamaalFridayGhusl = 'ghusl';
 
+/// The five daily prayers, for a reader who wants them on the list. Never
+/// there by themselves: they are obligatory, and taken as prayed.
+const List<String> aamaalPrayerIds = [
+  'p:fajr',
+  'p:zuhr',
+  'p:asr',
+  'p:maghrib',
+  'p:isha',
+];
+
 /// What a new list starts with, in order: recommended acts light enough for
-/// any day. The five daily prayers are left out on purpose: they are
-/// obligatory, not something to tick off.
+/// any day.
 const List<String> defaultAamaalIds = [
   aamaalTasbih,
   aamaalQuran,
@@ -52,6 +61,7 @@ const Set<String> builtInAamaalIds = {
   aamaalNightPrayer,
   aamaalSadaqah,
   aamaalFridayGhusl,
+  ...aamaalPrayerIds,
 };
 
 const String _zikrPrefix = 'z:';
@@ -259,9 +269,11 @@ class DailyAamaal {
     List<String> order = const [],
     this.orderedAt = 0,
     Map<String, AamaalDay> days = const {},
+    Map<String, AamaalDay> occasions = const {},
   }) : items = Map.unmodifiable(items),
        order = List.unmodifiable(order),
-       days = Map.unmodifiable(days);
+       days = Map.unmodifiable(days),
+       occasions = Map.unmodifiable(occasions);
 
   /// Changed only if an older build could no longer read what is stored.
   static const int version = 1;
@@ -300,6 +312,13 @@ class DailyAamaal {
       ],
       orderedAt: _int(value['orderAt']),
       days: days,
+      occasions: {
+        if (value['occasions'] case final Map raw)
+          for (final MapEntry(:key, value: marks) in raw.entries)
+            if (AamaalDay.fromJson(marks) case final parsed
+                when parsed.marks.isNotEmpty)
+              '$key': parsed,
+      },
     );
   }
 
@@ -311,8 +330,34 @@ class DailyAamaal {
   /// By local `yyyy-MM-dd`.
   final Map<String, AamaalDay> days;
 
+  /// The ticks of special nights, days and months, by `AamaalOccurrence.key`
+  /// and `AamaalPeriodDay.key`. Apart from [days]: they are not on the
+  /// reader's own list and never count towards it.
+  final Map<String, AamaalDay> occasions;
+
   /// Whether the reader has ever set up a list.
   bool get isStarted => items.isNotEmpty;
+
+  /// Whether there is nothing here at all, neither a list nor a tick.
+  bool get isUnused => !isStarted && occasions.isEmpty;
+
+  AamaalDay occasion(String key) => occasions[key] ?? AamaalDay();
+
+  DailyAamaal markOccasion(
+    String key,
+    String act, {
+    required bool done,
+    required DateTime now,
+  }) {
+    final current = occasion(key);
+    if (current.isDone(act) == done) return this;
+    return _copyWith(
+      occasions: {
+        ...occasions,
+        key: current.withMark(act, done: done, at: _seconds(now), planned: 0),
+      },
+    );
+  }
 
   /// What is on the list, in the reader's order.
   List<AamaalItem> get list {
@@ -368,11 +413,13 @@ class DailyAamaal {
     List<String>? order,
     int? orderedAt,
     Map<String, AamaalDay>? days,
+    Map<String, AamaalDay>? occasions,
   }) => DailyAamaal(
     items: items ?? this.items,
     order: order ?? this.order,
     orderedAt: orderedAt ?? this.orderedAt,
     days: days ?? this.days,
+    occasions: occasions ?? this.occasions,
   );
 
   DailyAamaal mark(
@@ -444,10 +491,17 @@ class DailyAamaal {
     other.items.forEach((id, item) {
       mergedItems[id] = mergedItems[id]?.latest(item) ?? item;
     });
-    final mergedDays = Map<String, AamaalDay>.of(days);
-    other.days.forEach((key, day) {
-      mergedDays[key] = mergedDays[key]?.merge(day) ?? day;
-    });
+    Map<String, AamaalDay> mergeDays(
+      Map<String, AamaalDay> mine,
+      Map<String, AamaalDay> theirs,
+    ) {
+      final merged = Map<String, AamaalDay>.of(mine);
+      theirs.forEach((key, day) {
+        merged[key] = merged[key]?.merge(day) ?? day;
+      });
+      return merged;
+    }
+
     final byOrder = orderedAt != other.orderedAt
         ? orderedAt.compareTo(other.orderedAt)
         : order.join('\n').compareTo(other.order.join('\n'));
@@ -455,7 +509,8 @@ class DailyAamaal {
       items: mergedItems,
       order: byOrder >= 0 ? order : other.order,
       orderedAt: math.max(orderedAt, other.orderedAt),
-      days: mergedDays,
+      days: mergeDays(days, other.days),
+      occasions: mergeDays(occasions, other.occasions),
     );
   }
 
@@ -470,18 +525,21 @@ class DailyAamaal {
     },
     order: order,
     orderedAt: math.min(orderedAt, 1),
-    days: {
-      for (final MapEntry(:key, value: day) in days.entries)
-        if (day.doneCount > 0)
-          key: AamaalDay(
-            marks: {
-              for (final MapEntry(key: id, value: mark) in day.marks.entries)
-                if (mark > 0) id: mark,
-            },
-            planned: day.planned,
-          ),
-    },
+    days: _onlyDone(days),
+    occasions: _onlyDone(occasions),
   );
+
+  static Map<String, AamaalDay> _onlyDone(Map<String, AamaalDay> days) => {
+    for (final MapEntry(:key, value: day) in days.entries)
+      if (day.doneCount > 0)
+        key: AamaalDay(
+          marks: {
+            for (final MapEntry(key: id, value: mark) in day.marks.entries)
+              if (mark > 0) id: mark,
+          },
+          planned: day.planned,
+        ),
+  };
 
   /// Without days past [aamaalRetentionDays], nor the oldest of a long list
   /// of removed items.
@@ -498,7 +556,13 @@ class DailyAamaal {
     final forgotten = {
       for (final item in removed.skip(_maxRemovedItems)) item.id,
     };
-    if (forgotten.isEmpty && !days.keys.any((k) => k.compareTo(oldest) < 0)) {
+    // Their keys are Hijri, so these go by when they were last changed.
+    final oldestChange =
+        _seconds(now) - const Duration(days: aamaalRetentionDays).inSeconds;
+    bool isOld(AamaalDay day) => day._lastChange < oldestChange;
+    if (forgotten.isEmpty &&
+        !days.keys.any((k) => k.compareTo(oldest) < 0) &&
+        !occasions.values.any(isOld)) {
       return this;
     }
     return _copyWith(
@@ -509,6 +573,10 @@ class DailyAamaal {
       days: {
         for (final entry in days.entries)
           if (entry.key.compareTo(oldest) >= 0) entry.key: entry.value,
+      },
+      occasions: {
+        for (final entry in occasions.entries)
+          if (!isOld(entry.value)) entry.key: entry.value,
       },
     );
   }
@@ -522,6 +590,11 @@ class DailyAamaal {
     'days': {
       for (final key in days.keys.toList()..sort()) key: days[key]!.toJson(),
     },
+    if (occasions.isNotEmpty)
+      'occasions': {
+        for (final key in occasions.keys.toList()..sort())
+          key: occasions[key]!.toJson(),
+      },
   };
 
   @override
@@ -530,7 +603,8 @@ class DailyAamaal {
       other.orderedAt == orderedAt &&
       listEquals(other.order, order) &&
       mapEquals(other.items, items) &&
-      mapEquals(other.days, days);
+      mapEquals(other.days, days) &&
+      mapEquals(other.occasions, occasions);
 
   @override
   int get hashCode => Object.hash(
@@ -538,6 +612,7 @@ class DailyAamaal {
     Object.hashAll(order),
     Object.hashAllUnordered(items.values),
     Object.hashAllUnordered(days.values),
+    Object.hashAllUnordered(occasions.values),
   );
 }
 

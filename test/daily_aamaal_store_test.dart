@@ -59,9 +59,7 @@ Future<void> main() async {
   const doc = 'users/a/stats/daily_aamaal';
 
   test('works signed out, and never touches the network', () async {
-    expect(store.showsInvite, isTrue);
     await store.start();
-    expect(store.showsInvite, isFalse);
     await store.setDone(aamaalSalawat, store.today, true);
     await store.sync();
     await store.flush();
@@ -70,9 +68,37 @@ Future<void> main() async {
     expect(done(await launch()), {aamaalSalawat});
   });
 
-  test('closing the invitation is for good', () async {
-    await store.dismissInvite();
-    expect((await launch()).showsInvite, isFalse);
+  test('closing a card on Home is for that one night, and turning the '
+      'switch back on brings it back', () async {
+    await store.setClosedOnHome('1448/a', true);
+    store = await launch();
+    expect(store.isClosedOnHome('1448/a'), isTrue);
+    expect(store.isClosedOnHome('1448/b'), isFalse);
+    await store.setTrackerShownOnHome(false);
+    expect(store.showsTrackerOnHome, isFalse);
+    await store.setTrackerShownOnHome(true);
+    expect(store.isClosedOnHome('1448/a'), isFalse);
+  });
+
+  test('a tick on a special night syncs without a daily list', () async {
+    auth.userId = 'a';
+    await store.setOccasionDone('1448/a', 'ghusl', true);
+    await store.sync();
+    expect(firestore.transactions, 1);
+    expect(store.state.isStarted, isFalse);
+    // The same account on another device.
+    final other = await launch(fresh: true);
+    await other.sync();
+    expect(other.state.occasion('1448/a').isDone('ghusl'), isTrue);
+  });
+
+  test('a special night ticked signed out joins the account', () async {
+    await store.setOccasionDone('1448/a', 'ghusl', true);
+    auth.userId = 'a';
+    await store.sync(force: true);
+    final other = await launch(fresh: true);
+    await other.sync();
+    expect(other.state.occasion('1448/a').isDone('ghusl'), isTrue);
   });
 
   test('a run of ticks goes up as one write', () async {
@@ -273,7 +299,6 @@ Future<void> main() async {
       await store.recordRecited('E18');
       await store.recordQuranRead();
       expect(store.state, DailyAamaal.empty);
-      expect(store.showsInvite, isTrue);
     });
 
     test('for a recitation of today\'s, by itself or as an alias', () async {

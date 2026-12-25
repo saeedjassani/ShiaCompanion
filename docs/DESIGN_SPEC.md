@@ -218,15 +218,17 @@ Top to bottom, each section hidden when it has nothing to show:
    loads the zikr index alongside Firebase start-up and restores the Hijri
    adjustment and location before `runApp`, and the index is loaded once
    per run, never reset.
-4. **Daily Aamaal** — the day's checklist, under Today, once the reader has
-   started one; until then a card offering it (title, one sentence, **Start
-   my list**, and a close button that puts it away for good). Started, it is
-   a header (title, "2 of 5 done" or a green "All done", chevron → its page)
-   over 34 px circles with the names under them, five across on a phone so
-   a new list is one row, fewer at a large text size, up to eight on a wide
-   screen. A tap ticks or unticks; there is nothing to open first. More than
-   ten end in a "3 more" cell. "Show on Home" on its edit page turns the
-   card off. See Daily Aamaal below.
+4. **Aamaal** — under Today, on a special night or day: a card with its
+   **TONIGHT** or **TODAY** tag, name, "2 of 6 done", up to four of its main
+   acts to tick, and **See all** → Aamaal Tracker. In Rajab, Shaban, Ramazan and
+   the first ten days of Dhul Hijjah, the month's acts for this part of the day
+   instead; nothing the rest of the year. Its close button hides that one
+   night, day or month (with Undo).
+   Then **Daily Aamaal**, only for a reader who started a list: a header
+   (title, "2 of 5 done" or a green "All done", chevron → its page) over 34 px
+   circles with the names under them, five across on a phone, fewer at a large
+   text size, up to eight on a wide screen. A tap ticks or unticks. More than
+   ten end in a "3 more" cell. "Show on Home" on its edit page turns it off.
 5. **Continue** — up to 4 cards, newest first: the Khatm read last and a
    surah left part-way outside any Khatm (`RecitationTrackerManager`, a
    card each), dua bookmark (`ZikrBookmarksManager`), library chapter
@@ -582,11 +584,37 @@ the iPhone takbir.
   progress shows its bar and Stop; the rest a remove button), the older
   recordings card, and "Remove all downloads" in danger text.
 
+### Aamaal Tracker
+The recommended acts of special nights, days and months, to tick off. The
+content and its rules are in `docs/AAMAAL_TRACKER.md`. No streaks, no scores
+and nothing in red, here or in Daily Aamaal.
+
+- **Page:** tonight's or today's occasion (a gold **TONIGHT** or **TODAY** tag,
+  its name, what it is known for, "2 of 6 done") over its main acts, the rest
+  behind "7 more"; then the month's acts for this part of the day, with
+  **Whole month**; **Coming up** (four, and **All special days and nights**);
+  **Just passed** (the last ten days, still open to tick); links to Daily
+  Aamaal and Qaza Tracker; the **Show on Home** switch.
+- **A row:** its circle ticks it, the row opens the text or the tab that
+  explains it. An act from under "more" adds to both numbers of "2 of 6", so
+  doing extra never looks like falling short.
+- **An occasion's page:** the same list. One to come can be read, not ticked.
+- **A month's page:** the last seven days as rings, the picked day's acts under
+  **Each day**, **Each night** and **Any time in the month**, and how many fasts
+  were kept (a day counted once, whichever list it was ticked in).
+- **When:** a night runs from Maghrib on its eve to Fajr. A day runs from Fajr
+  and stays until midnight, as a fast is ticked once it is over. Months turn
+  at Maghrib.
+- **Ticks** are kept by Hijri year and occasion ("1448/ramazan-19-night"), not
+  by civil date, so two phones whose moon was sighted a day apart agree. They
+  live in, and sync with, Daily Aamaal's document.
+
 ### Daily Aamaal
-A checklist of recommended acts for the day. **The five daily prayers are
-not on it, on purpose** (owner, 2026-12-24): they are obligatory and taken as
-prayed, and Qaza Tracker covers missed ones. No streaks, no scores and
-nothing in red: a day not finished is only a ring less full.
+The reader's own list for every day, opened from Aamaal Tracker. **Off until
+they start it**, and nothing on Home offers it (owner, 2026-12-25). **The five
+daily prayers are not on it by themselves**: they are obligatory and taken as
+prayed. A reader who wants them adds them in one tap from the suggestions, and
+Qaza Tracker covers missed ones. A day not finished is only a ring less full.
 
 - **Page:** the date under the title, **Edit** top-right; a card of the last
   seven days, each its date in a ring that fills with the day, with arrows

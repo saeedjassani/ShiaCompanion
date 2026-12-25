@@ -322,7 +322,7 @@ const Set<String> _prayerAndWorshipFeatureKeys = {
   'qaza_updated',
   'tasbeeh_session',
   'daily_aamaal_started',
-  'daily_aamaal_invite_dismissed',
+  'aamaal_tracker_ticked',
   'daily_aamaal_item_added',
   'daily_aamaal_item_removed',
   // Learn Namaz: a prayer opened, followed to its last step, and wudu.

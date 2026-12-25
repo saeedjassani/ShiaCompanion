@@ -7,9 +7,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/daily_aamaal.dart';
+import '../models/aamaal_plan.dart';
 import '../utils/aamaal_day.dart';
+import '../utils/aamaal_occasions.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/todays_recitation.dart';
+import 'aamaal_plans_repository.dart';
 import 'analytics_service.dart';
 
 /// Where [DailyAamaalStore] keeps the account's copy. An interface so tests
@@ -114,7 +117,8 @@ class DailyAamaalStore extends ChangeNotifier {
   static DateTime Function() debugNow = DateTime.now;
 
   static const String _guestKey = 'daily_aamaal_guest';
-  static const String _inviteDismissedKey = 'daily_aamaal_invite_dismissed';
+  static const String _trackerHiddenKey = 'aamaal_tracker_hidden_from_home';
+  static const String _closedKey = 'aamaal_tracker_closed';
   static const String _hiddenFromHomeKey = 'daily_aamaal_hidden_from_home';
 
   static String _userKey(String userId) => 'daily_aamaal_user_$userId';
@@ -181,7 +185,7 @@ class DailyAamaalStore extends ChangeNotifier {
     // is written before the guest's is let go; if the app dies in between,
     // it is merged again, which changes nothing.
     final guest = _read(_guestKey);
-    if (guest.isStarted) {
+    if (!guest.isUnused) {
       _state = _state.merge(guest.forImport());
       unawaited(_save());
       unawaited(SP.prefs.remove(_guestKey));
@@ -243,6 +247,11 @@ class DailyAamaalStore extends ChangeNotifier {
   Future<void> setDone(String id, DateTime day, bool done) =>
       _apply((state) => state.mark(id, day, done: done, now: _clock()));
 
+  /// Ticks or unticks [act] of the special night, day or month [key].
+  Future<void> setOccasionDone(String key, String act, bool done) => _apply(
+    (state) => state.markOccasion(key, act, done: done, now: _clock()),
+  );
+
   /// Adds [item], or saves a change to it. False when the list is full.
   Future<bool> put(AamaalItem item) async {
     final list = state.list;
@@ -266,8 +275,10 @@ class DailyAamaalStore extends ChangeNotifier {
 
   /// A dua, ziyarat or surah was read to the end.
   Future<void> recordRecited(String uid) async {
-    if (!SP.isInitialized || !state.isStarted) return;
+    if (!SP.isInitialized) return;
     final canonical = uid.split('|').last.trim();
+    await _recordRecitedForOccasions(canonical);
+    if (!state.isStarted) return;
     final ids = {aamaalIdForZikr(canonical)};
     if (_isOpen(aamaalDua) &&
         buildTodaysRecitationItems(now: _clock())
@@ -275,6 +286,40 @@ class DailyAamaalStore extends ChangeNotifier {
       ids.add(aamaalDua);
     }
     await _tickUntouched(ids);
+  }
+
+  /// Ticks [uid] where tonight's, today's or the month's aamaal have it, and
+  /// the reader has not already ticked or unticked it there.
+  Future<void> _recordRecitedForOccasions(String uid) async {
+    final plans = AamaalPlansRepository.instance.plans;
+    if (plans.isEmpty) return;
+    final now = _clock();
+    final open = <(String, String)>[];
+    void look(String key, Iterable<AamaalAct> acts) {
+      for (final act in acts) {
+        if (act.isDoneByReading &&
+            act.uid!.split('|').last == uid &&
+            !state.occasion(key).marks.containsKey(act.id)) {
+          open.add((key, act.id));
+        }
+      }
+    }
+
+    for (final occurrence in currentAamaalOccasions(plans, now)) {
+      look(occurrence.key, occurrence.plan.acts);
+    }
+    for (final day in currentAamaalPeriods(plans, now)) {
+      look(day.key, day.actsAt(now));
+      look(day.monthKey, day.monthActs);
+    }
+    if (open.isEmpty) return;
+    await _apply(
+      (state) => open.fold(
+        state,
+        (state, mark) =>
+            state.markOccasion(mark.$1, mark.$2, done: true, now: now),
+      ),
+    );
   }
 
   Future<void> recordQuranRead() => _tickUntouched(const {aamaalQuran});
@@ -308,14 +353,32 @@ class DailyAamaalStore extends ChangeNotifier {
   // Home
   // ---------------------------------------------------------------------------
 
-  /// Whether Home offers the checklist to someone who has none.
-  bool get showsInvite =>
-      SP.isInitialized &&
-      !state.isStarted &&
-      SP.prefs.getBool(_inviteDismissedKey) != true;
+  /// Whether special nights, days and months show on Home at all. This
+  /// device's choice alone, as are the two below.
+  bool get showsTrackerOnHome =>
+      SP.isInitialized && SP.prefs.getBool(_trackerHiddenKey) != true;
 
-  Future<void> dismissInvite() async {
-    await SP.prefs.setBool(_inviteDismissedKey, true);
+  Future<void> setTrackerShownOnHome(bool shown) async {
+    await SP.prefs.setBool(_trackerHiddenKey, !shown);
+    // Turned on again, it shows what is on now, closed before or not.
+    if (shown) await SP.prefs.remove(_closedKey);
+    notifyListeners();
+  }
+
+  /// Whether the reader closed Home's card for [key]: this one night, day or
+  /// month, and not the next.
+  bool isClosedOnHome(String key) =>
+      SP.isInitialized &&
+      (SP.prefs.getStringList(_closedKey) ?? const []).contains(key);
+
+  Future<void> setClosedOnHome(String key, bool closed) async {
+    final keys = [...?SP.prefs.getStringList(_closedKey)]..remove(key);
+    if (closed) keys.add(key);
+    // The oldest are long past.
+    await SP.prefs.setStringList(
+      _closedKey,
+      keys.length > 20 ? keys.sublist(keys.length - 20) : keys,
+    );
     notifyListeners();
   }
 
@@ -373,7 +436,7 @@ class DailyAamaalStore extends ChangeNotifier {
       DateTime.fromMillisecondsSinceEpoch(last),
     );
     return since.isNegative ||
-        since >= (_state.isStarted ? pullInterval : unusedPullInterval);
+        since >= (_state.isUnused ? unusedPullInterval : pullInterval);
   }
 
   Future<void> _sync(String userId) async {

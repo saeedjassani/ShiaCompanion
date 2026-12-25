@@ -52,6 +52,8 @@ import 'package:shia_companion/pages/home/color_card.dart';
 import 'package:shia_companion/pages/home/coming_up_section.dart';
 import 'package:shia_companion/pages/home/continue_section.dart';
 import 'package:shia_companion/pages/home/hadith_card.dart';
+import 'package:shia_companion/pages/daily_aamaal_page.dart';
+import 'package:shia_companion/pages/home/aamaal_tracker_card.dart';
 import 'package:shia_companion/pages/home/daily_aamaal_card.dart';
 import 'package:shia_companion/pages/home/get_app_card.dart';
 import 'package:shia_companion/pages/home/home_header.dart';
@@ -597,9 +599,19 @@ class _MyHomePageState extends State<MyHomePage>
       onSeeAll: () => _openHomeMenuItem(todaysRecitationsMenuItem),
     );
     // Under Today: what to recite, then what has been done.
-    final dailyAamaal = DailyAamaalCard(
-      topSpacing: wide ? 16 : 12,
-      onOpen: () => _openHomeMenuItem(dailyAamaalMenuItem),
+    final aamaal = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AamaalTrackerCard(
+          topSpacing: wide ? 16 : 12,
+          onOpen: () => _openHomeMenuItem(aamaalTrackerMenuItem),
+        ),
+        DailyAamaalCard(
+          topSpacing: wide ? 16 : 12,
+          onOpen: () =>
+              unawaited(pushPageRoute(context, const DailyAamaalPage())),
+        ),
+      ],
     );
     final hadithCard = hadith.isEmpty && localizedHadith == null
         ? const SizedBox.shrink()
@@ -658,7 +670,7 @@ class _MyHomePageState extends State<MyHomePage>
                 colorCard,
                 centerCard,
                 today(horizontalPadding: 0, grid: true),
-                dailyAamaal,
+                aamaal,
                 ContinueSection(topSpacing: gap, horizontalPadding: 0),
               ],
               end: [shortcuts],
@@ -681,7 +693,7 @@ class _MyHomePageState extends State<MyHomePage>
           // screen's edge. Today leads: it is opened about fifteen times as
           // often as Continue (usage counters, Nov-Dec 2026).
           today(horizontalPadding: gutter),
-          Padding(padding: pad, child: dailyAamaal),
+          Padding(padding: pad, child: aamaal),
           ContinueSection(topSpacing: gap, horizontalPadding: gutter),
           SizedBox(height: gap),
           Padding(padding: pad, child: shortcuts),

@@ -74,7 +74,7 @@ void main() {
         'Center Programs': 'center_programs',
         'Usage': 'usage',
         'My Stats': 'my_stats',
-        'Daily Aamaal': 'daily_aamaal',
+        'Aamaal Tracker': 'aamaal_tracker',
         'Mistake Reports': 'mistake_reports',
         'Content Requests': 'content_requests',
         'Manage Admins': 'manage_admins',

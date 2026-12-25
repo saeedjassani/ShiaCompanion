@@ -16,6 +16,7 @@ import '../services/zikr_translations.dart';
 import '../theme/shia_colors.dart';
 import '../utils/aamaal_labels.dart';
 import '../widgets/aamaal_tick.dart';
+import '../widgets/aamaal_widgets.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
 import 'daily_aamaal_edit_page.dart';
@@ -162,8 +163,10 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
             SliverPadding(
               padding: gutter.copyWith(bottom: 14),
               sliver: SliverToBoxAdapter(
-                child: _WeekCard(
-                  state: state,
+                child: AamaalWeekCard(
+                  progressOn: (date) =>
+                      state.progressOn(date, current: date == today),
+                  isStartedOn: (date) => state.day(date).marks.isNotEmpty,
                   today: today,
                   picked: day,
                   weeksBack: _weeksBack,
@@ -195,7 +198,7 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
               SliverPadding(
                 padding: gutter.copyWith(bottom: 8),
                 sliver: SliverToBoxAdapter(
-                  child: _ProgressLine(progress: progress),
+                  child: AamaalProgressLine(progress: progress),
                 ),
               ),
               SliverPadding(
@@ -216,10 +219,10 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (untilFajr) _Note(l10n.aamaalUntilFajr),
-                    if (list.isNotEmpty) _Note(l10n.aamaalAutoNote),
+                    if (untilFajr) AamaalNote(l10n.aamaalUntilFajr),
+                    if (list.isNotEmpty) AamaalNote(l10n.aamaalAutoNote),
                     if (_isSignedOut)
-                      _NoteAction(
+                      AamaalNoteAction(
                         text: l10n.aamaalOnThisDevice,
                         action: l10n.aamaalBackUp,
                         onAction: () => unawaited(
@@ -233,203 +236,6 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
           ],
         );
       },
-    );
-  }
-}
-
-/// Seven days as rings, today last, with arrows to the weeks before.
-class _WeekCard extends StatelessWidget {
-  const _WeekCard({
-    required this.state,
-    required this.today,
-    required this.picked,
-    required this.weeksBack,
-    required this.onPick,
-    required this.onEarlier,
-    required this.onLater,
-  });
-
-  final DailyAamaal state;
-  final DateTime today;
-  final DateTime picked;
-  final int weeksBack;
-  final ValueChanged<DateTime> onPick;
-  final VoidCallback? onEarlier;
-  final VoidCallback? onLater;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = ShiaColors.of(context);
-    final l10n = context.l10n;
-    final days = [
-      for (var i = 6; i >= 0; i--)
-        DateTime(today.year, today.month, today.day - weeksBack * 7 - i),
-    ];
-
-    Widget arrow(OutlineGlyph glyph, String label, VoidCallback? onTap) =>
-        IconButton(
-          tooltip: label,
-          onPressed: onTap,
-          icon: OutlineIcon(
-            glyph,
-            size: 20,
-            color: onTap == null ? colors.line : colors.accent,
-            strokeWidth: 2.2,
-          ),
-        );
-
-    return CardList(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
-          child: Row(
-            children: [
-              arrow(
-                OutlineGlyph.chevronLeft,
-                l10n.aamaalEarlierDays,
-                onEarlier,
-              ),
-              Expanded(
-                child: Text(
-                  weeksBack == 0
-                      ? l10n.aamaalLastSevenDays
-                      : '${civilDayMonth(days.first, l10n)} – '
-                            '${civilDayMonth(days.last, l10n)}',
-                  textAlign: TextAlign.center,
-                  style: ShiaText.secondary.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colors.text,
-                  ),
-                ),
-              ),
-              arrow(OutlineGlyph.chevronRight, l10n.aamaalLaterDays, onLater),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
-          child: Row(
-            children: [
-              for (final date in days)
-                Expanded(
-                  child: _DayButton(
-                    date: date,
-                    isToday: date == today,
-                    selected: date == picked,
-                    progress: state.progressOn(date, current: date == today),
-                    started: state.day(date).marks.isNotEmpty,
-                    onTap: () => onPick(date),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _DayButton extends StatelessWidget {
-  const _DayButton({
-    required this.date,
-    required this.isToday,
-    required this.selected,
-    required this.progress,
-    required this.started,
-    required this.onTap,
-  });
-
-  final DateTime date;
-  final bool isToday;
-  final bool selected;
-  final ({int done, int total}) progress;
-
-  /// Whether anything was ticked that day at all.
-  final bool started;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = ShiaColors.of(context);
-    final l10n = context.l10n;
-    final name = isToday ? l10n.commonToday : civilDayMonth(date, l10n, true);
-    return Semantics(
-      container: true,
-      button: true,
-      selected: selected,
-      label: started
-          ? l10n.aamaalDaySemantics(
-              name,
-              l10n.aamaalProgress(progress.done, progress.total),
-            )
-          : name,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(
-            color: selected ? colors.selectedTint : null,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    shortWeekdayName(date.weekday, l10n),
-                    style: ShiaText.caption.copyWith(
-                      fontWeight: isToday ? FontWeight.w700 : FontWeight.w400,
-                      color: isToday ? colors.accent : colors.textMuted,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              AamaalDayRing(
-                day: date.day,
-                progress: progress.total == 0
-                    ? 0
-                    : progress.done / progress.total,
-                size: 36,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// "3 of 8 done", or the day's dua once it all is.
-class _ProgressLine extends StatelessWidget {
-  const _ProgressLine({required this.progress});
-
-  final ({int done, int total}) progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = ShiaColors.of(context);
-    final l10n = context.l10n;
-    final allDone = progress.done == progress.total;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4),
-      child: Semantics(
-        liveRegion: true,
-        child: Text(
-          allDone
-              ? l10n.aamaalAllDoneLine
-              : l10n.aamaalProgress(progress.done, progress.total),
-          style: ShiaText.secondary.copyWith(
-            fontWeight: FontWeight.w600,
-            color: allDone ? colors.success : colors.textMuted,
-          ),
-        ),
-      ),
     );
   }
 }
@@ -520,6 +326,7 @@ class _Row extends StatelessWidget {
         ),
         child: tick,
       ),
+      leadingGap: 0,
       title: Text(title),
       subtitle: item.id == aamaalDua ? Text(l10n.aamaalItemDuaHint) : null,
       trailing: onOpen != null
@@ -540,62 +347,5 @@ class _Row extends StatelessWidget {
             child: Semantics(checked: done, child: row),
           )
         : row;
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-      child: Text(
-        text,
-        style: ShiaText.caption.copyWith(
-          color: ShiaColors.of(context).textMuted,
-        ),
-      ),
-    );
-  }
-}
-
-/// A note with something to do about it.
-class _NoteAction extends StatelessWidget {
-  const _NoteAction({
-    required this.text,
-    required this.action,
-    required this.onAction,
-  });
-
-  final String text;
-  final String action;
-  final VoidCallback onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              text,
-              style: ShiaText.caption.copyWith(
-                color: ShiaColors.of(context).textMuted,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          // Large text wraps the action rather than squeezing the note out.
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 140),
-            child: PageTextAction(label: action, onPressed: onAction),
-          ),
-        ],
-      ),
-    );
   }
 }
