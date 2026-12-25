@@ -61,8 +61,7 @@ is the working procedure for applying them batch by batch.
 
 - One or two sentences, directly above the Arabic they introduce, with the
   count and timing up front: `Recite 100 times:`, `After the Asr prayer,
-  recite 70 times:`. The reader draws one of 80 characters or less in
-  semi-bold when Arabic follows it directly; a longer one stays plain.
+  recite 70 times:`.
 - An instruction line has to add something the reader doesn't already
   know. No bare `Recite:` / `Say:` above the Arabic - the Arabic itself says
   "recite this".
