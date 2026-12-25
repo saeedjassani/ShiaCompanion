@@ -2411,5 +2411,48 @@
       "label": "Sahifa Sajjadiya 44: Welcoming Ramazan",
       "reciter": "Unknown"
     }
+  ],
+  "AA22": [
+    {
+      "file": "aa22_ya-man-yamliku-al-tadbir_unknown-duas-org_96k.mp3",
+      "label": "Dua Ya Man Yamliku al-Tadbir",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa22_inna-hadha-shahru-ramadan_unknown-duas-org_96k.mp3",
+      "label": "Allahumma Inna Hadha Shahru Ramadan",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "aa22_reciting-the-quran_unknown-duas-org_96k.mp3",
+      "label": "Dua before Reciting the Quran",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA23": [
+    {
+      "file": "aa23_dua-at-dawn_unknown-youtube_96k.mp3",
+      "label": "Dua at Dawn (1st Day of Ramazan)",
+      "reciter": "Unknown (YouTube)"
+    },
+    {
+      "file": "aa23_dua-for-safety-through-the-year_unknown-youtube_96k.mp3",
+      "label": "Dua for Safety through the Year",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "AA31": [
+    {
+      "file": "aa31_dua-of-sayyid-ibn-baqi_unknown-reciter_96k.mp3",
+      "label": "Dua of Sayyid Ibn Baqi",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AA39": [
+    {
+      "file": "aa39_27th-night-ramazan_unknown-reciter_96k.mp3",
+      "label": "Dua of the 27th Night of Ramazan",
+      "reciter": "Unknown (YouTube)"
+    }
   ]
 }
