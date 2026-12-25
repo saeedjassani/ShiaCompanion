@@ -28,6 +28,8 @@ import 'zikr_reading_preferences.dart';
 /// [onStartAutoScroll] adds the Auto-scroll row - only from the reader
 /// itself, since there is no text to scroll from Settings.
 ///
+/// [onStartSlideshow] adds the Slideshow row, likewise.
+///
 /// [untranslated] is the zikr open behind the sheet when nothing of it has
 /// been translated into the reader's translation language: the Translation
 /// switch then gives way to a row saying so, with a button to ask for it.
@@ -35,12 +37,14 @@ Future<void> showReaderTextSheet(
   BuildContext context, {
   required VoidCallback onChanged,
   VoidCallback? onStartAutoScroll,
+  VoidCallback? onStartSlideshow,
   UntranslatedZikr? untranslated,
 }) {
   final colors = ShiaColors.of(context);
   final sheet = ReaderTextSheet(
     onChanged: onChanged,
     onStartAutoScroll: onStartAutoScroll,
+    onStartSlideshow: onStartSlideshow,
     untranslated: untranslated,
   );
   // On a desktop, a panel down the side rather than a dialog in the middle:
@@ -135,6 +139,7 @@ class ReaderTextSheet extends StatefulWidget {
     super.key,
     required this.onChanged,
     this.onStartAutoScroll,
+    this.onStartSlideshow,
     this.untranslated,
   });
 
@@ -142,6 +147,9 @@ class ReaderTextSheet extends StatefulWidget {
 
   /// Closes the sheet and starts the text scrolling. Null hides the row.
   final VoidCallback? onStartAutoScroll;
+
+  /// Closes the sheet and starts the slideshow. Null hides the row.
+  final VoidCallback? onStartSlideshow;
 
   /// See [showReaderTextSheet].
   final UntranslatedZikr? untranslated;
@@ -154,6 +162,14 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
   void _changed() {
     widget.onChanged();
     if (mounted) setState(() {});
+  }
+
+  /// Closes the sheet, then runs [start] in the same tap: what it opens goes
+  /// on top of the page, and a browser only goes full screen straight from
+  /// one.
+  void _closeAnd(VoidCallback start) {
+    Navigator.of(context).pop();
+    start();
   }
 
   Future<void> _toggle(ReadingSwitch setting, bool value) async {
@@ -290,16 +306,25 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
               style: ShiaText.caption.copyWith(color: colors.textMuted),
             ),
           ),
-          if (widget.onStartAutoScroll != null) ...[
+          if (widget.onStartAutoScroll != null ||
+              widget.onStartSlideshow != null) ...[
             const SizedBox(height: 12),
             CardList(
               children: [
-                _AutoScrollRow(
-                  onStart: () {
-                    Navigator.of(context).maybePop();
-                    widget.onStartAutoScroll!();
-                  },
-                ),
+                if (widget.onStartSlideshow case final start?)
+                  _StartRow(
+                    label: l10n.slideshowTitle,
+                    hint: l10n.slideshowHint,
+                    last: widget.onStartAutoScroll == null,
+                    onStart: () => _closeAnd(start),
+                  ),
+                if (widget.onStartAutoScroll case final start?)
+                  _StartRow(
+                    label: l10n.readerAutoScroll,
+                    hint: l10n.readerAutoScrollHint,
+                    last: true,
+                    onStart: () => _closeAnd(start),
+                  ),
               ],
             ),
           ],
@@ -370,13 +395,20 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
   }
 }
 
-/// "Auto-scroll  [Start]": an action rather than a switch - it runs for
-/// this reading only, and its controls take over the action capsule until
-/// it is closed.
-class _AutoScrollRow extends StatelessWidget {
-  const _AutoScrollRow({required this.onStart});
+/// "Auto-scroll  [Start]", "Slideshow  [Start]": an action rather than a
+/// switch - it runs for this reading only, until it is closed.
+class _StartRow extends StatelessWidget {
+  const _StartRow({
+    required this.label,
+    required this.hint,
+    required this.onStart,
+    this.last = false,
+  });
 
+  final String label;
+  final String hint;
   final VoidCallback onStart;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
@@ -388,6 +420,11 @@ class _AutoScrollRow extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 54),
           padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 10, 6),
+          decoration: BoxDecoration(
+            border: last
+                ? null
+                : Border(bottom: BorderSide(color: colors.divider)),
+          ),
           child: Row(
             children: [
               Expanded(
@@ -395,11 +432,11 @@ class _AutoScrollRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.readerAutoScroll,
+                      label,
                       style: ShiaText.body.copyWith(color: colors.text),
                     ),
                     Text(
-                      l10n.readerAutoScrollHint,
+                      hint,
                       style: ShiaText.caption.copyWith(color: colors.textMuted),
                     ),
                   ],
@@ -614,7 +651,7 @@ class _SizeRow extends StatelessWidget {
               style: ShiaText.body.copyWith(color: colors.text),
             ),
           ),
-          _StepButton(
+          TextStepButton(
             text: '${context.l10n.textSizeLetter}−',
             fontSize: 14,
             label: smallerLabel,
@@ -628,7 +665,7 @@ class _SizeRow extends StatelessWidget {
               style: ShiaText.secondary.copyWith(color: colors.textMuted),
             ),
           ),
-          _StepButton(
+          TextStepButton(
             text: '${context.l10n.textSizeLetter}+',
             fontSize: 17,
             label: biggerLabel,
@@ -640,8 +677,10 @@ class _SizeRow extends StatelessWidget {
   }
 }
 
-class _StepButton extends StatelessWidget {
-  const _StepButton({
+/// The "A−" or "A+" of a text size row.
+class TextStepButton extends StatelessWidget {
+  const TextStepButton({
+    super.key,
     required this.text,
     required this.fontSize,
     required this.label,

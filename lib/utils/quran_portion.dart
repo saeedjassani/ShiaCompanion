@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../l10n/app_language.dart';
 import '../pages/zikr/zikr_content_parser.dart';
+import '../services/zikr_translations.dart';
 import 'quran_index.dart';
 import 'quran_script.dart';
 import '../l10n/l10n.dart';
@@ -27,6 +29,7 @@ class QuranPortion {
     required this.data,
     required this.index,
     this.script,
+    this.sources = const [],
   });
 
   final int juz;
@@ -43,10 +46,37 @@ class QuranPortion {
   /// is the corpus text as authored.
   final QuranScript? script;
 
+  /// Where each span of [index] comes from: the surah's uid and the number of
+  /// the verse's segment there, which that surah's translations are keyed by.
+  final List<({String uid, int segment})> sources;
+
   bool get isEmpty => index.isEmpty;
 
   VerseKey? get firstVerse => index.verses.isEmpty ? null : index.verses.first;
   VerseKey? get lastVerse => index.verses.isEmpty ? null : index.verses.last;
+
+  /// The portion in [language], put together from its surahs' translations and
+  /// numbered over [data]; null when none of them has one.
+  Future<ZikrDocumentTranslation?> translationIn(
+    AppLanguage language,
+    AssetBundle bundle,
+  ) async {
+    final uids = {for (final source in sources) source.uid};
+    final documents = Map.fromIterables(
+      uids,
+      await Future.wait([
+        for (final uid in uids)
+          ZikrTranslations.instance.documentIn(language, uid, bundle),
+      ]),
+    );
+    final segments = <int, String>{
+      for (final (number, source) in sources.indexed)
+        number: ?documents[source.uid]?.segment(source.segment),
+    };
+    return segments.isEmpty
+        ? null
+        : ZikrDocumentTranslation(language: language, segments: segments);
+  }
 
   /// The reader's payload, in the same shape `_applyZikrData` takes from an
   /// asset - so a portion needs no separate loading path in the page.
@@ -82,6 +112,7 @@ Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
   final part = allJuz()[juz - 1];
   final lines = <String>[];
   final spans = <AyahSpan>[];
+  final sources = <({String uid, int segment})>[];
   // Loaded once for the whole portion, so every surah in it is in the same
   // script and can be drawn in the same font.
   final script = await loadQuranScript(bundle);
@@ -92,6 +123,10 @@ Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
 
     final parsed = await _parseSurah(uid, surah, script, bundle);
     if (parsed == null) continue;
+    final segmentAt = {
+      for (final (number, segment) in parsed.segments.indexed)
+        segment.anchorLine: number,
+    };
 
     // The juz covers this whole surah unless it starts or ends inside it.
     final from = surah == part.start.surah ? part.start.ayah ?? 1 : 1;
@@ -110,6 +145,7 @@ Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
 
       final offset = lines.length - span.start;
       spans.add(span.shifted(offset, startsSurah: startsSurah));
+      sources.add((uid: uid, segment: segmentAt[span.start]!));
       lines.addAll(parsed.lines.sublist(span.start, span.end));
     }
   }
@@ -120,6 +156,7 @@ Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
     data: lines.join('\n'),
     index: AyahIndex.fromSpans(spans),
     script: script,
+    sources: sources,
   );
 }
 

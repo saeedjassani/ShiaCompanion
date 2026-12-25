@@ -459,6 +459,7 @@ void main() {
         'quran_juz_step': FeatureGroup.readingContent,
         'quran_khatm_dua': FeatureGroup.readingContent,
         'zikr_auto_scroll_started': FeatureGroup.readingContent,
+        'zikr_slideshow_started': FeatureGroup.readingContent,
         // Finding content — home menu taps (the dynamic home_menu_* family)
         // and search. zikr_source_* is not a feature group at all; see
         // parseUsageTotals.

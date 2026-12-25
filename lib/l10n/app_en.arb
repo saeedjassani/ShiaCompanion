@@ -1296,6 +1296,42 @@
   "autoScrollSlower": "Slower",
   "autoScrollFaster": "Faster",
   "autoScrollStop": "Stop auto-scroll",
+  "slideshowTitle": "Slideshow",
+  "@slideshowTitle": {
+    "description": "The zikr reader's slideshow: one verse or line of a dua at a time, filling the screen (a projector, a TV). Row title in the reading settings, and the tooltip of the button that starts it."
+  },
+  "slideshowHint": "One verse at a time, full screen, in any languages you choose",
+  "@slideshowHint": {
+    "description": "Under 'Slideshow' in the reading settings. 'Verse' is one line of a dua or an ayah of the Quran."
+  },
+  "slideshowMoveHint": "Tap, swipe or use the arrow keys to move between verses",
+  "@slideshowMoveHint": {
+    "description": "Toast shown once, the first time a slideshow opens."
+  },
+  "slideshowOptions": "Languages and display",
+  "@slideshowOptions": {
+    "description": "Tooltip of the slideshow button that opens its settings: which languages are on screen, text size, dark background."
+  },
+  "slideshowShowOnSlide": "Show on each slide",
+  "@slideshowShowOnSlide": {
+    "description": "Heading over the languages to pick from (several at once): Arabic, transliteration, English, Urdu..."
+  },
+  "slideshowTextSize": "Text size",
+  "@slideshowTextSize": {
+    "description": "Row label beside A− and A+ in the slideshow's settings."
+  },
+  "slideshowDark": "Dark background",
+  "@slideshowDark": {
+    "description": "Switch in the slideshow's settings."
+  },
+  "slideshowFullScreen": "Full screen",
+  "@slideshowFullScreen": {
+    "description": "Tooltip of the web slideshow's button that fills the screen."
+  },
+  "slideshowExitFullScreen": "Exit full screen",
+  "@slideshowExitFullScreen": {
+    "description": "Tooltip of the same button while full screen."
+  },
   "readerSetReminder": "Remind me to read this",
   "readerArabicFontLabel": "{font}, Arabic font",
   "@readerArabicFontLabel": {

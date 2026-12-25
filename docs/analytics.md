@@ -70,7 +70,8 @@ before ranking them; the grouping below mirrors that.
 `zikr_focus_mode_toggled`, `zikr_share_as_image_toggled`,
 `zikr_show_transliteration_toggled`, `zikr_show_translation_toggled` (all four
 +`enabled`), `arabic_font_size_changed`, `english_font_size_changed`,
-`arabic_font_changed` (+`font`), `library_shared` (+`book_uid`, `chapter_uid`,
+`arabic_font_changed` (+`font`), `zikr_slideshow_started` (+`zikr_uid`,
+`languages`, the lines on screen joined with `_`), `library_shared` (+`book_uid`, `chapter_uid`,
 `scope`), `library_offline_saved` / `library_offline_removed` (+`book_uid`).
 
 **Where a zikr open came from** — `zikr_source_*`, one per `ZikrOpenSource`

@@ -285,6 +285,7 @@ const Set<String> _readingContentFeatureKeys = {
   // The end-of-surah offer to read Dua Khatm al-Quran.
   'quran_khatm_dua',
   'zikr_auto_scroll_started',
+  'zikr_slideshow_started',
 };
 
 const Set<String> _findingContentFeatureKeys = {

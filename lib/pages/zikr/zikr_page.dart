@@ -65,9 +65,13 @@ import 'zikr_content_viewer.dart';
 import 'zikr_reading_stats.dart';
 import 'zikr_sections.dart';
 import 'zikr_share_image.dart';
+import 'zikr_slides.dart';
+import 'zikr_slideshow_page.dart';
 import 'zikr_tab_selection.dart';
 import '../../services/zikr_translations.dart';
+import '../../l10n/app_language.dart';
 import '../../l10n/l10n.dart';
+import '../../utils/full_screen.dart';
 import '../../widgets/app_toast.dart';
 
 /// How far the text has to actually travel in one direction before the
@@ -1619,6 +1623,88 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     }
   }
 
+  bool get _canStartSlideshow =>
+      _buildVisibleTabContents().any((content) => content.trim().isNotEmpty);
+
+  /// Opens the slideshow where the reader is, and brings the reader to where
+  /// it was left.
+  Future<void> _startSlideshow() async {
+    // First, while the browser still counts this as part of the tap.
+    FullScreen.enter();
+    _clearTextSelection();
+    final bundle = DefaultAssetBundle.of(context);
+    final navigator = Navigator.of(context);
+    final translations = ZikrTranslations.instance;
+    final portion = widget.portion;
+    final tabContents = _buildVisibleTabContents();
+    final tab = _clampedSelectedTabIndex(tabContents);
+    final languages = await translations.languagesOf(
+      // A juz is put together from its surahs, all translated alike.
+      portion == null ? _contentUid : uidForSurah(1)!,
+      bundle,
+    );
+    if (!mounted) {
+      FullScreen.exit();
+      return;
+    }
+
+    Future<ZikrDocumentTranslation?> load(AppLanguage language) async {
+      if (portion != null) return portion.translationIn(language, bundle);
+      final translation = await translations.documentIn(
+        language,
+        _contentUid,
+        bundle,
+      );
+      final allTabs = _allTabContents();
+      final shown = _shownTabs(allTabs);
+      return translation == null || shown == null
+          ? translation
+          : translationForShownZikrTabs(translation, allTabs, shown);
+    }
+
+    ZikrSlide? leftAt;
+    await navigator.push<void>(
+      MaterialPageRoute(
+        builder: (_) => ZikrSlideshowPage(
+          uid: widget.item.getUId(),
+          title: _currentDisplayTitle(),
+          tabContents: tabContents,
+          languages: languages,
+          // What the reader is showing, until another choice is made.
+          defaultLines: [
+            arabicSlideLine,
+            if (transliterationShown) transliterationSlideLine,
+            if (translationShown)
+              translations.readsInEnglish(_translation)
+                  ? englishLanguageCode
+                  : translations.language.code,
+          ],
+          loadTranslation: load,
+          arabicFontFamily: arabicFontFamilyOf(zikrData),
+          names: {
+            for (final span in portion?.index.spans ?? const <AyahSpan>[])
+              span.start: ?span.startsSurah?.fullTitle,
+          },
+          initialTab: tab,
+          initialLine: (_currentTabScrollOffsets[tab] ?? 0) < 1
+              ? null
+              : _currentTabTopLineIndexes[tab],
+          onMoved: (slide) => leftAt = slide,
+        ),
+      ),
+    );
+    final slide = leftAt;
+    if (slide == null || !mounted) return;
+    if (slide.tabIndex != _selectedZikrTabIndex) {
+      _startTabDwell(slide.tabIndex);
+      setState(() => _selectedZikrTabIndex = slide.tabIndex);
+      _scheduleCurrentWebRouteSync(replace: true);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+    }
+    await _sections.jumpTo(slide.lineIndex ?? 0);
+  }
+
   /// Whether Focus mode is on - the reading chrome is only ever eligible to
   /// hide when it is. Read live rather than cached: it is an in-memory prefs
   /// read, and a cached copy would need re-syncing from the drawer, the
@@ -2932,17 +3018,18 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// Reminders" entry point on web for the same reason.
   /// The top bar's actions: Sections, on a part with headings, ahead of
   /// [_buildPrimaryTopBarAction].
+  ///
+  /// From tablet width up there is room for the slideshow's own button too,
+  /// on the screens it is mostly for; a phone starts it from the Text sheet.
   Widget _buildTopBarAction(BuildContext context) {
     final primary = _buildPrimaryTopBarAction(context);
+    final showSlideshow =
+        ScreenClass.of(context).atLeastTablet && _canStartSlideshow;
     return ListenableBuilder(
       listenable: _sections,
       builder: (context, _) {
-        if (_sections.sections.isEmpty) {
-          return primary ?? const SizedBox(width: 44);
-        }
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        final actions = [
+          if (_sections.sections.isNotEmpty)
             RoundIconButton(
               label: context.l10n.zikrSections,
               icon: OutlineIcon(
@@ -2952,8 +3039,23 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
               ),
               onPressed: () => unawaited(_openSectionsSheet()),
             ),
-            if (primary != null) ...[const SizedBox(width: 6), primary],
-          ],
+          if (showSlideshow)
+            RoundIconButton(
+              label: context.l10n.slideshowTitle,
+              icon: OutlineIcon(
+                OutlineGlyph.slideshow,
+                size: 22,
+                color: ShiaColors.of(context).accent,
+              ),
+              onPressed: () => unawaited(_startSlideshow()),
+            ),
+          ?primary,
+        ];
+        if (actions.isEmpty) return const SizedBox(width: 44);
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: actions,
         );
       },
     );
@@ -3008,6 +3110,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         context,
         onChanged: refreshState,
         onStartAutoScroll: _startAutoScroll,
+        onStartSlideshow: _canStartSlideshow
+            ? () => unawaited(_startSlideshow())
+            : null,
         untranslated: _untranslatedZikr,
       ),
     );

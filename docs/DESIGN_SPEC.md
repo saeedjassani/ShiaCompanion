@@ -389,6 +389,25 @@ bar. Results scroll behind it under the same fade.
   end of the text and when another page is opened over the reader. The
   speed is remembered and scales with the Arabic size; the screen stays on
   while it runs, and the bars stay put (even in Focus mode).
+- **Slideshow** (`ZikrSlideshowPage`): one segment per screen, for a
+  projector or a TV in front of a congregation. Started from the Text sheet,
+  and from tablet width up by its own top-bar button; it opens at the
+  reader's place and leaves the reader where it was closed.
+  - Shows the Arabic, transliteration and any number of translations
+    together, picked as pills in a panel that leaves the slide in view.
+    Translations stack in the order they were picked, side by side on a wide
+    screen. A verse with none of them shows its Arabic; an instruction with
+    none is skipped.
+  - Text starts at one size for the screen and is set smaller only on a
+    slide that would not fit; past the smallest readable size the slide
+    scrolls, and "next" reads through it first.
+  - Moves on with a tap, swipe, arrow keys, Space or a remote's Page Down;
+    back with a tap on the start edge (28 %), Page Up. Left and right follow
+    the app's reading direction. A slider reaches any slide.
+  - The controls go after 3 s with a mouse and fade to 40 % under a finger.
+    The screen stays on, the now-playing capsule is hidden, and the web goes
+    full screen. Languages, text size and light/dark are its own settings,
+    kept on the device.
 - Focus mode hides both bars as today.
 
 ### First-run setup
