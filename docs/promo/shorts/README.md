@@ -66,6 +66,12 @@ sky or a dark night for the words, and look at it full size before using it. Go
 beyond Najaf and Karbala: Mashhad, Kadhimayn, Samarra, Qom, Damascus, Madinah,
 Makkah, Jamkaran.
 
+**Only the shrines of the Ahlulbayt (a.s.), the Kaaba and our own mosques.** In
+Madinah show the Prophet's (s.a.w.a.) Green Dome alone: never the silver dome that
+stands beside or in front of it, which is in nearly every photo of the mosque, so
+zoom in and check, and crop it out or use another photo. No tombs or mosques of
+anyone else, such as the Umayyad Mosque in Damascus.
+
 A shrine is free to photograph, but the photo belongs to its photographer, so use
 only CC0 and CC BY ones from Wikimedia Commons. **CC BY needs the credit in the
 video's description**, saying it was edited, so skip photos whose credit you would
@@ -80,7 +86,6 @@ building that fills the frame.
 
 | File | Commons title | By | Licence |
 |---|---|---|---|
-| `madinah_sunset.jpg` | Al-Masjid al-Nabawi - panoramio | Tevfik Teker | CC BY 3.0 |
 | `kadhimayn_domes.jpg` | Kadhimiya, Baghdad, Iraq - panoramio (18) | سید محمود جوادی | CC BY 3.0 |
 | `najaf_clock_tower.jpg` | مناره ساعت حرم امیر المومنین علی علیه السلام - panoramio | سید محمود جوادی | CC BY 3.0 |
 | `mashhad_night.jpg` | حرم امام رضا محرم 1403 | Fateme1999yaghma | CC BY 4.0 |
@@ -89,8 +94,8 @@ building that fills the frame.
 | `karbala_hazrat_abbas.jpg` | Bab Al-Khan, Karbala 56001, Iraq - panoramio (2) | سید محمود جوادی | CC BY 3.0 |
 | `karbala_hazrat_abbas_dome.jpg` | Karbala 56001, Iraq - panoramio (32) | سید محمود جوادی | CC BY 3.0 |
 | `kaaba_door.jpg` | The Ka'ba, Great Mosque of Mecca, Saudi Arabia (4) | Richard Mortel | CC BY 2.0 |
-| `madinah_green_dome.jpg` | Exterior of Masjid al-Nabawi in 2024 | see the Commons page | CC0 |
-| `madinah_dome_portrait.jpg` | Close-up shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi) | TheHadiRahim | CC0 |
+| `madinah_green_dome_only.jpg` | Close-up shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi) | TheHadiRahim | CC0 |
+| `kadhimayn_courtyard.jpg` | Kadhimiya, Baghdad, Iraq - panoramio (19) | سید محمود جوادی | CC BY 3.0 |
 | `mashhad_courtyard.jpg` | ضامن آهو- از گوشه صحن آزادی - panoramio | سید محمود جوادی | CC BY 3.0 |
 | `jamkaran.jpg` | Jamkarān, Qom, Iran - panoramio (1) | meisam hassanzadeh | CC BY 3.0 |
 

@@ -12,15 +12,9 @@
     "length": 24.4,
     "photos": [
       {
-        "file": "photos/karbala_dusk.jpg",
-        "from": [0.4, 0.5, 0.98],
-        "to": [0.42, 0.45, 0.88]
-      },
-      {
         "file": "photos/karbala_bayn_al_haramayn_night.jpg",
-        "at": 1692.5,
-        "from": [0.52, 0.45, 0.86],
-        "to": [0.53, 0.47, 0.74]
+        "from": [0.52, 0.46, 0.9],
+        "to": [0.53, 0.47, 0.72]
       }
     ],
     "lines": [
@@ -169,9 +163,9 @@
     "length": 27.2,
     "photos": [
       {
-        "file": "photos/madinah_green_dome.jpg",
+        "file": "photos/madinah_green_dome_only.jpg",
         "from": [0.5, 0.5, 1],
-        "to": [0.5, 0.5, 0.92]
+        "to": [0.48, 0.53, 0.9]
       },
       {
         "file": "photos/karbala_hazrat_abbas_dome.jpg",
@@ -246,10 +240,10 @@
         "to": [0.47, 0.5, 0.965]
       },
       {
-        "file": "photos/madinah_dome_portrait.jpg",
+        "file": "photos/kadhimayn_courtyard.jpg",
         "at": 50.4,
         "from": [0.5, 0.5, 1],
-        "to": [0.46, 0.52, 0.9]
+        "to": [0.5, 0.53, 0.86]
       }
     ],
     "lines": [
@@ -387,9 +381,9 @@
     "length": 44.4,
     "photos": [
       {
-        "file": "photos/madinah_sunset.jpg",
-        "from": [0.5, 0.5, 1],
-        "to": [0.52, 0.47, 0.88]
+        "file": "photos/mashhad_night.jpg",
+        "from": [0.46, 0.5, 1],
+        "to": [0.48, 0.46, 0.88]
       },
       {
         "file": "photos/kadhimayn_domes.jpg",
@@ -404,10 +398,10 @@
         "to": [0.5, 0.47, 0.88]
       },
       {
-        "file": "photos/mashhad_night.jpg",
+        "file": "photos/karbala_dusk.jpg",
         "at": 33.5,
-        "from": [0.42, 0.5, 1],
-        "to": [0.46, 0.46, 0.86]
+        "from": [0.36, 0.5, 1],
+        "to": [0.38, 0.46, 0.88]
       }
     ],
     "lines": [
