@@ -534,9 +534,10 @@
 ### Rajab
 
 - **Fast** · each day — [Importance of the Month of Rajab and its Aamal](https://shiacompanion.app/zikr/importance-of-the-month-of-rajab-and-it-s-aamaal): “Observe fasting during Rajab.”
-- Tasbih, if you are not able to fast, 100 times · each day — [Importance of the Month of Rajab and its Aamal](https://shiacompanion.app/zikr/importance-of-the-month-of-rajab-and-it-s-aamaal): “If you cannot fast in Rajab, repeat 100 times each day in Rajab:”
+- Tasbih, if you are not able to fast, 100 times · each day *(counts in place of the fast)* — [Importance of the Month of Rajab and its Aamal](https://shiacompanion.app/zikr/importance-of-the-month-of-rajab-and-it-s-aamaal): “If you cannot fast in Rajab, repeat 100 times each day in Rajab:”
 - **Dua Ya Man Arjuhu** · each day — [Miscellaneous Aamal for the Month of Rajab](https://shiacompanion.app/zikr/miscellaneous-aamaal-for-the-month-of-rajab): “Each day in Rajab - in the morning, in the evening and after each obligatory prayer - recite:”
-- **Dhikr, 70 times (Morning and evening, 70 times each) اَسْتَغْفِرُ اللّٰهَ وَاَتُوْبُ اِلَيْهِ** · each day — [Miscellaneous Aamal for the Month of Rajab](https://shiacompanion.app/zikr/miscellaneous-aamaal-for-the-month-of-rajab): “Each morning and each evening in Rajab, repeat 70 times:”
+- **Istighfar, 70 times (Morning)** — [Miscellaneous Aamal for the Month of Rajab](https://shiacompanion.app/zikr/miscellaneous-aamaal-for-the-month-of-rajab): “Each morning and each evening in Rajab, repeat 70 times:”
+- **Istighfar, 70 times (Evening)** — [Miscellaneous Aamal for the Month of Rajab](https://shiacompanion.app/zikr/miscellaneous-aamaal-for-the-month-of-rajab): “Each morning and each evening in Rajab, repeat 70 times:”
 - **Dua Khaba al-Wafidun** · each day — [Daily Supplications of Rajab](https://shiacompanion.app/zikr/daily-supplications-of-rajab): “Each day in Rajab, recite:”
 - **2-rakaat prayer** · each night — [Miscellaneous Aamal for the Month of Rajab](https://shiacompanion.app/zikr/miscellaneous-aamaal-for-the-month-of-rajab): “Each night, offer two units of this prayer, reciting in each unit Surah al-Faatehah once, Surah al-Kafirun (No. 109) three times and Surah al-Tawheed once.”
 - Dua Ya Man Yamliku Hawa'ij al-Sa'ilin · each day — [General Aamal in Rajab](https://shiacompanion.app/zikr/general-aamaal-in-rajab): “Each day in Rajab, recite:”
