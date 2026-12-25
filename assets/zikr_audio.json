@@ -2249,5 +2249,47 @@
       "label": "Ramadan - 24th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
+  ],
+  "Z26": [
+    {
+      "file": "z26_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 25th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z27": [
+    {
+      "file": "z27_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 26th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z28": [
+    {
+      "file": "z28_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 27th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z29": [
+    {
+      "file": "z29_mohammed-alhalwachi_96k.mp3",
+      "label": "Ramadan - 28th Day Dua",
+      "reciter": "Mohammed Alhalwachi"
+    }
+  ],
+  "Z30": [
+    {
+      "file": "z30_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 29th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z31": [
+    {
+      "file": "z31_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 30th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
   ]
 }
