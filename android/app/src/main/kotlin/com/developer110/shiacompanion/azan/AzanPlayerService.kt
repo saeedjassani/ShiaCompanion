@@ -18,6 +18,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.developer110.shiacompanion.R
 import java.io.File
 
@@ -485,6 +486,15 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
 
     private fun requestFocus(): Boolean {
         val audioManager = getSystemService(AudioManager::class.java)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            // No AudioFocusRequest before Android 8, and no delayed answer:
+            // during a call this is refused, and retryFocus asks again.
+            @Suppress("DEPRECATION")
+            lastFocusResult = audioManager.requestAudioFocus(
+                this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN,
+            )
+            return lastFocusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        }
         val focus = focusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(AUDIO_ATTRIBUTES)
             .setAcceptsDelayedFocusGain(true)
@@ -493,6 +503,16 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
             .also { focusRequest = it }
         lastFocusResult = audioManager.requestAudioFocus(focus)
         return lastFocusResult == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+    }
+
+    private fun abandonFocus() {
+        val audioManager = getSystemService(AudioManager::class.java)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            @Suppress("DEPRECATION")
+            audioManager.abandonAudioFocus(this)
+            return
+        }
+        focusRequest?.let { audioManager.abandonAudioFocusRequest(it) }
     }
 
     private fun cancelTimers() {
@@ -513,7 +533,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         }
         cancelTimers()
         releasePlayer()
-        focusRequest?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
+        abandonFocus()
         focusRequest = null
         request = null
         paused = false
@@ -545,7 +565,7 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
         }
         cancelTimers()
         releasePlayer()
-        focusRequest?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
+        abandonFocus()
         if (current === this) current = null
         AzanWakeLock.release()
         notifyStateChanged()
@@ -553,11 +573,16 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     }
 
     private fun enterForeground(shown: AzanPlayRequest, paused: Boolean): Boolean = try {
-        startForeground(
-            NOTIFICATION_ID,
-            buildNotification(shown, paused),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NOTIFICATION_ID,
+                buildNotification(shown, paused),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
+            )
+        } else {
+            // Foreground services have had types only since Android 10.
+            startForeground(NOTIFICATION_ID, buildNotification(shown, paused))
+        }
         true
     } catch (e: Exception) {
         AzanLog.error(TAG, "Could not enter the foreground for the Azan", e)
@@ -599,6 +624,8 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
     }
 
     private fun ensureChannel(name: String) {
+        // Notification channels came with Android 8.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         // Same id audio_service created this channel under, so an update
         // doesn't leave a second "Azan playback" entry in the app's settings.
         // Re-creating an existing channel only updates its name.
@@ -671,7 +698,8 @@ class AzanPlayerService : Service(), AudioManager.OnAudioFocusChangeListener {
                 Intent(context, AzanPlayerService::class.java).setAction(ACTION_PLAY),
             )
             try {
-                context.startForegroundService(intent)
+                // startForegroundService, or startService before Android 8.
+                ContextCompat.startForegroundService(context, intent)
             } catch (e: Exception) {
                 // Android 12+ refuses this from the background unless the
                 // trigger was an exact alarm - so this means the alarm wasn't

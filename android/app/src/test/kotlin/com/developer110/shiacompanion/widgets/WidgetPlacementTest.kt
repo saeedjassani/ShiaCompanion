@@ -39,7 +39,7 @@ import org.robolectric.shadows.ShadowAppWidgetManager
  * (refreshAll, as the Flutter side's "refreshWidgets" does).
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [29, 30, 31, 32, 33, 34, 35, 36])
+@Config(sdk = [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36])
 class WidgetPlacementTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val appWidgetManager = AppWidgetManager.getInstance(context)
@@ -57,13 +57,24 @@ class WidgetPlacementTest {
             // Glance's session job to JobScheduler, which never runs here.
             WorkManager.initialize(
                 context,
-                Configuration.Builder().setDefaultProcessName(Application.getProcessName()).build()
+                Configuration.Builder().setDefaultProcessName(processName()).build()
             )
         } catch (_: IllegalStateException) {
             // Set up by an earlier test in this sandbox, still holding that
             // test's context; hence one test per SDK below.
         }
     }
+
+    /** Application.getProcessName() came with Android 9; WorkManager asks ActivityThread before it. */
+    private fun processName(): String =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            Application.getProcessName()
+        } else {
+            Class.forName("android.app.ActivityThread")
+                .getDeclaredMethod("currentProcessName")
+                .apply { isAccessible = true }
+                .invoke(null) as String
+        }
 
     private fun place(
         receiver: GlanceAppWidgetReceiver,

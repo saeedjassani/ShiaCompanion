@@ -1,11 +1,11 @@
 name: Android widgets
 
 # The home-screen widgets on every Android version the app supports (minSdk
-# 29 to targetSdk 36). They render through Glance, WorkManager and the
+# 24 to targetSdk 36). They render through Glance, WorkManager and the
 # launcher's AppWidgetHost, which differ between versions and which the
 # Flutter tests never touch.
 #
-# - unit: Robolectric renders each widget on SDK 29-36 and places it through
+# - unit: Robolectric renders each widget on SDK 24-36 and places it through
 #   the real receiver -> WorkManager -> Glance path (android/app/src/test/.../widgets).
 # - emulator: hosts each widget in a real AppWidgetHost on one emulator per
 #   API level and waits for it to leave its loading spinner
@@ -41,7 +41,7 @@ concurrency:
 
 jobs:
   unit:
-    name: Robolectric, SDK 29-36
+    name: Robolectric, SDK 24-36
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -92,8 +92,10 @@ jobs:
       fail-fast: false
       # Eight builds at once is what got Maven Central to rate-limit them.
       max-parallel: 4
+      # Below 29, one level per major Android version (7, 8 and 9): few
+      # phones are left on them, and Robolectric covers 25 and 27.
       matrix:
-        api-level: [29, 30, 31, 32, 33, 34, 35, 36]
+        api-level: [24, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36]
     steps:
       - uses: actions/checkout@v5
 
@@ -139,14 +141,16 @@ jobs:
           profile: pixel_6
           # The profile's default VM heap is 16 MB, system_server's included:
           # on API 29 it ran out of memory and crashed mid-test. A real
-          # phone's heap and RAM.
+          # phone's heap and RAM. Android 7's image freezes while booting with
+          # 4 GB, so it gets 2.
           heap-size: 512M
-          ram-size: 4096M
+          ram-size: ${{ matrix.api-level == 24 && '2048M' || '4096M' }}
           disable-animations: true
           working-directory: android
           # One line: this action's `script` mishandles continuations. On a
           # failure, the device's log goes into the reports for the upload.
-          script: ./gradlew :app:connectedDebugAndroidTest --console=plain || (mkdir -p ../build/app/reports/androidTests/connected && adb logcat -d > ../build/app/reports/androidTests/connected/logcat.txt; exit 1)
+          # Gradle's install stalls on Android 7, which has its own script.
+          script: ${{ matrix.api-level == 24 && './scripts/widget_host_test_android7.sh' || './gradlew :app:connectedDebugAndroidTest --console=plain || (mkdir -p ../build/app/reports/androidTests/connected && adb logcat -d > ../build/app/reports/androidTests/connected/logcat.txt; exit 1)' }}
 
       - name: Upload test reports
         if: always()

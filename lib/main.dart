@@ -33,6 +33,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/services.dart' show BrowserContextMenu;
 import 'package:shia_companion/utils/crash_reporting.dart';
 import 'package:shia_companion/utils/network_utils.dart';
+import 'package:shia_companion/utils/old_android_certificates.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/utils/webview_registry.dart'
     if (dart.library.js_interop) 'package:shia_companion/utils/webview_registry_web.dart';
@@ -130,6 +131,9 @@ void main() async {
 
   // Setup WebView for web platform
   registerWebViewWebImplementation();
+
+  // Before anything goes over the network from Dart.
+  trustMissingRootCertificates();
 
   await NetworkUtils().initialize();
 
