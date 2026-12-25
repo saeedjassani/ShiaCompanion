@@ -1158,7 +1158,21 @@
       "e54_avv2stars_96k.mp3": "فقر اور بیماریوں سے نجات کی دعا",
       "e91_madinat-alhikma_96k.mp3": "سونے سے پہلے کی دعا",
       "e109_mustafa_alawi_alshula_96k.mp3": "مسجد سے نکلتے وقت کی دعا",
-      "e147_alwasela_96k.mp3": "شفا کی دعائیں"
+      "e147_alwasela_96k.mp3": "شفا کی دعائیں",
+      "e39_by_right_of_quran_abu_hasan_96k.mp3": "قرآن کے حق کے واسطے سے",
+      "e42_abu-dharr_irawani_96k.mp3": "دعائے ابوذر",
+      "e63_istighfar-400_sahar-youtube_96k.mp3": "استغفار",
+      "e87_morning-zayn-al-abidin_duas-org_96k.mp3": "امام زین العابدین (ع) کی صبح کی دعا",
+      "e87_entrusting-oneself_duas-org_96k.mp3": "اپنے آپ کو اللہ کے سپرد کرنے کی دعا",
+      "e87_coming-of-night_duas-org_96k.mp3": "رات آنے کے وقت کی دعا",
+      "e87_asbahtu-ala-ahdika_duas-org_96k.mp3": "دعائے اصبحت علیٰ عہدک",
+      "e87_dawn-dhikr_duas-org_96k.mp3": "صبح کا ذکر: تہلیل، صلوات، تسبیح",
+      "e87_allahu-rabbi_duas-org_96k.mp3": "دعائے اللہ اللہ ربی",
+      "e87_impregnable-shield_youtube-gfovo-a7se8_96k.mp3": "دعائے حصنِ حصین (ناقابلِ تسخیر ڈھال)",
+      "e89_before-sleep_yt-7wh5aq_96k.mp3": "سونے سے پہلے",
+      "e94_dua-as-sun-turns-yellow_duas-org_96k.mp3": "سورج زرد پڑنے کے وقت کی دعا",
+      "e94_sunset-supplication_duas-org_96k.mp3": "غروب آفتاب کی دعا",
+      "e94_protection-at-sunset_duas-org_96k.mp3": "غروب کے وقت حفاظت کی دعا"
     },
     "reciters": {
       "Shahriar Parhizkar": "شہریار پرہیزکار",
@@ -1201,7 +1215,12 @@
       "Unknown (Alwasela)": "نامعلوم (الوسیلہ)",
       "Unknown (Durood-e-Toosi)": "نامعلوم (درود طوسی)",
       "Unknown (Madinat al-Hikma)": "نامعلوم (مدینۃ الحکمہ)",
-      "Waleed al-Darraji": "ولید الدراجی"
+      "Waleed al-Darraji": "ولید الدراجی",
+      "Abu Hasan al-Ahsa'i": "ابو حسن الاحسائی",
+      "Muhammad Baqir al-Irawani": "محمد باقر الایروانی",
+      "Unknown (Sahar)": "نامعلوم (سحر)",
+      "Unknown (YouTube)": "نامعلوم (یوٹیوب)",
+      "Unknown (duas.org)": "نامعلوم (duas.org)"
     }
   }
 }
