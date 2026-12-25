@@ -149,7 +149,8 @@ jobs:
           working-directory: android
           # One line: this action's `script` mishandles continuations. On a
           # failure, the device's log goes into the reports for the upload.
-          script: ./gradlew :app:connectedDebugAndroidTest --console=plain || (mkdir -p ../build/app/reports/androidTests/connected && adb logcat -d > ../build/app/reports/androidTests/connected/logcat.txt; exit 1)
+          # Gradle's install stalls on Android 7, which has its own script.
+          script: ${{ matrix.api-level == 24 && './scripts/widget_host_test_android7.sh' || './gradlew :app:connectedDebugAndroidTest --console=plain || (mkdir -p ../build/app/reports/androidTests/connected && adb logcat -d > ../build/app/reports/androidTests/connected/logcat.txt; exit 1)' }}
 
       - name: Upload test reports
         if: always()
