@@ -7,7 +7,7 @@ enum HomeGlyphType {
   /// Muslim worshipper seated in prayer posture (Tashahhud / Jalsah).
   namaz,
 
-  /// The prayer's first posture: a figure with both hands raised in takbir.
+  /// An open book under a mihrab arch: learning the prayer.
   prayerGuide,
 
   /// Cupped hands raised in supplication (Dua / Qunoot).
@@ -349,32 +349,41 @@ class _HomeGlyphPainter extends CustomPainter {
     canvas.drawPath(path, outlinePaint);
   }
 
-  /// PRAYER GUIDE: a figure from the front, hands raised in takbir.
+  /// PRAYER GUIDE: an open book under a mihrab arch.
   void _paintPrayerGuide(
     Canvas canvas,
     Paint stroke,
     Paint detail,
     Paint fill,
   ) {
-    canvas.drawCircle(const Offset(12, 4.6), 2.6, fill);
+    final line = Paint()
+      ..color = stroke.color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.7
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
     canvas.drawPath(
       Path()
-        ..moveTo(9.4, 10.2)
-        ..lineTo(14.6, 10.2)
-        ..lineTo(16.2, 21.2)
-        ..lineTo(7.8, 21.2)
-        ..close(),
-      stroke,
+        ..moveTo(5, 12)
+        ..lineTo(5, 8.6)
+        ..cubicTo(5, 5.2, 9.9, 4, 12, 1.8)
+        ..cubicTo(14.1, 4, 19, 5.2, 19, 8.6)
+        ..lineTo(19, 12),
+      line,
     );
-    for (final side in const [-1.0, 1.0]) {
-      canvas.drawPath(
-        Path()
-          ..moveTo(12 + side * 3, 10.4)
-          ..lineTo(12 + side * 7, 11.6)
-          ..lineTo(12 + side * 6, 4.8),
-        stroke,
-      );
-    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(12, 14.2)
+        ..cubicTo(9.6, 12.6, 6, 12.6, 3, 13.4)
+        ..lineTo(3, 20.8)
+        ..cubicTo(6, 20, 9.6, 20, 12, 21.6)
+        ..cubicTo(14.4, 20, 18, 20, 21, 20.8)
+        ..lineTo(21, 13.4)
+        ..cubicTo(18, 12.6, 14.4, 12.6, 12, 14.2)
+        ..lineTo(12, 21.6),
+      line,
+    );
   }
 
   /// 2. DUAS: Cupped hands raised in supplication (Dua / Qunoot).
