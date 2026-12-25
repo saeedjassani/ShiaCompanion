@@ -7,6 +7,9 @@ enum HomeGlyphType {
   /// Muslim worshipper seated in prayer posture (Tashahhud / Jalsah).
   namaz,
 
+  /// The Namaz worshipper with an info badge: learning the prayer.
+  prayerGuide,
+
   /// Cupped hands raised in supplication (Dua / Qunoot).
   duas,
 
@@ -106,6 +109,8 @@ class _HomeGlyphPainter extends CustomPainter {
     switch (type) {
       case HomeGlyphType.namaz:
         _paintNamaz(canvas, strokePaint, detailPaint, fillPaint);
+      case HomeGlyphType.prayerGuide:
+        _paintPrayerGuide(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.duas:
         _paintDuas(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.surahs:
@@ -342,6 +347,44 @@ class _HomeGlyphPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(path, outlinePaint);
+  }
+
+  /// PRAYER GUIDE: the Namaz worshipper with an info badge. The badge is at
+  /// the bottom, clear of the check All features puts on a tile's top corner.
+  void _paintPrayerGuide(
+    Canvas canvas,
+    Paint stroke,
+    Paint detail,
+    Paint fill,
+  ) {
+    const centre = Offset(18.6, 18);
+    const radius = 4.3;
+
+    // A layer, so the ring around the badge can be cut out of the figure
+    // whatever the tile's colour.
+    canvas.saveLayer(const Rect.fromLTWH(0, 0, 24, 24), Paint());
+    canvas.save();
+    canvas.translate(-1.2, 0);
+    _paintNamaz(canvas, stroke, detail, fill);
+    canvas.restore();
+    canvas.drawCircle(centre, radius + 1, Paint()..blendMode = BlendMode.clear);
+    canvas.drawPath(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addOval(Rect.fromCircle(center: centre, radius: radius))
+        // The "i", left open.
+        ..addOval(
+          Rect.fromCircle(center: centre.translate(0, -1.88), radius: 0.78),
+        )
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            const Rect.fromLTRB(17.93, 17.4, 19.27, 20.48),
+            const Radius.circular(0.65),
+          ),
+        ),
+      fill,
+    );
+    canvas.restore();
   }
 
   /// 2. DUAS: Cupped hands raised in supplication (Dua / Qunoot).

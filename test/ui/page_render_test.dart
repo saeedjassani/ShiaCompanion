@@ -15,6 +15,9 @@ import 'package:shia_companion/pages/home/hadith_card.dart';
 import 'package:shia_companion/pages/home/home_header.dart';
 import 'package:shia_companion/pages/home/shortcuts_section.dart';
 import 'package:shia_companion/pages/list_items.dart';
+import 'package:shia_companion/models/prayer_guide.dart';
+import 'package:shia_companion/pages/prayer_guide/prayer_steps_page.dart';
+import 'package:shia_companion/pages/prayer_guide/wudu_page.dart';
 import 'package:shia_companion/constants.dart' show items;
 import 'package:shia_companion/models/ziyarat_guide.dart';
 import 'package:shia_companion/pages/ziyarat_guide/ziyarat_city_page.dart';
@@ -93,8 +96,9 @@ void main() {
   // The real Quran and Favorites tab roots inside the shell, under the
   // floating bar. Home is left out: it starts the whole app (deep links,
   // notifications, sync) and needs plugins this suite does not mock.
-  testWidgets('the tab shell renders each tab at 1.5x system text',
-      (tester) async {
+  testWidgets('the tab shell renders each tab at 1.5x system text', (
+    tester,
+  ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
@@ -114,45 +118,42 @@ void main() {
 
   for (final viewport in _viewports) {
     for (final brightness in Brightness.values) {
-      testWidgets(
-        'the tab shell renders each tab on ${viewport.name} in '
-        '${brightness.name} mode',
-        (tester) async {
-          await _pump(
-            tester,
-            _Screen('App shell', () => AppShell(tabs: _shellTabs())),
-            viewport,
-            brightness,
-          );
-          for (final label in ['Quran', 'Favorites', 'Home']) {
-            await tester.tap(find.text(label).last);
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 500));
-            expect(tester.takeException(), isNull, reason: label);
-          }
-        },
-      );
+      testWidgets('the tab shell renders each tab on ${viewport.name} in '
+          '${brightness.name} mode', (tester) async {
+        await _pump(
+          tester,
+          _Screen('App shell', () => AppShell(tabs: _shellTabs())),
+          viewport,
+          brightness,
+        );
+        for (final label in ['Quran', 'Favorites', 'Home']) {
+          await tester.tap(find.text(label).last);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+          expect(tester.takeException(), isNull, reason: label);
+        }
+      });
     }
   }
 }
 
 List<AppShellTab> _shellTabs() => [
-      AppShellTab(
-        label: 'Home',
-        icon: (color) => Icon(Icons.home_outlined, color: color),
-        builder: (_) => const Scaffold(body: SizedBox.expand()),
-      ),
-      AppShellTab(
-        label: 'Quran',
-        icon: (color) => Icon(Icons.menu_book_outlined, color: color),
-        builder: (_) => ItemList('A', 'Quran'),
-      ),
-      AppShellTab(
-        label: 'Favorites',
-        icon: (color) => Icon(Icons.favorite_border, color: color),
-        builder: (_) => favoritesMenuItem.pageBuilder(),
-      ),
-    ];
+  AppShellTab(
+    label: 'Home',
+    icon: (color) => Icon(Icons.home_outlined, color: color),
+    builder: (_) => const Scaffold(body: SizedBox.expand()),
+  ),
+  AppShellTab(
+    label: 'Quran',
+    icon: (color) => Icon(Icons.menu_book_outlined, color: color),
+    builder: (_) => ItemList('A', 'Quran'),
+  ),
+  AppShellTab(
+    label: 'Favorites',
+    icon: (color) => Icon(Icons.favorite_border, color: color),
+    builder: (_) => favoritesMenuItem.pageBuilder(),
+  ),
+];
 
 class _Screen {
   const _Screen(this.name, this.build);
@@ -203,7 +204,8 @@ final ZiyaratGuide _guideFixture = ZiyaratGuide.fromJson({
                   'id': 'allamah_hilli',
                   'name': 'Allamah al-Hilli',
                   'diedAh': 726,
-                  'note': 'Jurist and theologian, buried in the northern '
+                  'note':
+                      'Jurist and theologian, buried in the northern '
                       'iwan of the courtyard.',
                 },
                 {'id': 'nuh', 'name': 'Prophet Nuh (a.s.)'},
@@ -250,10 +252,20 @@ final List<_Screen> _screens = [
     ),
   ),
   // Reached from the Ziyarat Guide's front page (a menu screen above).
-  _Screen('Ziyarat Guide city',
-      () => ZiyaratCityPage(city: _guideFixture.city('najaf')!)),
-  _Screen('Ziyarat Guide site',
-      () => ZiyaratSitePage(site: _guideFixture.site('imam_ali_shrine')!)),
+  _Screen(
+    'Ziyarat Guide city',
+    () => ZiyaratCityPage(city: _guideFixture.city('najaf')!),
+  ),
+  _Screen(
+    'Ziyarat Guide site',
+    () => ZiyaratSitePage(site: _guideFixture.site('imam_ali_shrine')!),
+  ),
+  // Reached from Learn Namaz (a menu screen above).
+  _Screen(
+    'Prayer steps',
+    () => const PrayerStepsPage(prayer: DailyPrayer.fajr),
+  ),
+  _Screen('Wudu', () => const WuduPage()),
   // Home itself starts the whole app (deep links, notifications, sync), so
   // its sections are rendered on their own, laid out as Home lays them out.
   _Screen('Home sections', () => const _HomeSections()),
@@ -290,7 +302,8 @@ class _HomeSections extends StatelessWidget {
                 ShortcutsSection(onOpen: (_) {}, onOpenAllFeatures: () {}),
                 const SizedBox(height: 18),
                 const HadithOfTheDayCard(
-                  hadith: "Imam Ali (a.s.) said: 'Increase your silence and "
+                  hadith:
+                      "Imam Ali (a.s.) said: 'Increase your silence and "
                       "your thoughts will flourish.'\n[Ghurar al-Hikam, no. "
                       '3725]',
                 ),

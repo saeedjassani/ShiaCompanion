@@ -321,6 +321,10 @@ const Set<String> _prayerAndWorshipFeatureKeys = {
   'qibla_target_changed',
   'qaza_updated',
   'tasbeeh_session',
+  // Learn Namaz: a prayer opened, followed to its last step, and wudu.
+  'prayer_guide_prayer',
+  'prayer_guide_completed',
+  'prayer_guide_wudu',
   'flight_added',
   'flight_edited',
 };
@@ -748,7 +752,8 @@ class _UsageDashboardPageState extends State<UsageDashboardPage> {
     final today = DateTime.now();
     final wanted = List.generate(
       days,
-      (offset) => AnalyticsService.dayKey(today.subtract(Duration(days: offset))),
+      (offset) =>
+          AnalyticsService.dayKey(today.subtract(Duration(days: offset))),
     ).reversed.toList();
 
     // Started together, not awaited in sequence: the three reads are
@@ -802,8 +807,9 @@ class _UsageDashboardPageState extends State<UsageDashboardPage> {
     final beforeDate = DateTime.parse(before);
     final wanted = List.generate(
       days,
-      (offset) =>
-          AnalyticsService.dayKey(beforeDate.subtract(Duration(days: offset + 1))),
+      (offset) => AnalyticsService.dayKey(
+        beforeDate.subtract(Duration(days: offset + 1)),
+      ),
     ).reversed.toList();
 
     final snapshot = await FirebaseDatabase.instance

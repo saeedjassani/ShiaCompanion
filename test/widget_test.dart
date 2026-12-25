@@ -47,6 +47,7 @@ void main() {
         "Today's Recitations": 'today_s_recitations',
         'Taqeebat e Namaz': 'taqeebat_e_namaz',
         'Namaz': 'namaz',
+        'Learn Namaz': 'prayer_guide',
         'Duas': 'duas',
         'Ziyarats': 'ziyarats',
         'Surahs': 'surahs',
@@ -102,8 +103,12 @@ void main() {
     });
 
     test('shortcuts resolve in order and skip what cannot be opened', () {
-      final items = homeShortcutMenuItems(
-          ['qibla_finder', 'not_a_feature', 'duas', 'usage']);
+      final items = homeShortcutMenuItems([
+        'qibla_finder',
+        'not_a_feature',
+        'duas',
+        'usage',
+      ]);
       expect(items.map((item) => item.analyticsId), ['qibla_finder', 'duas']);
     });
 
@@ -115,13 +120,16 @@ void main() {
     });
 
     test('Today\'s Recitations is no shortcut: Home shows it as Today', () {
-      expect(shortcutCandidateMenuItems,
-          isNot(contains(todaysRecitationsMenuItem)));
+      expect(
+        shortcutCandidateMenuItems,
+        isNot(contains(todaysRecitationsMenuItem)),
+      );
       expect(allFeaturesMenuItems, isNot(contains(todaysRecitationsMenuItem)));
       expect(
-          homeShortcutMenuItems(['today_s_recitations', 'duas'])
-              .map((item) => item.analyticsId),
-          ['duas']);
+        homeShortcutMenuItems(['today_s_recitations', 'duas'])
+            .map((item) => item.analyticsId),
+        ['duas'],
+      );
     });
 
     test('every wide default shortcut is a real feature', () {

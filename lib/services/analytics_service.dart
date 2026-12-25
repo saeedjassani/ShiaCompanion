@@ -159,6 +159,7 @@ class AnalyticsService {
         'the app)',
     ZikrOpenSource.zikrLink: 'Zikr opened from a link inside another zikr',
     ZikrOpenSource.ziyaratGuide: 'Zikr opened from the Ziyarat Guide',
+    ZikrOpenSource.prayerGuide: 'Zikr opened from Learn Namaz',
     ZikrOpenSource.admin: 'Zikr opened from the admin list',
     ZikrOpenSource.playlist: 'Zikr opened from a playlist',
     ZikrOpenSource.downloads: 'Zikr opened from downloaded recitations',
@@ -455,6 +456,7 @@ class ZikrOpenSource {
   static const String deepLink = 'deep_link';
   static const String zikrLink = 'zikr_link';
   static const String ziyaratGuide = 'ziyarat_guide';
+  static const String prayerGuide = 'prayer_guide';
   static const String admin = 'admin';
   static const String playlist = 'playlist';
 

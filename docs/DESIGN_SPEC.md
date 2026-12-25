@@ -654,6 +654,25 @@ Every launch plans again from that day.
   and others), "Use my current location instead" row. A chosen city is
   stored as manual and never overwritten by GPS refreshes.
 
+### Learn Namaz
+- **Landing:** a one-paragraph introduction, a card list of the five prayers
+  ("4 rakaat · surahs quietly"), then Before you pray, After the prayer, Good
+  to know, and whose rulings these are.
+- **A prayer:** one step per page, swiped or moved with **Previous** /
+  **Next** in a bar that never scrolls away (**Done** on the last). "Step 5 of
+  21" under the prayer's name with a progress bar, and below it a band that
+  always shows "Rakaat 1 of 2" with rakaat bars and **All steps**, a sheet
+  that lists every step by rakaat and jumps to one. At large text the band
+  wraps to two lines.
+- **A step:** the posture drawing, its name, one or two short sentences,
+  aloud or quietly where it matters, a card per recitation (when to say it,
+  how often, then Arabic, transliteration and translation as the reader's
+  settings have them), and Good to know. A small **Recommended** tag marks
+  what may be left out; what is obligatory carries none.
+- **Drawings:** faceless outlines in `accent` on a neutral fill; those
+  seen from the side face right in every language (never mirrored), with the
+  turbah in solid `accent`. See `docs/PRAYER_GUIDE.md`.
+
 ## Responsive behaviour
 
 One design at every width: the same tokens, cards, chrome and tab bar.

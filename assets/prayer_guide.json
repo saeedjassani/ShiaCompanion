@@ -1,0 +1,269 @@
+{
+  "recitations": {
+    "takbir": [
+      {
+        "ar": "اَللّٰهُ اَكْبَرُ",
+        "tr": "ALLAAHU AKBAR"
+      }
+    ],
+    "istiadha": [
+      {
+        "ar": "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+        "tr": "A'OODHU BILLAAHI MINASH SHAYTAANIR RAJEEM"
+      }
+    ],
+    "alhamdRabb": [
+      {
+        "ar": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+        "tr": "AL-HAMDU LILLAAHI RABBIL A'ALAMEEN"
+      }
+    ],
+    "kadhalika": [
+      {
+        "ar": "كَذٰلِكَ اللّٰهُ رَبِّيْ",
+        "tr": "KADHAALIKALLAAHU RABBEE"
+      }
+    ],
+    "qunut": [
+      {
+        "ar": "لَاۤ اِلٰهَ اِلَّا اللّٰهُ الْحَلِيْمُ الْكَرِيْمُ",
+        "tr": "LAA ILAAHA ILLALLAAHUL HALEEMUL KAREEM"
+      },
+      {
+        "ar": "لَاۤ اِلٰهَ اِلَّا اللّٰهُ الْعَلِيُّ الْعَظِيْمُ",
+        "tr": "LAA ILAAHA ILLALLAAHUL A'LIYYUL A'ZEEM"
+      },
+      {
+        "ar": "سُبْحَانَ اللّٰهِ رَبِّ السَّمٰوَاتِ السَّبْعِ وَرَبِّ الْاَرَضِيْنَ السَّبْعِ",
+        "tr": "SUBHAANALLAAHI RABBIS SAMAAWAATIS SAB'I WA RABBIL ARADEENAS SAB'"
+      },
+      {
+        "ar": "وَمَا فِيْهِنَّ وَمَا بَيْنَهُنَّ وَرَبِّ الْعَرْشِ الْعَظِيْمِ",
+        "tr": "WA MAA FEEHINNA WA MAA BAYNAHUNNA WA RABBIL A'RSHIL A'ZEEM"
+      },
+      {
+        "ar": "وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+        "tr": "WAL HAMDU LILLAAHI RABBIL A'ALAMEEN"
+      }
+    ],
+    "ruku": [
+      {
+        "ar": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهٖ",
+        "tr": "SUBHAANA RABBIYAL A'ZEEMI WA BIHAMDIH"
+      }
+    ],
+    "salawat": [
+      {
+        "ar": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+        "tr": "ALLAAHUMMA SALLI A'LAA MUHAMMADIN WA AALI MUHAMMAD"
+      }
+    ],
+    "samiallah": [
+      {
+        "ar": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهٗ",
+        "tr": "SAMI'ALLAAHU LIMAN HAMIDAH"
+      }
+    ],
+    "sajdah": [
+      {
+        "ar": "سُبْحَانَ رَبِّيَ الْاَعْلٰى وَبِحَمْدِهٖ",
+        "tr": "SUBHAANA RABBIYAL A'-LAA WA BIHAMDIH"
+      }
+    ],
+    "istighfar": [
+      {
+        "ar": "اَسْتَغْفِرُ اللّٰهَ رَبِّيْ وَاَتُوْبُ اِلَيْهِ",
+        "tr": "ASTAGHFIRULLAAHA RABBEE WA ATOOBU ILAYH"
+      }
+    ],
+    "bihawlillah": [
+      {
+        "ar": "بِحَوْلِ اللّٰهِ وَقُوَّتِهٖ اَقُوْمُ وَاَقْعُدُ",
+        "tr": "BIHAWLILLAAHI WA QUWWATIHEE AQOOMU WA AQ'UD"
+      }
+    ],
+    "tasbihat": [
+      {
+        "ar": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَاۤ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ",
+        "tr": "SUBHAANALLAAHI WAL HAMDU LILLAAHI WA LAA ILAAHA ILLALLAAHU WALLAAHU AKBAR"
+      }
+    ],
+    "alhamdulillah": [
+      {
+        "ar": "اَلْحَمْدُ لِلّٰهِ",
+        "tr": "AL-HAMDU LILLAAH"
+      }
+    ],
+    "tashahhud": [
+      {
+        "ar": "اَشْهَدُ اَنْ لَاۤ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ",
+        "tr": "ASH-HADU AN LAA ILAAHA ILLALLAAHU WAHDAHOO LAA SHAREEKA LAH"
+      },
+      {
+        "ar": "وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+        "tr": "WA ASH-HADU ANNA MUHAMMADAN A'BDUHOO WA RASOOLUH"
+      },
+      {
+        "ar": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَاٰلِ مُحَمَّدٍ",
+        "tr": "ALLAAHUMMA SALLI A'LAA MUHAMMADIN WA AALI MUHAMMAD"
+      }
+    ],
+    "taqabbal": [
+      {
+        "ar": "وَتَقَبَّلْ شَفَاعَتَهٗ وَارْفَعْ دَرَجَتَهٗ",
+        "tr": "WA TAQABBAL SHAFAA'ATAHOO WARFA' DARAJATAH"
+      }
+    ],
+    "salamProphet": [
+      {
+        "ar": "اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ",
+        "tr": "AS-SALAAMU A'LAYKA AYYUHAN NABIYYU WA RAHMATULLAAHI WA BARAKAATUH"
+      }
+    ],
+    "salamUs": [
+      {
+        "ar": "اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ",
+        "tr": "AS-SALAAMU A'LAYNAA WA A'LAA I'BAADILLAAHIS SAALIHEEN"
+      }
+    ],
+    "salamAll": [
+      {
+        "ar": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ",
+        "tr": "AS-SALAAMU A'LAYKUM WA RAHMATULLAAHI WA BARAKAATUH"
+      }
+    ]
+  },
+  "text": {
+    "page.intro": "Learn the five daily prayers one step at a time: what to do, what to say and what it means. Choose a prayer to begin.",
+    "page.source": "This guide follows the rulings of Ayatollah Sayyid Ali al-Sistani, as given in his book Islamic Laws. Marjas differ on some details, so if you follow another marja, check his rulings.",
+    "before.0": "The time for the prayer has begun.",
+    "before.1": "You have wudu, and your body and clothes are pure (tahir). After janabah, or once a period or bleeding after childbirth has ended, you need ghusl (a full ritual wash) instead of wudu.",
+    "before.2": "You are properly covered. A man must cover at least his private parts, and it is better to cover from the navel to the knees. A woman covers her whole body and her hair, except her face, her hands up to the wrists and her feet up to the ankles, and a little past those edges to be sure.",
+    "before.3": "If you are a man, you are not wearing gold, such as a ring, chain or watch, or clothes of pure silk.",
+    "before.4": "You are facing the qibla.",
+    "before.5": "You have a turbah to place your forehead on. Clean earth, stone or plain wood will also do.",
+    "know.0": "Say everything in Arabic, and at least loudly enough to hear yourself, even in the parts said quietly.",
+    "know.1": "Where a step does not say aloud or quietly, either is fine.",
+    "know.2": "A traveller who meets the conditions for shortening the prayer prays Zuhr, Asr and Isha as two rakaat each.",
+    "know.3": "If you cannot stand, pray sitting. If you cannot sit, pray lying down.",
+    "know.4": "Pray Zuhr before Asr, and Maghrib before Isha.",
+    "know.5": "A woman does not pray during her period or the bleeding after childbirth, and does not make up those prayers later. But if she could have prayed a prayer within its time, before the bleeding began or after it stopped, and did not, she must make that prayer up.",
+    "know.6": "If you lose count of the rakaat in Fajr or Maghrib, or in the first two rakaat of another prayer, and cannot settle it, start the prayer again. Other doubts have their own rules.",
+    "know.7": "The sounds of the Arabic matter. Learn them from a teacher or a recording.",
+    "step.intention.title": "Make your intention",
+    "step.intention.text": "Stand facing the qibla and intend to pray {prayer} for the sake of Allah. The intention is in your heart; you do not need to say it.",
+    "step.intention.note.0": "Stand upright. It is recommended to lower your shoulders and rest your hands on your thighs. Do not fold your arms, here or later in the prayer.",
+    "step.intention.note.1": "It is recommended to look at the place where your forehead will rest, and for men to keep their feet a little apart and women to keep theirs together.",
+    "step.openingTakbir.title": "Opening takbir",
+    "step.openingTakbir.text": "Standing still, raise your hands to your ears and say the takbir. Your prayer has now begun.",
+    "step.openingTakbir.note.0": "Saying it is obligatory; raising the hands is recommended.",
+    "step.openingTakbir.note.1": "From now until the salam, do not talk, laugh aloud, eat, drink or turn away from the qibla. If your wudu breaks, do wudu and start the prayer again.",
+    "step.fatihah.title": "Surah al-Fatihah",
+    "step.fatihah.text": "Standing still with your hands at your sides, recite Surah al-Fatihah.",
+    "step.fatihah.note.0": "Do not say “ameen” at the end.",
+    "step.surah.title": "A second surah",
+    "step.surah.firstText": "Still standing, recite another complete surah. Surah al-Qadr is recommended here. If you do not know it yet, recite Surah al-Ikhlas, which is shorter.",
+    "step.surah.text": "Still standing, recite another complete surah. Surah al-Ikhlas is short and a good one to learn first.",
+    "step.surah.note.0": "It is recommended to recite [Surah al-Qadr](A101) in the first rakaat and [Surah al-Ikhlas](A116) in the second. Surah al-Ikhlas in both is also fine.",
+    "step.surah.note.1": "Do not choose one of the four surahs with an obligatory sajdah: al-Sajdah, Fussilat, al-Najm and al-Alaq.",
+    "step.surah.note.2": "If you choose al-Duha, recite al-Sharh after it too, and after al-Fil recite Quraysh. Each pair counts as one surah.",
+    "step.qunut.title": "Qunut",
+    "step.qunut.text": "Raise your hands in front of your face with the palms up, and make dua. Any dua or praise of Allah is enough; these words are among the best.",
+    "step.qunut.note.0": "If you leave qunut out, your prayer is still valid.",
+    "step.ruku.title": "Ruku (bowing)",
+    "step.ruku.text": "Bow until your hands reach your knees. When your body is still, say the dhikr of ruku, and do not move until you finish it.",
+    "step.ruku.note.0": "It is recommended to keep your back flat, your neck in line with it, and your eyes on the ground between your feet.",
+    "step.ruku.note.1": "It is recommended for men to push their knees back, and for women to place their hands above their knees without pushing them back. Women must still bow just as low.",
+    "step.standAfterRuku.title": "Stand up straight",
+    "step.standAfterRuku.text": "Rise from ruku and stand fully upright. Be still for a moment before you go down to sajdah.",
+    "step.firstSajdah.title": "First sajdah",
+    "step.firstSajdah.text": "Go down and place your forehead on the turbah. When your body is still, say the dhikr of sajdah, and do not move until you finish it.",
+    "step.firstSajdah.note.0": "Seven parts of the body must stay on the ground: the forehead, both whole palms, both knees and both big toes.",
+    "step.firstSajdah.note.1": "Your bare forehead must touch the turbah, with no hair, scarf or cap in between, and the turbah must be pure.",
+    "step.firstSajdah.note.2": "Without a turbah, use earth, or something that grows from it and is not eaten or worn, such as wood. A carpet or cloth will not do.",
+    "step.firstSajdah.note.3": "It is recommended to rest your nose on it too, and to keep your fingers together beside your ears, pointing to the qibla.",
+    "step.firstSajdah.note.4": "It is recommended for men to put their hands down first and keep their elbows off the ground, and for women to put their knees down first and rest their elbows on the ground.",
+    "step.sitBetween.title": "Sit up",
+    "step.sitBetween.text": "Raise your head, sit up and be still for a moment before the second sajdah.",
+    "step.sitBetween.note.0": "It is recommended to sit on your left thigh, with the top of your right foot on the sole of your left foot and your hands on your thighs.",
+    "step.secondSajdah.title": "Second sajdah",
+    "step.secondSajdah.text": "Go down again and do the second sajdah just like the first.",
+    "step.sitAfter.title": "Sit for a moment",
+    "step.sitAfter.text": "Raise your head and sit still for a moment. This rakaat is now complete.",
+    "step.rise.title": "Stand for the next rakaat",
+    "step.rise.text": "Stand up for the next rakaat, then be still before you recite.",
+    "step.rise.note.0": "It is recommended to lift your knees off the ground first, then your hands.",
+    "step.tashahhud.title": "Tashahhud",
+    "step.tashahhud.text": "Raise your head from sajdah and stay sitting. When your body is still, recite the tashahhud.",
+    "step.tashahhud.note.0": "It is recommended to rest your hands on your thighs with the fingers together, and to look at your lap.",
+    "step.tashahhud.note.1": "It is recommended for women to keep their thighs together.",
+    "step.tasbihat.title": "Tasbihat al-Arba’a (the four tasbihs)",
+    "step.tasbihat.text": "Standing still, say the four tasbihs. They take the place of the two surahs in the third and fourth rakaat.",
+    "step.tasbihat.note.0": "You may recite Surah al-Fatihah quietly instead, without a second surah.",
+    "step.salam.title": "Salam",
+    "step.salam.text": "Still sitting, end the prayer with the salam.",
+    "step.salam.note.0": "The third salam is enough on its own, and the first is recommended. If you say the second, say the third after it.",
+    "cue.beforeFatihah": "Before the surah",
+    "cue.afterFatihah": "After the surah",
+    "cue.afterIkhlas": "After Surah al-Ikhlas",
+    "cue.beforeBowing": "Before you bow",
+    "cue.inRuku": "In ruku",
+    "cue.thenAdd": "Then add",
+    "cue.onceStill": "Once you are still",
+    "cue.beforeGoingDown": "Before you go down",
+    "cue.beforeSecondSajdah": "Before the second sajdah",
+    "cue.whileRising": "While standing up",
+    "cue.beforeIt": "Before the tashahhud",
+    "cue.theTashahhud": "The tashahhud",
+    "cue.firstSalam": "First salam",
+    "cue.secondSalam": "Second salam (optional)",
+    "cue.thirdSalam": "Third salam",
+    "recite.takbir.0": "Allah is the Greatest.",
+    "recite.istiadha.0": "I seek refuge with Allah from Satan, the outcast.",
+    "recite.alhamdRabb.0": "All praise is for Allah, Lord of the worlds.",
+    "recite.kadhalika.0": "Such is Allah, my Lord.",
+    "recite.qunut.0": "There is no god but Allah, the Forbearing, the Generous.",
+    "recite.qunut.1": "There is no god but Allah, the Most High, the Supreme.",
+    "recite.qunut.2": "Glory be to Allah, Lord of the seven heavens and Lord of the seven earths,",
+    "recite.qunut.3": "and of all that is in them and between them, and Lord of the mighty Throne.",
+    "recite.qunut.4": "And all praise is for Allah, Lord of the worlds.",
+    "recite.ruku.0": "Glory be to my Lord, the Supreme, and I praise Him.",
+    "recite.salawat.0": "O Allah, bless Muhammad and the family of Muhammad.",
+    "recite.samiallah.0": "Allah hears the one who praises Him.",
+    "recite.sajdah.0": "Glory be to my Lord, the Most High, and I praise Him.",
+    "recite.istighfar.0": "I ask forgiveness of Allah, my Lord, and I turn to Him in repentance.",
+    "recite.bihawlillah.0": "By the power of Allah and His strength I stand and I sit.",
+    "recite.tasbihat.0": "Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the Greatest.",
+    "recite.alhamdulillah.0": "All praise is for Allah.",
+    "recite.tashahhud.0": "I bear witness that there is no god but Allah, alone, without any partner.",
+    "recite.tashahhud.1": "And I bear witness that Muhammad is His servant and His messenger.",
+    "recite.tashahhud.2": "O Allah, bless Muhammad and the family of Muhammad.",
+    "recite.taqabbal.0": "And accept his intercession and raise his rank.",
+    "recite.salamProphet.0": "Peace be upon you, O Prophet, and the mercy of Allah and His blessings.",
+    "recite.salamUs.0": "Peace be upon us and upon the righteous servants of Allah.",
+    "recite.salamAll.0": "Peace be upon you all, and the mercy of Allah and His blessings.",
+    "wudu.intro": "Wudu is the washing that comes before the prayer. Use clean, pure water that you have permission to use, and take off anything that keeps water from the skin, such as nail polish or a tight ring.",
+    "wudu.intention.title": "Make your intention",
+    "wudu.intention.text": "Intend to do wudu for the sake of Allah. You do not need to say it.",
+    "wudu.face.title": "Wash your face",
+    "wudu.face.text": "Pour water over your face and wash it from top to bottom: from the hairline to the bottom of the chin, and as wide as the span between your thumb and middle finger. Wash a little past these edges to be sure.",
+    "wudu.rightArm.title": "Wash your right arm",
+    "wudu.rightArm.text": "With your left hand, wash your right arm from the elbow down to the fingertips. Start a little above the elbow to be sure all of it is washed.",
+    "wudu.leftArm.title": "Wash your left arm",
+    "wudu.leftArm.text": "Wash your left arm in the same way, from the elbow down to the fingertips.",
+    "wudu.head.title": "Wipe your head",
+    "wudu.head.text": "With the wetness left on your right hand, wipe the front of your head, above the forehead, down towards the hairline. If your hair there is long, wipe it at the roots. Do not take new water.",
+    "wudu.rightFoot.title": "Wipe your right foot",
+    "wudu.rightFoot.text": "With the wetness left on your right hand, wipe the top of your right foot from the tips of the toes to the ankle.",
+    "wudu.leftFoot.title": "Wipe your left foot",
+    "wudu.leftFoot.text": "Then wipe the top of your left foot in the same way with your left hand.",
+    "wudu.note.0": "Washing the face and each arm once is enough. Do not wash them a third time.",
+    "wudu.note.1": "Your head and feet must be dry before you wipe them. Wipe the skin of the feet, not socks or shoes.",
+    "wudu.note.2": "Follow this order without long gaps, and do each part yourself.",
+    "wudu.note.3": "Wiping is required, but these details are only recommended: wiping the head from top to bottom with the right hand, the right foot with the right hand, and the left foot with the left.",
+    "wudu.breaks.0": "Urinating, passing stool or passing wind",
+    "wudu.breaks.1": "Sleep, when you no longer see or hear",
+    "wudu.breaks.2": "Losing consciousness or the use of your mind",
+    "wudu.breaks.3": "Janabah, and for women istihadah (irregular bleeding), which has its own rules for each prayer"
+  }
+}

@@ -55,6 +55,40 @@ void main() {
     }
   });
 
+  test('Learn Namaz is first for the ways people ask how to pray', () {
+    for (final query in [
+      'how to pray',
+      'How to pray namaz',
+      'how do I pray',
+      'learn',
+      'learn to pray',
+      'learn namaz',
+      'shia ki nimaz',
+      'shianimaz',
+      'shia ki namaz',
+      'namaz ka tariqa',
+      'k tariqa namaz',
+      'salat',
+      'rakat',
+      'rakaat',
+      'how many rakats',
+      'wudu',
+      'how to do wudu',
+      'نماز کا طریقہ',
+      'كيفية الصلاة',
+      'روش نماز',
+      'નમાઝની રીત',
+    ]) {
+      expect(find(query), isNotEmpty, reason: query);
+      expect(find(query).first, 'prayer_guide', reason: query);
+    }
+    // The special prayers stay first under their own name, and prayer times
+    // under theirs.
+    expect(find('namaz').first, 'namaz');
+    expect(find('prayer times').first, 'calendar_prayer_times');
+    expect(find('tahajjud'), isNot(contains('prayer_guide')));
+  });
+
   test('found by their names in any app language', () {
     for (final query in ['اذان', 'أذان', 'الأذان', 'અઝાન']) {
       expect(find(query), contains('play_azan'), reason: query);
@@ -117,10 +151,12 @@ void main() {
   test('precise alarms are an Android setting', () {
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    expect([for (final d in appDestinations()) d.id],
-        isNot(contains('precise_alarms')));
+    expect([
+      for (final d in appDestinations()) d.id,
+    ], isNot(contains('precise_alarms')));
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    expect([for (final d in appDestinations()) d.id],
-        contains('precise_alarms'));
+    expect([
+      for (final d in appDestinations()) d.id,
+    ], contains('precise_alarms'));
   });
 }
