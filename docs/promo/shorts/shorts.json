@@ -367,10 +367,10 @@
       }
     ]
   },
-  "munajat-rajab": {
+  "dua-rajab-ya-man-arjuhu": {
     "uid": "X5",
     "audio": "rajab_dua_ya_man_arjuhu_abather_96k.mp3",
-    "kicker": "Munajat-e Rajab",
+    "kicker": "Dua Rajab",
     "addressee": "Recited after every prayer in Rajab",
     "hook": "You give even<br>those who<br><b>don’t ask</b>",
     "intro": 1.5,
