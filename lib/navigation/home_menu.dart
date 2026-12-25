@@ -23,6 +23,7 @@ import '../pages/list_items.dart';
 import '../pages/my_stats_page.dart';
 import '../pages/news_page.dart';
 import '../pages/prayer_counter_page.dart';
+import '../pages/prayer_guide/prayer_guide_page.dart';
 import '../pages/prayer_notifications_page.dart';
 import '../pages/qaza_tracker_page.dart';
 import '../pages/qibla_finder.dart';
@@ -173,6 +174,13 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
     glyphType: HomeGlyphType.namaz,
     icon: Icons.wb_twilight_rounded,
     pageBuilder: () => ItemList("F", L10n.current.menuNamaz),
+  ),
+  HomeMenuItem(
+    label: 'Learn Namaz',
+    analyticsId: 'prayer_guide',
+    glyphType: HomeGlyphType.prayerGuide,
+    icon: Icons.school_rounded,
+    pageBuilder: () => const PrayerGuidePage(),
   ),
   HomeMenuItem(
     label: 'Duas',
@@ -534,6 +542,7 @@ String homeMenuDisplayLabel(String label, [AppLocalizations? l10n]) {
     'Today\'s Recitations' => strings.menuTodaysRecitations,
     'Taqeebat e Namaz' => strings.menuTaqeebat,
     'Namaz' => strings.menuNamaz,
+    'Learn Namaz' => strings.menuPrayerGuide,
     'Duas' => strings.menuDuas,
     'Ziyarats' => strings.menuZiyarats,
     'Ziyarat Guide' => strings.menuZiyaratGuide,

@@ -5665,5 +5665,158 @@
   "centerLocationsCredit": "Center locations: © OpenStreetMap contributors (openstreetmap.org/copyright)",
   "@centerLocationsCredit": {
     "description": "Attribution required by OpenStreetMap's licence, at the foot of the centers page. Keep '© ', 'OpenStreetMap' and 'openstreetmap.org/copyright' as they are."
+  },
+  "menuPrayerGuide": "Learn Namaz",
+  "@menuPrayerGuide": {
+    "description": "Home tile and page title: the step-by-step guide to the five daily prayers, for beginners. Keep it short."
+  },
+  "prayerGuideSubtitle": "The five daily prayers, step by step",
+  "@prayerGuideSubtitle": {
+    "description": "Line under the page title of the prayer guide."
+  },
+  "prayerGuideLoadFailed": "The prayer guide couldn't be opened.",
+  "@prayerGuideLoadFailed": {
+    "description": "Shown when the prayer guide's text could not be read."
+  },
+  "prayerGuideFivePrayers": "The five prayers",
+  "@prayerGuideFivePrayers": {
+    "description": "Section label over the five daily prayers, each with its number of rakaat."
+  },
+  "prayerGuideRakaatCount": "{count, plural, one{{count} rakaat} other{{count} rakaat}}",
+  "@prayerGuideRakaatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4",
+        "format": "decimalPattern"
+      }
+    },
+    "description": "How many rakaat a daily prayer has, under its name."
+  },
+  "prayerGuideSurahsAloud": "surahs aloud",
+  "@prayerGuideSurahsAloud": {
+    "description": "Under a prayer's name, after its rakaat count: in Fajr, Maghrib and Isha the two surahs are recited aloud."
+  },
+  "prayerGuideSurahsQuiet": "surahs quietly",
+  "@prayerGuideSurahsQuiet": {
+    "description": "Under a prayer's name, after its rakaat count: in Zuhr and Asr the two surahs are recited quietly."
+  },
+  "prayerGuideBefore": "Before you pray",
+  "@prayerGuideBefore": {
+    "description": "Section label: what has to be in place before the prayer starts."
+  },
+  "prayerGuideWudu": "How to do wudu",
+  "@prayerGuideWudu": {
+    "description": "Row and page title: how to do wudu."
+  },
+  "prayerGuideWuduSubtitle": "The washing before the prayer",
+  "@prayerGuideWuduSubtitle": {
+    "description": "Under 'How to do wudu'."
+  },
+  "prayerGuideWuduSteps": "The steps",
+  "@prayerGuideWuduSteps": {
+    "description": "Section label over the numbered steps of wudu."
+  },
+  "prayerGuideWuduBreaks": "What breaks wudu",
+  "@prayerGuideWuduBreaks": {
+    "description": "Section label over the things that break wudu."
+  },
+  "prayerGuideWuduDuas": "Duas during wudu",
+  "@prayerGuideWuduDuas": {
+    "description": "Section label over the zikr with the recommended duas said during wudu."
+  },
+  "prayerGuideAzanNote": "Recommended before each daily prayer",
+  "@prayerGuideAzanNote": {
+    "description": "Under the Azan and Iqamah row: when it is said."
+  },
+  "prayerGuideAfter": "After the prayer",
+  "@prayerGuideAfter": {
+    "description": "Section label: what to recite once the prayer is over."
+  },
+  "prayerGuideGoodToKnow": "Good to know",
+  "@prayerGuideGoodToKnow": {
+    "description": "Section label over a few tips."
+  },
+  "prayerGuideRulings": "Whose rulings this follows",
+  "@prayerGuideRulings": {
+    "description": "Section label over the note saying whose rulings the guide follows."
+  },
+  "prayerGuideRakaatOf": "Rakaat {rakaat} of {total}",
+  "@prayerGuideRakaatOf": {
+    "placeholders": {
+      "rakaat": {
+        "type": "int",
+        "example": "2",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "example": "4",
+        "format": "decimalPattern"
+      }
+    },
+    "description": "Always visible while following a prayer: which rakaat the step belongs to."
+  },
+  "prayerGuideAllSteps": "All steps",
+  "@prayerGuideAllSteps": {
+    "description": "Button and sheet title: every step of the prayer as a list, to jump to one."
+  },
+  "prayerGuideRecommended": "Recommended",
+  "@prayerGuideRecommended": {
+    "description": "Small tag on something that is recommended (mustahab), not obligatory."
+  },
+  "prayerGuideOnceOrThrice": "Once is enough, three times is better",
+  "@prayerGuideOnceOrThrice": {
+    "description": "How often to say a dhikr."
+  },
+  "prayerGuideUpToThrice": "One to three times",
+  "@prayerGuideUpToThrice": {
+    "description": "How often to say a dhikr."
+  },
+  "prayerGuideVoiceAloud": "Men recite this aloud in {prayer}. Women may recite it aloud or quietly, but must recite it quietly where a man who is not mahram would hear and that is not allowed.",
+  "@prayerGuideVoiceAloud": {
+    "placeholders": {
+      "prayer": {
+        "type": "String",
+        "example": "Fajr"
+      }
+    },
+    "description": "On the two surahs of Fajr, Maghrib and Isha."
+  },
+  "prayerGuideVoiceQuiet": "Everyone recites this quietly, just loudly enough to hear themselves.",
+  "@prayerGuideVoiceQuiet": {
+    "description": "On what everyone recites quietly: the surahs of Zuhr and Asr, and the four tasbihs."
+  },
+  "prayerGuideVoiceAloudRecommended": "It is recommended to recite this aloud.",
+  "@prayerGuideVoiceAloudRecommended": {
+    "description": "On qunut."
+  },
+  "prayerGuideShowTransliteration": "Show how to say it in English letters",
+  "@prayerGuideShowTransliteration": {
+    "description": "Button under the Arabic that turns transliteration on, for a reader who cannot read Arabic. Only shown in English and French."
+  },
+  "prayerGuidePostureStanding": "Photo: worshippers standing with their arms at their sides",
+  "@prayerGuidePostureStanding": {
+    "description": "Read by screen readers for a photo."
+  },
+  "prayerGuidePostureTakbir": "Photo: a worshipper standing with both hands raised to the ears",
+  "@prayerGuidePostureTakbir": {
+    "description": "Read by screen readers for a photo."
+  },
+  "prayerGuidePostureQunut": "Photo: worshippers standing with open hands raised in front of the face",
+  "@prayerGuidePostureQunut": {
+    "description": "Read by screen readers for a photo."
+  },
+  "prayerGuidePostureRuku": "Photo: worshippers bowing with their hands on their knees",
+  "@prayerGuidePostureRuku": {
+    "description": "Read by screen readers for a photo."
+  },
+  "prayerGuidePostureSajdah": "Photo: a worshipper in sajdah with the forehead on a turbah",
+  "@prayerGuidePostureSajdah": {
+    "description": "Read by screen readers for a photo."
+  },
+  "prayerGuidePostureSitting": "Photo: worshippers sitting on their feet with hands on their thighs",
+  "@prayerGuidePostureSitting": {
+    "description": "Read by screen readers for a photo."
   }
 }

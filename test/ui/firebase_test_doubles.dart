@@ -67,4 +67,12 @@ void _silenceFirebaseChannels() {
       (call) async => _emptyResponses[call.method],
     );
   }
+
+  // Keeping the screen on while a reader or a prayer is open: a Pigeon
+  // channel, whose reply is a list.
+  messenger.setMockMessageHandler(
+    'dev.flutter.pigeon.wakelock_plus_platform_interface.'
+    'WakelockPlusApi.toggle',
+    (_) async => const StandardMessageCodec().encodeMessage([null]),
+  );
 }

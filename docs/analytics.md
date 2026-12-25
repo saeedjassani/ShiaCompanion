@@ -127,6 +127,12 @@ count under their own keys (`azaan_opt_in`, `arabic_font_changed`,
 feature or setting opened from the results, e.g. `play_azan`, `theme`; a
 feature also counts its own `home_menu_<id>`).
 
+**Learn Namaz** — `prayer_guide_prayer` (+`prayer`) for a prayer opened,
+`prayer_guide_completed` (+`prayer`) once per opening, on reaching its last
+step (a jump there from All steps counts too), and `prayer_guide_wudu`;
+grouped with Prayer & azaan on the dashboard (docs/PRAYER_GUIDE.md).
+Screens: `Prayer Guide`, `Prayer Guide Steps`, `Prayer Guide Wudu`.
+
 **Ziyarat Guide** — `ziyarat_guide_city` (+`city`), `ziyarat_guide_site`
 (+`site`), `ziyarat_guide_directions` (+`site`); the shrine plan's
 `ziyarat_guide_plan_open` (+`site`, `plan`), `ziyarat_guide_plan_feature`
@@ -166,6 +172,7 @@ them do not explain themselves.
 | `deep_link` | A URL from **outside** the app — a shared link, opened cold by the web launch route or while running by the home page's deep-link handler |
 | `zikr_link` | A link **inside another zikr's own text**, resolved to a local uid by `extractZikrLinkSegment` and pushed by `ZikrPage._handleZikrLinkTap` |
 | `ziyarat_guide` | Tapped in the Ziyarat Guide: a shrine's ziyarat rows, Before you go, or a link in its text |
+| `prayer_guide` | Tapped in Learn Namaz: the zikr rows, or a surah linked in a step |
 | `admin` | Opened from the admin zikr list |
 | `home_widget_favorites` | Tapped an item in the Favorites home screen widget |
 | `home_widget_recitation` | Tapped an item in the Today's Recitation home screen widget |

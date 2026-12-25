@@ -110,6 +110,90 @@ const Map<String, List<String>> _moreFeatureKeywords = {
   'qibla_finder': ['kiblah', 'kaaba direction'],
   'tasbeeh_counter': ['tasbeh', 'dhikr counter', 'zikr counter'],
   'calendar_prayer_times': ['salah', 'salat', 'fajr time', 'maghrib time'],
+  // [searchAppDestinations] drops "how" and "to" from what is typed, so "how
+  // to pray" looks for "pray".
+  'prayer_guide': [
+    'pray',
+    'pray namaz',
+    'pray salah',
+    'pray salat',
+    'learn',
+    'learn salah',
+    'learn salat',
+    'learn prayer',
+    'prayer guide',
+    'prayer steps',
+    'step by step prayer',
+    'namaz',
+    'namaz guide',
+    'namaz tariqa',
+    'namaz ka tariqa',
+    'namaz ka tarika',
+    'namaz parhne ka tariqa',
+    'namaz padhne ka tarika',
+    'namaz ki rakat',
+    'tariqa namaz',
+    'tariqa e namaz',
+    'k tariqa namaz',
+    'ka tariqa namaz',
+    'shia namaz',
+    'shia nimaz',
+    'shia ki namaz',
+    'shia ki nimaz',
+    'shianamaz',
+    'shianimaz',
+    'shia prayer',
+    'shia salah',
+    'shia salat',
+    'salat',
+    'salah',
+    'rakat',
+    'rakats',
+    'rakaat',
+    'many rakats',
+    'many rakaat',
+    'rakah',
+    'rakahs',
+    'raka',
+    'wudu',
+    'wudhu',
+    'make wudu',
+    'perform wudu',
+    'wuzu',
+    'wuzu ka tariqa',
+    'ablution',
+    'ruku',
+    'sajdah',
+    'tashahhud',
+    'qunoot',
+    'nimaz',
+    'نماز کا طریقہ',
+    'طریقہ نماز',
+    'نماز سیکھنا',
+    'شیعہ نماز',
+    'وضو',
+    'وضو کا طریقہ',
+    'رکعت',
+    'رکعات',
+    'طرز نماز',
+    'روش نماز',
+    'نماز خواندن',
+    'یادگیری نماز',
+    'كيفية الصلاة',
+    'كيف أصلي',
+    'طريقة الصلاة',
+    'صفة الصلاة',
+    'الوضوء',
+    'ركعة',
+    'عدد الركعات',
+    'નમાઝની રીત',
+    'નમાઝનો તરીકો',
+    'વુઝૂ',
+    'રકાત',
+    'prière',
+    'prier',
+    'ablutions',
+  ],
   'qaza_tracker': ['kazaa', 'qadha'],
   'daily_aamaal': ['habit tracker', 'to do', 'todo', 'tick off', 'routine'],
   'prayer_times_in_flight': ['airplane', 'plane'],
@@ -274,7 +358,8 @@ List<AppDestination> _settings() => [
       'arabic size',
       'font size',
     ],
-    open: (context) => unawaited(showReaderTextSheet(context, onChanged: () {})),
+    open: (context) =>
+        unawaited(showReaderTextSheet(context, onChanged: () {})),
   ),
   if (AudioDownloadStore.isSupported)
     AppDestination._setting(
@@ -386,9 +471,7 @@ List<AppDestination> searchAppDestinations(
       found.add((destination: destination, rank: rank, index: index));
     }
   }
-  found.sort(
-    (a, b) => a.rank != b.rank ? a.rank - b.rank : a.index - b.index,
-  );
+  found.sort((a, b) => a.rank != b.rank ? a.rank - b.rank : a.index - b.index);
   return [for (final f in found.take(maxAppDestinations)) f.destination];
 }
 
@@ -425,7 +508,7 @@ List<String> _queryWords(String query) {
 }
 
 const Set<String> _fillerWords = {
-  'a', 'and', 'for', 'how', 'i', 'in', 'my', 'of', 'off', 'on', 'the', //
+  'a', 'and', 'do', 'for', 'how', 'i', 'in', 'my', 'of', 'off', 'on', 'the', //
   'to', 'up', 'you', 'your',
 };
 
