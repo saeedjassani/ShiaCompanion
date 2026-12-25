@@ -2863,10 +2863,15 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
     // translation triplet is narration, personal commentary, a heading, or a
     // source citation.
     return _footnoteBox(
-      Text.rich(_buildTextSpanForLine(shown, const TextStyle())),
+      Text.rich(_buildTextSpanForLine(shown, _standaloneStyle)),
       textDirection: direction,
     );
   }
+
+  /// How a standalone line - an instruction, a note, a citation - is set: at
+  /// the reader's own translation size. All in one weight: bolding only some
+  /// of them reads as inconsistent, and bolding all of them as a wall.
+  TextStyle get _standaloneStyle => TextStyle(fontSize: englishFontSize);
 
   /// A section heading (`## ` in the corpus): centred over the text it heads,
   /// in the accent, and listed in the page's Sections menu.
@@ -2922,7 +2927,7 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
         );
       }
       final str = parsedContent.displayLine(lineIndex).trim();
-      final textSpan = _buildTextSpanForLine(str, const TextStyle());
+      final textSpan = _buildTextSpanForLine(str, _standaloneStyle);
       paragraphs.add(
         Text.rich(
           isBookmarked

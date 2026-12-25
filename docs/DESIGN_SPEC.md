@@ -121,6 +121,7 @@ sand accent.
 | Tab / tool label | 11 / 13 | 500 (700 selected) | "Home", "Bookmark" |
 | Transliteration | 15 / 21 | 600, uppercase as stored | Reader |
 | Translation | 16 / 23 | 400 | Reader |
+| Zikr instructions and notes | as Translation | 400 | Reader |
 | Zikr Arabic | user setting (default 30) | — | Reader |
 
 ## Spacing, shape and size
