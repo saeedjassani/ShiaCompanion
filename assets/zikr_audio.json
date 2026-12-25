@@ -2207,5 +2207,47 @@
       "label": "Ramadan - 18th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
+  ],
+  "Z20": [
+    {
+      "file": "z20_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 19th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z21": [
+    {
+      "file": "z21_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 20th Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z22": [
+    {
+      "file": "z22_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 21st Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
+  ],
+  "Z23": [
+    {
+      "file": "z23_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 22nd Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z24": [
+    {
+      "file": "z24_abdulhai-qambar_96k.mp3",
+      "label": "Ramadan - 23rd Day Dua",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "Z25": [
+    {
+      "file": "z25_abather-alhalwachi_96k.mp3",
+      "label": "Ramadan - 24th Day Dua",
+      "reciter": "Abather Alhalwachi"
+    }
   ]
 }
