@@ -61,6 +61,9 @@ enum OutlineGlyph {
   alarm,
   eye,
   pencil,
+  slideshow,
+  expand,
+  collapse,
   checklist,
 }
 
@@ -625,6 +628,45 @@ class _OutlinePainter extends CustomPainter {
           ..quadraticBezierTo(12, 20.5, 3, 12)
           ..close()
           ..addPath(_circle(12, 12, 2.8), Offset.zero);
+      // A screen on its stand, with play on it.
+      case OutlineGlyph.slideshow:
+        return Path()
+          ..addRRect(
+            RRect.fromLTRBR(3, 4.5, 21, 16.5, const Radius.circular(2.5)),
+          )
+          ..addPath(_line(8.5, 20, 15.5, 20), Offset.zero)
+          ..moveTo(10.3, 7.9)
+          ..lineTo(10.3, 13.1)
+          ..lineTo(14.6, 10.5)
+          ..close();
+      case OutlineGlyph.expand:
+        return Path()
+          ..moveTo(4.5, 9)
+          ..lineTo(4.5, 4.5)
+          ..lineTo(9, 4.5)
+          ..moveTo(15, 4.5)
+          ..lineTo(19.5, 4.5)
+          ..lineTo(19.5, 9)
+          ..moveTo(19.5, 15)
+          ..lineTo(19.5, 19.5)
+          ..lineTo(15, 19.5)
+          ..moveTo(9, 19.5)
+          ..lineTo(4.5, 19.5)
+          ..lineTo(4.5, 15);
+      case OutlineGlyph.collapse:
+        return Path()
+          ..moveTo(9, 4.5)
+          ..lineTo(9, 9)
+          ..lineTo(4.5, 9)
+          ..moveTo(19.5, 9)
+          ..lineTo(15, 9)
+          ..lineTo(15, 4.5)
+          ..moveTo(15, 19.5)
+          ..lineTo(15, 15)
+          ..lineTo(19.5, 15)
+          ..moveTo(4.5, 15)
+          ..lineTo(9, 15)
+          ..lineTo(9, 19.5);
       case OutlineGlyph.checklist:
         // Two ticked lines and one still open.
         return Path()

@@ -324,28 +324,48 @@ class ZikrTranslations extends ChangeNotifier {
   Future<ZikrDocumentTranslation?> documentFor(String uid, AssetBundle bundle) {
     final index = _index;
     if (index == null) return Future.value(null);
-    return _documents[uid] ??= _loadDocument(index, uid, bundle);
+    return _documents[uid] ??= _loadDocument(index.language, uid, bundle);
   }
 
+  /// The languages zikr [uid] has a translation in, besides English, whatever
+  /// the reader's own - what the slideshow can put on screen together.
+  Future<List<AppLanguage>> languagesOf(String uid, AssetBundle bundle) async {
+    final assets = await _bundledTranslations(bundle);
+    return [
+      for (final language in appLanguages)
+        if (assets.contains(zikrTranslationDocumentPath(language.code, uid)))
+          language,
+    ];
+  }
+
+  /// The translation of zikr [uid] into [language], whatever language the
+  /// reader is in; null when there is none. Not kept: the caller holds what
+  /// it shows.
+  Future<ZikrDocumentTranslation?> documentIn(
+    AppLanguage language,
+    String uid,
+    AssetBundle bundle,
+  ) => _loadDocument(language, uid, bundle);
+
   Future<ZikrDocumentTranslation?> _loadDocument(
-    ZikrTranslationIndex index,
+    AppLanguage language,
     String uid,
     AssetBundle bundle,
   ) async {
-    final path = zikrTranslationDocumentPath(index.language.code, uid);
+    final path = zikrTranslationDocumentPath(language.code, uid);
     try {
       // No file for this zikr means it is untranslated.
       if (!(await _bundledTranslations(bundle)).contains(path)) return null;
       final decoded = json.decode(await bundle.loadString(path));
       if (decoded is! Map) return null;
       final translation = ZikrDocumentTranslation.fromJson(
-        index.language,
+        language,
         Map<String, dynamic>.from(decoded),
       );
       return translation.isEmpty ? null : translation;
     } catch (error) {
       debugPrint(
-        'Unable to load ${index.language.code} translation of '
+        'Unable to load ${language.code} translation of '
         '$uid: $error',
       );
       return null;

@@ -197,8 +197,14 @@ class NowPlayingCapsule extends StatefulWidget {
   /// row can scroll clear of it.
   static const double contentClearance = height + gap;
 
+  /// Set by a page that has the whole screen to itself (the zikr slideshow),
+  /// so the capsule never covers what is being shown to a room. The audio
+  /// carries on, and the capsule is back once the page is left.
+  static final ValueNotifier<bool> hiddenByPage = ValueNotifier(false);
+
   /// What [top] depends on, for widgets that keep clear of the capsule.
   static Listenable get layout => Listenable.merge([
+    hiddenByPage,
     PlaylistAudioService.instance.visible,
     FloatingBottomSlot.reserved,
     nowPlayingRouteObserver.popupOnTop,
@@ -207,6 +213,7 @@ class NowPlayingCapsule extends StatefulWidget {
   static bool _shown(BuildContext context) =>
       PlaylistAudioService.instance.visible.value &&
       !nowPlayingRouteObserver.popupOnTop.value &&
+      !hiddenByPage.value &&
       MediaQuery.viewInsetsOf(context).bottom == 0;
 
   static double _bottom(BuildContext context) {
