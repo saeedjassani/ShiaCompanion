@@ -9,7 +9,7 @@ body{margin:0;background:#000}
 #shade{position:absolute;inset:0}
 .s{position:absolute;left:70px;right:70px;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 .ar{font-family:Qalam;direction:rtl;color:#f3dfae;white-space:nowrap;line-height:1.7;text-shadow:0 0 30px rgba(0,0,0,.75),0 3px 10px rgba(0,0,0,.7)}
-.ar span{display:inline-block}
+.ar span,.en span{display:inline-block}
 .en{line-height:1.35;font-weight:500;text-wrap:balance}
 .kick{font-weight:600;letter-spacing:7px;color:#e8c77a;text-transform:uppercase}
 .kick small{display:block;font-size:32px;letter-spacing:1px;font-weight:500;color:#fbeee8;margin-top:10px;text-transform:none}
@@ -20,7 +20,7 @@ b{color:#e8c77a;font-weight:inherit}
 #out p{margin:50px 0 0;font-size:62px;font-weight:700;line-height:1.25}#out p+p{font-size:66px;font-weight:800;margin-top:44px;color:#e8c77a}
 </style>
 <div id="stage">
-  <div class="photo"><img id="p0"></div><div class="photo" id="second"><img id="p1"></div><div id="shade"></div>
+  <div id="photos"></div><div id="shade"></div>
   <div class="s" id="hook"><div class="kick"></div><div id="hookText"></div></div>
   <div class="s kick" id="kick"></div>
   <div id="lines"></div>
@@ -31,6 +31,19 @@ const $ = id => document.getElementById(id);
 const clamp = x => Math.max(0, Math.min(1, x));
 const pop = (t, at, d) => 1 - Math.pow(1 - clamp((t - at) / d), 3);
 let C, els, zero;   // zero: the recording time shown at t = 0
+
+// English comes one word at a time, like the Arabic: a phrase starts with the
+// Arabic word it translates, and its words follow each other while that word
+// (and any the phrase also covers) is recited, before the next phrase begins.
+const STEP = .42;   // seconds between English words, when the reciter leaves room
+function englishTimes(l) {
+  return l.en.flatMap(([phrase, k], i) => {
+    const words = phrase.split(' '), from = l.words[k];
+    const next = l.en[i + 1] ? l.words[l.en[i + 1][1]] : l.until;
+    const step = Math.min(STEP, (next - from) / words.length);
+    return words.map((_, n) => from + n * step);
+  });
+}
 
 async function setup(config) {
   C = config; zero = C.audioFrom - C.intro;
@@ -45,13 +58,17 @@ async function setup(config) {
     ar.style.cssText = `top:${l.top}px;font-size:${l.size}px`;
     en.style.cssText = `top:${l.enTop}px;font-size:${l.size >= 108 ? 56 : 50}px`;
     ar.innerHTML = l.ar.split(' ').map(w => `<span>${w}</span>`).join(' ');
-    en.textContent = l.en;
+    en.innerHTML = l.en.map(([phrase]) => phrase.split(' ').map(w => `<span>${w}</span>`).join(' ')).join(' ');
+    l.enWords = englishTimes(l);
     $('lines').append(ar, en);
     return [ar, en];
   });
-  C.photos.forEach((p, i) => $('p' + i).src = p.file);
+  $('photos').innerHTML = C.photos.map(p => `<div class="photo"><img src="${p.file}"></div>`).join('');
   await Promise.all([...document.images].map(i => i.decode()));
   await Promise.all([document.fonts.load('100px Qalam', 'ا'), document.fonts.load('700 50px Inter')]);
+  els.forEach(([ar], i) => {
+    if (ar.scrollWidth > ar.clientWidth) throw new Error(`Too wide at size ${C.lines[i].size}: ${C.lines[i].ar}`);
+  });
 }
 
 // A photo's camera is [centre x, centre y, height] of the visible window, as
@@ -59,26 +76,37 @@ async function setup(config) {
 function camera(img, p, x) {
   const [cx, cy, h] = p.from.map((a, i) => a + (p.to[i] - a) * x);
   const W = img.naturalWidth, H = img.naturalHeight, z = 1920 / (h * H);
+  const w = h * H * .5625 / W, over = 1e-3;
+  if (cx - w / 2 < -over || cx + w / 2 > 1 + over || cy - h / 2 < -over || cy + h / 2 > 1 + over)
+    throw new Error(`${p.file}: the camera at [${cx}, ${cy}, ${h}] looks past the photo's edge`);
+  if (z > 1.001)
+    throw new Error(`${p.file}: enlarged ${z.toFixed(2)} times at height ${h}, so it would look soft. ` +
+      `Use a photo at least ${Math.ceil(1920 / h)} px tall, or show more of it`);
   img.style.transform = `translate(${540 - cx * W * z}px,${960 - cy * H * z}px) scale(${z})`;
 }
 
 function render(t) {
-  const swap = C.swapAt - zero, end = C.linesEnd - zero;
-  camera($('p0'), C.photos[0], clamp(t / (swap + .5)));
-  camera($('p1'), C.photos[1], clamp((t - swap + .5) / (C.length - swap)));
-  $('second').style.opacity = clamp(t - swap + .5);
+  const end = C.linesEnd - zero;
+  C.photos.forEach((p, i) => {
+    const box = $('photos').children[i], from = p.at ? p.at - zero : 0;
+    const to = C.photos[i + 1] ? C.photos[i + 1].at - zero + .5 : C.length;
+    box.style.opacity = p.at ? clamp(t - from + .5) : 1;
+    camera(box.firstChild, p, clamp((t - from + .5) / (to - from + .5)));
+  });
   const d = clamp((t - 1.2) / .6) * .22;
-  $('shade').style.background = `linear-gradient(180deg,rgba(18,9,6,${.38 + d}),rgba(18,9,6,${.3 + d}) 60%,rgba(18,9,6,${.25 + d * .6}))`;
+  // Dark behind the words, clear below them, so the photo keeps its colour.
+  $('shade').style.background = `linear-gradient(180deg,rgba(18,9,6,${.36 + d}),rgba(18,9,6,${.32 + d}) 48%,rgba(18,9,6,.08) 78%)`;
   $('hook').style.opacity = 1 - clamp((t - C.intro + .25) / .3);
   $('kick').style.opacity = clamp((t - C.intro) / .4) * (1 - clamp((t - end) / .3));
   C.lines.forEach((l, i) => {
     const [ar, en] = els[i], gone = 1 - clamp((t - (l.until - zero - .3)) / .3);
     ar.style.opacity = gone;
-    [...ar.children].forEach((w, k) => {
-      const v = pop(t, l.words[k] - zero - .12, .6);
+    const show = (els, times) => [...els].forEach((w, k) => {
+      const v = pop(t, times[k] - zero - .12, .6);
       w.style.cssText = `opacity:${v};filter:blur(${(1 - v) * 12}px);transform:translateY(${(1 - v) * 24}px)`;
     });
-    en.style.opacity = gone * pop(t, l.words[0] - zero + .3, .7);
+    show(ar.children, l.words); show(en.children, l.enWords);
+    en.style.opacity = gone;
   });
   const v = pop(t, end, .6);
   $('out').style.opacity = v; $('out').style.transform = `translateY(${(1 - v) * 30}px)`;

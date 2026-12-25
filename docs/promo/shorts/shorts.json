@@ -9,24 +9,22 @@
     "audioTo": 1704.1,
     "fadeOut": 1.9,
     "linesEnd": 1700.6,
-    "swapAt": 1692.5,
     "length": 24.4,
     "photos": [
       {
-        "file": "photos/najaf_imam_ali_morning.jpg",
-        "from": [0.525, 0.41, 0.82],
-        "to": [0.55, 0.385, 0.76]
-      },
-      {
-        "file": "photos/karbala_imam_husayn_night.jpg",
-        "from": [0.55, 0.52, 0.6],
-        "to": [0.565, 0.56, 0.5]
+        "file": "photos/karbala_bayn_al_haramayn_night.jpg",
+        "from": [0.52, 0.46, 0.9],
+        "to": [0.53, 0.47, 0.72]
       }
     ],
     "lines": [
       {
         "ar": "يَا مَنِ اسْمُهٗ دَوَآءٌ",
-        "en": "O You whose Name is a cure,",
+        "en": [
+          ["O You", 0],
+          ["whose Name", 2],
+          ["is a cure,", 3]
+        ],
         "top": 290,
         "size": 102,
         "enTop": 475,
@@ -35,7 +33,10 @@
       },
       {
         "ar": "وَذِكْرُهٗ شِفَآءٌ",
-        "en": "whose remembrance is healing,",
+        "en": [
+          ["whose remembrance", 0],
+          ["is healing,", 1]
+        ],
         "top": 520,
         "size": 102,
         "enTop": 705,
@@ -44,7 +45,10 @@
       },
       {
         "ar": "وَطَاعَتُهٗ غِنًى",
-        "en": "and obeying You is true wealth.",
+        "en": [
+          ["and obeying You", 0],
+          ["is true wealth.", 1]
+        ],
         "top": 750,
         "size": 102,
         "enTop": 935,
@@ -53,7 +57,12 @@
       },
       {
         "ar": "اِرْحَمْ مَنْ رَأْسُ مَالِهِ الرَّجَآءُ",
-        "en": "Have mercy on the one whose only wealth is hope",
+        "en": [
+          ["Have mercy", 0],
+          ["on the one", 1],
+          ["whose only wealth", 2],
+          ["is hope", 4]
+        ],
         "top": 500,
         "size": 108,
         "enTop": 725,
@@ -62,7 +71,10 @@
       },
       {
         "ar": "وَسِلَاحُهُ الْبُكَآءُ",
-        "en": "and whose only weapon is tears.",
+        "en": [
+          ["and whose only weapon", 0],
+          ["is tears.", 1]
+        ],
         "top": 940,
         "size": 128,
         "enTop": 1175,
@@ -81,24 +93,28 @@
     "audioTo": 65.05,
     "fadeOut": 1.0,
     "linesEnd": 64.3,
-    "swapAt": 55.7,
     "length": 31.333,
     "photos": [
       {
-        "file": "photos/najaf_imam_ali_morning.jpg",
-        "from": [0.23, 0.45, 0.9],
-        "to": [0.21, 0.43, 0.84]
+        "file": "photos/karbala_hazrat_abbas.jpg",
+        "from": [0.5, 0.35, 0.7],
+        "to": [0.52, 0.35, 0.65]
       },
       {
-        "file": "photos/karbala_imam_husayn_night.jpg",
-        "from": [0.51, 0.42, 0.8],
-        "to": [0.53, 0.45, 0.7]
+        "file": "photos/kaaba_door.jpg",
+        "at": 55.7,
+        "from": [0.42, 0.5, 1],
+        "to": [0.42, 0.46, 0.88]
       }
     ],
     "lines": [
       {
         "ar": "بَابُكَ مَفْتُوْحٌ لِلرَّاغِبِيْنَ",
-        "en": "Your door is open to all who long for You,",
+        "en": [
+          ["Your door", 0],
+          ["is open", 1],
+          ["to all who long for You,", 2]
+        ],
         "top": 290,
         "size": 106,
         "enTop": 480,
@@ -107,7 +123,11 @@
       },
       {
         "ar": "وَخَيْرُكَ مَبْذُوْلٌ لِلطَّالِبِيْنَ",
-        "en": "Your goodness is given to those who seek it,",
+        "en": [
+          ["Your goodness", 0],
+          ["is given", 1],
+          ["to those who seek it,", 2]
+        ],
         "top": 560,
         "size": 106,
         "enTop": 750,
@@ -116,7 +136,11 @@
       },
       {
         "ar": "وَفَضْلُكَ مُبَاحٌ لِلسَّاۤئِلِيْنَ",
-        "en": "and Your grace is open to all who ask.",
+        "en": [
+          ["and Your grace", 0],
+          ["is open", 1],
+          ["to all who ask.", 2]
+        ],
         "top": 870,
         "size": 106,
         "enTop": 1060,
@@ -132,51 +156,199 @@
     "addressee": "To the Holy Prophet (s.a.w.a.)",
     "hook": "Ask <b>Allah</b><br>on our behalf",
     "intro": 1.7,
-    "audioFrom": 52.4,
-    "audioTo": 77.1,
-    "fadeOut": 1.8,
-    "linesEnd": 74.8,
-    "swapAt": 59.9,
-    "length": 27.2,
+    "audioFrom": 1.3,
+    "audioTo": 75.4,
+    "fadeOut": 0.5,
+    "linesEnd": 74.9,
+    "length": 78.8,
     "photos": [
       {
-        "file": "photos/madinah_green_dome.jpg",
+        "file": "photos/madinah_green_dome_only.jpg",
         "from": [0.5, 0.5, 1],
-        "to": [0.5, 0.5, 0.92]
-      },
-      {
-        "file": "photos/madinah_green_dome.jpg",
-        "from": [0.62, 0.46, 0.52],
-        "to": [0.62, 0.44, 0.46]
+        "to": [0.46, 0.55, 0.8]
       }
     ],
     "lines": [
       {
+        "ar": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+        "en": [
+          ["In the Name", 0],
+          ["of Allah,", 1],
+          ["the Beneficent,", 2],
+          ["the Merciful.", 3]
+        ],
+        "top": 420,
+        "size": 116,
+        "enTop": 640,
+        "words": [1.46, 1.8, 2.56, 4.2],
+        "until": 8.6
+      },
+      {
+        "ar": "اَللّٰهُمَّ اِنِّىْ اَسْئَلُكَ",
+        "en": [
+          ["O Allah,", 0],
+          ["I", 1],
+          ["ask You", 2]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [8.9, 9.7, 10.17],
+        "until": 19.7
+      },
+      {
+        "ar": "وَاَتَوَجَّهُ اِلَيْكَ",
+        "en": [
+          ["and I turn", 0],
+          ["to You", 1]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [11.94, 13.1],
+        "until": 19.7
+      },
+      {
+        "ar": "بِنَبِيِّكَ نَبِىِّ الرَّحْمَةِ",
+        "en": [
+          ["through Your Prophet,", 0],
+          ["the Prophet", 1],
+          ["of mercy,", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [14.86, 17.8, 18.4],
+        "until": 19.7
+      },
+      {
+        "ar": "مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهٖ",
+        "en": [
+          ["Muhammad,", 0],
+          ["may Allah bless", 2],
+          ["him", 3],
+          ["and his family.", 4]
+        ],
+        "top": 420,
+        "size": 112,
+        "enTop": 630,
+        "words": [19.87, 22.45, 23.0, 23.63, 24.77],
+        "until": 29.2
+      },
+      {
+        "ar": "يَا اَبَا الْقَاسِمِ يَا رَسُوْلَ اللهِ",
+        "en": [
+          ["O", 0],
+          ["Abul-Qasim,", 1],
+          ["O", 3],
+          ["Messenger", 4],
+          ["of Allah,", 5]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [29.46, 29.62, 29.9, 31.9, 32.07, 33.0],
+        "until": 42.7
+      },
+      {
+        "ar": "يَا اِمَامَ الرَّحْمَةِ",
+        "en": [
+          ["O", 0],
+          ["guide", 1],
+          ["of mercy,", 2]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [35.31, 35.49, 36.25],
+        "until": 42.7
+      },
+      {
+        "ar": "يَا سَيِّدَنَا وَمَوْلَانَا",
+        "en": [
+          ["O", 0],
+          ["our chief", 1],
+          ["and our master,", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [38.37, 38.59, 40.05],
+        "until": 42.7
+      },
+      {
+        "ar": "اِنَّا تَوَجَّهْنَا",
+        "en": [
+          ["we", 0],
+          ["turn to you,", 1]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [42.95, 43.4],
+        "until": 52.9
+      },
+      {
+        "ar": "وَاسْتَشْفَعْنَا",
+        "en": [
+          ["we ask you to plead for us,", 0]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [45.8],
+        "until": 52.9
+      },
+      {
+        "ar": "وَتَوَسَّلْنَا بِكَ اِلَى اللهِ",
+        "en": [
+          ["and we take you", 0],
+          ["as our means", 1],
+          ["to Allah.", 2]
+        ],
+        "top": 830,
+        "size": 106,
+        "enTop": 1015,
+        "words": [47.8, 49.6, 50.0, 51.1],
+        "until": 52.9
+      },
+      {
         "ar": "وَقَدَّمْنَاكَ بَيْنَ يَدَىْ حَاجَاتِنَا",
-        "en": "We bring our needs to you.",
-        "top": 330,
-        "size": 108,
-        "enTop": 530,
-        "words": [52.7, 54.5, 55.1, 56.5],
-        "until": 59.9
+        "en": [
+          ["We bring", 0],
+          ["our needs", 3],
+          ["to you.", 3]
+        ],
+        "top": 420,
+        "size": 112,
+        "enTop": 630,
+        "words": [53.1, 54.9, 55.45, 57.0],
+        "until": 60.5
       },
       {
         "ar": "يَا وَجِيْهًا عِنْدَ اللهِ",
-        "en": "O you who are honoured in Allah’s sight,",
-        "top": 290,
+        "en": [
+          ["O you", 0],
+          ["who are honoured", 1],
+          ["in Allah’s sight,", 2]
+        ],
+        "top": 310,
         "size": 118,
-        "enTop": 500,
-        "words": [60.1, 60.7, 63.4, 63.9],
-        "until": 74.8
+        "enTop": 515,
+        "words": [60.65, 60.87, 63.65, 64.07],
+        "until": 74.9
       },
       {
         "ar": "اشْفَعْ لَنَا عِنْدَ اللهِ",
-        "en": "ask Allah on our behalf.",
-        "top": 690,
+        "en": [
+          ["ask Allah", 0],
+          ["on our behalf.", 1]
+        ],
+        "top": 710,
         "size": 118,
-        "enTop": 900,
-        "words": [67, 67.8, 68.6, 70.1],
-        "until": 74.8
+        "enTop": 915,
+        "words": [67.2, 68.08, 69.9, 70.4],
+        "until": 74.9
       }
     ]
   },
@@ -192,24 +364,34 @@
     "audioTo": 82.7,
     "fadeOut": 0.6,
     "linesEnd": 82.5,
-    "swapAt": 50.4,
     "length": 70,
     "photos": [
       {
-        "file": "photos/najaf_imam_ali_morning.jpg",
-        "from": [0.525, 0.41, 0.82],
-        "to": [0.55, 0.385, 0.76]
+        "file": "photos/jamkaran.jpg",
+        "from": [0.495, 0.42, 0.82],
+        "to": [0.495, 0.4, 0.75]
       },
       {
-        "file": "photos/karbala_imam_husayn_night.jpg",
-        "from": [0.5, 0.42, 0.8],
-        "to": [0.56, 0.5, 0.58]
+        "file": "photos/mashhad_courtyard.jpg",
+        "at": 28.9,
+        "from": [0.48, 0.5, 0.97],
+        "to": [0.47, 0.5, 0.965]
+      },
+      {
+        "file": "photos/kadhimayn_courtyard.jpg",
+        "at": 50.4,
+        "from": [0.5, 0.5, 1],
+        "to": [0.5, 0.53, 0.86]
       }
     ],
     "lines": [
       {
         "ar": "اَللّٰهُمَّ كُنْ لِّوَلِيِّكَ",
-        "en": "O Allah, be for Your representative,",
+        "en": [
+          ["O Allah,", 0],
+          ["be", 1],
+          ["for Your representative,", 2]
+        ],
         "top": 330,
         "size": 112,
         "enTop": 535,
@@ -218,7 +400,11 @@
       },
       {
         "ar": "الْحُجَّةِ ابْنِ الْحَسَنِ",
-        "en": "the Proof (Hujjat), son of al-Hasan,",
+        "en": [
+          ["the Proof (Hujjat),", 0],
+          ["son of", 1],
+          ["al-Hasan,", 2]
+        ],
         "top": 680,
         "size": 112,
         "enTop": 885,
@@ -227,7 +413,12 @@
       },
       {
         "ar": "صَلَواتُكَ عَلَيْهِ وَعَلٰى آبَائِهٖ",
-        "en": "Your blessings on him and his forefathers,",
+        "en": [
+          ["Your blessings", 0],
+          ["on him", 1],
+          ["and", 2],
+          ["his forefathers,", 3]
+        ],
         "top": 290,
         "size": 106,
         "enTop": 480,
@@ -236,7 +427,11 @@
       },
       {
         "ar": "فِيْ هٰذِهِ السَّاعَةِ",
-        "en": "in this hour",
+        "en": [
+          ["in", 0],
+          ["this", 1],
+          ["hour", 2]
+        ],
         "top": 520,
         "size": 106,
         "enTop": 705,
@@ -245,7 +440,11 @@
       },
       {
         "ar": "وَفِيْ كُلِّ سَاعَةٍ",
-        "en": "and in every hour,",
+        "en": [
+          ["and in", 0],
+          ["every", 1],
+          ["hour,", 2]
+        ],
         "top": 750,
         "size": 106,
         "enTop": 935,
@@ -254,7 +453,11 @@
       },
       {
         "ar": "وَلِيًّا وَّحَافِظًا وَّقَائِدًا",
-        "en": "a guardian, a protector, a leader,",
+        "en": [
+          ["a guardian,", 0],
+          ["a protector,", 1],
+          ["a leader,", 2]
+        ],
         "top": 330,
         "size": 112,
         "enTop": 535,
@@ -263,7 +466,11 @@
       },
       {
         "ar": "وَّنَاصِرًا وَّدَلِيْلًا وَّعَيْنًا",
-        "en": "a helper, a guide and a watchful eye,",
+        "en": [
+          ["a helper,", 0],
+          ["a guide", 1],
+          ["and a watchful eye,", 2]
+        ],
         "top": 680,
         "size": 112,
         "enTop": 885,
@@ -272,7 +479,12 @@
       },
       {
         "ar": "حَتّٰى تُسْكِنَهٗ اَرْضَكَ طَوْعًا",
-        "en": "until You settle him on Your earth, willingly obeyed,",
+        "en": [
+          ["until", 0],
+          ["You settle him", 1],
+          ["on Your earth,", 2],
+          ["willingly obeyed,", 3]
+        ],
         "top": 330,
         "size": 108,
         "enTop": 530,
@@ -281,12 +493,157 @@
       },
       {
         "ar": "وَتُمَتِّعَهٗ فِيْهَا طَوِيْلًا",
-        "en": "and let him enjoy it for a long time.",
+        "en": [
+          ["and let him enjoy it", 0],
+          ["for a long time.", 2]
+        ],
         "top": 730,
         "size": 112,
         "enTop": 935,
         "words": [75.6, 78, 79.9],
         "until": 82.5
+      }
+    ]
+  },
+  "dua-rajab-ya-man-arjuhu": {
+    "uid": "X5",
+    "audio": "rajab_dua_ya_man_arjuhu_abather_96k.mp3",
+    "kicker": "Dua Rajab",
+    "addressee": "Recited after every prayer in Rajab",
+    "hook": "You give even<br>those who<br><b>don’t ask</b>",
+    "intro": 1.5,
+    "audioFrom": 0.74,
+    "audioTo": 40.35,
+    "fadeOut": 0.45,
+    "linesEnd": 39.9,
+    "length": 44.4,
+    "photos": [
+      {
+        "file": "photos/mashhad_night.jpg",
+        "from": [0.46, 0.5, 1],
+        "to": [0.48, 0.46, 0.88]
+      },
+      {
+        "file": "photos/kadhimayn_domes.jpg",
+        "at": 12,
+        "from": [0.5, 0.46, 0.92],
+        "to": [0.5, 0.43, 0.8]
+      },
+      {
+        "file": "photos/najaf_clock_tower.jpg",
+        "at": 23.6,
+        "from": [0.5, 0.5, 1],
+        "to": [0.5, 0.47, 0.88]
+      },
+      {
+        "file": "photos/karbala_dusk.jpg",
+        "at": 33.5,
+        "from": [0.36, 0.5, 1],
+        "to": [0.38, 0.46, 0.88]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "يَا مَنْ اَرْجُوْهُ لِكُلِّ خَيْرٍ",
+        "en": [
+          ["O You", 0],
+          ["in whom", 1],
+          ["I hope", 2],
+          ["for every", 3],
+          ["good,", 4]
+        ],
+        "top": 310,
+        "size": 112,
+        "enTop": 515,
+        "words": [0.84, 1.24, 1.66, 3.1, 3.96],
+        "until": 12
+      },
+      {
+        "ar": "وَآمَنُ سَخَطَهٗ عِنْدَ كُلِّ شَرٍّ",
+        "en": [
+          ["and seek safety", 0],
+          ["from Your anger", 1],
+          ["at", 2],
+          ["every", 3],
+          ["evil,", 4]
+        ],
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [5.9, 7.02, 8.58, 9.24, 9.92],
+        "until": 12
+      },
+      {
+        "ar": "يَا مَنْ يُعْطِي الْكَثِيْرَ بِالْقَلِيْلِ",
+        "en": [
+          ["O You", 0],
+          ["who", 1],
+          ["give", 2],
+          ["so much", 3],
+          ["for so little,", 4]
+        ],
+        "top": 310,
+        "size": 104,
+        "enTop": 505,
+        "words": [12.25, 12.67, 13.09, 13.77, 16.07],
+        "until": 23.6
+      },
+      {
+        "ar": "يَا مَنْ يُعْطِيْ مَنْ سَاَلَهٗ",
+        "en": [
+          ["O You", 0],
+          ["who", 1],
+          ["give", 2],
+          ["to those who", 3],
+          ["ask You,", 4]
+        ],
+        "top": 680,
+        "size": 112,
+        "enTop": 885,
+        "words": [18.97, 19.47, 19.91, 20.91, 21.37],
+        "until": 23.6
+      },
+      {
+        "ar": "يَا مَنْ يُعْطِيْ مَنْ لَمْ يَسْاَلْهٗ",
+        "en": [
+          ["O You", 0],
+          ["who", 1],
+          ["give", 2],
+          ["to those who", 3],
+          ["do not", 4],
+          ["ask You", 5]
+        ],
+        "top": 310,
+        "size": 104,
+        "enTop": 505,
+        "words": [23.94, 24.34, 24.78, 27.36, 27.78, 28.22],
+        "until": 33.5
+      },
+      {
+        "ar": "وَمَنْ لَمْ يَعْرِفْهُ",
+        "en": [
+          ["and those who", 0],
+          ["do not", 1],
+          ["know You,", 2]
+        ],
+        "top": 680,
+        "size": 118,
+        "enTop": 890,
+        "words": [30.69, 31.33, 31.77],
+        "until": 33.5
+      },
+      {
+        "ar": "تَحَنُّنًا مِنْهُ وَرَحْمَةً",
+        "en": [
+          ["out of tenderness", 0],
+          ["from You,", 1],
+          ["and mercy.", 2]
+        ],
+        "top": 420,
+        "size": 128,
+        "enTop": 650,
+        "words": [34.05, 35.27, 37.03],
+        "until": 39.9
       }
     ]
   }
