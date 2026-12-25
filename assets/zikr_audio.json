@@ -1173,6 +1173,11 @@
     {
       "file": "ziyarat_ameenallah_96k.mp3",
       "label": "Ziyarat Ameenallah"
+    },
+    {
+      "file": "ziyarat_aminullah_fani_96k.mp3",
+      "label": "Ziyarat Aminullah",
+      "reciter": "Ali Fani"
     }
   ],
   "G4": [
@@ -1481,13 +1486,6 @@
     {
       "file": "ziyarat_imam_sadiq_96k.mp3",
       "label": "Ziyarat of Imam Jafar al-Sadiq (a.s.)"
-    }
-  ],
-  "AK8": [
-    {
-      "file": "ziyarat_aminullah_fani_96k.mp3",
-      "label": "Ziyarat Aminullah",
-      "reciter": "Ali Fani"
     }
   ],
   "AS24": [

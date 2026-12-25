@@ -121,7 +121,7 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   ///
   /// AH10's entire content ("Entrance Permission & Farewell - Kazimayn") is
   /// verbatim the entrance/Izn-Dukhool preamble already embedded at the top
-  /// of AH5's main data ("Ziyarah of Imam Muhammad al-Jawad - Kazimayn").
+  /// of AH5 (now its first tab, "Entering the Shrine").
   /// AH10 also never actually delivers on its own title: it has zero
   /// farewell/wida content despite promising it. Its farewell (Ansariyan's,
   /// from the old item) is now AH9's last tab, so it shows that tab alone.
@@ -296,6 +296,12 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   'AK12': RetiredZikrRedirect('AK5', tabIndex: 4),
   'AK14': RetiredZikrRedirect('AK5', tabIndex: 6),
 
+  /// AK8 ("Second Ziyarat; Ziyarat Aminullah") repeated G2's text, and AK13
+  /// ("Seventh Ziyarat") AK5's seventh. Both are aliases in zikr.json now
+  /// ("AK8|G2", "AK13|AK5"); these open an old favorite of the bare uid.
+  'AK8': RetiredZikrRedirect('G2'),
+  'AK13': RetiredZikrRedirect('AK5', tabs: [5]),
+
   /// The Masjid al-Kufah column/station acts, now AI3's tabs. AI8 (the
   /// third column / seat of Imam Zayn al-Abidin) runs on into AI3's next
   /// tab, "Acts in the Courtyard".
@@ -309,10 +315,10 @@ const Map<String, RetiredZikrRedirect> retiredZikrRedirects = {
   'AL13': RetiredZikrRedirect('AL11', tabIndex: 0),
 
   /// AH6/AH8 (two "Another Ziyarah of Imam al-Jawad" forms, from Ibn
-  /// Tawus's al-Mazar and al-Saduq's al-Faqih) are both inside AH5's main
-  /// data.
-  'AH6': RetiredZikrRedirect('AH5'),
-  'AH8': RetiredZikrRedirect('AH5'),
+  /// Tawus's al-Mazar and al-Saduq's al-Faqih) are AH5's third and fourth
+  /// tabs.
+  'AH6': RetiredZikrRedirect('AH5', tabIndex: 1),
+  'AH8': RetiredZikrRedirect('AH5', tabIndex: 2),
 
   /// Friday salawat (Misbah al-Mutahajjid, from Imam al-'Askari) upon
   /// Imams al-Jawad, al-Hadi and al-'Askari - already the salawat sections

@@ -2269,7 +2269,7 @@
                 },
                 {
                   "uid": "AG5",
-                  "tab": 7,
+                  "tab": 8,
                   "label": "Istikhara at the Head Side"
                 }
               ],
@@ -2509,7 +2509,7 @@
                     },
                     {
                       "uid": "AG5",
-                      "tab": 7,
+                      "tab": 8,
                       "label": "Istikhara at the Head Side"
                     }
                   ],
@@ -3219,17 +3219,32 @@
                 {
                   "uid": "AH5",
                   "tab": 1,
-                  "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.)",
-                  "note": "Opens with the entry rites recited at the shrine's gate."
+                  "label": "Entering the Kazimayn Shrine",
+                  "note": "The entry rites recited at the shrine's gate."
                 },
                 {
                   "uid": "AH5",
                   "tab": 2,
-                  "label": "Ziyarat of Imam al-Jawad (a.s.) from Baqiyat al-Salihat"
+                  "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Shaykh al-Mufid)"
                 },
                 {
                   "uid": "AH5",
                   "tab": 3,
+                  "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Sayyid Ibn Tawus)"
+                },
+                {
+                  "uid": "AH5",
+                  "tab": 4,
+                  "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Shaykh al-Saduq)"
+                },
+                {
+                  "uid": "AH5",
+                  "tab": 5,
+                  "label": "Ziyarat of Imam al-Jawad (a.s.) from Baqiyat al-Salihat"
+                },
+                {
+                  "uid": "AH5",
+                  "tab": 6,
                   "label": "Dua after the Ziyarat of Imam al-Jawad (a.s.)"
                 },
                 {
@@ -3412,17 +3427,32 @@
                     {
                       "uid": "AH5",
                       "tab": 1,
-                      "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.)",
-                      "note": "Opens with the entry rites recited at the shrine's gate."
+                      "label": "Entering the Kazimayn Shrine",
+                      "note": "The entry rites recited at the shrine's gate."
                     },
                     {
                       "uid": "AH5",
                       "tab": 2,
-                      "label": "Ziyarat of Imam al-Jawad (a.s.) from Baqiyat al-Salihat"
+                      "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Shaykh al-Mufid)"
                     },
                     {
                       "uid": "AH5",
                       "tab": 3,
+                      "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Sayyid Ibn Tawus)"
+                    },
+                    {
+                      "uid": "AH5",
+                      "tab": 4,
+                      "label": "Ziyarat of Imam Muhammad al-Jawad (a.s.) (by Shaykh al-Saduq)"
+                    },
+                    {
+                      "uid": "AH5",
+                      "tab": 5,
+                      "label": "Ziyarat of Imam al-Jawad (a.s.) from Baqiyat al-Salihat"
+                    },
+                    {
+                      "uid": "AH5",
+                      "tab": 6,
                       "label": "Dua after the Ziyarat of Imam al-Jawad (a.s.)"
                     },
                     {
@@ -3636,6 +3666,93 @@
                 "https://nominatim.openstreetmap.org/ (جامع الخلاني)",
                 "https://mafatih.duas.co/ziarat-nawab-arba",
                 "https://www.duas.org/mobile/ziyarat-deputies-imam.html"
+              ]
+            },
+            {
+              "id": "husayn_ibn_ruh_tomb",
+              "name": "Tomb of Husayn ibn Ruh al-Nawbakhti",
+              "arabicName": "مرقد الحسين بن روح النوبختي",
+              "kind": "tomb",
+              "location": [
+                33.3397,
+                44.396
+              ],
+              "about": "The shrine of Abu al-Qasim Husayn ibn Ruh al-Nawbakhti, the third of the Four Deputies of Imam al-Mahdi (a.t.f.s.), who followed Muhammad ibn Uthman in 305 AH and died in Baghdad in Sha'ban 326 AH. Shaykh al-Tusi places his grave in the Nawbakhtiyya, his family's quarter. Today it stands under a green dome in a closed alley of the Shorja market, off al-Jumhuriya Street.",
+              "ziyarat": [
+                {
+                  "uid": "AM3",
+                  "note": "Recited at the tomb of each deputy, naming him."
+                },
+                {
+                  "uid": "G29",
+                  "tab": 5,
+                  "label": "At the Grave of a Believer",
+                  "note": "The general visit to a believer's grave."
+                }
+              ],
+              "buried": [
+                {
+                  "id": "husayn_ibn_ruh",
+                  "name": "Husayn ibn Ruh al-Nawbakhti",
+                  "arabicName": "الحسين بن روح النوبختي",
+                  "diedAh": 326,
+                  "note": "Third deputy of Imam al-Mahdi (a.t.f.s.), who held the office for twenty-one years; the ziyarat of the deputies is reported from him."
+                }
+              ],
+              "tips": [
+                "In the deputies' ziyarat, greet him by name: Husayn ibn Ruh.",
+                "The map pin marks the Shorja market, not the shrine's door; ask in the market for the shrine of the third deputy (al-safir al-thalith)."
+              ],
+              "sources": [
+                "https://m-mahdi.net/posts/6980",
+                "https://imamhussain.org/arabic/27139",
+                "https://ar.wikishia.net/view/الحسين_بن_روح_النوبختي",
+                "https://mafatih.duas.co/ziarat-nawab-arba",
+                "https://nominatim.openstreetmap.org/ (الشورجة)"
+              ]
+            },
+            {
+              "id": "ali_al_samarri_tomb",
+              "name": "Tomb of Ali ibn Muhammad al-Samarri",
+              "arabicName": "مرقد علي بن محمد السمري",
+              "kind": "tomb",
+              "location": [
+                33.3381,
+                44.3908
+              ],
+              "about": "The grave visited as that of Abu al-Hasan Ali ibn Muhammad al-Samarri, the last of the Four Deputies of Imam al-Mahdi (a.t.f.s.). Six days before he died, in Sha'ban 329 AH, a letter from the Imam told him to name no successor, and the Major Occultation began. His shrine is a small room beside the Qiblaniyya mosque, on al-Nahr Street near the old Mustansiriyya school; most of its former grounds are now shops.",
+              "ziyarat": [
+                {
+                  "uid": "AM3",
+                  "note": "Recited at the tomb of each deputy, naming him."
+                },
+                {
+                  "uid": "G29",
+                  "tab": 5,
+                  "label": "At the Grave of a Believer",
+                  "note": "The general visit to a believer's grave."
+                }
+              ],
+              "buried": [
+                {
+                  "id": "ali_ibn_muhammad_al_samarri",
+                  "name": "Ali ibn Muhammad al-Samarri",
+                  "arabicName": "علي بن محمد السمري",
+                  "diedAh": 329,
+                  "note": "Fourth and last deputy of Imam al-Mahdi (a.t.f.s.), who followed Husayn ibn Ruh and held the office for about three years."
+                }
+              ],
+              "tips": [
+                "In the deputies' ziyarat, greet him by name: Ali ibn Muhammad.",
+                "The map pin marks the market lanes beside the Mustansiriyya school, not the shrine's door; ask for the shrine of the fourth deputy (al-safir al-rabi') in al-Qiblaniyya.",
+                "Shaykh al-Kulayni's tomb is a short walk away, by the Shuhada bridge."
+              ],
+              "sources": [
+                "https://m-mahdi.net/posts/6980",
+                "https://non14.net/170569",
+                "https://ar.wikishia.net/view/علي_بن_محمد_السمري",
+                "https://jcoart.uobaghdad.edu.iq/index.php/2075-3047/article/view/1161",
+                "https://nominatim.openstreetmap.org/ (المدرسة المستنصرية, شارع النهر)"
               ]
             },
             {

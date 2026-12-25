@@ -180,7 +180,7 @@ void main() {
     // edit that tips one either way would silently pair every verse with the
     // wrong line, so the set is pinned here. (A61 and A72, surahs 57 and 68,
     // left this set when every surah got a transliteration.)
-    const expected = {'AA12', 'AK8', 'E153', 'E30', 'E7', 'H17'};
+    const expected = {'AA12', 'E153', 'E30', 'E7', 'H17'};
     final found = <String>{};
 
     for (final file in Directory('assets/zikr').listSync().whereType<File>()) {
