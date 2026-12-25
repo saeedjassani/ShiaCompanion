@@ -9,7 +9,6 @@ import '../../services/analytics_service.dart';
 import '../../services/daily_aamaal_store.dart';
 import '../../services/zikr_translations.dart';
 import '../../theme/shia_colors.dart';
-import '../../utils/aamaal_day.dart';
 import '../../utils/aamaal_labels.dart';
 import '../../widgets/aamaal_tick.dart';
 import '../../widgets/app_toast.dart';
@@ -39,7 +38,7 @@ class _DailyAamaalCardState extends State<DailyAamaalCard> {
   @override
   void initState() {
     super.initState();
-    // Moves on by itself at Fajr, and as each prayer's time comes.
+    // Moves on by itself at Fajr.
     _timer = Timer.periodic(const Duration(minutes: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -131,7 +130,7 @@ class _Invite extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 8),
                         Text(
                           l10n.aamaalInviteBody,
                           style: ShiaText.secondary.copyWith(
@@ -180,8 +179,8 @@ class _Checklist extends StatelessWidget {
   final List<AamaalItem> items;
   final VoidCallback onOpen;
 
-  /// The narrowest a circle's cell is: five across on a phone, so the five
-  /// prayers make a row of their own.
+  /// The narrowest a circle's cell is: five across on a phone, so a new
+  /// list is a single row.
   static const double _cellWidth = 58;
 
   /// How many Home shows before leaving the rest to the page.
@@ -190,8 +189,6 @@ class _Checklist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = DailyAamaalStore.instance;
-    final now = store.now;
-    final times = aamaalPrayerTimesOn(day);
     final progress = store.state.progressOn(day, current: true);
     final marks = store.state.day(day);
     final shown = items.length > _maxCells
@@ -213,12 +210,7 @@ class _Checklist extends StatelessWidget {
                 final columns = fit.clamp(2, fit >= 8 ? 8 : 5);
                 final cells = [
                   for (final item in shown)
-                    _Cell(
-                      item: item,
-                      done: marks.isDone(item.id),
-                      open: aamaalIsOpen(item.id, times, now),
-                      day: day,
-                    ),
+                    _Cell(item: item, done: marks.isDone(item.id), day: day),
                   if (shown.length < items.length)
                     _MoreCell(
                       count: items.length - shown.length,
@@ -322,19 +314,11 @@ class _Header extends StatelessWidget {
 }
 
 class _Cell extends StatelessWidget {
-  const _Cell({
-    required this.item,
-    required this.done,
-    required this.open,
-    required this.day,
-  });
+  const _Cell({required this.item, required this.done, required this.day});
 
   final AamaalItem item;
   final bool done;
 
-  /// False for a prayer whose time has not come: drawn lighter, but it can
-  /// still be ticked.
-  final bool open;
   final DateTime day;
 
   @override
@@ -359,16 +343,14 @@ class _Cell extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
           child: Column(
             children: [
-              AamaalTick(done: done, faint: !open, size: 34),
+              AamaalTick(done: done, size: 34),
               const SizedBox(height: 6),
               Text(
                 aamaalShortTitle(item, l10n),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: ShiaText.caption.copyWith(
-                  color: open || done ? colors.text : colors.textMuted,
-                ),
+                style: ShiaText.caption.copyWith(color: colors.text),
               ),
             ],
           ),

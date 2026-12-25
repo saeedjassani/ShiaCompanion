@@ -105,25 +105,24 @@ void main() {
       expect(find.byType(AamaalTick), findsNothing);
       await tester.tap(find.text('Start my list'));
       await tester.pumpAndSettle();
-      expect(find.byType(AamaalTick), findsNWidgets(8));
-      expect(find.text('0 of 8 done'), findsOneWidget);
+      expect(find.byType(AamaalTick), findsNWidgets(5));
+      expect(find.text('0 of 5 done'), findsOneWidget);
 
-      await tester.tap(circle('Fajr'));
+      await tester.tap(circle('Salawat'));
       await tester.pumpAndSettle();
-      expect(done(aamaalFajr), isTrue);
-      expect(find.text('1 of 8 done'), findsOneWidget);
-      await tester.tap(circle('Fajr'));
+      expect(done(aamaalSalawat), isTrue);
+      expect(find.text('1 of 5 done'), findsOneWidget);
+      await tester.tap(circle('Salawat'));
       await tester.pumpAndSettle();
-      expect(done(aamaalFajr), isFalse);
+      expect(done(aamaalSalawat), isFalse);
       await tester.pump(const Duration(seconds: 5));
     });
 
-    testWidgets('puts the five prayers on one row', (tester) async {
+    testWidgets('puts a new list on one row', (tester) async {
       await store.start();
       await pump(tester, card());
       double top(String name) => tester.getTopLeft(circle(name)).dy;
-      expect(top('Isha'), top('Fajr'));
-      expect(top('Tasbih al-Zahra'), greaterThan(top('Fajr')));
+      expect(top('Istighfar'), top('Tasbih al-Zahra'));
     });
 
     testWidgets('goes away when closed, or turned off', (tester) async {
@@ -142,7 +141,7 @@ void main() {
     testWidgets('says so when all is done, and leaves the rest of a long '
         'list to the page', (tester) async {
       await store.start();
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 7; i++) {
         await store.put(AamaalItem(id: 'c:$i', name: 'Own $i'));
       }
       var opened = 0;
@@ -159,13 +158,13 @@ void main() {
   });
 
   group('the page', () {
-    testWidgets('ticks a prayer from anywhere on its row, and a dua only '
+    testWidgets('ticks a line that opens nothing from anywhere on its row, and a dua only '
         'from its circle', (tester) async {
       await store.start();
       await pump(tester, const DailyAamaalPage(), size: const Size(400, 1200));
-      await tester.tap(find.text('Zuhr'));
+      await tester.tap(find.text('Istighfar'));
       await tester.pumpAndSettle();
-      expect(done(aamaalZuhr), isTrue);
+      expect(done(aamaalIstighfar), isTrue);
       await tester.tap(
         find.descendant(
           of: find.ancestor(
@@ -177,7 +176,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(done(aamaalTasbih), isTrue);
-      expect(find.text('2 of 8 done'), findsOneWidget);
+      expect(find.text('2 of 5 done'), findsOneWidget);
     });
 
     testWidgets('ticks a day gone by', (tester) async {
@@ -185,14 +184,14 @@ void main() {
       await pump(tester, const DailyAamaalPage(), size: const Size(400, 1200));
       await tester.tap(circle('Wednesday 23 December'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Isha'));
+      await tester.tap(find.text('Istighfar'));
       await tester.pumpAndSettle();
       expect(
-        store.state.day(DateTime(2026, 12, 23)).isDone(aamaalIsha),
+        store.state.day(DateTime(2026, 12, 23)).isDone(aamaalIstighfar),
         isTrue,
       );
-      expect(done(aamaalIsha), isFalse);
-      expect(circle('Wednesday 23 December, 1 of 8 done'), findsOneWidget);
+      expect(done(aamaalIstighfar), isFalse);
+      expect(circle('Wednesday 23 December, 1 of 5 done'), findsOneWidget);
     });
 
     testWidgets('after midnight stays on the day until Fajr, and says so', (
@@ -213,7 +212,7 @@ void main() {
       await tester.tap(find.text('Start my list'));
       await tester.pumpAndSettle();
       expect(store.state.isStarted, isTrue);
-      expect(find.text('Fajr'), findsOneWidget);
+      expect(find.text('Salawat'), findsOneWidget);
     });
   });
 
@@ -227,9 +226,9 @@ void main() {
         const DailyAamaalEditPage(),
         size: const Size(400, 1400),
       );
-      await tester.tap(circle('Remove Zuhr'));
+      await tester.tap(circle('Remove Istighfar'));
       await tester.pumpAndSettle();
-      expect(find.text('Zuhr'), findsNothing);
+      expect(find.text('Istighfar'), findsNothing);
       await tester.tap(find.text('Undo'));
       await tester.pumpAndSettle();
       expect([for (final i in store.state.list) i.id], defaultAamaalIds);
@@ -277,18 +276,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(store.state.items[aamaalQuran]!.weekdays, isEmpty);
     });
-
-    testWidgets('hides the prayers, and the page brings them back', (
-      tester,
-    ) async {
-      await store.start();
-      await store.setPrayersHidden(true);
-      await pump(tester, const DailyAamaalPage(), size: const Size(400, 1200));
-      expect(find.text('Fajr'), findsNothing);
-      await tester.tap(find.text('Show'));
-      await tester.pumpAndSettle();
-      expect(find.text('Fajr'), findsOneWidget);
-    });
   });
 
   // Nothing overflows, in any language, on a small phone with large text or
@@ -309,8 +296,7 @@ void main() {
         );
         await store.start();
         await store.put(AamaalItem(id: 'z:E31', weekdays: const {4}));
-        await store.setDone(aamaalFajr, store.today, true);
-        await store.setPrayersHidden(false);
+        await store.setDone(aamaalSalawat, store.today, true);
         await tester.pumpAndSettle();
         for (final page in const [DailyAamaalPage(), DailyAamaalEditPage()]) {
           // Pushed, as the app opens them: with a back button, the title on

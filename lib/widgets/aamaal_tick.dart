@@ -7,19 +7,12 @@ import '../theme/shia_colors.dart';
 import 'outline_icon.dart';
 
 /// The circle of a checklist line: empty until it is done, then filled with
-/// a tick. [faint] draws an empty one lighter, for a prayer whose time has
-/// not come. Only the drawing: whoever shows it handles the tap and says
-/// what it is.
+/// a tick. Only the drawing: whoever shows it handles the tap and says what
+/// it is.
 class AamaalTick extends StatelessWidget {
-  const AamaalTick({
-    super.key,
-    required this.done,
-    this.faint = false,
-    this.size = 28,
-  });
+  const AamaalTick({super.key, required this.done, this.size = 28});
 
   final bool done;
-  final bool faint;
   final double size;
 
   @override
@@ -37,11 +30,7 @@ class AamaalTick extends StatelessWidget {
         color: done ? colors.accent : colors.accent.withValues(alpha: 0),
         border: Border.all(
           width: 2,
-          color: done
-              ? colors.accent
-              : faint
-              ? colors.line
-              : colors.chevron,
+          color: done ? colors.accent : colors.chevron,
         ),
       ),
       child: AnimatedScale(

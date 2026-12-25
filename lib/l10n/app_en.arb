@@ -3669,7 +3669,7 @@
   "@aamaalInviteTitle": {
     "description": "Title on the Daily Aamaal page before the reader has started a list; aamaalInviteBody is under it."
   },
-  "aamaalInviteBody": "Tick off your prayers, tasbih, Quran and duas each day.",
+  "aamaalInviteBody": "Tick off your tasbih, Quran, duas and more each day.",
   "@aamaalInviteBody": {
     "description": "What Daily Aamaal is for, on Home's card offering it and on its page before it is started."
   },
@@ -3790,14 +3790,6 @@
   "@aamaalAutoNote": {
     "description": "Note under the checklist: duas, ziyarats and Quran read in the app tick themselves."
   },
-  "aamaalPrayersAreHidden": "The five prayers are hidden.",
-  "@aamaalPrayersAreHidden": {
-    "description": "Note under the checklist while aamaalHidePrayers is on; aamaalShowPrayers is the button beside it."
-  },
-  "aamaalShowPrayers": "Show",
-  "@aamaalShowPrayers": {
-    "description": "Button beside aamaalPrayersAreHidden: puts the five prayers back on the list."
-  },
   "aamaalOnThisDevice": "Your list is only on this device. Sign in to keep it safe and on all your devices.",
   "@aamaalOnThisDevice": {
     "description": "Note under the checklist while signed out; aamaalBackUp is the button beside it."
@@ -3861,14 +3853,6 @@
   "aamaalWhichDays": "Which days?",
   "@aamaalWhichDays": {
     "description": "Heading over the days of the week a line of the checklist is for."
-  },
-  "aamaalHidePrayers": "Hide the five prayers",
-  "@aamaalHidePrayers": {
-    "description": "Switch on the page where the checklist is changed."
-  },
-  "aamaalHidePrayersHint": "For days when you don't pray. Your ticks are kept.",
-  "@aamaalHidePrayersHint": {
-    "description": "Under aamaalHidePrayers. Mostly for women during menstruation; said discreetly, without naming it."
   },
   "aamaalShowOnHome": "Show on Home",
   "@aamaalShowOnHome": {

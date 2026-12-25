@@ -260,9 +260,6 @@ class DailyAamaalStore extends ChangeNotifier {
   Future<void> reorder(List<String> ids) =>
       _apply((state) => state.reorder(ids, _clock()));
 
-  Future<void> setPrayersHidden(bool hidden) =>
-      _apply((state) => state.hidePrayers(hidden, _clock()));
-
   // ---------------------------------------------------------------------------
   // Ticks the app makes itself
   // ---------------------------------------------------------------------------

@@ -8,6 +8,7 @@ import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/models/daily_aamaal.dart';
 import 'package:shia_companion/services/daily_aamaal_store.dart';
 import 'package:shia_companion/utils/aamaal_day.dart';
+import 'package:shia_companion/utils/night_window.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
 import 'helpers/fake_account.dart';
@@ -61,12 +62,12 @@ Future<void> main() async {
     expect(store.showsInvite, isTrue);
     await store.start();
     expect(store.showsInvite, isFalse);
-    await store.setDone(aamaalFajr, store.today, true);
+    await store.setDone(aamaalSalawat, store.today, true);
     await store.sync();
     await store.flush();
     expect(firestore.reads, isEmpty);
     expect(firestore.transactions, 0);
-    expect(done(await launch()), {aamaalFajr});
+    expect(done(await launch()), {aamaalSalawat});
   });
 
   test('closing the invitation is for good', () async {
@@ -130,31 +131,31 @@ Future<void> main() async {
   test('two devices offline at once both keep their ticks', () async {
     auth.userId = 'a';
     await store.start();
-    await store.setDone(aamaalFajr, store.today, true);
+    await store.setDone(aamaalSalawat, store.today, true);
     await store.flush();
     final phone = device();
 
     final tablet = await launch(fresh: true);
     await tablet.sync();
     now = now.add(const Duration(minutes: 1));
-    await tablet.setDone(aamaalFajr, tablet.today, false);
-    await tablet.setDone(aamaalZuhr, tablet.today, true);
+    await tablet.setDone(aamaalSalawat, tablet.today, false);
+    await tablet.setDone(aamaalIstighfar, tablet.today, true);
     await tablet.flush();
 
     await restore(phone);
     final back = await launch();
     firestore.failTransactions = true;
     now = now.add(const Duration(minutes: 1));
-    await back.setDone(aamaalAsr, back.today, true);
+    await back.setDone(aamaalQuran, back.today, true);
     await back.flush();
-    expect(done(back), {aamaalFajr, aamaalAsr});
+    expect(done(back), {aamaalSalawat, aamaalQuran});
 
     // Back online, after a restart: what waited goes up, the other
     // device's changes come in, and the tick it took back stays away.
     firestore.failTransactions = false;
     final online = await launch();
     await online.sync();
-    expect(done(online), {aamaalZuhr, aamaalAsr});
+    expect(done(online), {aamaalIstighfar, aamaalQuran});
     expect(
       DailyAamaal.fromJson(jsonDecode(firestore.docs[doc]!['state'] as String)),
       online.state,
@@ -167,13 +168,13 @@ Future<void> main() async {
     firestore.holdWrites();
     final sending = store.flush();
     await Future<void>.delayed(Duration.zero);
-    await store.setDone(aamaalFajr, store.today, true);
+    await store.setDone(aamaalSalawat, store.today, true);
     firestore.releaseWrites();
     await sending;
     await store.flush();
     final other = await launch(fresh: true);
     await other.sync();
-    expect(done(other), {aamaalFajr});
+    expect(done(other), {aamaalSalawat});
   });
 
   group('accounts', () {
@@ -181,10 +182,10 @@ Future<void> main() async {
       'a guest list joins the account, once, and leaves the device',
       () async {
         await store.start();
-        await store.setDone(aamaalFajr, store.today, true);
+        await store.setDone(aamaalSalawat, store.today, true);
         auth.userId = 'a';
         await store.sync(force: true);
-        expect(done(store), {aamaalFajr});
+        expect(done(store), {aamaalSalawat});
         expect(firestore.docs, contains(doc));
 
         auth.userId = null;
@@ -199,7 +200,7 @@ Future<void> main() async {
     test('nothing shows, or is kept, as another account\'s', () async {
       auth.userId = 'a';
       await store.start();
-      await store.setDone(aamaalFajr, store.today, true);
+      await store.setDone(aamaalSalawat, store.today, true);
       await store.flush();
 
       now = now.add(const Duration(hours: 1));
@@ -209,20 +210,20 @@ Future<void> main() async {
       auth.userId = 'b';
       expect(store.state.isStarted, isFalse);
       await store.start();
-      await store.setDone(aamaalIsha, store.today, true);
+      await store.setDone(aamaalDua, store.today, true);
       firestore.releaseReads();
       await syncing;
-      expect(done(store), {aamaalIsha});
+      expect(done(store), {aamaalDua});
       await store.flush();
 
       auth.userId = 'a';
-      expect(done(store), {aamaalFajr});
+      expect(done(store), {aamaalSalawat});
     });
 
     test('changes unsent at sign-out go up at the next sign-in', () async {
       auth.userId = 'a';
       await store.start();
-      await store.setDone(aamaalFajr, store.today, true);
+      await store.setDone(aamaalSalawat, store.today, true);
       auth.userId = null;
       await store.sync(force: true);
       expect(firestore.docs, isEmpty);
@@ -247,10 +248,10 @@ Future<void> main() async {
       firestore.docs[doc] = {...newer};
       auth.userId = 'a';
       await store.start();
-      await store.setDone(aamaalFajr, store.today, true);
+      await store.setDone(aamaalSalawat, store.today, true);
       await store.flush();
       expect(firestore.docs[doc], newer);
-      expect(done(store), {aamaalFajr});
+      expect(done(store), {aamaalSalawat});
     });
   });
 
@@ -314,7 +315,12 @@ Future<void> main() async {
       lat = 32.6;
       long = 44.0;
       final day = DateTime(2026, 12, 24);
-      final fajr = aamaalPrayerTimesOn(DateTime(2026, 12, 25))[aamaalFajr]!;
+      final fajr = fajrAndMaghribOn(
+        DateTime(2026, 12, 25),
+        prayerTime: getPrayerTimeObject(),
+        latitude: lat,
+        longitude: long,
+      )!.fajr;
       expect(aamaalDayAt(DateTime(2026, 12, 25, 0, 30)), day);
       expect(aamaalDayAt(fajr.subtract(const Duration(minutes: 1))), day);
       expect(aamaalDayAt(fajr), DateTime(2026, 12, 25));
@@ -324,23 +330,6 @@ Future<void> main() async {
     test('turns in the small hours without a location', () {
       expect(aamaalDayAt(DateTime(2027, 1, 1, 1)), DateTime(2026, 12, 31));
       expect(aamaalDayAt(DateTime(2027, 1, 1, 6)), DateTime(2027, 1, 1));
-      expect(aamaalPrayerTimesOn(DateTime(2027, 1, 1)), isEmpty);
-    });
-
-    test('opens Asr with Zuhr and Isha with Maghrib', () {
-      final times = {
-        aamaalZuhr: DateTime(2026, 12, 24, 12),
-        aamaalAsr: DateTime(2026, 12, 24, 14),
-        aamaalMaghrib: DateTime(2026, 12, 24, 17),
-        aamaalIsha: DateTime(2026, 12, 24, 18),
-      };
-      bool open(String id, int hour) =>
-          aamaalIsOpen(id, times, DateTime(2026, 12, 24, hour));
-      expect(open(aamaalAsr, 11), isFalse);
-      expect(open(aamaalAsr, 12), isTrue);
-      expect(open(aamaalIsha, 13), isFalse);
-      expect(open(aamaalIsha, 17), isTrue);
-      expect(open(aamaalQuran, 5), isTrue);
     });
   });
 }

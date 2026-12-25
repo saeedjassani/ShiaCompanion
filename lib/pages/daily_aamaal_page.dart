@@ -14,9 +14,7 @@ import '../services/analytics_service.dart';
 import '../services/daily_aamaal_store.dart';
 import '../services/zikr_translations.dart';
 import '../theme/shia_colors.dart';
-import '../utils/aamaal_day.dart';
 import '../utils/aamaal_labels.dart';
-import '../utils/zikr_reminder_labels.dart';
 import '../widgets/aamaal_tick.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
@@ -206,8 +204,6 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
                   child: _DayList(
                     items: list,
                     day: state.day(day),
-                    times: isToday ? aamaalPrayerTimesOn(day) : const {},
-                    now: now,
                     onToggle: (item, done) => _toggle(item, day, done),
                     openerFor: (item) => _opener(item, l10n),
                   ),
@@ -221,13 +217,6 @@ class _DailyAamaalPageState extends State<DailyAamaalPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (untilFajr) _Note(l10n.aamaalUntilFajr),
-                    if (state.prayersHidden)
-                      _NoteAction(
-                        text: l10n.aamaalPrayersAreHidden,
-                        action: l10n.aamaalShowPrayers,
-                        onAction: () =>
-                            unawaited(_store.setPrayersHidden(false)),
-                      ),
                     if (list.isNotEmpty) _Note(l10n.aamaalAutoNote),
                     if (_isSignedOut)
                       _NoteAction(
@@ -449,8 +438,6 @@ class _DayList extends StatelessWidget {
   const _DayList({
     required this.items,
     required this.day,
-    required this.times,
-    required this.now,
     required this.onToggle,
     required this.openerFor,
   });
@@ -458,9 +445,6 @@ class _DayList extends StatelessWidget {
   final List<AamaalItem> items;
   final AamaalDay day;
 
-  /// Today's prayer times; empty for another day.
-  final Map<String, DateTime> times;
-  final DateTime now;
   final void Function(AamaalItem item, bool done) onToggle;
   final VoidCallback? Function(AamaalItem item) openerFor;
 
@@ -473,8 +457,6 @@ class _DayList extends StatelessWidget {
             key: ValueKey(item.id),
             item: item,
             done: day.isDone(item.id),
-            open: aamaalIsOpen(item.id, times, now),
-            time: times[item.id],
             onToggle: () => onToggle(item, day.isDone(item.id)),
             onOpen: openerFor(item),
             first: i == 0,
@@ -490,8 +472,6 @@ class _Row extends StatelessWidget {
     super.key,
     required this.item,
     required this.done,
-    required this.open,
-    required this.time,
     required this.onToggle,
     required this.onOpen,
     required this.first,
@@ -500,8 +480,6 @@ class _Row extends StatelessWidget {
 
   final AamaalItem item;
   final bool done;
-  final bool open;
-  final DateTime? time;
   final VoidCallback onToggle;
   final VoidCallback? onOpen;
   final bool first;
@@ -512,14 +490,11 @@ class _Row extends StatelessWidget {
     final colors = ShiaColors.of(context);
     final l10n = context.l10n;
     final title = aamaalTitle(item, l10n);
-    final time = this.time;
     final onOpen = this.onOpen;
 
     Widget tick = SizedBox.square(
       dimension: 48,
-      child: Center(
-        child: AamaalTick(done: done, faint: !open),
-      ),
+      child: Center(child: AamaalTick(done: done)),
     );
     if (onOpen != null) {
       // Two things to do on this row, so the circle is a button of its own.
@@ -547,18 +522,7 @@ class _Row extends StatelessWidget {
       ),
       title: Text(title),
       subtitle: item.id == aamaalDua ? Text(l10n.aamaalItemDuaHint) : null,
-      trailing: time != null
-          ? Padding(
-              padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
-              child: Text(
-                clockLabel(time.hour, time.minute),
-                style: ShiaText.secondary.copyWith(
-                  color: colors.textMuted,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-            )
-          : onOpen != null
+      trailing: onOpen != null
           ? Padding(
               padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
               child: OutlineIcon(

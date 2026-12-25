@@ -40,6 +40,13 @@
   a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
   translations (Urdu from mafatih.duas.co, a set per run).
 
+- **Daily Aamaal: built, not tried on a phone yet.** A checklist of
+  recommended acts on Home with its own page ("Daily Aamaal" in
+  `docs/DESIGN_SPEC.md`). The five daily prayers stay off it: the owner
+  decided they are obligatory, not something to tick off (2026-12-24). Left:
+  a check on two signed-in devices (tick on one, open the other). Ideas not
+  built: an evening reminder, a What's new entry, a home screen widget.
+
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
   in Firestore, edited in the admin *Centers Directory*). Following a center

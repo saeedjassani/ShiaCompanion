@@ -16,11 +16,6 @@ String aamaalTitle(AamaalItem item, AppLocalizations l10n) {
     return splitTrailingArabic(zikrDisplayTitle(uid, english)).text;
   }
   return switch (item.id) {
-    aamaalFajr => l10n.prayerFajr,
-    aamaalZuhr => l10n.prayerZuhr,
-    aamaalAsr => l10n.prayerAsr,
-    aamaalMaghrib => l10n.prayerMaghrib,
-    aamaalIsha => l10n.prayerIsha,
     aamaalTasbih => l10n.tasbeehModeZahra,
     aamaalQuran => l10n.menuQuran,
     aamaalDua => l10n.aamaalItemDua,

@@ -20,12 +20,6 @@ const int _maxRemovedItems = 60;
 /// The longest name a reader can give an item of their own.
 const int aamaalMaxNameLength = 80;
 
-const String aamaalFajr = 'fajr';
-const String aamaalZuhr = 'zuhr';
-const String aamaalAsr = 'asr';
-const String aamaalMaghrib = 'maghrib';
-const String aamaalIsha = 'isha';
-
 /// Tasbih al-Zahra.
 const String aamaalTasbih = 'tasbih';
 
@@ -41,33 +35,21 @@ const String aamaalIstighfar = 'istighfar';
 const String aamaalSadaqah = 'sadaqah';
 const String aamaalFridayGhusl = 'ghusl';
 
-const Set<String> aamaalPrayers = {
-  aamaalFajr,
-  aamaalZuhr,
-  aamaalAsr,
-  aamaalMaghrib,
-  aamaalIsha,
-};
-
-/// What a new list starts with, in order: the five prayers, then the three
-/// the app itself can help with.
+/// What a new list starts with, in order: recommended acts light enough for
+/// any day. The five daily prayers are left out on purpose: they are
+/// obligatory, not something to tick off.
 const List<String> defaultAamaalIds = [
-  aamaalFajr,
-  aamaalZuhr,
-  aamaalAsr,
-  aamaalMaghrib,
-  aamaalIsha,
   aamaalTasbih,
   aamaalQuran,
   aamaalDua,
+  aamaalSalawat,
+  aamaalIstighfar,
 ];
 
 /// The app's own items, by id. Ids are stored and synced: never rename one.
 const Set<String> builtInAamaalIds = {
   ...defaultAamaalIds,
   aamaalNightPrayer,
-  aamaalSalawat,
-  aamaalIstighfar,
   aamaalSadaqah,
   aamaalFridayGhusl,
 };
@@ -79,8 +61,8 @@ String aamaalIdForZikr(String uid) => '$_zikrPrefix${uid.split('|').last}';
 
 String aamaalIdForCustom(String key) => '$_customPrefix$key';
 
-/// One line of the list: a prayer or another of the app's own, a dua,
-/// ziyarat or surah, or something the reader wrote.
+/// One line of the list: one of the app's own, a dua, ziyarat or surah, or
+/// something the reader wrote.
 @immutable
 class AamaalItem {
   AamaalItem({
@@ -122,7 +104,6 @@ class AamaalItem {
 
   final bool removed;
 
-  bool get isPrayer => aamaalPrayers.contains(id);
   bool get isCustom => id.startsWith(_customPrefix);
 
   /// The zikr it opens, for a dua, ziyarat or surah.
@@ -277,8 +258,6 @@ class DailyAamaal {
     Map<String, AamaalItem> items = const {},
     List<String> order = const [],
     this.orderedAt = 0,
-    this.prayersHidden = false,
-    this.prayersHiddenAt = 0,
     Map<String, AamaalDay> days = const {},
   }) : items = Map.unmodifiable(items),
        order = List.unmodifiable(order),
@@ -320,8 +299,6 @@ class DailyAamaal {
           for (final id in raw) '$id',
       ],
       orderedAt: _int(value['orderAt']),
-      prayersHidden: value['hide'] == 1,
-      prayersHiddenAt: _int(value['hideAt']),
       days: days,
     );
   }
@@ -331,18 +308,13 @@ class DailyAamaal {
   final List<String> order;
   final int orderedAt;
 
-  /// Whether the five prayers are off the list for now - for days they are
-  /// not prayed, without having to remove and re-add them.
-  final bool prayersHidden;
-  final int prayersHiddenAt;
-
   /// By local `yyyy-MM-dd`.
   final Map<String, AamaalDay> days;
 
   /// Whether the reader has ever set up a list.
   bool get isStarted => items.isNotEmpty;
 
-  /// What is on the list, in the reader's order; hidden prayers included.
+  /// What is on the list, in the reader's order.
   List<AamaalItem> get list {
     final ordered = [
       ...order,
@@ -360,12 +332,12 @@ class DailyAamaal {
   AamaalDay day(DateTime date) => days[activityDayKey(date)] ?? AamaalDay();
 
   /// What to show for [date]: what is on the list for that weekday, and
-  /// anything ticked that day that has since been hidden or removed.
+  /// anything ticked that day that has since been removed.
   List<AamaalItem> itemsOn(DateTime date) {
     final marks = day(date);
     final due = [
       for (final item in list)
-        if (_isDue(item, date) || marks.isDone(item.id)) item,
+        if (item.isForWeekday(date.weekday) || marks.isDone(item.id)) item,
     ];
     return [
       ...due,
@@ -375,9 +347,6 @@ class DailyAamaal {
             item,
     ];
   }
-
-  bool _isDue(AamaalItem item, DateTime date) =>
-      item.isForWeekday(date.weekday) && !(prayersHidden && item.isPrayer);
 
   /// How much of [date] is done. For the [current] day that is against the
   /// list as it stands; for a past one, against the list as it was then.
@@ -398,15 +367,11 @@ class DailyAamaal {
     Map<String, AamaalItem>? items,
     List<String>? order,
     int? orderedAt,
-    bool? prayersHidden,
-    int? prayersHiddenAt,
     Map<String, AamaalDay>? days,
   }) => DailyAamaal(
     items: items ?? this.items,
     order: order ?? this.order,
     orderedAt: orderedAt ?? this.orderedAt,
-    prayersHidden: prayersHidden ?? this.prayersHidden,
-    prayersHiddenAt: prayersHiddenAt ?? this.prayersHiddenAt,
     days: days ?? this.days,
   );
 
@@ -426,7 +391,8 @@ class DailyAamaal {
       planned: 0,
     );
     final next = _copyWith(days: {...days, key: marked});
-    // Counted with the mark in place: ticking a hidden prayer lists it.
+    // Counted with the mark in place: ticking something from another
+    // weekday lists it.
     return next._copyWith(
       days: {
         ...next.days,
@@ -473,13 +439,6 @@ class DailyAamaal {
   DailyAamaal reorder(List<String> ids, DateTime now) =>
       _copyWith(order: ids, orderedAt: _after(now, orderedAt));
 
-  DailyAamaal hidePrayers(bool hidden, DateTime now) => hidden == prayersHidden
-      ? this
-      : _copyWith(
-          prayersHidden: hidden,
-          prayersHiddenAt: _after(now, prayersHiddenAt),
-        );
-
   DailyAamaal merge(DailyAamaal other) {
     final mergedItems = Map<String, AamaalItem>.of(items);
     other.items.forEach((id, item) {
@@ -492,15 +451,10 @@ class DailyAamaal {
     final byOrder = orderedAt != other.orderedAt
         ? orderedAt.compareTo(other.orderedAt)
         : order.join('\n').compareTo(other.order.join('\n'));
-    final byHidden = prayersHiddenAt != other.prayersHiddenAt
-        ? prayersHiddenAt.compareTo(other.prayersHiddenAt)
-        : (prayersHidden ? 1 : 0).compareTo(other.prayersHidden ? 1 : 0);
     return DailyAamaal(
       items: mergedItems,
       order: byOrder >= 0 ? order : other.order,
       orderedAt: math.max(orderedAt, other.orderedAt),
-      prayersHidden: byHidden >= 0 ? prayersHidden : other.prayersHidden,
-      prayersHiddenAt: math.max(prayersHiddenAt, other.prayersHiddenAt),
       days: mergedDays,
     );
   }
@@ -516,8 +470,6 @@ class DailyAamaal {
     },
     order: order,
     orderedAt: math.min(orderedAt, 1),
-    prayersHidden: prayersHidden,
-    prayersHiddenAt: math.min(prayersHiddenAt, 1),
     days: {
       for (final MapEntry(:key, value: day) in days.entries)
         if (day.doneCount > 0)
@@ -567,8 +519,6 @@ class DailyAamaal {
     },
     'order': order,
     if (orderedAt != 0) 'orderAt': orderedAt,
-    if (prayersHidden) 'hide': 1,
-    if (prayersHiddenAt != 0) 'hideAt': prayersHiddenAt,
     'days': {
       for (final key in days.keys.toList()..sort()) key: days[key]!.toJson(),
     },
@@ -578,8 +528,6 @@ class DailyAamaal {
   bool operator ==(Object other) =>
       other is DailyAamaal &&
       other.orderedAt == orderedAt &&
-      other.prayersHidden == prayersHidden &&
-      other.prayersHiddenAt == prayersHiddenAt &&
       listEquals(other.order, order) &&
       mapEquals(other.items, items) &&
       mapEquals(other.days, days);
@@ -587,8 +535,6 @@ class DailyAamaal {
   @override
   int get hashCode => Object.hash(
     orderedAt,
-    prayersHidden,
-    prayersHiddenAt,
     Object.hashAll(order),
     Object.hashAllUnordered(items.values),
     Object.hashAllUnordered(days.values),

@@ -36,8 +36,6 @@ const List<String> _suggestedZikrs = [
 
 const List<String> _suggestedBuiltIns = [
   aamaalNightPrayer,
-  aamaalSalawat,
-  aamaalIstighfar,
   aamaalSadaqah,
   aamaalFridayGhusl,
 ];
@@ -160,13 +158,6 @@ class _DailyAamaalEditPageState extends State<DailyAamaalEditPage> {
               sliver: SliverToBoxAdapter(
                 child: CardList(
                   children: [
-                    CardSwitchRow(
-                      label: l10n.aamaalHidePrayers,
-                      hint: l10n.aamaalHidePrayersHint,
-                      value: state.prayersHidden,
-                      onChanged: (value) =>
-                          unawaited(_store.setPrayersHidden(value)),
-                    ),
                     CardSwitchRow(
                       label: l10n.aamaalShowOnHome,
                       value: _store.showsOnHome,
