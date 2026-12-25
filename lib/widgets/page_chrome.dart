@@ -1042,6 +1042,7 @@ class CardListRow extends StatelessWidget {
     this.first = false,
     this.last = false,
     this.minHeight = 54,
+    this.leadingGap = 12,
     this.titleStyle,
   });
 
@@ -1057,6 +1058,10 @@ class CardListRow extends StatelessWidget {
   final bool first;
   final bool last;
   final double minHeight;
+
+  /// Between [leading] and the title; none after a 48 px tap target, which
+  /// has room of its own around what it shows.
+  final double leadingGap;
   final TextStyle? titleStyle;
 
   @override
@@ -1086,7 +1091,7 @@ class CardListRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
           child: Row(
             children: [
-              if (leading != null) ...[leading!, const SizedBox(width: 12)],
+              if (leading != null) ...[leading!, SizedBox(width: leadingGap)],
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
