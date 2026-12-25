@@ -93,6 +93,10 @@ class AppDestination {
 const Map<String, List<String>> _moreFeatureKeywords = {
   'play_azan': [
     'azan sound',
+    'azan alarm',
+    // "Change sound of azan", as _queryWords leaves it.
+    'sound azan',
+    'ringtone',
     'azan notifications',
     'adhan sound',
     'notifications',

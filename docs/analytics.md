@@ -129,7 +129,9 @@ tomb tapped, or walked to), `ziyarat_guide_plan_locate` (+`plan`); labelled
 with the English name, keyed by the guide's stable ids
 (docs/ZIYARAT_GUIDE.md). Screen: `Ziyarat Guide Plan`.
 
-**Feedback** — `feedback_email_opened`.
+**Feedback** — `feedback_email_opened`, `content_requested` (+`request_type`,
+`source`), and `content_request_matched` (+`source`) when the request form's
+"Is it one of these?" had it already and they opened that instead of asking.
 
 A key nothing above recognises still shows up on the dashboard, just under an
 "Other" heading instead of a named group — see `FeatureGroup.other` in

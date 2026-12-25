@@ -737,6 +737,7 @@
   "requestZikrName": "Nom de la doua, de la ziyarat, etc.",
   "requestBookDetails": "Auteur, traducteur ou lien (facultatif)",
   "requestZikrDetails": "Source, occasion ou lien (facultatif)",
+  "requestMatchesTitle": "S’agit-il de l’un de ces résultats ?",
   "commonSend": "Envoyer",
   "searchOneMatch": "1 résultat dans {source}",
   "searchMatches": "{count} résultats dans {source}",

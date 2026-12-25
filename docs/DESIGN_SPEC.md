@@ -335,6 +335,11 @@ bar. Results scroll behind it under the same fade.
   Quran and the Library, folded or not), a tip to try one word or another
   spelling, and today's request flow as a card, "Still can't find it?" +
   **Request “…”** (`showContentRequestDialog`, pre-filled as today).
+- The request form (from here, a list or Settings) offers what the app
+  already has as the name is typed: **Is it one of these?** over at most
+  three rows, the kind being asked for first and at most one feature or
+  setting (`requestMatches`). A row opens it and sends nothing; Send stays
+  where it was.
 
 ### Lists (Duas, Ziyarats and the rest)
 `ItemList`, and Today's Recitations.

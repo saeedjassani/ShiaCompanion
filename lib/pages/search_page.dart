@@ -9,12 +9,11 @@ import '../data/universal_data.dart';
 import '../l10n/l10n.dart';
 import '../services/analytics_service.dart';
 import '../services/content_request_service.dart';
-import '../services/library_service.dart';
 import '../services/zikr_translations.dart';
 import '../theme/shia_colors.dart';
+import '../utils/content_search.dart';
 import '../utils/data_search_filter.dart';
 import '../utils/quran_index.dart';
-import '../utils/search_names.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/verse_query.dart';
 import '../utils/zikr_lists.dart';
@@ -33,42 +32,19 @@ import 'quran/quran_navigation.dart';
 
 /// Opens search over every zikr, surah and book, starting from [query].
 Future<void> openAppSearch(BuildContext context, {String query = ''}) async {
-  final books = await LibraryService.loadBooks();
+  final content = await loadSearchableContent();
   if (!context.mounted) return;
-
-  // Ties in search rank keep this order, so give it the one the lists use:
-  // by category, then as each category's list shows it. Plain key order put
-  // A117 (Al-Falaq) ahead of A5 (Al-Fatihah).
-  final zikrEntries =
-      items.entries
-          .map((entry) => UidTitleData(entry.key, entry.value))
-          .toList()
-        ..sort(_compareSearchOrder);
 
   unawaited(AnalyticsService.searchOpened());
   await Navigator.of(context).push(
     _SearchRoute(
       SearchPage(
-        entries: [...zikrEntries, ...books],
-        libraryUids: books.map((book) => book.uid).toSet(),
+        entries: content.entries,
+        libraryUids: content.libraryUids,
         initialQuery: query,
       ),
     ),
   );
-}
-
-final RegExp _categoryPattern = RegExp(r'^[A-Za-z]*');
-
-int _compareSearchOrder(UidTitleData a, UidTitleData b) {
-  final byCategory = _categoryPattern
-      .stringMatch(a.uid)!
-      .compareTo(_categoryPattern.stringMatch(b.uid)!);
-  if (byCategory != 0) return byCategory;
-  final byOrder = getItemOrderValue(a.uid).compareTo(getItemOrderValue(b.uid));
-  if (byOrder != 0) return byOrder;
-  final byId = a.getId().compareTo(b.getId());
-  if (byId != 0) return byId;
-  return a.uid.compareTo(b.uid);
 }
 
 /// Search fades in over the tab it was opened from, the field taking the
@@ -308,19 +284,8 @@ class _SearchPageState extends State<SearchPage> {
     return SearchSource.zikr;
   }
 
-  List<UidTitleData> _results(String query) => filterDataSearchResults(
-    widget.entries,
-    query,
-    matchUid: isUserAdmin,
-    translatedTitleFor: (uid) => widget.libraryUids.contains(uid)
-        ? null
-        : ZikrTranslations.instance.titleFor(uid),
-    slugsFor: (uid) => [
-      if (itemSlugs[uid] != null) itemSlugs[uid]!,
-      ...?itemSlugAliases[uid],
-    ],
-    otherNamesFor: searchNamesFor(query),
-  );
+  List<UidTitleData> _results(String query) =>
+      searchContent(widget.entries, widget.libraryUids, query);
 
   /// The verse the query names (`2:255`, `baqarah 255`, `yasin 1`), offered
   /// above every other result.
@@ -616,9 +581,7 @@ class _SearchPageState extends State<SearchPage> {
       if (destinations.isNotEmpty) ...[
         SliverPadding(
           padding: gutter.copyWith(bottom: 8),
-          sliver: SliverToBoxAdapter(
-            child: GroupLabel(l10n.searchSourceApp),
-          ),
+          sliver: SliverToBoxAdapter(child: GroupLabel(l10n.searchSourceApp)),
         ),
         SliverPadding(
           padding: gutter.copyWith(bottom: 14),

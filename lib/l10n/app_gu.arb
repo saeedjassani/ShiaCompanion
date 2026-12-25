@@ -737,6 +737,7 @@
   "requestZikrName": "દુઆ, ઝિયારત વગેરેનું નામ",
   "requestBookDetails": "લેખક, અનુવાદક કે લિંક (વૈકલ્પિક)",
   "requestZikrDetails": "સ્ત્રોત, પ્રસંગ કે લિંક (વૈકલ્પિક)",
+  "requestMatchesTitle": "શું તે આમાંથી એક છે?",
   "commonSend": "મોકલો",
   "searchOneMatch": "{source}માં ૧ પરિણામ",
   "searchMatches": "{source}માં {count} પરિણામ",
