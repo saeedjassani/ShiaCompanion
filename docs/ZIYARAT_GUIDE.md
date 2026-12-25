@@ -670,8 +670,7 @@ in `docs/ZIYARAT_GUIDE_REVIEW.md`):
   "Mueseum - First floor"). Scaffolding also in AK6 ("Salat -Dua after
   Ziarat..."), AK7 ("Ziarat Imam Hussain(as) from..."), AI5 ("Alt :"), AI15
   tabs ("ENTRANCE", "Hz.Khizr", "Ambiya and Saleheen").
-- **AK8** is G2 (89%) with a bare link as its first line; **AK13** repeats
-  AK5's seventh tab; **G7** and **G57** share a title, G7 ~66% inside AG18;
+- (AK8 and AK13 became aliases of G2 and AK5 tab 7 on 2026-12-25.) **G7** and **G57** share a title, G7 ~66% inside AG18;
   G6 ~62% inside AG14; G55/G56 repeat Ziyarat Warith's Ali al-Akbar and
   martyrs parts.
 - **H17** doesn't say it is Imam Ali's munajat in Masjid al-Kufa (the guide
@@ -1313,15 +1312,20 @@ mafatihuljinan.org's ziyarat pages (three batches).**
   "(2026-12-11)" sections of SOURCES.md; review items "Session 34" in the
   review file.
 
+**2026-12-25: the owner's 35 decisions applied.** The owner took every
+  recommendation in the review file; what was done is logged there under
+  "The owner's decisions (2026-12-25)". The autopilot's scheduled task is
+  paused (the owner's request), so work resumes only when asked.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
    shrine plans (tap a gate or tomb, its card opens the ziyarat), the
    restored entries. Anything found comes first.
 2. **Reviews waiting on the owner or a native reader:** all in
-   `docs/ZIYARAT_GUIDE_REVIEW.md` (35 decisions after session 29's pass,
-   each with a recommendation, plus four lists of native-reader notes and
-   the items sessions 23-28, 30, 31, 33 and 34 added). Apply any the owner has
+   `docs/ZIYARAT_GUIDE_REVIEW.md` (the 35 decisions of session 29's pass
+   are applied; left are two map positions, four lists of native-reader
+   notes and the items sessions 23-28, 30, 31, 33 and 34 added). Apply any the owner has
    answered (ticked or a decision written next to it) before new work.
 3. **Translations still missing.** Done in Urdu in sessions 21-24:
    AH2 (but verse 195), AH9, AG21, G31, B6, AL8's verses, AL9, AE17,
@@ -1393,9 +1397,9 @@ mafatihuljinan.org's ziyarat pages (three batches).**
    Maytham in session 16; Kazimayn, Samarra's farewell, Karbala's acts,
    the Hijr Isma'il and al-Baqi's graves in session 17): **batch 19 did** the last leftovers (al-Baqi's Abdullah and al-Harrah,
    Lady Aminah, Fakhkh, B1/B2/AE1, Balad, Imam Reza's Sahifa Radawiyya
-   forms, Uthman ibn Sa'id). Left in phase 3: a guide site for Uthman ibn
-   Sa'id's tomb (AM6), Imam al-Zaman's ziyarat is AE19 tab 5; the rest of
-   "Missing ziyarats" is prose not recited. After the translations, the
+   forms, Uthman ibn Sa'id). Nothing recited is left in phase 3: all
+   four deputies' tombs are guide sites, and the rest of "Missing ziyarats"
+   is prose. After the translations, the
    next owner-free work is item 3's published translations (Urdu from
    mafatih.duas.co). The owner asked for bigger batches
    (session 17: four groups, one opus agent each, in parallel). Each each checked

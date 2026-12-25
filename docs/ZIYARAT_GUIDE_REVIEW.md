@@ -28,99 +28,26 @@ instruction lines, tab labels and new merits are new English.
 On 2026-12-01 every item of this file was re-checked against the sources
 (the owner's choice: close what the sources settle, fix what is clearly
 fixable, keep only real decisions). Of the 206 open items, 156 were
-closed, 69 fixed and 35 remain below, each with a
-recommendation. The log of what was closed or fixed follows them; reopen
-anything there by copying it back up. Items added by later runs follow, under "Added after the 2026-12-01 pass".
+closed, 69 fixed and 35 were left for the owner, who on 2026-12-25 took
+the recommendation on each: "The owner's decisions (2026-12-25)" below
+logs them. Two map positions still wait on OpenStreetMap, and the
+native-reader notes are still open. Items added by later runs follow,
+under "Added after the 2026-12-01 pass".
 
-
-### AE3 Imam Reza, AE6 and G68 (session 3)
-
-- [ ] **AE3 tab 4 (al-Jawadiyya).** Now compared with a book: Bihar al-Anwar (OpenITI, PageV99P052-54, the 746 AH manuscript "from Abu Ja'far al-Jawad") has a shorter text than duas.org's: no «سفير الله/سفرائه», no heirs Nuh, Isma'il, Fatimah, fewer epithets («العالم الحفي» not «...الكاظم الحفي الحليم»), it reads «السلام عليك من إمام عصيب وإمام نجيب وبعيد قريب ومسموم غريب» (عصيب, "hard-pressed", not «يا اِمَامَ قَصِيْبٍ»), and has lines duas.org lacks (two lines of poetry, «كهوف الكائنات وظلها»). duas.org's fuller text is a different recension, not a slip. Recommend: keep duas.org's text as the tab, but change «قَصِيْبٍ» to Bihar's «عَصِيْبٍ» (and its English "the great Imam" to "the hard-pressed Imam"), and say in the merits that Bihar's copy is shorter.
-
-### AQ5 Lady Khadijah (session 3)
-
-- [ ] **A second tab?** Muhsin al-Amin's short form (forums.alkafeel.net/node/1005886, from al-Anwar al-Sati'a p. 406) is eight salutations, mostly the same phrases as the Kashif al-Ghita form, by a 20th-century scholar with no narration behind it. Add it? Recommend: no; the current form already covers it.
-
-### AK19 the Mab'ath (session 6)
-
-- [ ] **The merits' second form («اَلسَّلَامُ عَلٰى اَبِي الْاَئِمَّةِ وَمَعْدِنِ النُّبُوَّةِ», al-Majlisi's "seventh" in Tuhfat al-Za'ir), not linked.** Mafatih names it only by that opening, which nobody has seen elsewhere (not in Bihar on OpenITI). AK5's Fourth Ziyarat («اَلسَّلَامُ عَلٰى اَبِي الْاَئِمَّةِ وَخَلِيْلِ النُّبُوَّةِ…») comes, in Mafatih, from al-Mazar al-Qadim (via Mustadrak), the same book Mafatih cites for tying the second form to the Mab'ath night. So it is probably the same ziyarat, with «معدن» a slip of memory for «خليل», but that is not proven. Recommend: link AK5 tab 4 from the merits, worded "probably the form Mafatih means", or leave it unlinked until someone checks Tuhfat al-Za'ir.
-
-### AJ3 Prayer at Taq Kasra and AJ2 Salman (session 7)
-
-- [ ] **AJ3: the poem.** The line «جَرَتِ الرِّيَاحُ عَلٰى رُسُوْمِ دِيَارِهِمْ فَكَاَنَّهُمْ كَانُوْا عَلٰى مِيْعَادِ» (the Arabic Mafatih and Urdu Mafatih both print it) and Khaqani's two Persian verses are narration, not recited; the merits give the line in English ("blew" is right for جَرَتْ). Add the Arabic (and Khaqani) to the merits? Recommend: no - leave the English only; nothing there is recited.
-- [ ] **AJ2: the mosque near Salman's tomb.** The Urdu Mafatih says it is ascribed to Imam al-Hasan al-Askari (a.s.) because he built it and prayed in it; Ansariyan says the reason is unknown; the Arabic Mafatih on OpenITI lacks this paragraph, and the Persian was not reachable. The merits now hedge ("the reason is not known: perhaps he ordered it built, or prayed in it"). Recommend: keep the hedge until someone reads the Persian Mafatih.
-
-### AG14, AG1, AG21, G31 (Karbala, session 10)
-
-- [ ] **AG21: Rumi's Persian verses.** Six Masnavi couplets (Urdu Mafatih `khake-shifa`, from Qummi's Persian) on all things glorifying Allah; the compiler's illustration, not a recited text, and would need a new translation in every language. Recommend: leave them out.
-
-### B6 permission to enter (session 10)
-
-- [ ] **Qom and Damascus link B6.** Both forms address "the Imam"/«يَا حُجَّةَ اللّٰهِ», and Mafatih gives no izn of its own for Lady Masuma, Lady Zaynab or Lady Ruqayya. Recommend: keep B6 (Mafatih's etiquettes ask leave at every shrine's door, and the form is the nearest narrated one); if the owner minds the wording, drop it from Qom's 22 gates and keep it on the two site pages.
-- [ ] **Al-Majlisi's tab not restyled.** B6 tab 2 is one long Arabic/translit/English triplet in the old style; splitting it needs new line-by-line transliteration and re-aligning the ur/fa/ar/gu overlays. Recommend: yes, as its own small batch, breaking it at the Urdu Mafatih's numbered phrases (27 onward on `izn-dukhool-common`), which also gives the Urdu line by line.
-
-### AP5, AP12, AP1, AP3, AP10 Madinah (session 12)
-
-- [ ] **AP12: the Quba dua «يَا كَاۤئِنًا قَبْلَ كُلِّ شَيْءٍ».** Mafatih names it and sends the reader to Bihar al-Anwar ("اس کیلئے بحار الانوار کی طرف رجوع کریں"); no online copy checked. Recommend: leave it named only (adding it means a long new Arabic text, transliteration and four translations from a book copy).
-- [ ] **AP12: the two poems; the Fath dua's English.** Rewording checked against the Arabic and the Urdu: faithful (closed). Poems: the one-verse «اَرْضٌ مَشٰى جِبْرِئِيْلُ...» (its English is in the merits) and the three verses «سَقَى اللّٰهُ قَبْرًا بِالْمَدِيْنَةِ غَيْثَهٗ...». Recommend: leave them out (not an act to recite; would need translit and four translations).
-- [ ] **AP4's first line: stand in the Rawdah.** AP4's merits already say most scholars visit her from the Rawdah, and the guide's G52 note at the Prophet's Mosque says so too. Recommend: leave AP4 line 0 as is (changing it means four re-translations for no new information).
-
-### AQ6 Abd Manaf and AQ7 Qasim (session 14)
-
-- [ ] **AQ7: its last three lines.** «رَضِيَ اللّٰهُ تَعَالٰى عَنْكُمْ وَاَرْضَاكُمْ اَحْسَنَ الرِّضَا / وَجَعَلَ الْجَنَّةَ مَنْزِلَكُمْ... / وَالسَّلَامُ عَلَيْكُمْ...» are on duas.org only; al-shia.org's quote stops at «اَحْسَنَ الرِّضَا», Adab al-Haramayn and al7ajj have no Qasim ziyarat, and al-Golpayegani's Manasik (p. 171) is still unreachable. Needs the book. Recommend: keep them (a closing formula, «مَنْزِلَكُمْ» from grammar) unless the Manasik shows otherwise.
-
-### Najaf and Kufa leftovers: AI18 Maytham, G12 at Hud and Salih (session 16)
-
-- [ ] **AI18: alkafeel's longer form + smaller variants (two items, one question).** Re-read both today: fzic.org `misam-e-tammar-3105` (vowelled, with its own Urdu) has AI18's short form exactly; every alkafeel copy (nodes 893199, 893130, 35461, 143235 - forum reposts of one text) has the long form: opening takbir/shahadas, «مَظْلُوْمًا شَهِيْدًا», no «وَمَنْ اَمَرَ بِقَتْلِكَ», «اَسْاَلُ» without «فَ», «يَقْضِيَ حَوَاۤئِجَنَا» without «لَنَا», and the close «وَيَجْمَعَنَا وَاِيَّاكُمْ فِيْ زُمْرَةِ الْفَاۤئِزِيْنَ مَعَ مُحَمَّدٍ وَاٰلِهِ الطَّاهِرِيْنَ وَالسَّلَامُ عَلَيْكَ اَيُّهَا الشَّهِيْدُ». Neither cites a book and no classical text exists, so the sources cannot settle it. Recommend: keep fzic's short form as it is (a published manual, vowelled, with a translation); taking alkafeel's would be a different text, not a correction.
-
-### Batch 17: Kazimayn, Samarra, Najaf, Karbala, Makkah, al-Baqi (session 17)
-
-- [ ] **AH5 part 1: split into tabs per author?** AH5's first tab runs the entry rites (segs 1-38), al-Mufid/al-Shahid/Ibn al-Mashhadi's form (39-71), Ibn Tawus's (72-144) and al-Saduq's (145-167) as one tab; all match the Urdu Mafatih. Splitting is a layout choice that adds four tab labels (new text in five languages) and shifts the guide's AH5 `tab` 1-3 (two places each). Recommend: split as AH2 is, in one change with the guide's tab numbers and the four labels' translations; not done here.
-- [ ] **AL11 tab 1, segs 334-339: instructions with no Arabic.** These are Sayyid Ibn Tawus's first Sardab ziyarat, whose Arabic the July import lost (it was "ARABIC ONLY" in the source). Bihar al-Anwar has it whole (OpenITI PageV99P082-087: «إلهي إني قد وقفت على باب بيت من بيوت نبيك...», the descent «بسم الله وبالله...», then «سلام الله وبركاته وتحياته وصلواته على مولاي صاحب الزمان...», the twelve rak'ahs and the dua). Restoring it is several pages of new Arabic, transliteration and English. Recommend: restore it from Bihar as its own AL11 tab in a restoration batch (with a second copy, e.g. duas.org); until then keep the lines rather than drop the instruction to visit the cellar.
-- [ ] **AG5 tab 6: the qunoot is cut short (found in this pass).** The tab's qunoot stops mid-sentence at «وَإيماني بِهِ ،»; duas.org has the same cut, but Bihar al-Anwar 98:324-326 (OpenITI PageV98P324-326, Ibn Tawus's form) goes on «وعلمي بمنزلته وإني أشهد أنه النبي الذي نطقت الحكمة بفضله...» for about two pages to «وقنا عذاب النار», then the sajdah. Recommend: restore the rest from Bihar in a restoration batch (new Arabic, transliteration, English), or until then end the tab's qunoot with a note that it is a shortened form.
-- [ ] **AG2 tabs 4 and 6 duplicate AG5 tabs 1 and 3.** Confirmed: AG2's "Tasbih of Imam Ali & Lady Fatimah" and "Dua at the Shrine" are AG5's "Tasbih..." and "Dua Allahumma Qad Tara Makani" in a condensed copy (one Arabic line per tasbih, no transliteration). A tab-level alias works per entry, not per tab inside AG2, so the choice is AG2 keeping its copies or a link line in their place. Recommend: replace each copy's body with one line linking AG5 (AG2 is the etiquette page) in a pass that also handles AG2's translations of those tabs.
-- [ ] **AP15 and AP17 rest on duas.org alone.** Still so: Adab al-Haramayn (al-islam.org's mobi, read this run) has no ziyarat of Abbas ibn Abd al-Muttalib or of the Prophet's wives, saleh14.com's Mi'raj al-Wafidin still does not load, and a web search finds no other copy. Both are plain greetings with nothing doubtful in them. Recommend: accept them on duas.org (`mobile/madina-mecca-rites`), as the merits already say.
-- [ ] **Honorifics: (r.a.) for Aqil, Abdullah ibn Ja'far and Halimah; none for Abbas or the aunts.** duas.org titles Abbas "(a.s.)"; Adab al-Haramayn gives none of them one; the guide's buried-names carry none for any of them. A policy call. Recommend: leave as is: (a.s.) is the house style for Imams and prophets only, and nothing in the sources settles (r.a.) for Abbas.
-
-### Batch 19: al-Baqi, al-Abwa' and Fakhkh, travel etiquette, Balad, Imam Reza, Uthman ibn Sa'id (session 19)
-
-- [ ] **B1 tab 2 line 2 «عِبَرًا».** Man La Yahduruh al-Faqih 2:3:12:2 (thaqalayn) prints «عَبَراً» and the Urdu Mafatih «عَبْرًا». Every translation, thaqalayn's included ("a source of lessons"), reads it as عِبَر. Recommend: keep «عِبَرًا».
-- [ ] **AE19: readings with one copy only.** (a) Rawdat tab line 8/11 «وَسُلْطَانَ الْعِبَادِ ... وَمَنَاصَّةَ الْعِبَادِ»: Jami'a Kabira, which this list copies, reads «وَسَاسَةَ الْعِبَادِ وَاَرْكَانَ الْبِلَادِ». (b) Tuhfat tab line 325 «وَالسِّرَاجُ الطَّاهِرُ»: the line quotes Imam Reza's hadith on the Imamate (al-Kafi: «البدر المنير والسراج الزاهر والنور الساطع والنجم الهادي»). (c) line 398 «تُحْظِيْهِمْ» (duas.org «تخطیہم», which makes no sense; no parallel found in Bihar). Recommend: (a) keep the Sahifa's words; (b) «الزَّاهِرُ» ("radiant lamp"); (c) keep «تُحْظِيْهِمْ».
-- [ ] **Session 21: AN1 lines 131, 163, 218.** duas.org, the only copy, has «وَالْاَغْرَابِ», «الْآخِذِ بِالنَّارِ» and «لَوْلَا الْبِنَا لِاَخِيْكَ» as ours does, and no second copy was found (web search, Bihar). Recommend: correct them to «وَالْاَعْرَابِ» ("Bedouins"), «الْآخِذِ بِالثَّارِ» (the Mahdi's known title "the avenger"; add it to the English) and «لَوْلَا الْبَدَاۤءُ» ("but for al-bada'", the doctrine tied to Sayyid Muhammad's death), all three plain slips. Also, the izn line «يَا اَبَا جَعْفَرٍ مُحَمَّدَ بْنَ عَلِيٍّ الْهَادِي، وَاَخِيهِ الْحَسَنِ» follows duas.org (which has «مُحَمَّدِ بْنِ»); «وَاَخَا الْحَسَنِ» would be the grammatical form, but recommend keeping the source. Separately, AN1's transliteration is duas.org's scholarly style, not the house style.
-- [ ] **Session 21: B1 tab 2 line 2 «عِبَرًا» / «عَبْرًا».** See the B1 item above. Recommend: keep «عِبَرًا».
-
-### Corpus problems: still open from the owner's session-2 decisions
-
-- [ ] **G78's three tasbih lines (segs 2, 4, 6).** ur leaves them blank on purpose: the Urdu Mafatih prints them in Arabic only (SOURCES.md, G78). fa and gu have no G78 verses at all, and ar does not translate verses. Recommend: ur «خدا بزرگ تر ہے» / «خدا پاک تر ہے» / «ہر تعریف خدا کے لیے ہے», the Urdu Mafatih's wording already used for the same takbir in AE3 54/56/57 (G78's other verses are the Urdu Mafatih's), rather than AH2 38's «اللہ سب سے بڑا ہے».
-
-### Corpus problems: session-1 items not decided yet
-
-- [ ] **AK8 = G2.** AK8 ("Second Ziyarat; Ziyarat Aminullah", 108 lines) opens with a bare link to G2 and then repeats G2's text. AK5 tab 1 is the same ziyarat. AK8 has ur/fa/ar/gu files. Recommend: make AK8 an alias of G2 (one text in one place, ZIKR_STRUCTURE rule 5) and drop its overlays once they are checked against G2's.
-- [ ] **AK13 = AK5 tab 7.** AK13 ("Seventh Ziyarat", 18 lines, Ibn Tawus) repeats AK5's tab "Seventh Ziyarat" (index 6). Recommend: a tab alias (`"tabs": [6]` on AK13's zikr.json entry) after comparing the two texts and their overlays.
-- [ ] **G7 / G57 / AG18.** All three are titled "Ziyarat of Hazrat Abbas (a.s.)" ("— Karbala" on AG18). G7 (149 lines, opening with Imam al-Sadiq's instruction) is ~66% inside AG18 (409 lines). G57 is a 45-line form with no source and no overlays. Recommend: keep AG18 as the shrine entry; retitle G57 to name its form once a source is found ("... (Short Form)"), and later make G7 an alias of AG18 after a text comparison.
-- [ ] **G6 in AG14.** G6 is the famous Ziyarat Warith, with its own overlays including French; AG14 is the Karbala compilation (no tabs). Recommend: leave both. Per rule 5, AG14 should in time link [Ziyarat Warith](G6) instead of carrying a copy.
-- [ ] **G55 / G56.** Short standalone copies (G55 has no overlays, G56 ur only) of AG14's Ali al-Akbar and martyrs parts, which are now `## ` headings in AG14. AG14 has no tabs, so a tab alias is not possible yet. Recommend: keep them for now; alias them once AG14 is split into tabs.
-
-### Shrine plans: locations
+### Shrine plans: locations (waiting on OpenStreetMap)
 
 - [ ] **Esri-read `location`s (`madinah_haram.baqi_imams`, `mashhad_haram.sahn_payambar_azam`, `qom_haram.sahn_atiq`).** The owner accepted them on 2026-11-08. The open question is Esri's terms: Esri lets OSM contributors trace its World Imagery into OSM, but that permission does not clearly cover taking positions for the app itself. Recommend: map the three in OSM (tracing Esri imagery is allowed there), then give the features `osm` ids so `build_plans.py` sets the locations; until then, keep the owner's "accepted". (Overpass was unreachable this pass, so it was not checked whether OSM has them now.)
 - [ ] **Najaf: Bab Muslim ibn Aqil's position.** OSM's node n9723305134 is 5 m north of Bab al-Sa'a's node; the direction is right (imamali.net, the shrine library). Recommend: keep OSM's node (the plans take positions only from OSM or two sources), and have someone on site, or the owner, move it in OSM to the gate's true place, then rebuild `najaf_haram`.
 
-### Unverified, left out of phase 1
+### Found by the 2026-12-25 reviewers, not changed
 
-- [ ] **Add any the owner can confirm.** Since this item was written: Uthman ibn Sa'id's tomb is in (commit bcf388b3, site `uthman_ibn_said_tomb`), and the Sardab in Samarra (`sardab_al_ghayba`, also on `samarra_haram`) and Balad (`sayyid_muhammad_shrine`) are guide sites, so drop those three from the list. Still left: Husayn ibn Ruh's and Ali al-Samarri's tombs in Baghdad (no coordinates), Ali ibn Babawayh in Qom, Hujr ibn Adi at Adra, Ghadir Khumm/al-Juhfa, Hilla/al-Kifl, Nishapur, Masjid Zayd, the Maqam of Imam al-Mahdi in Wadi al-Salam, Awn ibn Abdullah, the single-source Najaf burials (Muhaddith al-Nuri, Shaykh Abbas al-Qummi, al-Na'ini, al-Hububi, Ashtiani, Adud al-Dawla), and disputed death years (Shaykh Baha'i 1030/1031). Recommend: add Husayn ibn Ruh and Ali al-Samarri next, the same way as bcf388b3 (placed from their descriptions, linking AM3); keep the single-source Najaf burials and the disputed years out until a second source turns up.
+- [ ] **AN1's closing poem, first two couplets.** The vowels break the metre and the sense. From metre and meaning alone (duas.org is the only copy): «إِنْ عَدَتْكَ» for «إِنْ عَدَّتْكَ», «الْمِقْدَامَا» for «الْمُقْدَامَا», «وَلَئِنْ عَدَتْ» for «وَلَئِنْ عُدْتَ», «كَلَّا رِفْعَةً» for «كِلَا رِفْعَةً»; so "If the Imamate passed you by, it did not surpass the virtues of your courageous self. / And if it passed on to al-Zaki, you will never see it surpass you, no, in loftiness and station." Recommend: change them, with the transliteration and the translations.
+- [ ] **AE3 tab 4, the same line as «عَصِيْبٍ».** «يَا اِمَامَ عَصِيْبٍ» is a construct ("Imam of a hard one"); Bihar reads «اَلسَّلَامُ عَلَيْكَ مِنْ اِمَامٍ عَصِيْبٍ وَاِمَامٍ نَجِيْبٍ وَبَعِيْدٍ قَرِيْبٍ وَمَسْمُوْمٍ غَرِيْبٍ». Recommend: take Bihar's line whole.
 
-### Session 20, batch 19's titles, labels and guide keys
+### Unverified, left out of the guide
 
-- [ ] **Abdullah ibn Abd al-Muttalib's honorific (AP22 title).** The guide gives Abd al-Muttalib and Abu Talib (a.s.)/حضرت, AP22's title gives his son none in any language. Add it? Recommend: yes - English title "Ziyarat of Hazrat Abdullah ibn Abd al-Muttalib (a.s.), Father of ..." (assets/zikr.json + assets/zikr/AP22) and حضرت ... (ع) / હઝરત ... (અ.સ.) in the four index titles, matching his father in the guide; the Urdu of G78 11 and now AE17 9 already write «محمد (ص) بن عبد اللہ (ع)».
-
-### Session 21, the independent reviews of batch 19's translations
-
-- [ ] **Gujarati Quran 28:28 «સચ્ચાઈ» (A32, B1 copy).** «મારા પર કોઈ જાતની સચ્ચાઈ થવી ન જોઈએ» ('truth') for «فَلَا عُدْوَانَ عَلَيَّ» makes no sense; probably a decode slip for «સખ્તાઈ» (the same Quran says «મારા પર સખ્તાઈ» in A20), but the printed Quran was not seen. Recommend: «સખ્તાઈ» (or «ઝ્યાદતી»), after checking the printed Gujarati Quran if one is at hand.
-
-### Session 22, Urdu from the Urdu Mafatih: AL8, AL9, AE17, G78
-
-- [ ] **Al-Jawadiyya (54 verses) has no Urdu.** Not on mafatih.duas.co. Recommend: leave hidden in Urdu and look for it in the next published-translation run (item 3), not draft it.
+- [ ] **Add any the owner can confirm:** Ali ibn Babawayh in Qom, Hujr ibn Adi at Adra, Ghadir Khumm/al-Juhfa, Hilla/al-Kifl, Nishapur, Masjid Zayd, the Maqam of Imam al-Mahdi in Wadi al-Salam, Awn ibn Abdullah, the single-source Najaf burials (Muhaddith al-Nuri, Shaykh Abbas al-Qummi, al-Na'ini, al-Hububi, Ashtiani, Adud al-Dawla), and disputed death years (Shaykh Baha'i 1030/1031). Recommend: keep them out until a second source turns up.
+- [ ] **The pins of Husayn ibn Ruh's and Ali al-Samarri's tombs (2026-12-25)** are placed from descriptions: the Shorja market's OSM node, and the lanes between the Mustansiriyya school and al-Nahr Street. Neither tomb is mapped in OSM. The pages' tips say the pin marks the area, not the door. Someone who has been there could map both.
 
 ### Native-reader notes from the 2026-12-01 translation reviewers (not changed)
 
@@ -141,6 +68,21 @@ anything there by copying it back up. Items added by later runs follow, under "A
   કરો» both used; AG5 161 «મસ્તક તરફની બાજુએ» vs «માથાની બાજુએ». AL1 41
   («…ત્યારે આ કહી શકો છો:») was changed after the Gujarati reviewer
   finished.
+
+### The owner's decisions (2026-12-25)
+
+The owner took every recommendation. Done:
+
+- **AE3 tab 4** «عَصِيْبٍ» ("hard-pressed"), and the merits say Bihar's copy is shorter. **AE19** «وَالسِّرَاجُ الزَّاهِرُ» ("radiant lamp"); its other two readings kept. **AN1** «وَالأَعْرَابِ», «بِالثَّارِ», «الْبَدَا» (short, for the metre): no second copy was found, and the third is the least certain. **AP22**'s title has Hazrat and (a.s.) in every language. **Gujarati 28:28** «સખ્તાઈ» (A32, B1); the printed Quran was still not seen. **AK19**'s merits link AK5's Fourth Ziyarat as "probably" the form Mafatih means.
+- **AL11:** only two clauses were missing, not the whole ziyarat this file described: «وَنَعْتَرِفَ بِاَنَّهُمْ شُفَعَاءُ الْخَلَائِقِ...» in the permission and «حَتّٰى لَا يُشْرِكَ بِكَ شَيْئًا...» in the ziyarat. Both are back from Bihar 99 (OpenITI), instructions moved to where they belong, slips in the Arabic fixed.
+- **AG5's qunoot** is complete, from the same text in G11 tab 2; the slips found there against Bihar are fixed in both.
+- **B6 tab 2** is 29 verses, every overlay divided to match. **AH5** has a tab per author (six), and the guide's links follow. **AG2** links AG5 in place of its two copies.
+- **AK8** is an alias of G2 and **AK13** of AK5's tab 7 (alias tabs count from 1, so `[7]`, not the `[6]` this file said).
+- **G57** is "(Short Form)". **G7** was compared with AG18: 42 of its 49 Arabic lines are there, with seven small variants. It stays its own entry for now, as the form most people recite; AG18 stays the shrine's.
+- **New guide sites:** the tombs of Husayn ibn Ruh and Ali al-Samarri.
+- Already filled by machine translation, so closed: al-Jawadiyya's Urdu, G78's tasbih lines.
+
+Left as they are: AQ5 (no second tab), AJ3's poem, AJ2's hedge, AG21's Rumi verses, B6 at Qom and Damascus, AP12's Quba dua and poems, AP4's first line, AQ7's closing lines, AI18's short form, AP15 and AP17 on duas.org alone, honorifics, B1 «عِبَرًا», G6 beside AG14, and G55/G56 until AG14 has tabs.
 
 ### Added after the 2026-12-01 pass (Urdu runs, guide sessions 23-28)
 

@@ -1153,9 +1153,12 @@
     "title": "Prayer at Taq Kasra — Mada'in",
     "slug": "offering-prayer-at-taq-kasra"
   },
-  "AK13": {
+  "AK13|AK5": {
     "title": "Seventh Ziyarat",
-    "slug": "seventh-ziyarah"
+    "slug": "seventh-ziyarah",
+    "tabs": [
+      7
+    ]
   },
   "AK15": {
     "title": "Bidding Farewell to Imam Ali (a.s.) — Najaf",
@@ -1200,9 +1203,9 @@
     "title": "Ziyarat of the Head of Imam Husayn (a.s.) — At Imam Ali’s Shrine, Najaf",
     "slug": "ziyarah-imam-hussain-head-najaf"
   },
-  "AK8": {
-    "title": "Second Ziyarat; Ziyarat Aminullah (The Trustee of Allah)",
-    "slug": "second-ziyarah-ziyarah-of-aminullah-the-trustee-of-allah"
+  "AK8|G2": {
+    "title": "Ziyarat Aminullah",
+    "slug": "ziyarat-e-ameenullah"
   },
   "AL1": {
     "title": "Combined Ziyarat of Imam Ali al-Naqi & Imam al-Hasan al-Askari — Samarra",
@@ -1350,7 +1353,7 @@
     "slug": "ziyarat-of-halimah-al-sa-diyyah-r-a-foster-mother-of-the-holy-prophet-s-a-w-a"
   },
   "AP22": {
-    "title": "Ziyarat of Abdullah ibn Abd al-Muttalib, Father of the Holy Prophet (s.a.w.a.)",
+    "title": "Ziyarat of Hazrat Abdullah ibn Abd al-Muttalib (a.s.), Father of the Holy Prophet (s.a.w.a.)",
     "slug": "ziyarat-of-abdullah-ibn-abd-al-muttalib-father-of-the-holy-prophet-s-a-w-a"
   },
   "AP23": {
@@ -2687,7 +2690,10 @@
   },
   "G2": {
     "title": "Ziyarat Aminullah",
-    "slug": "ziyarat-e-ameenullah"
+    "slug": "ziyarat-e-ameenullah",
+    "slugAliases": [
+      "second-ziyarah-ziyarah-of-aminullah-the-trustee-of-allah"
+    ]
   },
   "G20|N3": {
     "title": "Tuesday - Ziyarat of Imam Zayn al-Abidin, Imam Muhammad al-Baqir & Imam Jafar al-Sadiq (a.s.)",
@@ -2790,7 +2796,7 @@
     "day": "08-07"
   },
   "G57": {
-    "title": "Ziyarat of Hazrat Abbas (a.s.)",
+    "title": "Ziyarat of Hazrat Abbas (a.s.) (Short Form)",
     "slug": "ziyarate-hazrat-abbas-a-s"
   },
   "G58": {
