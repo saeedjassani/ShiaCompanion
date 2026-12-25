@@ -486,7 +486,8 @@ class ZikrContentParser {
   static String _toArabicIndic(String digits) =>
       digits.split('').map((d) => _arabicIndicDigits[int.parse(d)]).join();
 
-  /// Prepares one Arabic line for display in [arabicFont].
+  /// Prepares one Arabic line for display in [font], by default the reader's
+  /// [arabicFont].
   ///
   /// This used to carry a substitution table that rewrote Indo-Pak letterforms
   /// into standard Arabic, because neither non-Qalam font could draw them, and
@@ -494,7 +495,7 @@ class ZikrContentParser {
   /// purely because Uthmani drew ٗ as a fatha. Both fonts have been retired.
   /// Scheherazade New draws every one of those letterforms and both marks, so
   /// the text now renders as it was authored in every font the app ships.
-  static String formatArabicText(String str) {
+  static String formatArabicText(String str, {String? font}) {
     var result = str;
     _spaces.forEach((from, to) => result = result.replaceAll(from, to));
     _privateUseMarks.forEach(
@@ -502,7 +503,7 @@ class ZikrContentParser {
     );
     result = result.replaceFirst(_numberAfterQuranWbwMedallion, '');
 
-    if (_endOfAyahFonts.contains(arabicFont)) {
+    if (_endOfAyahFonts.contains(font ?? arabicFont)) {
       result = result.replaceFirstMapped(
         _trailingAyahNumber,
         (match) => '$_endOfAyah${_toArabicIndic(match.group(1)!)}',

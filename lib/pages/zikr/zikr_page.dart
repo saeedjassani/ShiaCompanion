@@ -1662,13 +1662,44 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
           : translationForShownZikrTabs(translation, allTabs, shown);
     }
 
+    // Only the Quran's text differs from script to script; anything else is
+    // the same letters in another font.
+    Future<SlideScript?> loadScript(String font) async {
+      if (portion != null) {
+        final other = await loadJuzPortion(portion.juz, bundle, font: font);
+        if (other == null) return null;
+        return SlideScript(
+          tabContents: [other.data],
+          names: other.surahTitles,
+          arabicFontFamily: other.script?.fontFamily ?? font,
+        );
+      }
+      final surah = surahForUid(_contentUid);
+      if (surah == null) {
+        return SlideScript(tabContents: tabContents, arabicFontFamily: font);
+      }
+      final script = await loadQuranScript(bundle, font: font);
+      if (script == null) return null;
+      return SlideScript(
+        tabContents: [
+          for (final content in tabContents) script.apply(surah, content),
+        ],
+        arabicFontFamily: script.fontFamily,
+      );
+    }
+
     ZikrSlide? leftAt;
     await navigator.push<void>(
       MaterialPageRoute(
         builder: (_) => ZikrSlideshowPage(
           uid: widget.item.getUId(),
           title: _currentDisplayTitle(),
-          tabContents: tabContents,
+          script: SlideScript(
+            tabContents: tabContents,
+            names: portion?.surahTitles ?? const {},
+            arabicFontFamily: arabicFontFamilyOf(zikrData),
+          ),
+          loadScript: loadScript,
           languages: languages,
           // What the reader is showing, until another choice is made.
           defaultLines: [
@@ -1680,11 +1711,6 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
                   : translations.language.code,
           ],
           loadTranslation: load,
-          arabicFontFamily: arabicFontFamilyOf(zikrData),
-          names: {
-            for (final span in portion?.index.spans ?? const <AyahSpan>[])
-              span.start: ?span.startsSurah?.fullTitle,
-          },
           initialTab: tab,
           initialLine: (_currentTabScrollOffsets[tab] ?? 0) < 1
               ? null

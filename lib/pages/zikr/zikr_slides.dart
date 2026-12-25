@@ -157,6 +157,24 @@ class ZikrSlideText {
       translations.isEmpty;
 }
 
+/// A zikr's text as one Arabic font draws it. The Quran is written differently
+/// for each (see `quran_script.dart`), line for line the same.
+@immutable
+class SlideScript {
+  const SlideScript({
+    required this.tabContents,
+    required this.arabicFontFamily,
+    this.names = const {},
+  });
+
+  /// The parts to show, as the reader shows them.
+  final List<String> tabContents;
+  final String arabicFontFamily;
+
+  /// Titles to add before a line - see [buildZikrSlides].
+  final Map<int, String> names;
+}
+
 /// [line] as plain text: links keep their words, headings lose their marker.
 String _plain(String line) =>
     ZikrContentParser.parseLineSegments(line)

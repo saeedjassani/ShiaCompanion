@@ -15,6 +15,8 @@ import '../../services/zikr_translations.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/shia_colors.dart';
+import '../../utils/external_launch.dart';
+import '../../utils/font_preferences.dart';
 import '../../utils/full_screen.dart';
 import '../../utils/shared_preferences.dart';
 import '../../utils/theme_palette.dart';
@@ -25,7 +27,9 @@ import '../../widgets/glass_surface.dart';
 import '../../widgets/now_playing_capsule.dart';
 import '../../widgets/outline_icon.dart';
 import '../../widgets/page_chrome.dart';
-import '../../widgets/reader_text_sheet.dart' show TextStepButton;
+import '../../widgets/reader_text_sheet.dart'
+    show ArabicFontCard, TextStepButton;
+import 'slide_backgrounds.dart';
 import 'zikr_content_parser.dart';
 import 'zikr_slides.dart';
 
@@ -35,6 +39,8 @@ import 'zikr_slides.dart';
 const String slideshowLinesKey = 'slideshow_lines';
 const String slideshowDarkKey = 'slideshow_dark';
 const String slideshowTextScaleKey = 'slideshow_text_scale';
+const String slideshowFontKey = 'slideshow_font';
+const String slideshowBackgroundKey = 'slideshow_background';
 const String _slideshowHintKey = 'slideshow_hint_shown';
 
 const double minSlideshowTextScale = 0.6;
@@ -46,6 +52,10 @@ typedef SlideTranslationLoader = Future<ZikrDocumentTranslation?> Function(
   AppLanguage language,
 );
 
+/// Loads the zikr as an Arabic font draws it; null when that font's Quran
+/// text cannot be read.
+typedef SlideScriptLoader = Future<SlideScript?> Function(String font);
+
 /// A zikr one segment at a time, filling the screen: for a projector or a TV
 /// in front of a congregation, or for reciting without scrolling.
 ///
@@ -53,26 +63,27 @@ typedef SlideTranslationLoader = Future<ZikrDocumentTranslation?> Function(
 /// translations together, as chosen in the panel, and sizes its text to fill
 /// the screen. Tap, swipe, the arrow keys and a presenter's remote move on.
 class ZikrSlideshowPage extends StatefulWidget {
-  const ZikrSlideshowPage({
+  ZikrSlideshowPage({
     super.key,
     required this.uid,
     required this.title,
-    required this.tabContents,
+    required this.script,
+    required this.loadScript,
     required this.languages,
     required this.defaultLines,
     required this.loadTranslation,
-    this.arabicFontFamily,
-    this.names = const {},
+    List<SlideBackground>? backgrounds,
     this.initialTab = 0,
     this.initialLine,
     this.onMoved,
-  });
+  }) : backgrounds = backgrounds ?? (kIsWeb ? slideBackgrounds : const []);
 
   final String uid;
   final String title;
 
-  /// The parts to show, as the reader shows them.
-  final List<String> tabContents;
+  /// The text as the reader shows it, in the reader's own [arabicFont].
+  final SlideScript script;
+  final SlideScriptLoader loadScript;
 
   /// The languages besides English it can be shown in.
   final List<AppLanguage> languages;
@@ -81,11 +92,9 @@ class ZikrSlideshowPage extends StatefulWidget {
   final List<String> defaultLines;
   final SlideTranslationLoader loadTranslation;
 
-  /// The font the Arabic has to be drawn in, when not the reader's choice.
-  final String? arabicFontFamily;
-
-  /// Titles to add before a line - see [buildZikrSlides].
-  final Map<int, String> names;
+  /// The photos offered behind the text: on the web, where a centre puts it
+  /// on its big screen. Empty leaves only light and dark.
+  final List<SlideBackground> backgrounds;
 
   /// Where the reader is: the part, and the line at the top of it (null for
   /// its beginning).
@@ -108,10 +117,14 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
 
   final FocusNode _focusNode = FocusNode(debugLabel: 'ZikrSlideshow');
 
-  late final List<ZikrSlide> _allSlides = buildZikrSlides(
-    widget.tabContents,
-    names: widget.names,
-  );
+  /// The font the Arabic is in: the reader's until another is chosen here.
+  String _font = arabicFont;
+  late SlideScript _script = widget.script;
+  late List<ZikrSlide> _allSlides = _slidesOf(_script);
+
+  static List<ZikrSlide> _slidesOf(SlideScript script) =>
+      buildZikrSlides(script.tabContents, names: script.names);
+
   late final List<String> _offered = [
     if (_allSlides.any((s) => s.kind == ZikrSlideKind.verse) ||
         widget.languages.any((l) => l.code == arabicLanguageCode))
@@ -128,6 +141,7 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
   List<String>? _chosen;
   late List<String> _lines;
   double _textScale = 1;
+  SlideBackground? _background;
 
   /// Null follows the app's own theme.
   bool? _dark;
@@ -170,6 +184,12 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
         minSlideshowTextScale,
         maxSlideshowTextScale,
       );
+      final font = SP.prefs.getString(slideshowFontKey);
+      if (FontPreferences.validFonts.contains(font)) _font = font!;
+      final background = SP.prefs.getString(slideshowBackgroundKey);
+      _background = widget.backgrounds
+          .where((photo) => photo.id == background)
+          .firstOrNull;
     }
     _lines = orderedSlideLines(
       shownSlideLines(
@@ -226,13 +246,13 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
   /// Loads what [_lines] needs, then shows it, staying on the same verse.
   Future<void> _applyLines() async {
     final lines = _lines;
-    // The Arabic of an instruction is a translation like any other.
-    await Future.wait([
-      for (final code in lines)
-        if (widget.languages.any((language) => language.code == code))
-          _load(appLanguageFor(code)!),
-    ]);
-    if (!mounted || !identical(lines, _lines)) return;
+    final font = _font;
+    final (script, _) = await (_scriptIn(font), _loadLanguages(lines)).wait;
+    if (!mounted || !identical(lines, _lines) || font != _font) return;
+    if (script != null && !identical(script, _script)) {
+      _script = script;
+      _allSlides = _slidesOf(script);
+    }
 
     final visible = visibleZikrSlides(_allSlides, lines, _translations);
     final before = _slides;
@@ -268,6 +288,22 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
       _index.value = index;
     });
   }
+
+  final Map<String, SlideScript> _scripts = {};
+
+  Future<SlideScript?> _scriptIn(String font) async {
+    if (font == arabicFont) return widget.script;
+    final loaded = _scripts[font] ?? await widget.loadScript(font);
+    if (loaded != null) _scripts[font] = loaded;
+    return loaded;
+  }
+
+  Future<void> _loadLanguages(List<String> lines) => Future.wait([
+    // The Arabic of an instruction is a translation like any other.
+    for (final code in lines)
+      if (widget.languages.any((language) => language.code == code))
+        _load(appLanguageFor(code)!),
+  ]);
 
   Future<void> _load(AppLanguage language) async {
     if (_loaded.contains(language.code)) return;
@@ -309,11 +345,32 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
     }
   }
 
+  /// Plain light or dark, with no photo.
   void _setDark(bool dark) {
-    setState(() => _dark = dark);
+    setState(() {
+      _dark = dark;
+      _background = null;
+    });
     if (SP.isInitialized) {
       unawaited(SP.prefs.setBool(slideshowDarkKey, dark));
+      unawaited(SP.prefs.remove(slideshowBackgroundKey));
     }
+  }
+
+  void _setBackground(SlideBackground background) {
+    setState(() => _background = background);
+    if (SP.isInitialized) {
+      unawaited(SP.prefs.setString(slideshowBackgroundKey, background.id));
+    }
+  }
+
+  void _setFont(String font) {
+    if (font == _font) return;
+    setState(() => _font = font);
+    if (SP.isInitialized) {
+      unawaited(SP.prefs.setString(slideshowFontKey, font));
+    }
+    unawaited(_applyLines());
   }
 
   // Moving ------------------------------------------------------------------
@@ -465,13 +522,30 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
     if (!open) _focusNode.requestFocus();
   }
 
-  /// The app's theme, in the brightness chosen for the slides.
+  /// The app's theme, in the brightness chosen for the slides. A photo is
+  /// dimmed for light text, a shade lighter than the dark theme's own.
+  ThemeData _resolveTheme(BuildContext context) {
+    final photo = _background != null;
+    final theme = _resolvePlainTheme(context, dark: photo ? true : _dark);
+    if (!photo) return theme;
+    final colors = theme.extension<ShiaColors>() ?? ShiaColors.dark;
+    return theme.copyWith(
+      extensions: [
+        colors.copyWith(
+          text: Colors.white,
+          translation: slidePhotoTranslation,
+          textMuted: slidePhotoMuted,
+        ),
+      ],
+    );
+  }
+
   (AppPalette, bool)? _themeFor;
   late ThemeData _theme;
 
-  ThemeData _resolveTheme(BuildContext context) {
+  ThemeData _resolvePlainTheme(BuildContext context, {required bool? dark}) {
     final ambient = Theme.of(context);
-    final dark = _dark ?? ambient.brightness == Brightness.dark;
+    dark ??= ambient.brightness == Brightness.dark;
     if (dark == (ambient.brightness == Brightness.dark)) return ambient;
     final palette =
         context.watch<ThemePaletteProvider?>()?.palette ?? AppPalette.brown;
@@ -532,6 +606,8 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
             ),
             child: Stack(
               children: [
+                if (_background case final photo?)
+                  Positioned.fill(child: SlidePhoto(photo)),
                 Positioned.fill(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -551,9 +627,9 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                               )!,
                               kind: slides[index].kind,
                               partNumber: slides[index].tabIndex + 1,
-                              arabicFontFamily:
-                                  widget.arabicFontFamily ?? arabicFont,
+                              arabicFontFamily: _script.arabicFontFamily,
                               textScale: _textScale,
+                              onPhoto: _background != null,
                               onScroller: (scroller) {
                                 if (scroller == null) {
                                   _overflows.remove(index);
@@ -577,6 +653,12 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                     right: 0,
                     bottom: 0,
                     child: _fading(_buildMover(context, slides)),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: _buildPlace(context, slides),
                   ),
                 ],
                 if (_panelOpen) _buildPanel(context),
@@ -614,6 +696,80 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
     child: Listener(onPointerDown: (_) => _showChrome(), child: child),
   );
 
+  String _placeOf(int index, List<ZikrSlide> slides) =>
+      localizeDigits('${index + 1} / ${slides.length}', context.l10n);
+
+  /// How far along it is, left standing once the controls have gone: in the
+  /// middle with a mouse, and where the faded controls show it under a finger.
+  Widget _buildPlace(BuildContext context, List<ZikrSlide> slides) {
+    final colors = ShiaColors.of(context);
+    // Readable from where the text is.
+    final size = (MediaQuery.sizeOf(context).height * 0.024).clamp(16.0, 32.0);
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _chromeShown,
+          builder: (context, shown, child) {
+            final controls =
+                shown ||
+                _panelOpen ||
+                MediaQuery.accessibleNavigationOf(context);
+            return AnimatedOpacity(
+              key: const ValueKey('slide-place'),
+              opacity: controls ? 0 : 1,
+              duration: const Duration(milliseconds: 250),
+              child: child,
+            );
+          },
+          child: Padding(
+            padding: _chromePadding(context).copyWith(top: 0),
+            child: Center(
+              heightFactor: 1,
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: _moverWidth),
+                height: _moverHeight,
+                alignment: _touch
+                    ? AlignmentDirectional.centerEnd
+                    : Alignment.center,
+                padding: _touch
+                    ? const EdgeInsetsDirectional.only(end: _moverArrowWidth)
+                    : null,
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _index,
+                  builder: (context, index, _) => Text(
+                    _placeOf(index, slides),
+                    textDirection: TextDirection.ltr,
+                    textScaler: MediaQuery.textScalerOf(context)
+                        .clamp(maxScaleFactor: 1.2),
+                    style: _placeStyle(colors).copyWith(
+                      fontSize: _touch ? null : size,
+                      height: _touch ? null : 1.3,
+                      shadows: _background == null
+                          ? null
+                          : slidePhotoShadows(size),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static const double _moverWidth = 440;
+  static const double _moverHeight = 52;
+
+  /// The next arrow and the gap after it.
+  static const double _moverArrowWidth = 52;
+
+  static TextStyle _placeStyle(ShiaColors colors) => ShiaText.caption.copyWith(
+    fontWeight: FontWeight.w600,
+    color: colors.textMuted,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
   EdgeInsets _chromePadding(BuildContext context) {
     final safe = MediaQuery.paddingOf(context);
     return EdgeInsets.fromLTRB(
@@ -627,7 +783,9 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
   Widget _buildTopBar(BuildContext context, List<ZikrSlide> slides) {
     final colors = ShiaColors.of(context);
     final l10n = context.l10n;
-    final parts = widget.tabContents.length;
+    final parts = _script.tabContents.length;
+    final size = MediaQuery.sizeOf(context);
+    final large = size.width >= 600 && size.height >= 500;
     return Padding(
       padding: _chromePadding(context).copyWith(bottom: 0),
       child: MediaQuery.withClampedTextScaling(
@@ -654,9 +812,13 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                     widget.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: ShiaText.secondary.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colors.textMuted,
+                    style: ShiaText.sectionTitle.copyWith(
+                      fontSize: large ? 26 : 18,
+                      height: large ? 32 / 26 : 23 / 18,
+                      color: colors.text,
+                      shadows: _background == null
+                          ? null
+                          : slidePhotoShadows(18),
                     ),
                   ),
                   if (parts > 1)
@@ -666,9 +828,13 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                         l10n.readerPartOf(slides[index].tabIndex + 1, parts),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: ShiaText.caption.copyWith(
-                          color: colors.textMuted,
-                        ),
+                        style: (large ? ShiaText.secondary : ShiaText.caption)
+                            .copyWith(
+                              color: colors.textMuted,
+                              shadows: _background == null
+                                  ? null
+                                  : slidePhotoShadows(15),
+                            ),
                       ),
                     ),
                 ],
@@ -787,18 +953,16 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
       child: Center(
         heightFactor: 1,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
+          constraints: const BoxConstraints(maxWidth: _moverWidth),
           child: GlassSurface(
             borderRadius: BorderRadius.circular(26),
             child: Material(
               type: MaterialType.transparency,
               child: SizedBox(
-                height: 52,
+                height: _moverHeight,
                 child: ValueListenableBuilder<int>(
                   valueListenable: _index,
                   builder: (context, index, _) {
-                    String place(int index) =>
-                        localizeDigits('${index + 1} / ${last + 1}', l10n);
                     return Row(
                       children: [
                         const SizedBox(width: 4),
@@ -830,7 +994,7 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                                     max: last.toDouble(),
                                     value: index.toDouble(),
                                     semanticFormatterCallback: (value) =>
-                                        place(value.round()),
+                                        _placeOf(value.round(), slides),
                                     onChanged: (value) {
                                       _showChrome();
                                       _moveTo(value.round(), animate: false);
@@ -839,15 +1003,11 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                                 ),
                         ),
                         Text(
-                          place(index),
+                          _placeOf(index, slides),
                           textDirection: TextDirection.ltr,
                           textScaler: MediaQuery.textScalerOf(context)
                               .clamp(maxScaleFactor: 1.2),
-                          style: ShiaText.caption.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: colors.textMuted,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
+                          style: _placeStyle(colors),
                         ),
                         arrow(
                           OutlineGlyph.chevronRight,
@@ -875,6 +1035,7 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
     final padding = _chromePadding(context);
     final size = MediaQuery.sizeOf(context);
     final top = padding.top + 44 + 8;
+    final photos = widget.backgrounds.isNotEmpty;
     return PositionedDirectional(
       top: top,
       end: Directionality.of(context) == TextDirection.rtl
@@ -925,6 +1086,23 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                     ],
                   ),
                   const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      for (final (i, font)
+                          in FontPreferences.validFonts.indexed) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        Expanded(
+                          child: ArabicFontCard(
+                            key: ValueKey('slide-font-$font'),
+                            font: font,
+                            selected: font == _font,
+                            onTap: () => _setFont(font),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   CardList(
                     children: [
                       _TextSizeRow(
@@ -934,15 +1112,24 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
                         onBigger: _textScale < maxSlideshowTextScale
                             ? () => _stepText(1)
                             : null,
+                        last: photos,
                       ),
-                      CardSwitchRow(
-                        label: l10n.slideshowDark,
-                        value: Theme.of(context).brightness == Brightness.dark,
-                        onChanged: _setDark,
-                        last: true,
-                      ),
+                      if (!photos)
+                        CardSwitchRow(
+                          label: l10n.slideshowDark,
+                          value:
+                              Theme.of(context).brightness == Brightness.dark,
+                          onChanged: _setDark,
+                          last: true,
+                        ),
                     ],
                   ),
+                  if (photos) ...[
+                    const SizedBox(height: 16),
+                    GroupLabel(l10n.slideshowBackground, upperCase: false),
+                    const SizedBox(height: 10),
+                    _buildBackgrounds(context),
+                  ],
                 ],
               ),
             ),
@@ -951,11 +1138,76 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
       ),
     );
   }
+
+  /// Light, dark, then the photos, and whose the chosen photo is.
+  Widget _buildBackgrounds(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = ShiaColors.of(context);
+    final photo = _background;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GridView.count(
+          crossAxisCount: 4,
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+          childAspectRatio: 1.6,
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            for (final (label, isDark) in [
+              (l10n.themeLight, false),
+              (l10n.themeDark, true),
+            ])
+              SlideBackgroundTile(
+                key: ValueKey('slide-background-${isDark ? 'dark' : 'light'}'),
+                label: label,
+                color:
+                    (isDark ? ShiaColors.dark : ShiaColors.light).readerGround,
+                selected: photo == null && dark == isDark,
+                onTap: () => _setDark(isDark),
+              ),
+            for (final option in widget.backgrounds)
+              SlideBackgroundTile(
+                key: ValueKey('slide-background-${option.id}'),
+                label: option.label(l10n),
+                image: option.thumbnail,
+                selected: identical(photo, option),
+                onTap: () => _setBackground(option),
+              ),
+          ],
+        ),
+        if (photo != null) ...[
+          const SizedBox(height: 8),
+          InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => unawaited(launchExternalUri(photo.source)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: Text(
+                '${photo.label(l10n)} · '
+                '${l10n.slideshowPhotoCredit(photo.author, photo.license)}',
+                style: ShiaText.caption.copyWith(color: colors.textMuted),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 /// "Text size   A−  A+".
 class _TextSizeRow extends StatelessWidget {
-  const _TextSizeRow({required this.onSmaller, required this.onBigger});
+  const _TextSizeRow({
+    required this.onSmaller,
+    required this.onBigger,
+    required this.last,
+  });
+
+  final bool last;
 
   final VoidCallback? onSmaller;
   final VoidCallback? onBigger;
@@ -968,7 +1220,7 @@ class _TextSizeRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 54),
       padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 10, 4),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: colors.divider)),
+        border: last ? null : Border(bottom: BorderSide(color: colors.divider)),
       ),
       child: Row(
         children: [
@@ -1010,6 +1262,7 @@ class ZikrSlideView extends StatefulWidget {
     required this.partNumber,
     required this.arabicFontFamily,
     this.textScale = 1,
+    this.onPhoto = false,
     this.onScroller,
   });
 
@@ -1021,6 +1274,9 @@ class ZikrSlideView extends StatefulWidget {
   final String arabicFontFamily;
   final double textScale;
 
+  /// Whether it is over a photo, and needs lifting off it.
+  final bool onPhoto;
+
   /// Given the slide's scrolling while it is built, and null once it is gone.
   final ValueChanged<ScrollController?>? onScroller;
 
@@ -1030,17 +1286,6 @@ class ZikrSlideView extends StatefulWidget {
 
   static const double smallestArabic = 22;
   static const double smallestTranslation = 14;
-
-  /// How many translations stand side by side: a wide screen has room beside
-  /// the Arabic's long lines, not under them.
-  static int columnsFor(Size size, int translations) {
-    if (size.width < 840 || size.width <= size.height) return 1;
-    return switch (translations) {
-      < 2 => 1,
-      4 => 2,
-      _ => math.min(translations, 3),
-    };
-  }
 
   @override
   State<ZikrSlideView> createState() => _ZikrSlideViewState();
@@ -1137,7 +1382,10 @@ class _ZikrSlideViewState extends State<ZikrSlideView> {
             latinLine(name, translationSize * 1.6, headingStyle),
           if (text.arabic case final arabic?)
             _SlideLine(
-              ZikrContentParser.formatArabicText(arabic),
+              ZikrContentParser.formatArabicText(
+                arabic,
+                font: widget.arabicFontFamily,
+              ),
               latin.copyWith(
                 fontFamily: widget.arabicFontFamily,
                 fontFamilyFallback: const ['Qalam'],
@@ -1185,9 +1433,8 @@ class _ZikrSlideViewState extends State<ZikrSlideView> {
         ];
 
         final layout = _SlideLayout(
-          lines: lines,
-          translations: translations,
-          columns: ZikrSlideView.columnsFor(size, translations.length),
+          lines: [...lines, ...translations],
+          onPhoto: widget.onPhoto,
           width: room.width,
           gap: arabicSize * 0.42,
         );
@@ -1238,9 +1485,12 @@ class _SlideLine {
     return height;
   }
 
-  Widget build(double scale) => Text(
+  Widget build(double scale, {required bool onPhoto}) => Text(
     text,
-    style: _at(scale),
+    style: onPhoto
+        ? _at(scale)
+              .copyWith(shadows: slidePhotoShadows(style.fontSize! * scale))
+        : _at(scale),
     textAlign: TextAlign.center,
     textDirection: direction,
     // The slide is sized to the screen; the slideshow has its own text size.
@@ -1248,44 +1498,26 @@ class _SlideLine {
   );
 }
 
-/// The Arabic and transliteration across the slide, the translations under
-/// them in [columns].
+/// The texts of a slide one below another, across its whole width: side by
+/// side, translations come out no larger and are harder to follow.
 class _SlideLayout {
   const _SlideLayout({
     required this.lines,
-    required this.translations,
-    required this.columns,
     required this.width,
     required this.gap,
+    required this.onPhoto,
   });
 
   final List<_SlideLine> lines;
-  final List<_SlideLine> translations;
-  final int columns;
+  final bool onPhoto;
   final double width;
 
   /// Between texts, before fitting.
   final double gap;
 
-  static const double _columnGap = 48;
-
-  double get _columnWidth => (width - _columnGap * (columns - 1)) / columns;
-
-  Iterable<List<_SlideLine>> get _rows sync* {
-    for (var i = 0; i < translations.length; i += columns) {
-      yield translations.sublist(i, math.min(i + columns, translations.length));
-    }
-  }
-
-  double _heightAt(double scale) {
-    final heights = [
-      for (final line in lines) line.heightAt(scale, width),
-      for (final row in _rows)
-        row.map((line) => line.heightAt(scale, _columnWidth)).reduce(math.max),
-    ];
-    return heights.fold(0.0, (sum, height) => sum + height) +
-        gap * scale * math.max(0, heights.length - 1);
-  }
+  double _heightAt(double scale) =>
+      lines.fold(0.0, (sum, line) => sum + line.heightAt(scale, width)) +
+      gap * scale * math.max(0, lines.length - 1);
 
   /// The largest scale up to 1 that fits [height], and no less than
   /// [smallest].
@@ -1308,20 +1540,6 @@ class _SlideLayout {
   Widget build(double scale) => Column(
     mainAxisSize: MainAxisSize.min,
     spacing: gap * scale,
-    children: [
-      for (final line in lines) line.build(scale),
-      for (final row in _rows)
-        columns == 1
-            ? row.single.build(scale)
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: _columnGap,
-                children: [
-                  for (final line in row)
-                    SizedBox(width: _columnWidth, child: line.build(scale)),
-                ],
-              ),
-    ],
+    children: [for (final line in lines) line.build(scale, onPhoto: onPhoto)],
   );
 }

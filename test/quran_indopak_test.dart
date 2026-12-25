@@ -9,6 +9,7 @@ import 'package:shia_companion/utils/quran_index.dart';
 import 'package:shia_companion/utils/quran_indopak.dart';
 import 'package:shia_companion/utils/quran_portion.dart';
 import 'package:shia_companion/utils/quran_script.dart';
+import 'package:shia_companion/utils/quran_uthmani.dart';
 
 class _DiskAssetBundle extends CachingAssetBundle {
   @override
@@ -73,6 +74,20 @@ void main() {
                 : '${quran.verse(surah, ayah)!} ($ayah)',
             reason: 'surah $surah line $i');
       }
+    }
+  });
+
+  test('a surah already in one script goes over to the other whole', () {
+    // As the slideshow does it: from the text the reader shows.
+    final uthmani = UthmaniQuran.parse(File(uthmaniAsset).readAsStringSync());
+    for (var surah = 1; surah <= surahCount; surah++) {
+      final data = surahData(surah);
+      final inIndoPak = toIndoPak(surah, data, quran);
+      final inUthmani = toUthmani(surah, data, uthmani);
+      expect(toUthmani(surah, inIndoPak, uthmani), inUthmani,
+          reason: 'surah $surah');
+      expect(toIndoPak(surah, inUthmani, quran), inIndoPak,
+          reason: 'surah $surah');
     }
   });
 

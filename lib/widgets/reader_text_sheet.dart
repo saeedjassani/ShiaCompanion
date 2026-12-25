@@ -257,7 +257,7 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
               for (final (i, font) in FontPreferences.validFonts.indexed) ...[
                 if (i > 0) const SizedBox(width: 8),
                 Expanded(
-                  child: _FontCard(
+                  child: ArabicFontCard(
                     font: font,
                     selected: font == arabicFont,
                     onTap: () => _chooseFont(font),
@@ -547,8 +547,9 @@ class _TranslationUnavailableRowState
 
 /// One Arabic font to choose, with a sample in it; the chosen one outlined
 /// in the accent.
-class _FontCard extends StatelessWidget {
-  const _FontCard({
+class ArabicFontCard extends StatelessWidget {
+  const ArabicFontCard({
+    super.key,
     required this.font,
     required this.selected,
     required this.onTap,

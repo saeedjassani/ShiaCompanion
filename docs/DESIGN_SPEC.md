@@ -395,8 +395,9 @@ bar. Results scroll behind it under the same fade.
   reader's place and leaves the reader where it was closed.
   - Shows the Arabic, transliteration and any number of translations
     together, picked as pills in a panel that leaves the slide in view.
-    Translations stack in the order they were picked, side by side on a wide
-    screen. A verse with none of them shows its Arabic; an instruction with
+    Translations stand one below another in the order they were picked, on
+    every screen: side by side they came out no larger (measured on real duas
+    and Al-Baqarah at 1920x1080) and read worse. A verse with none of them shows its Arabic; an instruction with
     none is skipped.
   - Text starts at one size for the screen and is set smaller only on a
     slide that would not fit; past the smallest readable size the slide
@@ -405,9 +406,17 @@ bar. Results scroll behind it under the same fade.
     back with a tap on the start edge (28 %), Page Up. Left and right follow
     the app's reading direction. A slider reaches any slide.
   - The controls go after 3 s with a mouse and fade to 40 % under a finger.
+    The count ("11 / 27") never does: alone, it stands in the middle at the
+    bottom (mouse), or stays bright where the faded controls have it.
     The screen stays on, the now-playing capsule is hidden, and the web goes
-    full screen. Languages, text size and light/dark are its own settings,
-    kept on the device.
+    full screen. Languages, Arabic font (a surah changes script with it, as
+    in the reader), text size and background are its own settings, kept on
+    the device.
+  - Backgrounds: light and dark everywhere; on the web also photos of
+    shrines and landscapes, which only the website carries
+    (`docs/SLIDESHOW_PHOTOS.md`). Text over a photo is always light, and each
+    photo is dimmed just enough for its smallest print to keep 4.5:1. The
+    panel credits the photo on show.
 - Focus mode hides both bars as today.
 
 ### First-run setup

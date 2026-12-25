@@ -55,6 +55,12 @@ class QuranPortion {
   VerseKey? get firstVerse => index.verses.isEmpty ? null : index.verses.first;
   VerseKey? get lastVerse => index.verses.isEmpty ? null : index.verses.last;
 
+  /// The titles of the surahs that start in the portion, by the line of [data]
+  /// each starts on.
+  Map<int, String> get surahTitles => {
+    for (final span in index.spans) span.start: ?span.startsSurah?.fullTitle,
+  };
+
   /// The portion in [language], put together from its surahs' translations and
   /// numbered over [data]; null when none of them has one.
   Future<ZikrDocumentTranslation?> translationIn(
@@ -106,7 +112,12 @@ int? juzOfQuranUid(String uid) {
 }
 
 /// Builds juz [juz] as one continuous portion, or null if there is no such juz.
-Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
+/// Its script is the one [font] calls for, by default the reader's own.
+Future<QuranPortion?> loadJuzPortion(
+  int juz,
+  AssetBundle bundle, {
+  String? font,
+}) async {
   if (juz < 1 || juz > 30) return null;
 
   final part = allJuz()[juz - 1];
@@ -115,7 +126,7 @@ Future<QuranPortion?> loadJuzPortion(int juz, AssetBundle bundle) async {
   final sources = <({String uid, int segment})>[];
   // Loaded once for the whole portion, so every surah in it is in the same
   // script and can be drawn in the same font.
-  final script = await loadQuranScript(bundle);
+  final script = await loadQuranScript(bundle, font: font);
 
   for (var surah = part.start.surah; surah <= part.end.surah; surah++) {
     final uid = uidForSurah(surah);
