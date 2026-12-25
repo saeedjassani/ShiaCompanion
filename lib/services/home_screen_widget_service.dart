@@ -671,7 +671,12 @@ class HomeScreenWidgetService {
     if (item.getUId().contains('~')) return '';
     final uid = item.getFirstUId();
     return _withWidgetSource(
-      buildZikrDeepLinkUrl(uid: uid, slug: itemSlugs[uid]),
+      buildZikrDeepLinkUrl(
+        uid: uid,
+        slug: itemSlugs[uid],
+        // An alias of one tab (Dua Ya Man Arjuhu) opens its target there.
+        tabIndex: (itemTabs[item.getUId()]?.first ?? 1) - 1,
+      ),
       ZikrOpenSource.homeWidgetRecitation,
     );
   }

@@ -510,7 +510,8 @@
   },
   "AA1": {
     "title": "Holy Prophet (s.a.w.a.)'s Sermon in the Holy Month of Ramazan",
-    "slug": "holy-prophet-s-a-w-a-s-sermon-in-the-holy-month-of-ramazan"
+    "slug": "holy-prophet-s-a-w-a-s-sermon-in-the-holy-month-of-ramazan",
+    "day": "09-01"
   },
   "AA10": {
     "title": "Dua Iftitah",
@@ -520,21 +521,22 @@
   "AA11": {
     "title": "Dua Baha - Ramazan Suhoor Dawn",
     "slug": "dua-baha-ramadan-suhoor-dawn",
-    "day": "09-*"
+    "day": "N09-*"
   },
   "AA12": {
     "title": "Dua Abu Hamza Thumali",
     "slug": "dua-e-abu-hamzah-sumali",
-    "day": "09-*"
+    "day": "N09-*"
   },
   "AA13": {
     "title": "Ya Uddati - Ramazan",
     "slug": "ya-uddati-ramadan",
-    "day": "09-*"
+    "day": "N09-*"
   },
   "AA14": {
     "title": "Dua Sahar يَامَفْزَعِيْ عِنْدَ كُرْبَتِي",
-    "slug": "dua-e-sahar"
+    "slug": "dua-e-sahar",
+    "day": "N09-*"
   },
   "AA15": {
     "title": "Aamal & Duas to be Recited Every Night of Ramazan",
@@ -544,12 +546,12 @@
   "AA16": {
     "title": "Aamal of Sahar in the Holy Month of Ramazan",
     "slug": "aamal-e-sahar-in-the-holy-month-of-ramazan",
-    "day": "09-*"
+    "day": "N09-*"
   },
   "AA17": {
     "title": "Tasbeehat at the Time of Sahar",
     "slug": "tasbeehat-at-the-time-of-sehar",
-    "day": "09-*"
+    "day": "N09-*"
   },
   "AA18": {
     "title": "Aamal & Duas for the Days of Ramazan",
@@ -619,6 +621,14 @@
     "title": "Aamal to be Performed Only During the Night",
     "slug": "aamal-to-be-performed-only-during-night",
     "day": "N09-*"
+  },
+  "AA50|AA3": {
+    "title": "Duas for Breaking the Fast (Iftar)",
+    "slug": "duas-for-breaking-the-fast-iftar",
+    "tabs": [
+      1
+    ],
+    "day": "09-*"
   },
   "AA30": {
     "title": "19th Night of Ramazan",
@@ -879,7 +889,7 @@
     ]
   },
   "AC3": {
-    "title": "Ziyarat on the Days of Eid al-Fitr and Eid al-Adha",
+    "title": "Ziyarat of Imam Husayn (a.s.) on Eid al-Fitr and Eid al-Adha",
     "order": 12,
     "slug": "ziyarah-on-the-id-al-fitr-and-id-al-azha-days",
     "day": [
@@ -1308,7 +1318,10 @@
       "ziyarah-of-holy-prophet-s-and-the-holy-infallibles-on-friday-from-a-distance",
       "merits-of-greeting-the-holy-prophet-s"
     ],
-    "day": "03-17"
+    "day": [
+      "03-17",
+      "07-27"
+    ]
   },
   "AP8": {
     "title": "Ziyarat of the Imams of al-Baqi (a.s.)",
@@ -2050,13 +2063,15 @@
   },
   "E27": {
     "title": "Dua Mashlool",
-    "slug": "dua-mashlool",
-    "day": "07-27"
+    "slug": "dua-mashlool"
   },
   "E28": {
     "title": "Dua Mujeer",
     "slug": "dua-mujeer",
     "day": [
+      "N09-13",
+      "N09-14",
+      "N09-15",
       "09-13",
       "09-14",
       "09-15"
@@ -2086,7 +2101,8 @@
     "slug": "dua-kumayl",
     "day": [
       "N08-15",
-      "*-*-4"
+      "*-*-4",
+      "N*-*-5"
     ],
     "slugAliases": [
       "dua-kumayl-2"
@@ -2380,7 +2396,10 @@
   "F11": {
     "title": "Namaz of Jafar Tayyar",
     "slug": "namaz-of-jafar-e-tayyaar",
-    "day": "*-*-5"
+    "day": [
+      "N08-15",
+      "*-*-5"
+    ]
   },
   "F12": {
     "title": "Namaz-e-Hadiya for the Masumeen (a.s.)",
@@ -2647,7 +2666,11 @@
   },
   "G1": {
     "title": "Ziyarat Aal-e-Yasin",
-    "slug": "ziyaarat-e-aal-e-yaaseen"
+    "slug": "ziyaarat-e-aal-e-yaaseen",
+    "day": [
+      "N08-15",
+      "08-15"
+    ]
   },
   "G10": {
     "title": "Ziyarat Taziyah - Condolence to the Holy Prophet (s.a.w.a.) and His Immaculate Progeny",
@@ -2695,6 +2718,11 @@
     "slug": "ziyarat-e-ameenullah",
     "slugAliases": [
       "second-ziyarah-ziyarah-of-aminullah-the-trustee-of-allah"
+    ],
+    "day": [
+      "07-13",
+      "09-21",
+      "12-18"
     ]
   },
   "G20|N3": {
@@ -2750,7 +2778,10 @@
   "G50": {
     "title": "Ziyarat of the Holy Prophet (s.a.w.a.)",
     "slug": "ziyarat-e-hazrat-rasul-e-khuda",
-    "day": "03-17"
+    "day": [
+      "03-17",
+      "07-27"
+    ]
   },
   "G51": {
     "title": "Ziyarat of Amir al-Mu'minin Imam Ali (a.s.)",
@@ -2924,8 +2955,16 @@
     ]
   },
   "G74": {
-    "title": "Ziyarat of Imam Husayn (a.s.)",
-    "slug": "ziyarat-e-imam-husain-a"
+    "title": "Ziyarat of Imam Husayn (a.s.) on 1 & 15 Rajab and 15 Shaban",
+    "slug": "ziyarat-e-imam-husain-a",
+    "day": [
+      "N07-01",
+      "07-01",
+      "N07-15",
+      "07-15",
+      "N08-15",
+      "08-15"
+    ]
   },
   "G75": {
     "title": "Ziyarat of Imam Husayn (a.s.) on the Day of Arafah",
@@ -3831,7 +3870,9 @@
     "slug": "d-fifteenth-of-rajab-namaz-e-salman",
     "day": [
       "07-01",
-      "07-15"
+      "07-15",
+      "07-29",
+      "07-30"
     ]
   },
   "X11": {
@@ -3839,9 +3880,22 @@
     "slug": "e-thirteenth-of-rajab",
     "day": [
       "N07-13",
+      "07-13"
+    ]
+  },
+  "X21|X11": {
+    "title": "Namaz of the White Nights (13th, 14th & 15th)",
+    "slug": "namaz-of-the-white-nights",
+    "tabs": [
+      1
+    ],
+    "day": [
       "N07-14",
       "N07-15",
-      "07-13"
+      "N08-13",
+      "N08-14",
+      "N08-15",
+      "N09-14"
     ]
   },
   "X12": {
@@ -3855,7 +3909,10 @@
   "X13": {
     "title": "Ziyarat on the 15th of Rajab",
     "slug": "ziyarah-on-the-15th-of-rajab",
-    "day": "07-15"
+    "day": [
+      "N07-15",
+      "07-15"
+    ]
   },
   "X14": {
     "title": "Aamal & Dua of Umm Dawood",
@@ -3911,14 +3968,16 @@
     "slug": "dua-ya-man-arjuhu",
     "tabs": [
       1
-    ]
+    ],
+    "day": "07-*"
   },
   "X20|X5": {
     "title": "Namaz on Fridays of Rajab",
     "slug": "namaz-on-fridays-of-rajab",
     "tabs": [
       4
-    ]
+    ],
+    "day": "07-*-5"
   },
   "X6": {
     "title": "First Night of Friday (Laylat al-Raghaib)",
@@ -3942,6 +4001,30 @@
     "title": "Fifteenth Day of Shaban",
     "slug": "fifteenth-day-of-shaban",
     "day": "08-15"
+  },
+  "Y13|Y10": {
+    "title": "Dua for the Remaining Days of Shaban",
+    "slug": "dua-for-the-remaining-days-of-shaban",
+    "tabs": [
+      2
+    ],
+    "day": [
+      "08-16",
+      "08-17",
+      "08-18",
+      "08-19",
+      "08-20",
+      "08-21",
+      "08-22",
+      "08-23",
+      "08-24",
+      "08-25",
+      "08-26",
+      "08-27",
+      "08-28",
+      "08-29",
+      "08-30"
+    ]
   },
   "Y11": {
     "title": "Ziyarat on the 15th of Shaban",
@@ -3991,152 +4074,152 @@
     "slug": "short-duas-for-the-days-of-ramazan"
   },
   "Z10": {
-    "title": "9th Day",
+    "title": "Dua for the 9th Day of Ramazan",
     "slug": "9th-day",
     "day": "09-09"
   },
   "Z11": {
-    "title": "10th Day",
+    "title": "Dua for the 10th Day of Ramazan",
     "slug": "10th-day",
     "day": "09-10"
   },
   "Z12": {
-    "title": "11th Day",
+    "title": "Dua for the 11th Day of Ramazan",
     "slug": "11th-day",
     "day": "09-11"
   },
   "Z13": {
-    "title": "12th Day",
+    "title": "Dua for the 12th Day of Ramazan",
     "slug": "12th-day",
     "day": "09-12"
   },
   "Z14": {
-    "title": "13th Day",
+    "title": "Dua for the 13th Day of Ramazan",
     "slug": "13th-day",
     "day": "09-13"
   },
   "Z15": {
-    "title": "14th Day",
+    "title": "Dua for the 14th Day of Ramazan",
     "slug": "14th-day",
     "day": "09-14"
   },
   "Z16": {
-    "title": "15th Day",
+    "title": "Dua for the 15th Day of Ramazan",
     "slug": "15th-day",
     "day": "09-15"
   },
   "Z17": {
-    "title": "16th Day",
+    "title": "Dua for the 16th Day of Ramazan",
     "slug": "16th-day",
     "day": "09-16"
   },
   "Z18": {
-    "title": "17th Day",
+    "title": "Dua for the 17th Day of Ramazan",
     "slug": "17th-day",
     "day": "09-17"
   },
   "Z19": {
-    "title": "18th Day",
+    "title": "Dua for the 18th Day of Ramazan",
     "slug": "18th-day",
     "day": "09-18"
   },
   "Z2": {
-    "title": "1st Day",
+    "title": "Dua for the 1st Day of Ramazan",
     "slug": "1st-day",
     "day": "09-01"
   },
   "Z20": {
-    "title": "19th Day",
+    "title": "Dua for the 19th Day of Ramazan",
     "slug": "19th-day",
     "day": "09-19"
   },
   "Z21": {
-    "title": "20th Day",
+    "title": "Dua for the 20th Day of Ramazan",
     "slug": "20th-day",
     "day": "09-20"
   },
   "Z22": {
-    "title": "21st Day",
+    "title": "Dua for the 21st Day of Ramazan",
     "slug": "21st-day",
     "day": "09-21"
   },
   "Z23": {
-    "title": "22nd Day",
+    "title": "Dua for the 22nd Day of Ramazan",
     "slug": "22nd-day",
     "day": "09-22"
   },
   "Z24": {
-    "title": "23rd Day",
+    "title": "Dua for the 23rd Day of Ramazan",
     "slug": "23rd-day",
     "day": "09-23"
   },
   "Z25": {
-    "title": "24th Day",
+    "title": "Dua for the 24th Day of Ramazan",
     "slug": "24th-day",
     "day": "09-24"
   },
   "Z26": {
-    "title": "25th Day",
+    "title": "Dua for the 25th Day of Ramazan",
     "slug": "25th-day",
     "day": "09-25"
   },
   "Z27": {
-    "title": "26th Day",
+    "title": "Dua for the 26th Day of Ramazan",
     "slug": "26th-day",
     "day": "09-26"
   },
   "Z28": {
-    "title": "27th Day",
+    "title": "Dua for the 27th Day of Ramazan",
     "slug": "27th-day",
     "day": "09-27"
   },
   "Z29": {
-    "title": "28th Day",
+    "title": "Dua for the 28th Day of Ramazan",
     "slug": "28th-day",
     "day": "09-28"
   },
   "Z3": {
-    "title": "2nd Day",
+    "title": "Dua for the 2nd Day of Ramazan",
     "slug": "2nd-day",
     "day": "09-02"
   },
   "Z30": {
-    "title": "29th Day",
+    "title": "Dua for the 29th Day of Ramazan",
     "slug": "29th-day",
     "day": "09-29"
   },
   "Z31": {
-    "title": "30th Day",
+    "title": "Dua for the 30th Day of Ramazan",
     "slug": "30th-day",
     "day": "09-30"
   },
   "Z4": {
-    "title": "3rd Day",
+    "title": "Dua for the 3rd Day of Ramazan",
     "slug": "3rd-day",
     "day": "09-03"
   },
   "Z5": {
-    "title": "4th Day",
+    "title": "Dua for the 4th Day of Ramazan",
     "slug": "4th-day",
     "day": "09-04"
   },
   "Z6": {
-    "title": "5th Day",
+    "title": "Dua for the 5th Day of Ramazan",
     "slug": "5th-day",
     "day": "09-05"
   },
   "Z7": {
-    "title": "6th Day",
+    "title": "Dua for the 6th Day of Ramazan",
     "slug": "6th-day",
     "day": "09-06"
   },
   "Z8": {
-    "title": "7th Day",
+    "title": "Dua for the 7th Day of Ramazan",
     "slug": "7th-day",
     "day": "09-07"
   },
   "Z9": {
-    "title": "8th Day",
+    "title": "Dua for the 8th Day of Ramazan",
     "slug": "8th-day",
     "day": "09-08"
   },

@@ -1064,6 +1064,7 @@
      "main": true,
      "from": {
       "uid": "X11",
+      "tab": 1,
       "line": "The thirteenth of Rajab is the first of the White Days, on which it is recommended to observe fasting, according to narrations, so as to win an abundant reward."
      }
     }
@@ -1928,10 +1929,12 @@
      "main": true,
      "label": "Fast the last three days of Shaban",
      "open": {
-      "uid": "Y10"
+      "uid": "Y10",
+      "tab": 1
      },
      "from": {
       "uid": "Y10",
+      "tab": 1,
       "line": "Observe fasting on the last three days of Sha'ban and join it to the obligatory fasting of Ramadan."
      }
     },
@@ -1941,10 +1944,12 @@
      "main": true,
      "label": "Dua for forgiveness in what remains",
      "open": {
-      "uid": "Y10"
+      "uid": "Y10",
+      "tab": 1
      },
      "from": {
       "uid": "Y10",
+      "tab": 1,
       "line": "In the rest of the days of Sha'ban, repeat this supplication very often:"
      }
     }

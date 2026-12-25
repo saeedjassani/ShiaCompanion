@@ -11,6 +11,7 @@ import '../../services/location_service.dart';
 import '../../services/zikr_translations.dart';
 import '../../theme/shia_colors.dart';
 import '../../utils/prayer_calculation_method.dart';
+import '../../utils/recitation_ranking.dart';
 import '../../utils/todays_recitation.dart';
 import '../../widgets/home_glyph.dart';
 import '../../widgets/responsive_content.dart' show MouseDragScroll;
@@ -20,36 +21,6 @@ import 'home_section.dart';
 
 /// One card of Home's Today section: a recitation and the occasion it is for.
 typedef TodayPick = ({TodaysRecitationKind kind, UidTitleData entry});
-
-/// What kind of recitation a zikr is, for Today's order and glyph.
-enum TodayRecitationType { dua, ziyarat, munajat, other }
-
-final RegExp _leadingLetters = RegExp(r'^[A-Za-z]+');
-
-/// Duas, ziyarats and munajat by category (E and AS, G, H) or, for those
-/// filed with a month's aamal (Dua Iftitah, Ziyarat Rajabiyah, Munajat
-/// Shabaniyah, Sahifa Sajjadiya 44), by title. Everything else is aamal,
-/// rites and merits pages.
-@visibleForTesting
-TodayRecitationType todayRecitationType(UidTitleData entry) {
-  final prefix = _leadingLetters.stringMatch(entry.uid) ?? '';
-  final title = entry.title.trimLeft();
-  if (prefix == 'G' || title.startsWith('Ziyarat ')) {
-    return TodayRecitationType.ziyarat;
-  }
-  if (prefix == 'H' || title.startsWith('Munajat ')) {
-    return TodayRecitationType.munajat;
-  }
-  // AS: Sahifa Sajjadiya, a group of the Duas list; its Ramazan duas are
-  // filed with the month's aamal (Sahifa Sajjadiya 44 is AA48).
-  if (prefix == 'E' ||
-      prefix == 'AS' ||
-      title.startsWith('Dua ') ||
-      title.startsWith('Sahifa Sajjadiya ')) {
-    return TodayRecitationType.dua;
-  }
-  return TodayRecitationType.other;
-}
 
 /// The weekday's and every day's recitations that centres recite - Kumayl
 /// on Thursday, Nudba on Friday, Ziyarat Ashura and Warith daily - and,
@@ -67,106 +38,93 @@ const Set<String> homeRoutineRecitations = {
   'E18', // Dua Ahad
 };
 
-/// The best-known recitations, most recited first. On a day they lead the
-/// cards of their occasion, month or weekday: Jawshan Kabir first on the
-/// Nights of Qadr, Kumayl on the 15th of Shaban's night.
+/// The most cards one occasion, and one month, take on Home; the rest of
+/// theirs wait in See all.
 @visibleForTesting
-const List<String> homeFamousRecitations = [
-  'E29', // Dua Jawshan Kabir
-  'E31', // Dua Kumayl
-  'G4', // Ziyarat Ashura
-  'AC12', // Dua Arafah
-  'E34', // Dua Nudba
-  'AA10', // Dua Iftitah
-  'AA12', // Dua Abu Hamza Thumali
-  'G3', // Ziyarat Arbaeen
-  'E8', // Dua Alqama
-  'G11', // Ziyarat Nahiya
-  'G14', // Ziyarat of Imam Husayn on the Qadr Nights
-  'Y4', // Munajat Shabaniyah
-  'X4', // Ziyarat Rajabiyah
-  'E28', // Dua Mujeer
-  'E27', // Dua Mashlool
-  'E24', // Dua Tawassul
-  'G6', // Ziyarat Warith
-  'E18', // Dua Ahad
-];
+const int homeOccasionLimit = 8;
+@visibleForTesting
+const int homeMonthLimit = 6;
+
+/// How many of the month's cards come before the weekday's; the rest follow.
+@visibleForTesting
+const int homeMonthLead = 2;
+
+/// Recitations dated to a day but recited daily for weeks: the dua of each
+/// day of Ramazan (Z2-Z31) and the one for the rest of Shaban. They don't
+/// make the day an occasion that the every-day cards step aside for.
+bool _isSeasonal(UidTitleData entry) =>
+    entry.uid.startsWith('Z') || entry.uid == 'Y13|Y10';
 
 /// What Home's Today shows, in order, from [groups] (most specific occasion
-/// first, as [buildTodaysRecitationGroups] gives them):
+/// first, each with its most sought recitations first, as
+/// [buildTodaysRecitationGroups] gives them):
 ///
-/// 1. Tonight's and today's occasion (the Night of Qadr, 15 Shaban), all of
-///    it, its duas and ziyarats first.
-/// 2. The month's duas, ziyarats and munajat (Ziyarat Rajabiyah, Dua
-///    Iftitah).
-/// 3. The weekday's and every day's [homeRoutineRecitations] - but not the
-///    every-day ones when an occasion has a dua or ziyarat of its own.
-/// 4. The weekday's ziyarat (Ziyarat on Thursday), always, last.
+/// 1. Tonight's and today's occasion (the Night of Qadr, 15 Shaban), the
+///    first [homeOccasionLimit] of each.
+/// 2. The month's best-known recitations (Ya Man Arjuhu, the Daily Salawat
+///    of Shaban, Dua Iftitah): the first [homeMonthLead], with the rest, up
+///    to [homeMonthLimit] in all, after the weekday's.
+/// 3. The weekday's ziyarat (Ziyarat on Thursday), always, and its
+///    [homeRoutineRecitations]. Nine in ten opens of that ziyarat come from
+///    Today, so it can't wait at the end of the strip.
+/// 4. Every day's [homeRoutineRecitations], unless an occasion has a dua or
+///    ziyarat of its own. They stay last: readers who want Ziyarat Ashura
+///    find it in its list and their favorites too.
 ///
-/// Within each, [homeFamousRecitations] lead. Aamal outside an occasion,
-/// and the less recited weekday and every-day recitations, are left to See
-/// all.
+/// Aamal outside an occasion that few open, and the less recited weekday and
+/// every-day recitations, are left to See all.
 @visibleForTesting
 List<TodayPick> todayPicks(List<TodaysRecitationGroup> groups) {
   bool isRecitation(UidTitleData entry) =>
       todayRecitationType(entry) != TodayRecitationType.other;
-  bool isCatalogued(UidTitleData entry) => const {
-    'E',
-    'AS',
-    'G',
-    'H',
-  }.contains(_leadingLetters.stringMatch(entry.uid));
+  bool isRoutine(UidTitleData entry) =>
+      homeRoutineRecitations.contains(entry.uid);
   bool isOccasion(TodaysRecitationKind kind) =>
       kind == TodaysRecitationKind.night || kind == TodaysRecitationKind.date;
-  int fame(UidTitleData entry) => homeFamousRecitations.indexOf(entry.uid);
 
   final occasionHasRecitation = groups.any(
-    (group) => isOccasion(group.kind) && group.items.any(isRecitation),
+    (group) =>
+        isOccasion(group.kind) &&
+        group.items.any((entry) => isRecitation(entry) && !_isSeasonal(entry)),
   );
 
-  final shown = <TodayPick>[];
-  final ziyaratOfTheDay = <TodayPick>[];
-  for (final group in groups) {
-    if (group.kind == TodaysRecitationKind.everyDay && occasionHasRecitation) {
-      continue;
-    }
-    final picks = [
-      for (final entry in group.items) (kind: group.kind, entry: entry),
-    ];
-    final famous = picks.where((pick) => fame(pick.entry) >= 0).toList()
-      ..sort((a, b) => fame(a.entry).compareTo(fame(b.entry)));
-    final rest = picks.where((pick) => fame(pick.entry) < 0);
-    // Then the Duas, Ziyarats and Munajat categories' own entries before
-    // ones known only by title, and aamal last.
-    final ordered = [
-      ...famous,
-      ...rest.where((pick) => isCatalogued(pick.entry)),
-      ...rest.where(
-        (pick) => isRecitation(pick.entry) && !isCatalogued(pick.entry),
+  List<TodayPick> picksOf(
+    TodaysRecitationKind kind,
+    Iterable<UidTitleData> Function(List<UidTitleData> items) choose,
+  ) => [
+    for (final group in groups)
+      if (group.kind == kind)
+        for (final entry in choose(group.items)) (kind: kind, entry: entry),
+  ];
+
+  final month = picksOf(
+    TodaysRecitationKind.month,
+    (items) => items
+        .where((entry) => isRankedRecitation(entry.uid) || isRecitation(entry))
+        .take(homeMonthLimit),
+  );
+  return [
+    for (final kind in const [
+      TodaysRecitationKind.night,
+      TodaysRecitationKind.date,
+    ])
+      ...picksOf(kind, (items) => items.take(homeOccasionLimit)),
+    ...month.take(homeMonthLead),
+    ...picksOf(
+      TodaysRecitationKind.weekday,
+      (items) => items.where(
+        (entry) =>
+            isRoutine(entry) ||
+            todayRecitationType(entry) == TodayRecitationType.ziyarat,
       ),
-      ...rest.where((pick) => !isRecitation(pick.entry)),
-    ];
-    if (group.kind == TodaysRecitationKind.weekday) {
-      ziyaratOfTheDay.addAll(
-        ordered.where(
-          (pick) =>
-              !homeRoutineRecitations.contains(pick.entry.uid) &&
-              todayRecitationType(pick.entry) == TodayRecitationType.ziyarat,
-        ),
-      );
-    }
-    shown.addAll(switch (group.kind) {
-      TodaysRecitationKind.night || TodaysRecitationKind.date => ordered,
-      TodaysRecitationKind.month => ordered.where(
-        (pick) => isRecitation(pick.entry),
+    ),
+    ...month.skip(homeMonthLead),
+    if (!occasionHasRecitation)
+      ...picksOf(
+        TodaysRecitationKind.everyDay,
+        (items) => items.where(isRoutine),
       ),
-      TodaysRecitationKind.weekday ||
-      TodaysRecitationKind.everyDay => ordered.where(
-        (pick) => homeRoutineRecitations.contains(pick.entry.uid),
-      ),
-    });
-  }
-  return [...shown, ...ziyaratOfTheDay];
+  ];
 }
 
 /// "Today": today's recitations as a sideways strip of cards, in

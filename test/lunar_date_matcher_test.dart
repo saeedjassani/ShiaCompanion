@@ -236,6 +236,24 @@ void main() {
       );
     });
 
+    test('"MM-*" runs from Maghrib to Maghrib', () {
+      final lastOfRajab = _month(1446, 7).last;
+      final firstOfShaban = _hijri(1446, 8, 1);
+      bool matches(String pattern, {LunarDay? night}) =>
+          matchesLunarDatePattern(pattern, day: lastOfRajab, night: night);
+
+      expect(matches('07-*'), isTrue);
+      expect(matches('08-*'), isFalse);
+      expect(matches('07-*', night: firstOfShaban), isFalse);
+      expect(matches('08-*', night: firstOfShaban), isTrue);
+
+      // So does a weekday of the month ("Fridays of Rajab").
+      final weekday = '07-*-${lastOfRajab.weekday}';
+      expect(matches(weekday), isTrue);
+      expect(matches(weekday, night: firstOfShaban), isFalse);
+      expect(matches(weekday, night: lastOfRajab), isTrue);
+    });
+
     test('"N*-*-5" is Thursday night, the night into Friday', () {
       final nights = _month(1446, 9);
       final matched = _matchingNights('N*-*-5', nights);
@@ -428,6 +446,20 @@ void main() {
         day: day,
       );
       expect(matches, {'kumayl': 0, 'daily': 3});
+    });
+
+    test('of two as specific, keeps tonight\'s', () {
+      final data = <String, dynamic>{
+        'raghaib': <String, dynamic>{
+          'day': ['09-18', 'N09-19'],
+        },
+      };
+      final eve = _hijri(1446, 9, 18);
+      expect(matchTodaysZikrPatterns(data, day: eve), {'raghaib': '09-18'});
+      expect(
+        matchTodaysZikrPatterns(data, day: eve, night: day),
+        {'raghaib': 'N09-19'},
+      );
     });
 
     test('matches night patterns only while the night is open', () {

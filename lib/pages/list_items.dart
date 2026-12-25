@@ -222,7 +222,8 @@ class _ItemListState extends State<ItemList> {
       );
     }
 
-    // An alias carries no `day` of its own; its target's says when.
+    // Only an alias of some tabs has a `day` of its own; any other goes by
+    // its target's.
     final patterns = lunarPatternsFrom(
       (itemMetadata[entry.uid] ?? itemMetadata[entry.getFirstUId()])?['day'],
     );

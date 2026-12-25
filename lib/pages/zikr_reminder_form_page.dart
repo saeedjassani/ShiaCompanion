@@ -117,7 +117,8 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
     uid == null
         ? const []
         : lunarPatternsFrom(
-            // An alias carries no `day` of its own; its target's says when.
+            // Only an alias of some tabs has a `day` of its own; any other
+            // goes by its target's.
             (itemMetadata[uid] ?? itemMetadata[uid.split('|').last])?['day'],
           ),
   );

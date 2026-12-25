@@ -55,7 +55,7 @@ void main() {
     );
   });
 
-  test('lists surahs after the duas of the same occasion', () {
+  test('lists the famous dua first and surahs last within an occasion', () {
     final friday = DateTime(2024, 6, 14);
     expect(friday.weekday, DateTime.friday);
 
@@ -76,7 +76,7 @@ void main() {
 
     expect(
       buildTodaysRecitationItems(now: friday).map((item) => item.uid),
-      ['J4', 'E34', 'A22', 'A66'],
+      ['E34', 'J4', 'A22', 'A66'],
     );
   });
 

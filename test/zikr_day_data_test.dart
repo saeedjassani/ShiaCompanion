@@ -43,14 +43,20 @@ void main() {
     }
   });
 
-  test('only canonical zikrs carry a day, never an alias', () {
+  test('an alias carries a day only when it shows some tabs of its target', () {
     // Today's Recitation lists matches as-is, with no de-duplication, so a
-    // `day` on an alias ("<uid>|<target>") would list the same zikr twice.
-    final aliasesWithDay = zikr.entries
-        .where((e) => e.key.contains('|') && e.value is Map)
-        .where((e) => (e.value as Map)['day'] != null)
-        .map((e) => e.key);
-    expect(aliasesWithDay, isEmpty);
+    // `day` on an alias of a whole zikr ("<uid>|<target>") would list the
+    // same zikr twice. One with `tabs` ("X19|X5", Dua Ya Man Arjuhu) is a
+    // recitation of its own.
+    final wholeAliasesWithDay = [
+      for (final e in zikr.entries)
+        if (e.key.contains('|') &&
+            e.value is Map &&
+            (e.value as Map)['day'] != null &&
+            (e.value as Map)['tabs'] == null)
+          e.key,
+    ];
+    expect(wholeAliasesWithDay, isEmpty);
   });
 
   test('every weekday-chapter zikr recurs on its weekday', () {
