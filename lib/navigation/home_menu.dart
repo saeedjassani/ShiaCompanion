@@ -14,6 +14,7 @@ import '../pages/admin/usage_dashboard_page.dart';
 import '../pages/admin/center_directory_admin_page.dart';
 import '../pages/calendar_page.dart';
 import '../pages/centers/center_programs_page.dart';
+import '../pages/aamaal_tracker_page.dart';
 import '../pages/favorites_page.dart';
 import '../pages/flights_page.dart';
 import '../pages/library_page.dart';
@@ -227,6 +228,7 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
     pageBuilder: () => ItemList("I", L10n.current.menuBaaqeyaat),
   ),
   playlistsMenuItem,
+  aamaalTrackerMenuItem,
   myStatsMenuItem,
   HomeMenuItem(
     label: 'Qibla Finder',
@@ -345,6 +347,16 @@ final HomeMenuItem playlistsMenuItem = HomeMenuItem(
   outlineGlyph: OutlineGlyph.playlist,
   icon: Icons.playlist_play_rounded,
   pageBuilder: () => const PlaylistsPage(),
+);
+
+/// The aamaal of special nights, days and months to tick off, and the way to
+/// the reader's own daily list.
+final HomeMenuItem aamaalTrackerMenuItem = HomeMenuItem(
+  label: 'Aamaal Tracker',
+  analyticsId: 'aamaal_tracker',
+  outlineGlyph: OutlineGlyph.checklist,
+  icon: Icons.checklist_rounded,
+  pageBuilder: () => const AamaalTrackerPage(),
 );
 
 /// Personal stats and community totals.
@@ -555,6 +567,7 @@ String homeMenuDisplayLabel(String label, [AppLocalizations? l10n]) {
     'Settings' => strings.actionSettings,
     'Quran' => strings.menuQuran,
     'Playlists' => strings.menuPlaylists,
+    'Aamaal Tracker' => strings.aamaalTrackerTitle,
     'My Stats' => strings.menuMyStats,
     'News' => strings.menuNews,
     'Azan' => strings.azanTitle,

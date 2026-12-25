@@ -13,11 +13,13 @@ import '../services/activity_stats_store.dart';
 import '../services/zikr_translations.dart';
 import '../services/analytics_service.dart';
 import '../services/community_stats_service.dart';
+import '../services/daily_aamaal_store.dart';
 import '../services/recitation_tracker_manager.dart';
 import '../theme/shia_colors.dart';
 import '../widgets/arabic_runs.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
+import 'aamaal_history_page.dart';
 import 'stats/quran_progress_section.dart';
 import 'stats/stats_charts.dart';
 import 'stats/stats_widgets.dart';
@@ -88,6 +90,7 @@ class _MyStatsPageState extends State<MyStatsPage> {
       listenable: Listenable.merge([
         ActivityStatsStore.instance,
         RecitationTrackerManager.instance,
+        DailyAamaalStore.instance,
       ]),
       builder: (context, _) {
         final summary = ActivityStatsStore.instance.summary();
@@ -165,6 +168,25 @@ class _MyStatsPageState extends State<MyStatsPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         QuranProgressSection(state: recitation),
+                        if (DailyAamaalStore.instance.state.occasions.values
+                            .any((marks) => marks.hasAnyDone))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 18),
+                            child: CardList(
+                              children: [
+                                CardListRow(
+                                  first: true,
+                                  last: true,
+                                  title: Text(l10n.aamaalHistoryTitle),
+                                  subtitle: Text(l10n.aamaalHistorySubtitle),
+                                  onTap: () => pushPageRoute(
+                                    context,
+                                    const AamaalHistoryPage(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         const SizedBox(height: 6),
                         _PrivacyNote(isSignedIn: _isSignedIn),
                       ],

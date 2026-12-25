@@ -73,6 +73,14 @@ before ranking them; the grouping below mirrors that.
 `arabic_font_changed` (+`font`), `library_shared` (+`book_uid`, `chapter_uid`,
 `scope`), `library_offline_saved` / `library_offline_removed` (+`book_uid`).
 
+**Aamaal Tracker** — `aamaal_tracker_ticked` (+`occasion`: which night, day or
+month; never which act).
+
+**Daily Aamaal** — `daily_aamaal_started`, `daily_aamaal_item_added` (+`item`: the app's own id,
+or `custom`; the reader's own words are never sent) /
+`daily_aamaal_item_removed`. Ticks are not counted: what someone did or did
+not do that day is theirs.
+
 **Where a zikr open came from** — `zikr_source_*`, one per `ZikrOpenSource`
 (see below), bumped by `AnalyticsService.zikrView` with every open. Not a
 feature group: see [Features used, grouped](#features-used-grouped).
@@ -172,6 +180,8 @@ them do not explain themselves.
 | `home_widget_recitation` | Tapped an item in the Today's Recitation home screen widget |
 | `home_continue` | Resumed at its bookmark from a Continue card on Home (a Quran track resumed there is `quran_resume`) |
 | `home_today` | Tapped in the Today section on Home (the full Today's Recitations page is `todays_recitation`) |
+| `daily_aamaal` | Tapped on the Daily Aamaal page |
+| `aamaal_tracker` | An act tapped in Aamaal Tracker, or on its card on Home |
 | `unknown` | Default — an entry point that forgot to pass a source |
 
 The two link sources are worth keeping apart: `deep_link` measures sharing and

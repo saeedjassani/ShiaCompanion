@@ -285,7 +285,7 @@ class _RecitationTrackCards extends StatelessWidget {
       listenable: RecitationTrackerManager.instance,
       builder: (context, _) {
         final state = RecitationTrackerManager.instance.state;
-        final labels = _byRecency(state);
+        final labels = khatmsByRecency(state);
 
         return MouseDragScroll(
           child: SingleChildScrollView(
@@ -327,7 +327,7 @@ const Duration khatmToastDuration = Duration(seconds: 6);
 /// unless it is finished.
 @visibleForTesting
 String? khatmToOffer(RecitationTrackerState state, {int? surah, int? juz}) {
-  for (final label in _byRecency(state)) {
+  for (final label in khatmsByRecency(state)) {
     if (state.percentCompleteFor(label) >= 100) continue;
     final target = state.resumeTargetFor(label);
     if (surah != null ? target.verse.surah == surah : target.juz == juz) {
@@ -369,7 +369,7 @@ void offerKhatmPlace(String label) {
 
 /// The Khatms, the one read (or started) most recently first; the rest keep
 /// the order they were made in.
-List<String> _byRecency(RecitationTrackerState state) {
+List<String> khatmsByRecency(RecitationTrackerState state) {
   DateTime? lastActive(String label) {
     final read = state.lastRecitedFor(label);
     final started = state.settingsFor(label).startSetAt;

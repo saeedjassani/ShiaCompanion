@@ -21,6 +21,7 @@ import 'package:shia_companion/utils/quran_portion.dart';
 import 'package:shia_companion/services/activity_stats_store.dart';
 import 'package:shia_companion/services/app_shortcuts_service.dart';
 import 'package:shia_companion/services/azaan_opt_in_service.dart';
+import 'package:shia_companion/services/daily_aamaal_store.dart';
 import 'package:shia_companion/services/deep_link_resolver.dart';
 import 'package:shia_companion/services/favorites_manager.dart';
 import 'package:shia_companion/services/library_service.dart';
@@ -51,6 +52,9 @@ import 'package:shia_companion/pages/home/color_card.dart';
 import 'package:shia_companion/pages/home/coming_up_section.dart';
 import 'package:shia_companion/pages/home/continue_section.dart';
 import 'package:shia_companion/pages/home/hadith_card.dart';
+import 'package:shia_companion/pages/daily_aamaal_page.dart';
+import 'package:shia_companion/pages/home/aamaal_tracker_card.dart';
+import 'package:shia_companion/pages/home/daily_aamaal_card.dart';
 import 'package:shia_companion/pages/home/get_app_card.dart';
 import 'package:shia_companion/pages/home/home_header.dart';
 import 'package:shia_companion/pages/home/home_section.dart';
@@ -594,6 +598,21 @@ class _MyHomePageState extends State<MyHomePage>
       grid: grid,
       onSeeAll: () => _openHomeMenuItem(todaysRecitationsMenuItem),
     );
+    // Under Today: what to recite, then what has been done.
+    final aamaal = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AamaalTrackerCard(
+          topSpacing: wide ? 16 : 12,
+          onOpen: () => _openHomeMenuItem(aamaalTrackerMenuItem),
+        ),
+        DailyAamaalCard(
+          topSpacing: wide ? 16 : 12,
+          onOpen: () =>
+              unawaited(pushPageRoute(context, const DailyAamaalPage())),
+        ),
+      ],
+    );
     final hadithCard = hadith.isEmpty && localizedHadith == null
         ? const SizedBox.shrink()
         : Padding(
@@ -651,6 +670,7 @@ class _MyHomePageState extends State<MyHomePage>
                 colorCard,
                 centerCard,
                 today(horizontalPadding: 0, grid: true),
+                aamaal,
                 ContinueSection(topSpacing: gap, horizontalPadding: 0),
               ],
               end: [shortcuts],
@@ -673,6 +693,7 @@ class _MyHomePageState extends State<MyHomePage>
           // screen's edge. Today leads: it is opened about fifteen times as
           // often as Continue (usage counters, Nov-Dec 2026).
           today(horizontalPadding: gutter),
+          Padding(padding: pad, child: aamaal),
           ContinueSection(topSpacing: gap, horizontalPadding: gutter),
           SizedBox(height: gap),
           Padding(padding: pad, child: shortcuts),
@@ -930,9 +951,11 @@ class _MyHomePageState extends State<MyHomePage>
       unawaited(_refreshOnResume());
       // The connection can have come back while the app was suspended.
       unawaited(FavoritesManager.instance.sendPendingOrder());
+      unawaited(DailyAamaalStore.instance.sync());
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       unawaited(ActivityStatsStore.instance.pushIfDue());
+      unawaited(DailyAamaalStore.instance.flush());
     }
   }
 

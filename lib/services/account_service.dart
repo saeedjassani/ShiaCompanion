@@ -9,6 +9,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../firebase_auth_config.dart';
 import '../firebase_options.dart';
 import 'activity_stats_store.dart';
+import 'daily_aamaal_store.dart';
 import 'favorites_manager.dart';
 import 'prayer_preferences_sync_service.dart';
 import 'preferences_sync_service.dart';
@@ -170,6 +171,7 @@ class AccountService {
         deletionUser.uid,
       );
       await ActivityStatsStore.instance.deleteSyncedStats(deletionUser.uid);
+      await DailyAamaalStore.instance.deleteAccountData(deletionUser.uid);
       if (appleAuthorizationCode != null) {
         await _revokeAppleTokens(appleAuthorizationCode);
       }

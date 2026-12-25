@@ -8,6 +8,7 @@ import '../l10n/digits_input_formatter.dart';
 import '../l10n/l10n.dart';
 import '../models/tasbeeh_state.dart';
 import '../services/analytics_service.dart';
+import '../services/daily_aamaal_store.dart';
 import '../theme/shia_colors.dart';
 import '../utils/shared_preferences.dart';
 import '../widgets/choice_sheet.dart';
@@ -123,6 +124,9 @@ class _TasbeehPageState extends State<TasbeehPage> {
       if (_vibrate) HapticFeedback.mediumImpact();
     }
     _setCount(next);
+    if (_mode == TasbeehMode.zahra && next == zahraTotal) {
+      unawaited(DailyAamaalStore.instance.recordTasbihCounted());
+    }
   }
 
   void _minusOne() {
