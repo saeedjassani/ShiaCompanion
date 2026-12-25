@@ -53,13 +53,6 @@
   The steps are under "Shipping it" in `docs/ISLAMIC_CENTERS.md`, with ideas
   for later (reminders, account sync, a shareable center link).
 
-- **Learn Namaz (the prayer guide): built, not read by a scholar.** A home
-  tile with the five prayers and wudu step by step, after Ayatollah
-  Sistani, in all six languages. Open: a scholar's look at the list under
-  "For a scholar to confirm" in `docs/PRAYER_GUIDE.md`, and pictures for
-  the wudu page. The posture photos show real worshippers ("Photos"
-  there); the owner can swap any of them by replacing its file.
-
 - **Missing-zikr restoration: done (2026-12-23).** Every unfavorited uid is
   restored or retired except `I49`, `I100`, `I101` and `I107`, left out on
   purpose; see `scripts/RESTORING_MISSING_ZIKRS.md`, whose tools

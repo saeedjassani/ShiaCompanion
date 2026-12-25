@@ -4,7 +4,9 @@ A step-by-step guide to the five daily prayers for someone who has never
 prayed, opened from its own tile in All features (`prayer_guide`). It
 follows Ayatollah Sistani's rulings, and says so on its first page.
 
-**No scholar has read it yet.** See "For a scholar to confirm" below.
+No scholar has read it; the owner accepted the text and the photos as they
+are on 2026-12-24. "Judgement calls" below lists the points where a scholar
+might word something differently.
 
 ## What is where
 
@@ -141,7 +143,10 @@ his *al-Wajiz* (`https://www.sistani.org/arabic/book/24/1848/`).
   (one line on travellers), tayammum, ghusl, the six extra opening takbirs,
   Bismillah aloud in Zuhr and Asr (recommended for men, 1003).
 
-## For a scholar to confirm
+## Judgement calls
+
+Not open items: where to look first if a reader or a scholar questions the
+text.
 
 1. **Precautions stated as plain obligations**: the second surah, sitting
    after the second sajdah, not folding the arms, not saying "ameen", washing
@@ -169,8 +174,6 @@ his *al-Wajiz* (`https://www.sistani.org/arabic/book/24/1848/`).
 10. **`I4`**, the wudu recitations the guide links to, says sitting is
     necessary during wudu, which Ayatollah Sistani does not list among its
    conditions. That text is older than the guide.
-
-Also open: the wudu page has no pictures.
 
 ## Changing the text
 
