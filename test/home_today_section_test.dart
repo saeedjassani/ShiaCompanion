@@ -10,6 +10,7 @@ import 'package:shia_companion/pages/home/today_section.dart';
 import 'package:shia_companion/services/zikr_translations.dart';
 import 'package:shia_companion/theme/app_theme.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
+import 'package:shia_companion/utils/recitation_ranking.dart';
 import 'package:shia_companion/utils/todays_recitation.dart';
 
 import 'ui/firebase_test_doubles.dart';
@@ -46,12 +47,16 @@ final _arabicTitles = _FakeBundle({
 
 void main() {
   group('todayPicks', () {
+    // Ranked, as buildTodaysRecitationGroups gives them.
     TodaysRecitationGroup titled(
             TodaysRecitationKind kind, Map<String, String> entries) =>
-        TodaysRecitationGroup(kind, [
-          for (final entry in entries.entries)
-            UidTitleData(entry.key, entry.value),
-        ]);
+        TodaysRecitationGroup(
+          kind,
+          [
+            for (final entry in entries.entries)
+              UidTitleData(entry.key, entry.value),
+          ]..sort((a, b) => recitationRank(a).compareTo(recitationRank(b))),
+        );
 
     test('shows only the recited weekday and every-day recitations', () {
       final picks = todayPicks([
@@ -72,7 +77,7 @@ void main() {
       ]);
       // Jawshan Kabir and the rites are left to See all; the day's
       // ziyarat comes last.
-      expect(_uids(picks), ['E34', 'E26', 'G4', 'G6', 'E18', 'J3']);
+      expect(_uids(picks), ['E34', 'E26', 'G4', 'E18', 'G6', 'J3']);
     });
 
     test('leads with the whole of tonight\'s occasion, Jawshan Kabir first',
@@ -96,7 +101,7 @@ void main() {
       ]);
       // The month's aamal waits in See all, and with a dua for the night
       // the every-day ziyarat does too.
-      expect(_uids(picks), ['E29', 'G14', 'AA35', 'AA29', 'AA10', 'E31', 'Q3']);
+      expect(_uids(picks), ['E29', 'AA29', 'G14', 'AA35', 'AA10', 'E31', 'Q3']);
       expect(picks.first.kind, TodaysRecitationKind.night);
     });
 

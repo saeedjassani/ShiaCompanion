@@ -150,7 +150,15 @@ night prayers of Ramazan - marks each one with a heading line:
   its own title, so it needs a **title and slug of its own**. Lint checks
   the numbers (`ALIAS_TABS`). A retired uid whose text is a run of tabs
   does the same with `RetiredZikrRedirect('<target>', tabs: [2, 3])`
-  (`tabs[]` indexes, like `tabIndex`).
+  (`tabs[]` indexes, like `tabIndex`). Only such an alias may carry a `day`
+  (Dua Ya Man Arjuhu, `X19|X5`, all through Rajab): a `day` on an alias of a
+  whole entry would list it twice in Today
+  (`test/zikr_day_data_test.dart`).
+- A `day` is only the dates the text is for. An entry titled for one date
+  never carries another's: "Thirteenth of Rajab" was tagged for the 14th and
+  15th nights too, whose prayer it also held, and readers saw the wrong date.
+  Give the shared part a tab, and an alias of that tab its own `day`
+  (`X21|X11`, Namaz of the White Nights).
 - A link to one tab of an entry is `/zikr/<slug>?tab=N`, N counted from 1
   as the reader shows the tabs; the reader's Share button and the web
   address bar write it for whichever tab is open.

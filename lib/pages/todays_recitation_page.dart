@@ -136,7 +136,8 @@ String todaysRecitationGroupLabel(
     ),
     TodaysRecitationKind.date => date(today.day),
     TodaysRecitationKind.month => l10n.todaysGroupMonth(
-      zikrMonthName(today.day.hijri.hMonth, l10n),
+      // As "MM-*" patterns count it: the new month's from its first Maghrib.
+      zikrMonthName((today.night ?? today.day).hijri.hMonth, l10n),
     ),
     TodaysRecitationKind.weekday => l10n.todaysGroupWeekday(
       weekdayName(today.day.weekday),

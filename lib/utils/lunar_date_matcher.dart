@@ -58,7 +58,9 @@ List<String> lunarPatternsFrom(Object? value) {
 /// - "MM-DD": Fixed date (e.g., "09-09" for 9th Zilhajj)
 /// - "MM-*": Any day within one lunar month (e.g., "09-*" for every day of
 ///   Ramazan) — use this for practices tied to a whole month rather than a
-///   single date.
+///   single date. The month runs from Maghrib to Maghrib: while a [night] is
+///   open its month counts, so Ramazan's begin on the eve of the 1st and
+///   Shaban's end with them.
 /// - "MM-*-D": Recurring weekly within one lunar month (e.g., "10-*-0" for
 ///   every Sunday of Zilqad)
 /// - "*-*-D": Recurring weekly in every lunar month (e.g., "*-*-5" for every
@@ -90,8 +92,21 @@ bool matchesLunarDatePattern(
     if (night == null) return false;
     return _matchesDatePattern(trimmed.substring(1), night);
   }
+  if (night != null) {
+    if (_wholeMonth.hasMatch(trimmed)) {
+      return _matchesDatePattern(trimmed, night);
+    }
+    // A month's Friday is over once the next month's first night begins.
+    if (_weekdayOfMonth.hasMatch(trimmed) &&
+        night.hijri.hMonth != day.hijri.hMonth) {
+      return false;
+    }
+  }
   return _matchesDatePattern(trimmed, day);
 }
+
+final RegExp _wholeMonth = RegExp(r'^\d+-\*$');
+final RegExp _weekdayOfMonth = RegExp(r'^\d+-\*-');
 
 bool _matchesDatePattern(String datePattern, LunarDay day) {
   final date = day.hijri;
@@ -201,8 +216,15 @@ Map<String, String> matchTodaysZikrPatterns(
     for (final pattern in lunarPatternsFrom(value['day'])) {
       if (!matchesLunarDatePattern(pattern, day: day, night: night)) continue;
       final best = matches[uid];
-      if (best == null ||
-          lunarPatternSpecificity(pattern) < lunarPatternSpecificity(best)) {
+      final difference = best == null
+          ? -1
+          : lunarPatternSpecificity(pattern) - lunarPatternSpecificity(best);
+      // Of two as specific, tonight's: Laylat al-Raghaib on its Thursday
+      // evening is the night's, not the day's that is over.
+      if (difference < 0 ||
+          (difference == 0 &&
+              pattern.startsWith('N') &&
+              !best!.startsWith('N'))) {
         matches[uid] = pattern;
       }
     }

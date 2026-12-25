@@ -204,12 +204,22 @@ Top to bottom, each section hidden when it has nothing to show:
    **TODAY** tag under the title, which may then wrap to two lines -
    occasion titles are long, and those nights are when Today is opened
    most (on the wide grid's cards the tag sits beside the glyph). Above Continue: it is opened about fifteen times as often
-   (usage counters, Nov-Dec 2026). Order (`todayPicks`): all of tonight's and
-   today's occasion; then every dua, ziyarat and munajat of the month,
-   the weekday and every day - what centres recite (Kumayl, Nudba,
-   Ziyarat Warith and Ashura) is never left off; then other aamal and
-   rites only to make six cards. Within an occasion the Duas, Ziyarats and
-   Munajat categories come before entries known by title alone. **See
+   (usage counters, Nov-Dec 2026). Order (`todayPicks`): tonight's and
+   today's occasion, up to eight cards each; then the month's best known,
+   up to six; then what centres recite that weekday and every day (Kumayl,
+   Nudba, Ziyarat Ashura and Warith: `homeRoutineRecitations`), the
+   every-day ones stepping aside when an occasion has a dua or ziyarat of
+   its own; the weekday's ziyarat last. Within each, the most sought
+   first: `recitationRank` (`lib/utils/recitation_ranking.dart`), which
+   Today's Recitations and the widgets share. From midnight to Fajr
+   suhoor's duas lead Ramazan's. **To redo the ranking**, before each
+   season: last year's opens by title over the month (GA4 `contentId`) and
+   the usage counters, checked against what Mafatih and duas.org give for
+   the date; then `test/today_occasions_test.dart`, which reads the real
+   index for every day from Rajab to Eid. **What ends when:** a month runs
+   Maghrib to Maghrib; a day's own aamal and duas (Umm Dawood, a day of
+   Ramazan's dua) go at its Maghrib and its ziyarats stay the evening
+   (without a location, until midnight). **See
    all** → Today's Recitations, shown only when Home leaves some of the
    day's recitations out. Moves on by itself at Maghrib and
    midnight; hidden when nothing is for today. From the tablet breakpoint

@@ -2,7 +2,7 @@ import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/data/uid_title_data.dart';
 import 'package:shia_companion/utils/lunar_date_matcher.dart';
 import 'package:shia_companion/utils/night_window.dart';
-import 'package:shia_companion/utils/quran_index.dart';
+import 'package:shia_companion/utils/recitation_ranking.dart';
 
 /// Today as the `day` patterns read it: the civil day with its Hijri date,
 /// and the night open right now (Maghrib to Fajr), if one is.
@@ -27,13 +27,15 @@ import 'package:shia_companion/utils/quran_index.dart';
 /// `assets/zikr.json` (see [matchesLunarDatePattern]) - occasions, whole
 /// months, weekdays ("*-*-5") and every-day recitations ("*-*") alike.
 ///
-/// Only canonical zikr entries carry a `day`; an alias ("<uid>|<target>")
-/// never does, so each recitation appears exactly once without any
-/// de-duplication here.
+/// A canonical zikr carries a `day`, and so may an alias that shows only some
+/// tabs of its target ("X19|X5", Dua Ya Man Arjuhu) - a recitation of its own.
+/// An alias of a whole zikr never does, so each recitation appears exactly
+/// once without any de-duplication here.
 ///
 /// Items are ordered most specific occasion first (a date or night, then a
 /// month, then a weekday, then every day - see [lunarPatternSpecificity]),
-/// and within that by each zikr's order value, surahs last.
+/// and within that the most sought first (see [recitationRank]), then by
+/// each zikr's order value.
 List<UidTitleData> buildTodaysRecitationItems({DateTime? now}) => [
   for (final group in buildTodaysRecitationGroups(now: now)) ...group.items,
 ];
@@ -77,21 +79,31 @@ List<TodaysRecitationGroup> buildTodaysRecitationGroups({DateTime? now}) {
     night: today.night,
   );
 
+  final dayIsOver = _isAfterMaghrib(now ?? DateTime.now());
   final byKind = <TodaysRecitationKind, List<UidTitleData>>{};
   matches.forEach((uid, pattern) {
     final title = items[uid];
     if (title is! String || title.trim().isEmpty) return;
-    byKind
-        .putIfAbsent(_kindOf(pattern), () => [])
-        .add(UidTitleData(uid, title));
+    final entry = UidTitleData(uid, title);
+    // Its fasts, prayers and duas end with the day at Maghrib; a ziyarat for
+    // whoever it marks is still recited that evening.
+    if (dayIsOver &&
+        _isForOneDay(pattern) &&
+        todayRecitationType(entry) != TodayRecitationType.ziyarat) {
+      return;
+    }
+    byKind.putIfAbsent(_kindOf(pattern), () => []).add(entry);
   });
 
+  // From midnight to Fajr the night open is the civil day's own.
+  final beforeDawn = today.night?.civilDate == today.day.civilDate;
+
   int compare(UidTitleData a, UidTitleData b) {
-    // Surahs after the occasion's duas, ziyarats and aamal, so Surah
-    // al-Kahf doesn't push Dua Nudba out of a widget's few rows.
-    final bySurah = (surahForUid(a.uid) == null ? 0 : 1)
-        .compareTo(surahForUid(b.uid) == null ? 0 : 1);
-    if (bySurah != 0) return bySurah;
+    final byRank = recitationRank(
+      a,
+      beforeDawn: beforeDawn,
+    ).compareTo(recitationRank(b, beforeDawn: beforeDawn));
+    if (byRank != 0) return byRank;
     final byOrder = getItemOrderValue(a.uid)
         .compareTo(getItemOrderValue(b.uid));
     if (byOrder != 0) return byOrder;
@@ -106,6 +118,25 @@ List<TodaysRecitationGroup> buildTodaysRecitationGroups({DateTime? now}) {
         TodaysRecitationGroup(kind, items..sort(compare)),
   ];
 }
+
+/// Whether [now] is past today's Maghrib and before midnight. Only where
+/// Maghrib is known: the night's clock fallback begins at 4 pm, too early to
+/// take Dua Arafah away.
+bool _isAfterMaghrib(DateTime now) {
+  final night = resolveKnownNightLunarDay(
+    now: now,
+    prayerTime: getPrayerTimeObject(),
+    latitude: lat,
+    longitude: long,
+    hijriDateOffsetDays: hijriOffsetInEffect,
+  );
+  return night != null && night.civilDate.isAfter(civilDateOf(now));
+}
+
+/// Whether [pattern] is for a day of one lunar month - "07-15", or "07-*-5",
+/// Rajab's Fridays - rather than a night, a whole month or a weekday all year.
+bool _isForOneDay(String pattern) =>
+    RegExp(r'^\d+-(\d+$|\*-)').hasMatch(pattern.trim());
 
 TodaysRecitationKind _kindOf(String pattern) =>
     switch (lunarPatternSpecificity(pattern)) {
