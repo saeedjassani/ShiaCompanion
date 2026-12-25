@@ -323,3 +323,6 @@ lib/l10n/app_localizations*.dart
 
 # Source maps from building functions/ (tsc sourceMap); only index.js is committed.
 functions/lib/*.map
+
+# Raw OpenStreetMap answers, web pages and feeds behind scripts/islamic_centers.
+scripts/islamic_centers/cache/
