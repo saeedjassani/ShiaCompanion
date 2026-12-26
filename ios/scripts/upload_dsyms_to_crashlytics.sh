@@ -33,15 +33,7 @@
 # With no argument it looks for the archive that `flutter build ipa` produces at
 # build/ios/archive/*.xcarchive.
 #
-# This project configures Codemagic through the Workflow Editor UI rather
-# than a codemagic.yaml, so add this as a Script step in the iOS workflow,
-# directly after the existing `flutter build ipa` step:
-#   Name:   Upload dSYMs to Crashlytics
-#   Script: sh "$CM_BUILD_DIR/ios/scripts/upload_dsyms_to_crashlytics.sh"
-#
-# It only needs the archive to already exist - it doesn't depend on signing
-# or publishing having run first, so it's safe to place right after the
-# build step regardless of what comes later in the workflow.
+# internal-testing.yml runs it after the TestFlight upload.
 
 set -euo pipefail
 
@@ -50,6 +42,8 @@ UPLOAD_SYMBOLS="${UPLOAD_SYMBOLS:-$REPO_ROOT/ios/Pods/FirebaseCrashlytics/upload
 GOOGLE_SERVICE_PLIST="${GOOGLE_SERVICE_PLIST:-$REPO_ROOT/ios/Runner/GoogleService-Info.plist}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 INITIAL_DELAY_SECONDS="${INITIAL_DELAY_SECONDS:-10}"
+# upload-symbols has no timeout of its own and has hung on CI before.
+ATTEMPT_TIMEOUT_SECONDS="${ATTEMPT_TIMEOUT_SECONDS:-300}"
 
 if [[ ! -x "$UPLOAD_SYMBOLS" ]]; then
   echo "error: upload-symbols not found at $UPLOAD_SYMBOLS." >&2
@@ -107,7 +101,8 @@ delay="$INITIAL_DELAY_SECONDS"
 attempt=1
 while true; do
   echo "==> Uploading to Crashlytics (attempt $attempt/$MAX_ATTEMPTS, synchronous)..."
-  if "$UPLOAD_SYMBOLS" \
+  # macOS has no `timeout`; perl's alarm survives the exec and ends it.
+  if perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$ATTEMPT_TIMEOUT_SECONDS" "$UPLOAD_SYMBOLS" \
     --google-service-plist "$GOOGLE_SERVICE_PLIST" \
     --platform ios \
     -- "${DSYMS[@]}"; then

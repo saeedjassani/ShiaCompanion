@@ -83,33 +83,14 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
-            // Obfuscated frames would make every release crash report
-            // unreadable, so the mapping file still gets uploaded - just not
-            // as part of this task graph. mappingFileUploadEnabled true wires
-            // uploadCrashlyticsMappingFileRelease as a dependency of assemble/
-            // bundleRelease, so a transient failure talking to Crashlytics'
-            // ingest endpoint (seen on Codemagic: "503 Service Unavailable")
-            // fails the whole release build over a step that has nothing to
-            // do with producing the APK/AAB.
-            //
-            // Confirmed the hard way: mappingFileUploadEnabled false does NOT
-            // just skip that automatic wiring - with this plugin version it
-            // stops uploadCrashlyticsMappingFileRelease from being registered
-            // at all ("Task 'uploadCrashlyticsMappingFileRelease' not found
-            // in root project 'android' and its subprojects"), so there was
-            // no task left for
-            // android/scripts/upload_crashlytics_mapping_with_retry.sh to run
-            // on its own afterwards. Gating on a project property instead:
-            // the default (no property passed) keeps it false so the normal
-            // `flutter build` step Codemagic/CI runs is never blocked by
-            // Crashlytics. Passing -PenableCrashlyticsMappingUpload=true -
-            // which only the retry script's own, separate `./gradlew
-            // uploadCrashlyticsMappingFileRelease` invocation does - flips it
-            // to true for just that invocation, so the task actually exists
-            // to run (with retries) after the build has already succeeded.
+            // Gives every release build its own mapping ID, which is what
+            // Crashlytics uses to find the build's mapping file. With this
+            // false the ID is all zeros and no mapping can ever be matched
+            // to the build (versions up to 4.5.0 shipped like that). It also
+            // wires the upload into assemble/bundleRelease, which is turned
+            // off below.
             firebaseCrashlytics {
-                mappingFileUploadEnabled project.hasProperty('enableCrashlyticsMappingUpload') &&
-                    project.property('enableCrashlyticsMappingUpload').toString().toBoolean()
+                mappingFileUploadEnabled true
             }
         }
         debug {
@@ -183,5 +164,15 @@ dependencies {
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// The mapping is uploaded after the build, by
+// android/scripts/upload_crashlytics_mapping_with_retry.sh, so that an error
+// from Crashlytics' server cannot fail the build, and so that CI builds nobody
+// installs don't upload one.
+tasks.configureEach { task ->
+    if (task.name == 'uploadCrashlyticsMappingFileRelease') {
+        task.enabled = false
     }
 }

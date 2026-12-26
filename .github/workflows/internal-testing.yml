@@ -201,6 +201,20 @@ jobs:
               "TestFlight once Apple finishes processing it, usually within 15 minutes."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # Last, so that a Crashlytics outage can't hold back a build. If it
+      # fails the job goes red with the build already uploaded: don't run the
+      # job again (that uploads another build), use the artifact below.
+      - name: Upload dSYMs to Crashlytics
+        id: symbols
+        run: ios/scripts/upload_dsyms_to_crashlytics.sh
+
+      - name: Keep the dSYMs Crashlytics didn't get
+        if: failure() && steps.symbols.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-dsyms-${{ env.APP_BUILD_NUMBER }}
+          path: build/ios/archive/Runner.xcarchive/dSYMs
+
   android:
     name: Build and upload to Play internal testing
     needs: prepare
@@ -298,6 +312,20 @@ jobs:
             echo "Built from \`$REF\` at $(git rev-parse --short HEAD). Internal testers" \
               "get it as an update from the Play Store, usually within minutes."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Last, so that a Crashlytics outage can't hold back a build. If it
+      # fails the job goes red with the build already uploaded: don't run the
+      # job again (that uploads another build), use the artifact below.
+      - name: Upload mapping to Crashlytics
+        id: symbols
+        run: android/scripts/upload_crashlytics_mapping_with_retry.sh
+
+      - name: Keep the bundle whose mapping Crashlytics didn't get
+        if: failure() && steps.symbols.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-bundle-${{ env.APP_BUILD_NUMBER }}
+          path: build/app/outputs/bundle/release/app-release.aab
 
   wear:
     name: Build and upload the Wear OS app to Play internal testing
