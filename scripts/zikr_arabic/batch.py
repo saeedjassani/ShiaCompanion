@@ -63,7 +63,8 @@ def pending(uids=None):
     for uid, path, s in arabic_strings(uids):
         new, changes = normalize_source(s)
         if new != s:
-            out[uid]['norm'] += sum(s.count(a) for a, _ in changes)
+            # A rule's label need not occur in the text, so count at least one.
+            out[uid]['norm'] += max(1, sum(s.count(a) for a, _ in changes))
         for ch in 'أإٴ':
             if ch in new:
                 out[uid]['review'] += new.count(ch)

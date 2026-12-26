@@ -85,7 +85,9 @@ dropped letters) and a bad one for *diacritic style* — those transcripts are
 simply less precise.
 
 **A hamza after the lam.** `ٱلأَرْضِ` becomes `الْاَرْضِ`: the article's lam takes
-a sukūn and the hamza keeps its vowel. Until 2026-12-25 the `لاَ -> لَا` rule
+a sukūn and the hamza keeps its vowel. Before a joining alif (forms VII, VIII
+and X, `اسم`, `ابن`) the lam takes a kasra and the alif stays bare instead:
+`الِاغْتِبَاطَ`. The authored text also has `الْاِسْتِغْفَارَ`; leave it. Until 2026-12-25 the `لاَ -> لَا` rule
 moved that vowel onto the lam (`الَارْضِ`, a different reading). A lam that is
 not the article's and has no vowel (`لأَمْرِكُمْ`, `لأَخْلَفَ`) may be li- or
 la-, so it is left as it is and counted under needs-review; the

@@ -132,12 +132,21 @@ def fix_lam_alif(s):
     return LAM_ALIF.sub(swap, s)
 
 # The article before a word that opens with a vowelled hamza: ٱلأَرْضِ, ٱلإِيمَانِ,
-# and ٱلاَرْضِ / الاَْرْضِ where the import already lost the hamza.
+# لِلأَرْضِ, and ٱلاَرْضِ / الاَْرْضِ where the import already lost the hamza.
 _NOT_IN_WORD = '(?<![\u0621-\u0652\u0670\u0671\uFB50])'
 _ANY_MARK = '[\u064B-\u0652\u0656\u0657\u0670]'
+_LETTER = '[\u0621-\u064A\u0679-\u06D3]'
 ARTICLE_LAM = re.compile(
-    _NOT_IN_WORD + '((?:[وفبك]' + _ANY_MARK + '?)?[اٱﭐ]\u064E?\u0644)'
-    '([أإا])(' + _ANY_MARK + '*)(?=((?:[\u0621-\u064A]' + _ANY_MARK + '*)+))')
+    _NOT_IN_WORD + '((?:[وف]' + _ANY_MARK + '?)?'
+    '(?:(?:[بك]' + _ANY_MARK + '?)?[اٱﭐ]\u064E?|\u0644\u0650?)\u0644)'
+    '([أإاٱ])(' + _ANY_MARK + '*)(?=((?:' + _LETTER + _ANY_MARK + '*)+))')
+# Nouns whose own alif is a joining one (forms VII, VIII, X; ism, ibn, ithnan).
+# After the article it is silent and the lam takes the kasra: الِاغْتِبَاط.
+# Matched on the letters after the alif, so إِنْعَام and إِنْسَان (hamzat al-qaṭʿ)
+# stay out: their long ا comes one letter sooner.
+WASL_NOUN = re.compile('^(?:ست|ن[^ا][^ا]ا.|[^ا]ت[^ا]ا.|[صض]ط|زد'
+                       '|سم(?:ه|ها|ك|ي|نا|هم)?$|بن(?:ة|ه|ها|ك|ي|نا|هم|ت.*)?$|ثن[اىي])')
+WASL_DOUBLED = re.compile('^[تدطذ]' + _ANY_MARK + '*\u0651')
 # وَالاَهُمْ "befriended them" is a verb, not وَ + the article.
 _WALA_SUFFIX = {'ه', 'ها', 'هم', 'هما', 'ك', 'كم', 'كما', 'ني', 'نا'}
 # Any other lam with no vowel of its own before a hamza. لأَمْرِكُمْ is li- but
@@ -155,6 +164,11 @@ def fix_article_lam(s):
         lam, alif, marks, rest = m.groups()
         vowels = [c for c in marks if c in FATHA + DAMMA + KASRA]
         if not vowels:
+            return m.group(0)
+        if KASRA in vowels and (WASL_NOUN.match(skeleton(rest))
+                                or WASL_DOUBLED.match(rest)):
+            return lam + KASRA + 'ا'
+        if alif == 'ٱ':
             return m.group(0)
         if (alif == 'ا' and lam[0] in 'وف' and 'ٱ' not in lam
                 and skeleton(rest) in _WALA_SUFFIX):

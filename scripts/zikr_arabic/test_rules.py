@@ -23,6 +23,23 @@ class Normalize(unittest.TestCase):
         self.check('وَٱلأَخُ', 'وَالْاَخُ')
         self.check('الاَْوَّلُ', 'الْاَوَّلُ')
 
+    def test_article_before_a_joining_alif_takes_a_kasra(self):
+        self.check('وَٱلاِغْتِبَاطَ', 'وَالِاغْتِبَاطَ')
+        self.check('ٱلإِهْتِمَامِ', 'الِاهْتِمَامِ')
+        self.check('ٱلٱِسْتِقْلاَلِ', 'الِاسْتِقْلَالِ')
+        self.check('ٱلإِنْطِمَاسِ', 'الِانْطِمَاسِ')
+        self.check('بِٱلاِسْمِ', 'بِالِاسْمِ')
+        self.check('ٱلإِنْعَامِ', 'الْاِنْعَامِ')
+        self.check('وَٱلإِنْسِ', 'وَالْاِنْسِ')
+        self.check('ٱلإِسْلاَمِ', 'الْاِسْلَامِ')
+        self.check('ٱلأَنْبِيَاءِ', 'الْاَنْبِيَاءِ')
+
+    def test_other_prefixes_and_letterforms(self):
+        self.check('لِلأَرْضِ', 'لِلْاَرْضِ')
+        self.check('وَبِالاَسْمَاءِ', 'وَبِالْاَسْمَاءِ')
+        self.check('الاَیَّامِ', 'الْاَیَّامِ')
+        self.check('لِلَّهِ', 'لِلَّهِ')
+
     def test_lam_alif_that_is_not_the_article(self):
         self.check('وَلاَ', 'وَلَا')
         self.check('إِلاَّ', 'اِلَّا')
@@ -48,6 +65,10 @@ class Normalize(unittest.TestCase):
 class Silah(unittest.TestCase):
     def test_marks_the_pronoun(self):
         self.assertEqual(apply_to_text('بِهِ مِنْ لَهُ وَ'), 'بِهٖ مِنْ لَهٗ وَ')
+
+    def test_root_ha_is_not_a_pronoun(self):
+        for word in ('تَتَشَابَهُ', 'يَجْبَهُ', 'يَفْقَهُ', 'فَيُنَبِّهُ'):
+            self.assertEqual(apply_to_text(word + ' مِنْ'), word + ' مِنْ')
 
     def test_only_where_the_rule_applies(self):
         self.assertEqual(apply_to_text('لَهُ وَلَهُمْ'), 'لَهٗ وَلَهُمْ')
