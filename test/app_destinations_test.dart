@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/navigation/app_destinations.dart';
 import 'package:shia_companion/navigation/home_menu.dart';
+import 'package:shia_companion/data/whats_new_notes.dart';
+import 'package:shia_companion/services/whats_new_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 
 void main() {
@@ -52,6 +54,14 @@ void main() {
     }
     for (final query in ['azan', 'qibla', 'quran', 'settings', 'theme']) {
       expect(find(query).first, first[query], reason: query);
+    }
+  });
+
+  test("What's new is found with or without its apostrophe", () {
+    WhatsNewService.debugCurrentBuild = whatsNewNotes.last.buildNumber;
+    addTearDown(() => WhatsNewService.debugCurrentBuild = 0);
+    for (final query in ["what's new", 'whats new']) {
+      expect(find(query), contains('whats_new'), reason: query);
     }
   });
 

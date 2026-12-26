@@ -421,7 +421,7 @@ List<AppDestination> _settings() => [
       'whats_new',
       (l10n) => l10n.whatsNewTitle,
       OutlineGlyph.info,
-      keywords: const ['updates', 'release notes'],
+      keywords: const ['whats new', 'updates', 'release notes'],
       open: (context) => pushPageRoute(context, const WhatsNewPage()),
     ),
   AppDestination._setting(
