@@ -1,86 +1,82 @@
 #!/usr/bin/env bash
 #
-# Upload the release R8/ProGuard mapping file to Firebase Crashlytics,
-# retrying on failure, so a transient error from Crashlytics' ingest
-# endpoint doesn't take the whole CI build down with it.
+# Upload a release bundle's R8 mapping to Firebase Crashlytics, retrying on
+# failure. Without it, Kotlin and Java frames in crash reports read as "qe2.r"
+# instead of the real class and method.
 #
-# WHY THIS EXISTS
-# ----------------
-# android/app/build.gradle turns minifyEnabled/shrinkResources on for the
-# release build, so crash reports need a mapping-file upload to stay
-# readable. The Crashlytics Gradle plugin's mappingFileUploadEnabled flag
-# would wire uploadCrashlyticsMappingFileRelease as a dependency of
-# assembleRelease/bundleRelease, so any hiccup talking to Crashlytics fails
-# the whole release build - which is what happened on Codemagic:
+# Crashlytics finds a build's mapping by an ID compiled into the app, so both
+# the ID and the mapping are read out of the bundle being shipped. Running
+# Gradle's own upload task afterwards isn't safe: it can produce a new ID that
+# the shipped bundle doesn't have.
 #
-#   Execution failed for task ':app:uploadCrashlyticsMappingFileRelease'.
-#   > java.io.IOException: Unknown error while sending file, check network
-#     [.../mapping-tmp/....gz; response: 503 HTTP/1.1 503 Service Unavailable]
-#
-# That 503 is Crashlytics' server, not this build: the same commit that
-# turned minification on has had this exact task succeed repeatedly on
-# GitHub Actions' CI, so the fix is not to change what gets uploaded but to
-# stop a flaky upload from blocking the build that produces the APK/AAB.
-#
-# mappingFileUploadEnabled defaults to false (build.gradle), which was
-# meant to only stop AGP from wiring the task in automatically - but with
-# the Crashlytics Gradle plugin version this project uses, disabling it
-# stops uploadCrashlyticsMappingFileRelease from being *registered* at all:
-#
-#   Task 'uploadCrashlyticsMappingFileRelease' not found in root project
-#   'android' and its subprojects.
-#
-# So this script cannot just run that task name against the default
-# config - it has to flip mappingFileUploadEnabled back to true for its own
-# invocation only, via the enableCrashlyticsMappingUpload project property
-# build.gradle reads. Passing it here doesn't affect anyone else's build:
-# nothing else in CI or locally sets that property, so `flutter build` and
-# any plain `./gradlew assembleRelease`/`bundleRelease` still see the
-# property absent, mappingFileUploadEnabled still false, and the task still
-# never gets wired into (or able to fail) the build that produces the
-# APK/AAB. This script runs after that build has already succeeded, with
-# retries, so an occasional 503 costs a few extra seconds instead of a
-# failed build.
-#
-# USAGE (from the repo root)
-#   android/scripts/upload_crashlytics_mapping_with_retry.sh
-#
-# This project configures Codemagic through the Workflow Editor UI rather
-# than a codemagic.yaml, so add this as a Script step in the Android
-# workflow, directly after the existing build step:
-#   Name:   Upload Crashlytics mapping file
-#   Script: sh "$CM_BUILD_DIR/android/scripts/upload_crashlytics_mapping_with_retry.sh"
+# USAGE (from the repo root, after `flutter build appbundle --release`)
+#   android/scripts/upload_crashlytics_mapping_with_retry.sh [path/to/app.aab]
 
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+BUNDLE="${1:-$REPO_ROOT/build/app/outputs/bundle/release/app-release.aab}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 INITIAL_DELAY_SECONDS="${INITIAL_DELAY_SECONDS:-10}"
+PACKAGE=com.developer110.shiacompanion
+MAPPING_ENTRY=BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
 
-if [[ ! -f "$REPO_ROOT/android/gradlew" ]]; then
-  echo "error: $REPO_ROOT/android/gradlew not found." >&2
+fail() {
+  echo "error: $*" >&2
   exit 1
-fi
+}
 
-cd "$REPO_ROOT/android"
+[[ -f "$BUNDLE" ]] || fail "no bundle at $BUNDLE."
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# The Crashlytics Gradle plugin's own uploader, which the build has already
+# downloaded into Gradle's cache.
+version=$(sed -n 's/.*"com.google.firebase.crashlytics" version "\([^"]*\)".*/\1/p' \
+  "$REPO_ROOT/android/settings.gradle")
+jar=$(find "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2" \
+  -name "firebase-crashlytics-buildtools-$version.jar" -print -quit)
+[[ -n "$jar" ]] || fail "firebase-crashlytics-buildtools $version isn't in Gradle's cache; build the app first."
+
+read -r app_id mapping_id < <(python3 -I - "$BUNDLE" "$PACKAGE" \
+  "$REPO_ROOT/android/app/google-services.json" <<'PY'
+import json, re, sys, zipfile
+
+bundle, package, services = sys.argv[1:]
+app_id = next(
+    c["client_info"]["mobilesdk_app_id"]
+    for c in json.load(open(services))["client"]
+    if c["client_info"]["android_client_info"]["package_name"] == package
+)
+resources = zipfile.ZipFile(bundle).read("base/resources.pb")
+found = re.search(
+    rb"com\.google\.firebase\.crashlytics\.mapping_file_id.{0,64}?([0-9a-f]{32})",
+    resources,
+    re.S,
+)
+print(app_id, found.group(1).decode() if found else "none")
+PY
+)
+[[ "$mapping_id" != none ]] || fail "the bundle has no Crashlytics mapping ID."
+[[ "$mapping_id" != 00000000000000000000000000000000 ]] ||
+  fail "the bundle's mapping ID is blank, so Crashlytics can't match a mapping to it. Check mappingFileUploadEnabled in android/app/build.gradle."
+
+unzip -p "$BUNDLE" "$MAPPING_ENTRY" > "$work/mapping.txt" ||
+  fail "the bundle has no R8 mapping."
 
 delay="$INITIAL_DELAY_SECONDS"
 attempt=1
 while true; do
-  echo "==> Uploading Crashlytics mapping file (attempt $attempt/$MAX_ATTEMPTS)..."
-  if ./gradlew uploadCrashlyticsMappingFileRelease -PenableCrashlyticsMappingUpload=true; then
-    echo "==> Crashlytics mapping file uploaded."
+  echo "==> Uploading mapping $mapping_id to Crashlytics (attempt $attempt/$MAX_ATTEMPTS)..."
+  # The uploader keeps its scratch files in the current directory.
+  if (cd "$work" && java -jar "$jar" -googleAppId "$app_id" \
+    -mappingFileId "$mapping_id" -uploadMappingFile "$work/mapping.txt"); then
+    echo "==> Crashlytics mapping uploaded."
     exit 0
   fi
-
-  if [[ "$attempt" -ge "$MAX_ATTEMPTS" ]]; then
-    echo "error: mapping file upload failed after $MAX_ATTEMPTS attempts." >&2
-    echo "       Release crash reports will show obfuscated frames until this" >&2
-    echo "       is uploaded (re-run this script, or 'cd android && ./gradlew" >&2
-    echo "       uploadCrashlyticsMappingFileRelease' manually)." >&2
-    exit 1
-  fi
-
+  [[ "$attempt" -lt "$MAX_ATTEMPTS" ]] ||
+    fail "mapping upload failed after $MAX_ATTEMPTS attempts. Run this script again with the same bundle."
   echo "==> Upload failed, retrying in ${delay}s..."
   sleep "$delay"
   delay=$((delay * 2))

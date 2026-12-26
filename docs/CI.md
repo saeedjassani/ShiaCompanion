@@ -414,6 +414,28 @@ It signs and uploads with the Codemagic CLI tools, the same ones Codemagic's
 machines use. Since this repository is public, GitHub doesn't charge for its
 macOS minutes.
 
+### Crash symbols
+
+Crash reports are only readable if Crashlytics has the build's symbols, so the
+last step of each phone job sends them:
+
+- **Android:** `android/scripts/upload_crashlytics_mapping_with_retry.sh` sends
+  the R8 mapping, under the mapping ID compiled into the bundle. The Gradle
+  plugin only compiles in a real ID while `mappingFileUploadEnabled` is true;
+  up to 4.5.0 (148) it was false, so those builds' Kotlin and Java frames
+  stay scrambled in Crashlytics. Play has their mappings (App bundle explorer
+  → the version → Downloads) for `retrace`.
+- **iOS:** the archive's build phase sends the dSYMs, and
+  `ios/scripts/upload_dsyms_to_crashlytics.sh` sends them again with retries.
+
+If that step fails, the build is already in the store's testing track. Don't
+run the job again; download the artifact it kept and run the same script with
+its path.
+
+Play gets the mapping and native symbols inside the bundle. It still warns that
+the watch app has no debug symbols: its one native library,
+`libandroidx.graphics.path.so`, comes from Google without any.
+
 ### Going back to the store version
 
 - **iOS:** reinstall from the App Store, which replaces the TestFlight build.
