@@ -446,7 +446,7 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | App text scale | `scale` |
 | Playback or scroll speed | `speed` |
 | Calendar tradition | `tradition` |
-| Country | `country` |
+| Chosen city country | `country` |
 | Search result count | `result_count` |
 | Notification kind | `kind` |
 | Permission | `permission` |
