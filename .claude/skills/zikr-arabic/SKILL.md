@@ -84,6 +84,19 @@ build a small HTML page with the fonts embedded, screenshot it headless, read it
 dropped letters) and a bad one for *diacritic style* — those transcripts are
 simply less precise.
 
+**A hamza after the lam.** `ٱلأَرْضِ` becomes `الْاَرْضِ`: the article's lam takes
+a sukūn and the hamza keeps its vowel. Before a joining alif (forms VII, VIII
+and X, `اسم`, `ابن`) the lam takes a kasra and the alif stays bare instead:
+`الِاغْتِبَاطَ`. The authored text also has `الْاِسْتِغْفَارَ`; leave it. Until 2026-12-25 the `لاَ -> لَا` rule
+moved that vowel onto the lam (`الَارْضِ`, a different reading). A lam that is
+not the article's and has no vowel (`لأَمْرِكُمْ`, `لأَخْلَفَ`) may be li- or
+la-, so it is left as it is and counted under needs-review; the
+transliteration line under the verse settles it.
+
+`python3 -I scripts/zikr_arabic/test_rules.py` holds the words these rules have
+got wrong before. Run it after changing `corpus.py`, `silah.py` or
+`rules.json`, and add to it.
+
 ### ṣilah al-hā'
 
 The pronoun suffix `ه` ("his/its") takes `هٗ`/`هٖ` when the letter before it
@@ -157,6 +170,14 @@ and worse on classical du'a vocabulary. Over ~400k letters that is thousands of
 silent errors in text people recite, replacing a hand-authored corpus that is
 already ~94% complete. Fill the enumerated gaps instead — there are only a few
 hundred distinct words, which fits on a review sheet.
+
+**The transliteration is the evidence.** Some duas.org imports dropped the
+hamza *and* its vowel throughout (`انْتَ`, `اسْالُكَ`, `الامْرِ`), and
+`vowelgap.py` misses those behind a proclitic (`وَانْتَ`) or the article. In
+the 2026-12-25 batch each was filled only where the line below spells the vowel
+(`anta`), the word is a true qaṭʿ and the corpus spells it so elsewhere. The
+transliteration alone is not enough: it cannot tell `وَاجْعَلْ` (waṣl) from
+`وَاَنْتَ`, so read the list of words before applying it.
 
 ## Known gaps, not yet resolved
 

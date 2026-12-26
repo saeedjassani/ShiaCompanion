@@ -63,7 +63,8 @@ def pending(uids=None):
     for uid, path, s in arabic_strings(uids):
         new, changes = normalize_source(s)
         if new != s:
-            out[uid]['norm'] += sum(s.count(a) for a, _ in changes)
+            # A rule's label need not occur in the text, so count at least one.
+            out[uid]['norm'] += max(1, sum(s.count(a) for a, _ in changes))
         for ch in 'أإٴ':
             if ch in new:
                 out[uid]['review'] += new.count(ch)
@@ -89,8 +90,10 @@ def cmd_next(n=10):
     contiguous stretch someone can actually read end to end."""
     led, t = load_ledger(), titles()
     p = pending()
+    # The ledger only hides what a human still has to decide. An applied zikr
+    # with mechanical work left was edited or restored again since.
     cand = [(u, c) for u, c in sorted(p.items(), key=lambda x: uid_key(x[0]))
-            if led.get(u, {}).get('state') != 'applied']
+            if led.get(u, {}).get('state') != 'applied' or c['norm'] or c['silah']]
     batch = cand[:n]
     if not batch:
         print('nothing outstanding')

@@ -40,6 +40,7 @@ EXCLUDE_SKELETON = {
     'هذه', 'هذهي', 'هذهه',
     'تولاه', 'استكلاه', 'استولاه',
     'يرضه',
+    'تتشابه', 'يتشابه', 'تشابه', 'يجبه', 'يفقه', 'ينبه', 'فينبه',
 }
 
 def is_pronoun_suffix(sk):
@@ -101,13 +102,15 @@ def classify(line, m, nextline=''):
 def scan_text(text):
     """Yield every pronoun-suffix hā in one string."""
     lines = text.split('\n')
+    start = 0
     for li, line in enumerate(lines):
+        offset, start = start, start + len(line) + 1
         nl = next((lines[k] for k in range(li + 1, min(li + 4, len(lines)))
                    if AR.search(lines[k])), '')
         for m in PAT.finditer(line):
             c = classify(line, m, nl)
             if c and is_pronoun_suffix(skeleton(c['word'])):
-                c.update(line=line)
+                c.update(line=line, pos=offset + m.start(2))
                 yield c
 
 def scan(uids=None):
@@ -131,10 +134,15 @@ def apply_to_text(text):
     """Apply every silah fix to one string and return the result. Must run on
     text that source normalization has ALREADY been applied to: computing the
     fixes on raw text and replacing into normalized text loses every fix on a
-    word both passes touch (إِحْسَانَهُ -> اِحْسَانَهُ no longer matches)."""
+    word both passes touch (إِحْسَانَهُ -> اِحْسَانَهُ no longer matches).
+
+    Only the mark at each fix's own position is swapped. Replacing the word
+    throughout the text would also rewrite the same letters where the rule
+    forbids it: لَهُمْ -> لَهٗمْ, and لَهُ الْمُلْكُ before hamzat al-wasl."""
+    out = list(text)
     for r in fixes_in_text(text):
-        text = text.replace(r['before'], r['after'])
-    return text
+        out[r['pos']] = SWAP[r['mark']]
+    return ''.join(out)
 
 def fixes_in_text(text):
     for r in scan_text(text):

@@ -131,9 +131,67 @@ def fix_lam_alif(s):
         return '\u0644' + ordered + '\u0627'
     return LAM_ALIF.sub(swap, s)
 
+# The article before a word that opens with a vowelled hamza: ٱلأَرْضِ, ٱلإِيمَانِ,
+# لِلأَرْضِ, and ٱلاَرْضِ / الاَْرْضِ where the import already lost the hamza.
+_NOT_IN_WORD = '(?<![\u0621-\u0652\u0670\u0671\uFB50])'
+_ANY_MARK = '[\u064B-\u0652\u0656\u0657\u0670]'
+_LETTER = '[\u0621-\u064A\u0679-\u06D3]'
+ARTICLE_LAM = re.compile(
+    _NOT_IN_WORD + '((?:[وف]' + _ANY_MARK + '?)?'
+    '(?:(?:[بك]' + _ANY_MARK + '?)?[اٱﭐ]\u064E?|\u0644\u0650?)\u0644)'
+    '([أإاٱ])(' + _ANY_MARK + '*)(?=((?:' + _LETTER + _ANY_MARK + '*)+))')
+# Nouns whose own alif is a joining one (forms VII, VIII, X; ism, ibn, ithnan).
+# After the article it is silent and the lam takes the kasra: الِاغْتِبَاط.
+# Matched on the letters after the alif, so إِنْعَام and إِنْسَان (hamzat al-qaṭʿ)
+# stay out: their long ا comes one letter sooner.
+WASL_NOUN = re.compile('^(?:ست|ن[^ا][^ا]ا.|[^ا]ت[^ا]ا.|[صض]ط|زد'
+                       '|سم(?:ه|ها|ك|ي|نا|هم)?$|بن(?:ة|ه|ها|ك|ي|نا|هم|ت.*)?$|ثن[اىي])')
+WASL_DOUBLED = re.compile('^[تدطذ]' + _ANY_MARK + '*\u0651')
+# وَالاَهُمْ "befriended them" is a verb, not وَ + the article.
+_WALA_SUFFIX = {'ه', 'ها', 'هم', 'هما', 'ك', 'كم', 'كما', 'ني', 'نا'}
+# Any other lam with no vowel of its own before a hamza. لأَمْرِكُمْ is li- but
+# لأَخْلَفَ is la-, so the lam's vowel is a reading, not a spelling.
+OPEN_LAM_HAMZA = re.compile('(?<=\u0644)[أإ]')
+_HELD = {'أ': '\uFFF0', 'إ': '\uFFF1'}
+REPEATED_MARK = re.compile('([\u064B-\u0652\u0670])\\1+')
+FATHA_AND_TANWEEN = re.compile('ا(?:\u064E\u064B|\u064B\u064E)')
+
+def fix_article_lam(s):
+    """ٱلأَرْضِ -> ٱلْأَرْضِ: the lam of the article takes a sukun and the hamza
+    keeps its vowel. Without this fix_lam_alif moves that vowel onto the lam
+    and writes الَارْضِ, a different reading."""
+    def mark(m):
+        lam, alif, marks, rest = m.groups()
+        vowels = [c for c in marks if c in FATHA + DAMMA + KASRA]
+        if not vowels:
+            return m.group(0)
+        if KASRA in vowels and (WASL_NOUN.match(skeleton(rest))
+                                or WASL_DOUBLED.match(rest)):
+            return lam + KASRA + 'ا'
+        if alif == 'ٱ':
+            return m.group(0)
+        if (alif == 'ا' and lam[0] in 'وف' and 'ٱ' not in lam
+                and skeleton(rest) in _WALA_SUFFIX):
+            return m.group(0)
+        return lam + SUKUN + alif + marks.replace(SUKUN, '')
+    return ARTICLE_LAM.sub(mark, s)
+
 def normalize_source(s):
-    """Apply the source-normalization rules. Returns (new_string, [(old,new),...])."""
+    """Apply the source-normalization rules. Returns (new_string, [(old,new),...]).
+
+    A hamza after an unvowelled lam (لأَمْرِ) is left as it is, so it is counted
+    with the other أ/إ that need a human decision."""
     changes = []
+    fixed = REPEATED_MARK.sub(r'\1', s)
+    if fixed != s:
+        changes.append(('ََ', 'َ')); s = fixed
+    fixed = FATHA_AND_TANWEEN.sub('اً', s)
+    if fixed != s:
+        changes.append(('اًَ', 'اً')); s = fixed
+    fixed = fix_article_lam(s)
+    if fixed != s:
+        changes.append(('ٱلأَ', 'الْاَ')); s = fixed
+    s = OPEN_LAM_HAMZA.sub(lambda m: _HELD[m.group(0)], s)
     for a, b in _clean(RULES['source_normalization']['sequence']).items():
         if a in s:
             changes.append((a, b)); s = s.replace(a, b)
@@ -143,4 +201,6 @@ def normalize_source(s):
     fixed = fix_lam_alif(s)
     if fixed != s:
         changes.append(('لاَ', 'لَا')); s = fixed
+    for hamza, held in _HELD.items():
+        s = s.replace(held, hamza)
     return s, changes
