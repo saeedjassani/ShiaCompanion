@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shia_companion/data/universal_data.dart';
 import 'package:shia_companion/models/azaan_option.dart';
 import 'package:shia_companion/services/analytics_service.dart';
+import 'package:shia_companion/services/analytics_user_properties.dart';
 import 'package:shia_companion/services/azan_playback_service.dart';
 import 'package:shia_companion/services/city_repository.dart';
 import 'package:shia_companion/services/home_screen_widget_service.dart';
@@ -629,6 +630,14 @@ Future<bool> initializeLocation({
     // skipped the location step in setup has said no for now.
     if (permissionStatus == LocationPermission.denied && context != null) {
       permissionStatus = await Geolocator.requestPermission();
+      unawaited(
+        AnalyticsService.permissionResult('location', switch (permissionStatus) {
+          LocationPermission.whileInUse ||
+          LocationPermission.always => 'granted',
+          LocationPermission.deniedForever => 'denied_forever',
+          _ => 'denied',
+        }),
+      );
     }
 
     if (permissionStatus == LocationPermission.denied ||
@@ -1722,6 +1731,19 @@ String? prayerNameForNotificationId(int id) {
 bool isZikrReminderNotificationResponse(NotificationResponse response) =>
     response.payload?.startsWith(ZikrReminderService.payloadPrefix) ?? false;
 
+/// Which of the app's notifications [response] was, for analytics.
+@visibleForTesting
+String notificationKind(NotificationResponse response) {
+  if (isZikrReminderNotificationResponse(response)) return 'zikr_reminder';
+  if (EventNotificationService.eventDateOfPayload(response.payload) != null) {
+    return 'event';
+  }
+  final id = response.id;
+  return id != null && prayerNameForNotificationId(id) != null
+      ? 'prayer'
+      : 'other';
+}
+
 /// Starts the full Azan when a tapped notification was for a prayer whose
 /// chosen sound is Full Azan or Custom Audio.
 ///
@@ -1743,6 +1765,8 @@ Future<void> handlePrayerNotificationResponse(
   // Once is enough - and a later resume must not replay an Azan the reader
   // has already stopped.
   if (!markNotificationTapHandled(response)) return;
+  // A no-op in the background isolate, which has no Firebase.
+  unawaited(AnalyticsService.notificationOpened(notificationKind(response)));
   if (isZikrReminderNotificationResponse(response)) {
     await _openZikrReminderNotification(
       response.payload!.substring(ZikrReminderService.payloadPrefix.length),
@@ -2094,7 +2118,7 @@ Future<void> requestNotificationPermissions() async {
       ?.resolvePlatformSpecificImplementation<
         IOSFlutterLocalNotificationsPlugin
       >();
-  await iosImplementation?.requestPermissions(
+  final iosAllowed = await iosImplementation?.requestPermissions(
     alert: true,
     badge: true,
     sound: true,
@@ -2104,7 +2128,18 @@ Future<void> requestNotificationPermissions() async {
       ?.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
       >();
-  await androidImplementation?.requestNotificationsPermission();
+  final androidAllowed = await androidImplementation
+      ?.requestNotificationsPermission();
+
+  final allowed = iosAllowed ?? androidAllowed;
+  if (allowed == null) return;
+  AnalyticsUserProperties.setPermissions(notifications: allowed);
+  unawaited(
+    AnalyticsService.permissionResult(
+      'notifications',
+      allowed ? 'granted' : 'denied',
+    ),
+  );
 }
 
 Future<bool> requestExactPrayerAlarmPermissionIfNeeded() async {
@@ -2124,6 +2159,15 @@ Future<bool> requestExactPrayerAlarmPermissionIfNeeded() async {
 
   canScheduleExactPrayerNotifications =
       await androidImplementation.requestExactAlarmsPermission() ?? false;
+  AnalyticsUserProperties.setPermissions(
+    exactAlarms: canScheduleExactPrayerNotifications,
+  );
+  unawaited(
+    AnalyticsService.permissionResult(
+      'exact_alarms',
+      canScheduleExactPrayerNotifications ? 'granted' : 'denied',
+    ),
+  );
   return canScheduleExactPrayerNotifications;
 }
 

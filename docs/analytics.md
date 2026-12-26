@@ -57,7 +57,10 @@ nearly all of the "Delete Account Page" and "Deep Link Not Found Page" counts.
 | `library_view` | `ChapterPage`, book taps | `book_uid`, `book_title`, `chapter_uid` |
 | `stream_view` | live streaming taps | `stream_title`, `link` |
 | `feature_use` | everywhere below | `feature`, plus per-feature extras |
-| `search` | `SearchPage`, once per settled query | `search_term` |
+| `search` | `SearchPage`, once per settled query | `search_term`, `result_count` (`0`, `1-5`, `6-20`, `21+`) |
+
+Searches that found nothing are `search` events with `result_count` = `0`:
+the terms are what readers want and the app doesn't have.
 
 ### `feature_use` values
 
@@ -107,6 +110,16 @@ calendar, `qibla_target_changed` (+`target`), `city_chosen`
 there, and `city_nudge_answered` (+`answer`: `still_there` or `change_city`)
 for the Home card's "Still in X?" when the phone's time zone no longer
 matches the chosen city's.
+
+`notification_opened` (+`kind`: `prayer`, `event`, `zikr_reminder` or
+`other`) is a tap on one of the app's notifications.
+`permission_result` (+`permission`: `notifications`, `exact_alarms` or
+`location`; +`permission_status`: `granted`, `denied` or, for location,
+`denied_forever`) is the OS's answer when asked, GA4 only. It is sent when the
+answer differs from the last one recorded on the device, because
+notifications are "asked" for on every launch that has something to schedule;
+so the first release with it reports the standing answer of existing installs
+once.
 
 `azan_played` is Play Azan on the Azan page. Before 2026-12 that was
 `home_menu_play_azan`, which since counts opening the Azan page (on the web
@@ -208,6 +221,41 @@ This only counts a *tap*. It says nothing about how many people have a widget
 sitting on their home screen without ever tapping it — that would need native
 code (`onEnabled` / `onDeleted` on Android; nothing comparably reliable exists
 on iOS) and is deliberately out of scope here.
+
+## Settings: user properties
+
+A `*_toggled` or `*_changed` event says someone moved a setting, not what it
+is set to. `AnalyticsUserProperties`
+(`lib/services/analytics_user_properties.dart`) reports the current value of
+each as a GA4 user property, which GA4 stamps on every later event: so both
+"how many people have transliteration on" and "how many zikrs are opened with
+it on" are one report.
+
+| User property | Values |
+|---|---|
+| `show_translation`, `show_transliteration`, `focus_mode` | `on`, `off` |
+| `translation_language`, `app_language` | the code in effect: `en`, `ur`, `fa`, `ar`, `gu`, `fr` |
+| `arabic_font` | `Qalam`, `Scheherazade` |
+| `arabic_text_size` | rounded font size, `32` by default |
+| `app_text_size` | percent, `100` by default |
+| `azan` | `on` when any prayer notifies, else `off` |
+| `azan_prayers` | how many do, `0` to `8` |
+| `azan_sound` | the sound's id, `mixed` when prayers differ, `none` when off |
+| `prayer_method` | `automatic` or the method's id |
+| `hijri_dates` | `automatic` or `adjusted_<days>` |
+| `theme_mode` | `system`, `light`, `dark` |
+| `signed_in` | `yes`, `no` |
+| `notifications_allowed` | `yes`, `no`: what the OS allows (iOS says `no` before it has asked too) |
+| `exact_alarms_allowed` | `yes`, `no`; Android only |
+
+`AnalyticsService` compares them with what it last sent before every GA4
+event and sends the changed ones first, so a setting never has to report
+itself. To add one, add it to `AnalyticsUserProperties.current` and register
+it in GA4 (below). The web sends no Azan or permission properties.
+
+They are not on the in-app dashboard, whose counters are events, not people.
+Compare settings within app versions that have them: older versions show as
+`(not set)`.
 
 ## Features used, grouped
 
@@ -389,7 +437,26 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Setup step | `step` |
 | Azan opt-in choice | `choice` |
 
-The cap is 50 event-scoped dimensions, so there is plenty of headroom.
+| Setting on or off | `enabled` |
+| Language | `language` |
+| Theme mode | `theme_mode` |
+| Theme palette | `theme_palette` |
+| Arabic font | `font` |
+| Azan sound | `sound_id` |
+| App text scale | `scale` |
+| Playback or scroll speed | `speed` |
+| Calendar tradition | `tradition` |
+| Country | `country` |
+| Search result count | `result_count` |
+| Notification kind | `kind` |
+| Permission | `permission` |
+| Permission status | `permission_status` |
+
+And with scope **User**, one per property in
+[Settings: user properties](#settings-user-properties), the dimension named
+like the property.
+
+The caps are 50 event-scoped and 25 user-scoped dimensions.
 Registration is **not** retroactive — data only appears from the day you create
 each dimension, which is the argument for doing it before the next release
 rather than after.

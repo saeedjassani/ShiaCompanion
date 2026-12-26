@@ -251,7 +251,11 @@ class _SearchPageState extends State<SearchPage> {
     _remember(term);
     if (!isNewSearchTerm(previous: _recordedTerm, term: term)) return;
     _recordedTerm = term;
-    unawaited(AnalyticsService.search(term));
+    final results =
+        _results(term).length +
+        searchAppDestinations(term).length +
+        (_verseQuery(term) == null ? 0 : 1);
+    unawaited(AnalyticsService.search(term, results: results));
   }
 
   /// Puts [term] first among the recent searches. A search it refines

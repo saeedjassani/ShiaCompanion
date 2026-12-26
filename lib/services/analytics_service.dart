@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../constants.dart' show items;
+import '../utils/shared_preferences.dart';
+import 'analytics_user_properties.dart';
 
 /// Two sinks behind one call site.
 ///
@@ -86,7 +88,7 @@ class AnalyticsService {
       await WidgetsBinding.instance.endOfFrame;
       await Future<void>.delayed(const Duration(seconds: 5));
     }
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logScreenView(
         screenName: screenName,
         screenClass: screenName,
@@ -116,7 +118,7 @@ class AnalyticsService {
     if (canonicalUid.isEmpty) return;
     title = _zikrTitle(canonicalUid, title);
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'zikr_view',
         parameters: {
@@ -128,7 +130,7 @@ class AnalyticsService {
     );
     // select_content stays because GA4 gives it a built-in report, and it is
     // free now that it fires from one place with a stable id.
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logSelectContent(
         contentType: 'zikr',
         itemId: canonicalUid,
@@ -189,7 +191,7 @@ class AnalyticsService {
     if (canonicalUid.isEmpty) return;
     title = _zikrTitle(canonicalUid, title);
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'zikr_completed',
         parameters: {'zikr_uid': canonicalUid, 'zikr_title': title},
@@ -212,7 +214,7 @@ class AnalyticsService {
     if (canonicalUid.isEmpty) return;
     title = _zikrTitle(canonicalUid, title);
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'zikr_playlist_track_play',
         parameters: {'zikr_uid': canonicalUid, 'zikr_title': title},
@@ -239,7 +241,7 @@ class AnalyticsService {
     if (canonicalUid.isEmpty) return;
     title = _zikrTitle(canonicalUid, title);
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'feature_use',
         parameters: {
@@ -272,7 +274,7 @@ class AnalyticsService {
     if (!_isLive) return;
     if (bookUid.trim().isEmpty) return;
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'library_view',
         parameters: {
@@ -291,7 +293,7 @@ class AnalyticsService {
     if (!_isLive) return;
     if (title.trim().isEmpty) return;
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'stream_view',
         parameters: {'stream_title': title, if (link != null) 'link': link},
@@ -321,7 +323,7 @@ class AnalyticsService {
     if (!_isLive) return;
     if (name.trim().isEmpty) return;
 
-    await _guard(
+    await _log(
       () => FirebaseAnalytics.instance.logEvent(
         name: 'feature_use',
         parameters: {'feature': name, ...?parameters},
@@ -372,10 +374,55 @@ class AnalyticsService {
 
   /// Records a search. The term goes to GA4 only — free text does not belong in
   /// a database key, and GA4 already reports it.
-  static Future<void> search(String term) async {
+  ///
+  /// [results] is how many things the search listed. GA4 gets it as a range
+  /// ([resultCountRange]), whose `0` picks out the searches that found
+  /// nothing: what readers want and the app doesn't have.
+  static Future<void> search(String term, {required int results}) async {
     if (!_isLive) return;
-    await _guard(() => FirebaseAnalytics.instance.logSearch(searchTerm: term));
+    await _log(
+      () => FirebaseAnalytics.instance.logSearch(
+        searchTerm: term,
+        parameters: {'result_count': resultCountRange(results)},
+      ),
+    );
     _count(metricFeature, 'search', label: 'Search');
+  }
+
+  /// A dimension with a value per count would be noise in a report.
+  @visibleForTesting
+  static String resultCountRange(int results) => switch (results) {
+    <= 0 => '0',
+    <= 5 => '1-5',
+    <= 20 => '6-20',
+    _ => '21+',
+  };
+
+  /// Records a tap on one of the app's notifications. [kind] is `prayer`,
+  /// `event`, `zikr_reminder` or `other`.
+  static Future<void> notificationOpened(String kind) => feature(
+    'notification_opened',
+    label: 'Notification opened',
+    parameters: {'kind': kind},
+  );
+
+  /// Records what the OS answered when asked for [permission]
+  /// (`notifications`, `exact_alarms` or `location`).
+  ///
+  /// Only when it differs from the last answer recorded on this device:
+  /// notifications are "asked" for on every launch that has something to
+  /// schedule, and the OS repeats its answer without showing anything.
+  static Future<void> permissionResult(String permission, String status) async {
+    if (!_isLive || !SP.isInitialized) return;
+    final key = 'analytics_permission_$permission';
+    if (SP.prefs.getString(key) == status) return;
+    await _guard(() => SP.prefs.setString(key, status));
+    await feature(
+      'permission_result',
+      label: 'Permission answered',
+      parameters: {'permission': permission, 'permission_status': status},
+      countOnDashboard: false,
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -429,6 +476,14 @@ class AnalyticsService {
         .replaceAll(RegExp(r'^-|-$'), '');
     if (sanitized.isEmpty) return null;
     return sanitized.length > 60 ? sanitized.substring(0, 60) : sanitized;
+  }
+
+  /// Sends one GA4 event, after any setting that changed since the last one
+  /// (see [AnalyticsUserProperties]), so the event is filed under the
+  /// settings it happened with.
+  static Future<void> _log(Future<void> Function() event) async {
+    await _guard(AnalyticsUserProperties.sync);
+    await _guard(event);
   }
 
   static Future<void> _guard(Future<void> Function() write) async {
