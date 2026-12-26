@@ -25,6 +25,10 @@ class _RecordingAnalytics extends FirebaseAnalyticsPlatform {
   }) => this;
 
   @override
+  Future<void> setAnalyticsCollectionEnabled(bool enabled) async =>
+      calls.add('collection=$enabled');
+
+  @override
   Future<void> setUserProperty({
     required String name,
     required String? value,
@@ -60,6 +64,23 @@ void main() {
     await _prefs({});
     analytics.calls.clear();
     analytics.events.clear();
+    AnalyticsService.sendEventsInTest = true;
+  });
+
+  tearDown(() => AnalyticsService.sendEventsInTest = false);
+
+  // Tests run in debug mode, as a developer's build does.
+  test('a debug build sends GA4 nothing', () async {
+    AnalyticsService.sendEventsInTest = false;
+    await AnalyticsService.screen('Home Page');
+    await AnalyticsService.feature('feature_x');
+    await pumpEventQueue();
+    expect(analytics.calls, isEmpty);
+  });
+
+  test('a debug build turns off what the SDK logs by itself', () async {
+    await AnalyticsService.applyCollectionSetting();
+    expect(analytics.calls, ['collection=false']);
   });
 
   test('a new install reports the defaults', () {

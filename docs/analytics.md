@@ -39,9 +39,11 @@ sets `countsAsFeatureUse: false`: the dashboard would otherwise appear in the
 ranking it exists to display, and every visit to check the numbers would change
 them.
 
-Debug builds are excluded on purpose — developer traffic would skew the ranking.
-Flip `AnalyticsService.recordUsageInDebug` to exercise the pipeline locally.
-So are web builds served from localhost or a Hosting preview channel
+Debug builds are excluded from both sinks on purpose — developer traffic would
+skew the ranking and add users to GA4. `AnalyticsService.applyCollectionSetting`
+also turns off what the native SDK logs by itself (`first_open`,
+`session_start`). Flip `AnalyticsService.recordUsageInDebug` to exercise the
+pipeline locally. So are web builds served from localhost or a Hosting preview channel
 (`AnalyticsService.isDeveloperHost`), in both sinks: CI's visual tests open a
 release build, and until 2026-12 made up most of the web users in GA4 and
 nearly all of the "Delete Account Page" and "Deep Link Not Found Page" counts.
