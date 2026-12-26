@@ -646,5 +646,117 @@
         "until": 39.9
       }
     ]
+  },
+  "munajat-imam-ali": {
+    "uid": "H17",
+    "audio": "munajat_imam_ali_murtada_quraish_96k.mp3",
+    "kicker": "Munajat of Imam Ali (a.s.)",
+    "addressee": "Recited in Masjid al-Kufa",
+    "hook": "I am lost.<br>You are<br>the <b>Guide</b>",
+    "intro": 1.6,
+    "audioFrom": 642.1,
+    "audioTo": 685.5,
+    "fadeOut": 0.35,
+    "linesEnd": 685.4,
+    "length": 48.6,
+    "photos": [
+      {
+        "file": "photos/kufa_gate.jpg",
+        "from": [0.515, 0.382, 0.764],
+        "to": [0.52, 0.3755, 0.7505]
+      },
+      {
+        "file": "photos/kufa_minaret_dome.jpg",
+        "at": 664.3,
+        "from": [0.54, 0.45, 0.9],
+        "to": [0.54, 0.4, 0.78]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "مَوْلَاىَ يَا مَوْلَاىَ",
+        "en": [
+          ["My Lord,", 0],
+          ["O", 1],
+          ["my Lord,", 2]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [642.15, 645.52, 645.96],
+        "until": 664.4
+      },
+      {
+        "ar": "اَنْتَ الدَّلِيْلُ وَاَنَا الْمُتَحَيِّرُ",
+        "en": [
+          ["You", 0],
+          ["are the Guide", 1],
+          ["and I", 2],
+          ["am lost,", 3]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [647.09, 648.73, 652.11, 652.65],
+        "until": 664.4
+      },
+      {
+        "ar": "وَهَلْ يَرْحَمُ الْمُتَحَيِّرَ اِلَّا الدَّلِيْلُ",
+        "en": [
+          ["and who can", 0],
+          ["have mercy", 1],
+          ["on the lost", 2],
+          ["but", 3],
+          ["the Guide?", 4]
+        ],
+        "top": 835,
+        "size": 96,
+        "enTop": 1010,
+        "words": [655.9, 656.89, 657.71, 660.8, 661.14],
+        "until": 664.4
+      },
+      {
+        "ar": "مَوْلَاىَ يَا مَوْلَاىَ",
+        "en": [
+          ["My Lord,", 0],
+          ["O", 1],
+          ["my Lord,", 2]
+        ],
+        "top": 290,
+        "size": 106,
+        "enTop": 475,
+        "words": [664.7, 667.64, 668.14],
+        "until": 685.4
+      },
+      {
+        "ar": "اَنْتَ الْغَفُوْرُ وَاَنَا الْمُذْنِبُ",
+        "en": [
+          ["You", 0],
+          ["are the Forgiver", 1],
+          ["and I", 2],
+          ["am the sinner,", 3]
+        ],
+        "top": 560,
+        "size": 106,
+        "enTop": 745,
+        "words": [669.27, 671.11, 674.51, 675.41],
+        "until": 685.4
+      },
+      {
+        "ar": "وَهَلْ يَرْحَمُ الْمُذْنِبَ اِلَّا الْغَفُوْرُ",
+        "en": [
+          ["and who can", 0],
+          ["have mercy", 1],
+          ["on the sinner", 2],
+          ["but", 3],
+          ["the Forgiver?", 4]
+        ],
+        "top": 835,
+        "size": 96,
+        "enTop": 1010,
+        "words": [677.6, 678.78, 679.58, 680.62, 683.35],
+        "until": 685.4
+      }
+    ]
   }
 }
