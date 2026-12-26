@@ -57,7 +57,10 @@ nearly all of the "Delete Account Page" and "Deep Link Not Found Page" counts.
 | `library_view` | `ChapterPage`, book taps | `book_uid`, `book_title`, `chapter_uid` |
 | `stream_view` | live streaming taps | `stream_title`, `link` |
 | `feature_use` | everywhere below | `feature`, plus per-feature extras |
-| `search` | `SearchPage`, once per settled query | `search_term` |
+| `search` | `SearchPage`, once per settled query | `search_term`, `result_count` (`0`, `1-5`, `6-20`, `21+`) |
+
+Searches that found nothing are `search` events with `result_count` = `0`:
+the terms are what readers want and the app doesn't have.
 
 ### `feature_use` values
 
@@ -107,6 +110,9 @@ calendar, `qibla_target_changed` (+`target`), `city_chosen`
 there, and `city_nudge_answered` (+`answer`: `still_there` or `change_city`)
 for the Home card's "Still in X?" when the phone's time zone no longer
 matches the chosen city's.
+
+`notification_opened` (+`kind`: `prayer`, `event`, `zikr_reminder` or
+`other`) is a tap on one of the app's notifications.
 
 `azan_played` is Play Azan on the Azan page. Before 2026-12 that was
 `home_menu_play_azan`, which since counts opening the Azan page (on the web
@@ -208,6 +214,53 @@ This only counts a *tap*. It says nothing about how many people have a widget
 sitting on their home screen without ever tapping it — that would need native
 code (`onEnabled` / `onDeleted` on Android; nothing comparably reliable exists
 on iOS) and is deliberately out of scope here.
+
+## Settings: user properties
+
+A `*_toggled` or `*_changed` event says someone moved a setting, not what it
+is set to. `AnalyticsUserProperties`
+(`lib/services/analytics_user_properties.dart`) reports the current value of
+each as a GA4 user property, which GA4 stamps on every later event: so both
+"how many people have transliteration on" and "how many zikrs are opened with
+it on" are one report.
+
+| User property | Values |
+|---|---|
+| `show_translation`, `show_transliteration`, `focus_mode` | `on`, `off` |
+| `translation_language`, `app_language` | the language's code: `en`, `ur`, `fa`, `ar`, `gu`, `fr` |
+| `arabic_font` | `Qalam`, `Scheherazade` |
+| `arabic_text_size` | rounded font size, `32` by default |
+| `app_text_size` | percent, `100` by default |
+| `azan` | `on` when any prayer notifies, else `off` |
+| `azan_prayers` | how many do, `0` to `8` |
+| `azan_sound` | the sound's id, `mixed` when prayers differ, `none` when off |
+| `prayer_method` | `automatic` or the method's id |
+| `hijri_dates` | `automatic` or `adjusted_<days>` |
+| `theme_mode` | `system`, `light`, `dark` |
+| `signed_in` | `yes`, `no` |
+| `notifications_allowed` | `yes`, `no`: what the OS allows (iOS says `no` before it has asked too) |
+| `exact_alarms_allowed` | `yes`, `no`; Android only |
+
+`AnalyticsService` compares them with what it last sent before every GA4
+event and sends the changed ones first, so a setting never has to report
+itself. To add one, add it to `AnalyticsUserProperties.current` and register
+it in GA4 (below). The web sends no Azan or permission properties.
+
+Two to read with care:
+
+- `show_translation` and `show_transliteration` are the switches, not what is
+  on screen. Transliteration never shows in Urdu, Persian, Arabic or
+  Gujarati, nor translation in Arabic, whatever the switch says: filter by
+  `translation_language`. And `show_transliteration` = `on` is not always a
+  choice: installs from before it went off by default keep it on unless
+  they turned it off.
+- `translation_language` is the saved choice, or the app language without
+  one. A web visit that opened at a language's own address (`/ur/zikr/...`)
+  reads in that language without changing it.
+
+They are not on the in-app dashboard, whose counters are events, not people.
+Compare settings within app versions that have them: older versions show as
+`(not set)`.
 
 ## Features used, grouped
 
@@ -388,8 +441,24 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Setup outcome | `outcome` |
 | Setup step | `step` |
 | Azan opt-in choice | `choice` |
+| Setting on or off | `enabled` |
+| Language | `language` |
+| Theme mode | `theme_mode` |
+| Theme palette | `theme_palette` |
+| Arabic font | `font` |
+| Azan sound | `sound_id` |
+| App text scale | `scale` |
+| Playback or scroll speed | `speed` |
+| Calendar tradition | `tradition` |
+| Chosen city country | `country` |
+| Search result count | `result_count` |
+| Notification kind | `kind` |
 
-The cap is 50 event-scoped dimensions, so there is plenty of headroom.
+And with scope **User**, one per property in
+[Settings: user properties](#settings-user-properties), the dimension named
+like the property.
+
+The caps are 50 event-scoped and 25 user-scoped dimensions.
 Registration is **not** retroactive — data only appears from the day you create
 each dimension, which is the argument for doing it before the next release
 rather than after.

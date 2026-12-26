@@ -110,9 +110,7 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// translated into it yet is left out rather than shown in English - the
   /// reader sees the Arabic alone.
   AppLanguage get translationLanguage => _translationLanguageFor(
-    _translationLanguageChoice ??
-        _linkTranslationLanguage ??
-        appLanguage.code,
+    _translationLanguageChoice ?? _linkTranslationLanguage ?? appLanguage.code,
   );
 
   /// The translation language a reader who follows the app language gets,
@@ -141,10 +139,18 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// app starts so it can load the font ahead of the first frame. [SP] must
   /// be initialized.
   static bool savedLanguagesUseUrduFont() {
-    final app = _appLanguageFor(SP.prefs.getString(appLanguagePrefsKey)).code;
-    final translation = SP.prefs.getString(translationLanguagePrefsKey) ?? app;
-    return usesUrduFontFor(app, translation);
+    return usesUrduFontFor(savedAppLanguageCode, savedTranslationLanguageCode);
   }
+
+  /// The language the app is shown in, from the saved choice alone. [SP] must
+  /// be initialized.
+  static String get savedAppLanguageCode =>
+      _appLanguageFor(SP.prefs.getString(appLanguagePrefsKey)).code;
+
+  /// The language zikrs are read in, from the saved choices alone: a link's
+  /// language for one visit doesn't count. [SP] must be initialized.
+  static String get savedTranslationLanguageCode =>
+      SP.prefs.getString(translationLanguagePrefsKey) ?? savedAppLanguageCode;
 
   void _loadFonts() {
     if (usesUrduFont) unawaited(UrduFont.ensureLoaded());

@@ -68,6 +68,7 @@ import 'package:shia_companion/widgets/responsive_content.dart';
 import 'package:shia_companion/widgets/prayer_times_widget.dart';
 import 'package:shia_companion/widgets/zikr_reading_preferences.dart';
 import 'package:shia_companion/services/analytics_service.dart';
+import 'package:shia_companion/services/analytics_user_properties.dart';
 
 import '../l10n/l10n.dart';
 
@@ -744,6 +745,7 @@ class _MyHomePageState extends State<MyHomePage>
   }
 
   void initializeData() async {
+    unawaited(AnalyticsUserProperties.refreshPermissions());
     // A tap on a notification that launched the app is someone asking for
     // the Azan (or their reminder's zikr) *now*, so it's acted on before
     // anything below that can wait on the network or GPS. It used to be
@@ -946,6 +948,7 @@ class _MyHomePageState extends State<MyHomePage>
       if (_launchNotificationHandled) {
         unawaited(handleNotificationThatOpenedApp());
       }
+      unawaited(AnalyticsUserProperties.refreshPermissions());
       unawaited(_takePendingWidgetUrl());
       unawaited(SmartActionsService.instance.takePendingActions());
       unawaited(_refreshOnResume());

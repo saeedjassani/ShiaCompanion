@@ -36,7 +36,6 @@ class ThemeModeProvider extends ChangeNotifier {
   }
 
   /// What the stored preferences say, migrating the old switch's flag.
-  @visibleForTesting
   static ThemeMode readStored() {
     final stored = parse(SP.prefs.getString(prefsKey));
     if (stored != null) return stored;

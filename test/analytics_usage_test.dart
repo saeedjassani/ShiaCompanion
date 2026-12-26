@@ -68,6 +68,7 @@ void main() {
       'zikr_source_${ZikrOpenSource.homeContinue}',
       'feedback_email_opened',
       'first_run_setup',
+      'notification_opened',
       'zikr_source_${ZikrOpenSource.appShortcut}',
       for (final shortcut in AppShortcut.values) 'app_shortcut_${shortcut.id}',
     ];
@@ -473,6 +474,7 @@ void main() {
         'azaan_selected': FeatureGroup.prayerAndWorship,
         'azaan_notifications_toggled': FeatureGroup.prayerAndWorship,
         'azaan_opt_in': FeatureGroup.prayerAndWorship,
+        'notification_opened': FeatureGroup.prayerAndWorship,
         'prayer_sound_set': FeatureGroup.prayerAndWorship,
         'rakaat_prayer_completed': FeatureGroup.prayerAndWorship,
         'prayer_times_selection_changed': FeatureGroup.prayerAndWorship,
