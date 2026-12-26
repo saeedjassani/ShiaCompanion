@@ -2195,6 +2195,38 @@
   "@whatsNew147Azan": {
     "description": "Release note (build 147), shown on Android only: the full azan (not just the takbir) now keeps playing through player errors and refused audio focus, so it plays reliably at prayer time."
   },
+  "whatsNew148Aamaal": "Aamaal Tracker: the recommended aamaal of Shab-e-Qadr, Rajab, Shaban, Ramazan and other special nights and days, to tick off as you go. It appears on Home when one is on.",
+  "@whatsNew148Aamaal": {
+    "description": "Release note (build 148): Aamaal Tracker (aamaalTrackerTitle), checklists of the recommended acts of special nights, days and months. Its card shows on Home (aamaalShowOnHome) only while one is on."
+  },
+  "whatsNew148LearnNamaz": "Learn Namaz: the five daily prayers and wudu, step by step, with photos, what to say and what it means.",
+  "@whatsNew148LearnNamaz": {
+    "description": "Release note (build 148): the Learn Namaz guide (menuPrayerGuide). Outside Arabic it gives the meaning of what is said."
+  },
+  "whatsNew148Slideshow": "Slideshow: a dua, ziyarat or surah one verse at a time, full screen, in any mix of languages, for a gathering or a TV. Start it from Text & reading while you read.",
+  "@whatsNew148Slideshow": {
+    "description": "Release note (build 148): the slideshow (slideshowTitle), started from the reader's Text & reading sheet (readerTextSheetTitle)."
+  },
+  "whatsNew148Search": "Search finds a dua by its name in any script and by its other names, and opens the app's features and settings too.",
+  "@whatsNew148Search": {
+    "description": "Release note (build 148): search matches a zikr's title in every language's script and its other names, and lists the app's own features and settings."
+  },
+  "whatsNew148Qibla": "With location on, the Qibla Finder follows your exact position, so it points the right way even close to the Kaaba.",
+  "@whatsNew148Qibla": {
+    "description": "Release note (build 148): with location allowed, the Qibla Finder (menuQiblaFinder) follows the phone's precise position."
+  },
+  "whatsNew148Content": "Added: the funeral rites and talqeen, aqiqah, Nad-e-Ali, the aamal of 15 Rajab and of the night of Eid al-Fitr, and more. Recitations for the daily duas of Ramazan, and corrections in many texts.",
+  "@whatsNew148Content": {
+    "description": "Release note (build 148): entries restored to the app, by their titles, and recordings for the dua of each day of Ramazan."
+  },
+  "whatsNew148Translations": "The merits of the surahs and of many more duas are translated, and the hadith of the day and the calendar's events are now in French.",
+  "@whatsNew148Translations": {
+    "description": "Release note (build 148): merits (the reward and background of a surah or dua) translated into Urdu, Persian, Arabic, Gujarati and French; hadith of the day and calendar events in French."
+  },
+  "whatsNew148Fixes": "Favorites, bookmarks, saved verses and notes stay in step across your devices, azan and reminder schedules are more dependable, and Today's Recitations show on the right dates.",
+  "@whatsNew148Fixes": {
+    "description": "Release note (build 148): sync, schedule and date fixes. Today's Recitations is menuTodaysRecitations."
+  },
   "pickerChooseZikr": "Choose a zikr",
   "pickerSearchZikrHint": "Search zikr, dua, ziyarat...",
   "todaysNone": "No recitations configured.",

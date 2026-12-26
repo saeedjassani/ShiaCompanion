@@ -119,4 +119,18 @@ final List<WhatsNewEntry> whatsNewNotes = <WhatsNewEntry>[
     ],
     androidBullets: [(l10n) => l10n.whatsNew147Azan],
   ),
+  WhatsNewEntry(
+    buildNumber: 148,
+    versionName: '4.5.0',
+    bullets: [
+      (l10n) => l10n.whatsNew148Aamaal,
+      (l10n) => l10n.whatsNew148LearnNamaz,
+      (l10n) => l10n.whatsNew148Slideshow,
+      (l10n) => l10n.whatsNew148Search,
+      (l10n) => l10n.whatsNew148Qibla,
+      (l10n) => l10n.whatsNew148Content,
+      (l10n) => l10n.whatsNew148Translations,
+      (l10n) => l10n.whatsNew148Fixes,
+    ],
+  ),
 ];
