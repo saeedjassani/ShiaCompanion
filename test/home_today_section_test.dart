@@ -263,6 +263,24 @@ void main() {
       expect(find.text('See all'), findsOneWidget);
     });
 
+    testWidgets('does not tag today\'s occasion: the heading says Today',
+        (tester) async {
+      final morning = DateTime(2024, 6, 16, 10);
+      TodaySection.debugNow = () => morning;
+      final day = todaysLunarDays(now: morning).day.hijri;
+      items = {'Y10': 'Aamal of the Day'};
+      itemMetadata = {
+        'Y10': {'day': '${'${day.hMonth}'.padLeft(2, '0')}-${'${day.hDay}'.padLeft(2, '0')}'},
+      };
+      zikrIndexReady.value = true;
+
+      await tester.pumpWidget(app());
+
+      expect(find.text('Aamal of the Day'), findsOneWidget);
+      expect(find.text('Today'), findsOneWidget);
+      expect(find.text('TODAY'), findsNothing);
+    });
+
     testWidgets(
         'is hidden until the index loads, and when nothing is for today',
         (tester) async {
