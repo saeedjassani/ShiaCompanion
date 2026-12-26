@@ -69,7 +69,6 @@ void main() {
       'feedback_email_opened',
       'first_run_setup',
       'notification_opened',
-      'permission_result',
       'zikr_source_${ZikrOpenSource.appShortcut}',
       for (final shortcut in AppShortcut.values) 'app_shortcut_${shortcut.id}',
     ];

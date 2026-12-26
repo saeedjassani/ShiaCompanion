@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../constants.dart' show items;
-import '../utils/shared_preferences.dart';
 import 'analytics_user_properties.dart';
 
 /// Two sinks behind one call site.
@@ -405,25 +404,6 @@ class AnalyticsService {
     label: 'Notification opened',
     parameters: {'kind': kind},
   );
-
-  /// Records what the OS answered when asked for [permission]
-  /// (`notifications`, `exact_alarms` or `location`).
-  ///
-  /// Only when it differs from the last answer recorded on this device:
-  /// notifications are "asked" for on every launch that has something to
-  /// schedule, and the OS repeats its answer without showing anything.
-  static Future<void> permissionResult(String permission, String status) async {
-    if (!_isLive || !SP.isInitialized) return;
-    final key = 'analytics_permission_$permission';
-    if (SP.prefs.getString(key) == status) return;
-    await _guard(() => SP.prefs.setString(key, status));
-    await feature(
-      'permission_result',
-      label: 'Permission answered',
-      parameters: {'permission': permission, 'permission_status': status},
-      countOnDashboard: false,
-    );
-  }
 
   // ---------------------------------------------------------------------------
   // Counter plumbing

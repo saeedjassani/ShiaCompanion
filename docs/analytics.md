@@ -113,13 +113,6 @@ matches the chosen city's.
 
 `notification_opened` (+`kind`: `prayer`, `event`, `zikr_reminder` or
 `other`) is a tap on one of the app's notifications.
-`permission_result` (+`permission`: `notifications`, `exact_alarms` or
-`location`; +`permission_status`: `granted`, `denied` or, for location,
-`denied_forever`) is the OS's answer when asked, GA4 only. It is sent when the
-answer differs from the last one recorded on the device, because
-notifications are "asked" for on every launch that has something to schedule;
-so the first release with it reports the standing answer of existing installs
-once.
 
 `azan_played` is Play Azan on the Azan page. Before 2026-12 that was
 `home_menu_play_azan`, which since counts opening the Azan page (on the web
@@ -436,7 +429,6 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Setup outcome | `outcome` |
 | Setup step | `step` |
 | Azan opt-in choice | `choice` |
-
 | Setting on or off | `enabled` |
 | Language | `language` |
 | Theme mode | `theme_mode` |
@@ -449,8 +441,6 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Chosen city country | `country` |
 | Search result count | `result_count` |
 | Notification kind | `kind` |
-| Permission | `permission` |
-| Permission status | `permission_status` |
 
 And with scope **User**, one per property in
 [Settings: user properties](#settings-user-properties), the dimension named

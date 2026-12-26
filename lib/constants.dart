@@ -630,14 +630,6 @@ Future<bool> initializeLocation({
     // skipped the location step in setup has said no for now.
     if (permissionStatus == LocationPermission.denied && context != null) {
       permissionStatus = await Geolocator.requestPermission();
-      unawaited(
-        AnalyticsService.permissionResult('location', switch (permissionStatus) {
-          LocationPermission.whileInUse ||
-          LocationPermission.always => 'granted',
-          LocationPermission.deniedForever => 'denied_forever',
-          _ => 'denied',
-        }),
-      );
     }
 
     if (permissionStatus == LocationPermission.denied ||
@@ -2131,14 +2123,8 @@ Future<void> requestNotificationPermissions() async {
   final androidAllowed = await androidImplementation
       ?.requestNotificationsPermission();
 
-  final allowed = iosAllowed ?? androidAllowed;
-  if (allowed == null) return;
-  AnalyticsUserProperties.setPermissions(notifications: allowed);
-  unawaited(
-    AnalyticsService.permissionResult(
-      'notifications',
-      allowed ? 'granted' : 'denied',
-    ),
+  AnalyticsUserProperties.setPermissions(
+    notifications: iosAllowed ?? androidAllowed,
   );
 }
 
@@ -2161,12 +2147,6 @@ Future<bool> requestExactPrayerAlarmPermissionIfNeeded() async {
       await androidImplementation.requestExactAlarmsPermission() ?? false;
   AnalyticsUserProperties.setPermissions(
     exactAlarms: canScheduleExactPrayerNotifications,
-  );
-  unawaited(
-    AnalyticsService.permissionResult(
-      'exact_alarms',
-      canScheduleExactPrayerNotifications ? 'granted' : 'denied',
-    ),
   );
   return canScheduleExactPrayerNotifications;
 }

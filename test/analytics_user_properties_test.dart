@@ -167,22 +167,6 @@ void main() {
     expect(AnalyticsService.resultCountRange(21), '21+');
   });
 
-  test(
-    'a permission is reported when its answer changes, not each launch',
-    () async {
-      await AnalyticsService.permissionResult('notifications', 'denied');
-      await AnalyticsService.permissionResult('notifications', 'denied');
-      await AnalyticsService.permissionResult('location', 'denied');
-      await AnalyticsService.permissionResult('notifications', 'granted');
-      expect(
-        analytics.events.map(
-          (event) => '${event['permission']}:${event['permission_status']}',
-        ),
-        ['notifications:denied', 'location:denied', 'notifications:granted'],
-      );
-    },
-  );
-
   test('a tapped notification is told apart by what it was for', () {
     NotificationResponse tap({int? id, String? payload}) =>
         NotificationResponse(
