@@ -234,7 +234,7 @@ Top to bottom, each section hidden when it has nothing to show:
    adjustment and location before `runApp`, and the index is loaded once
    per run, never reset.
 4. **Aamaal** — under Today, on a special night or day: a card with its
-   **TONIGHT** or **TODAY** tag, name, "2 of 6 done", up to four of its main
+   name (a night's under a **TONIGHT** tag), "2 of 6 done", up to four of its main
    acts to tick, and **See all** → Aamaal Tracker. In Rajab, Shaban, Ramazan and
    the first ten days of Dhul Hijjah, the month's acts for this part of the day
    instead; nothing the rest of the year. Its close button hides that one

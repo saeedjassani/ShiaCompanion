@@ -117,6 +117,20 @@ void main() {
   AamaalOccurrence tonight(DateTime now) =>
       currentAamaalOccasions(plans, now).first;
 
+  testWidgets("Home does not tag a day's card: it stands under Today", (
+    tester,
+  ) async {
+    final day = upcomingAamaalOccasions(
+      plans,
+      _qadr,
+    ).firstWhere((occurrence) => !occurrence.isNight);
+    final noon = day.date.add(const Duration(hours: 12));
+    await show(tester, home(), now: noon);
+    expect(find.text(day.plan.name), findsOneWidget);
+    expect(find.text('TODAY'), findsNothing);
+    await close(tester);
+  });
+
   testWidgets("Home shows tonight's main aamaal, and ticks one", (
     tester,
   ) async {

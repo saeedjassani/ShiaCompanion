@@ -185,8 +185,10 @@ class _Card extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (shown.isNight case final isNight?) ...[
-                              AamaalNowTag(isNight: isNight),
+                            // A day's needs no tag: the card stands under
+                            // Home's Today.
+                            if (shown.isNight ?? false) ...[
+                              const AamaalNowTag(isNight: true),
                               const SizedBox(height: 6),
                             ],
                             Text(
