@@ -200,11 +200,11 @@ Top to bottom, each section hidden when it has nothing to show:
 3. **Today** — today's recitations (`buildTodaysRecitationGroups`). On a
    phone a sideways strip of one-line chips, 44 tall and as wide as the
    title up to 236: the dua, ziyarat, munajat or aamal glyph and the title,
-   nothing saying when - the heading says Today. Only tonight's or today's
-   occasion (the Night of Qadr, 15 Shaban) carries a gold **TONIGHT** or
-   **TODAY** tag under the title, which may then wrap to two lines -
-   occasion titles are long, and those nights are when Today is opened
-   most (on the wide grid's cards the tag sits beside the glyph). Above Continue: it is opened about fifteen times as often
+   nothing saying when - the heading says Today. Only a night's occasion
+   (the Night of Qadr) carries a tag, a gold **TONIGHT** under the title (on
+   the wide grid's cards, beside the glyph). The title of tonight's or
+   today's occasion may wrap to two lines: they are long, and those nights
+   are when Today is opened most. Above Continue: it is opened about fifteen times as often
    (usage counters, Nov-Dec 2026). Order (`todayPicks`): tonight's and
    today's occasion, up to eight cards each; then the month's two best
    known; the weekday's ziyarat with Kumayl or Tawassul before it, Nudba

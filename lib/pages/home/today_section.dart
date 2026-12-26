@@ -334,10 +334,16 @@ List<int> todayGridRowSizes(int count, int rowCount) {
   return [for (var r = 0; r < rowCount; r++) base + (r < extra ? 1 : 0)];
 }
 
-/// One of today's recitations: its glyph and title. Tonight's or today's
-/// occasion (the Night of Qadr, 15 Shaban) also carries a Tonight or Today
-/// tag, the one thing worth saying about when; a weekday's or every day's
-/// says nothing, as the heading already says Today.
+/// The Tonight tag of a night's recitation (the Night of Qadr), the one thing
+/// worth saying about when; null for any other, as the heading already says
+/// Today.
+String? _occasionTagOf(BuildContext context, TodayPick pick) =>
+    pick.kind == TodaysRecitationKind.night
+    ? context.l10n.homeEventTonight
+    : null;
+
+/// One of today's recitations: its glyph and title, and its tag (see
+/// [_occasionTagOf]).
 class _TodayCard extends StatelessWidget {
   const _TodayCard({required this.pick});
 
@@ -358,11 +364,7 @@ class _TodayCard extends StatelessWidget {
     final title = splitTrailingArabic(
       UniversalData(entry.uid, entry.title, 0).displayTitle,
     ).text;
-    final tag = switch (pick.kind) {
-      TodaysRecitationKind.night => context.l10n.homeEventTonight,
-      TodaysRecitationKind.date => context.l10n.commonToday,
-      _ => null,
-    };
+    final tag = _occasionTagOf(context, pick);
 
     return HomeCard(
       child: InkWell(
@@ -435,10 +437,10 @@ class _OccasionTag extends StatelessWidget {
 }
 
 /// One of today's recitations in a phone's strip: a chip as wide as its
-/// title, up to a Continue card's width. Tonight's or today's occasion
-/// carries its Tonight or Today tag under the title, which may then take
-/// two lines: occasion titles are long ("Dua for the 23rd Night of
-/// Ramazan"), and those nights are when Today is opened most.
+/// title, up to a Continue card's width. The title of tonight's or today's
+/// occasion may take two lines: they are long ("Dua for the 23rd Night of
+/// Ramazan"), and those nights are when Today is opened most. A night's has
+/// its Tonight tag under it.
 class _TodayChip extends StatelessWidget {
   const _TodayChip({required this.pick});
 
@@ -451,14 +453,11 @@ class _TodayChip extends StatelessWidget {
     final title = splitTrailingArabic(
       UniversalData(entry.uid, entry.title, 0).displayTitle,
     ).text;
-    final tag = switch (pick.kind) {
-      TodaysRecitationKind.night => context.l10n.homeEventTonight,
-      TodaysRecitationKind.date => context.l10n.commonToday,
-      _ => null,
-    };
+    final tag = _occasionTagOf(context, pick);
+    final isOccasion = tag != null || pick.kind == TodaysRecitationKind.date;
     final titleText = Text(
       title,
-      maxLines: tag == null ? 1 : 2,
+      maxLines: isOccasion ? 2 : 1,
       overflow: TextOverflow.ellipsis,
       style: ShiaText.cardTitle.copyWith(
         fontSize: 15,
@@ -480,9 +479,9 @@ class _TodayChip extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               12,
-              tag == null ? 0 : 9,
+              isOccasion ? 9 : 0,
               14,
-              tag == null ? 0 : 10,
+              isOccasion ? 10 : 0,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
