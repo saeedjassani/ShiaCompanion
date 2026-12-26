@@ -116,7 +116,7 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 ```
 Shia Companion 4.5:
 • Aamaal Tracker: the recommended aamaal of Rajab, Shaban, Shab-e-Qadr and other special nights and days, to tick off as you go
-• Learn Namaz: the five daily prayers and wudu, step by step, with photos
+• Learn Namaz: the five daily prayers, step by step with photos, and how to do wudu
 • Slideshow: a dua or surah one verse at a time, full screen, in any mix of languages
 • Search finds duas by their name in any script, and the app's features and settings
 • The Qibla Finder follows your exact position, even close to the Kaaba
@@ -179,7 +179,7 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 ```
 Shia Companion 4.5:
 • Aamaal Tracker: the aamaal of Rajab, Shaban, Shab-e-Qadr and other special days, to tick off
-• Learn Namaz: the five prayers and wudu, step by step, with photos
+• Learn Namaz: the five prayers, step by step with photos, and wudu
 • Slideshow: one verse at a time, full screen, in any mix of languages
 • Search by name in any script
 • Qibla from your exact position
@@ -263,8 +263,8 @@ Shia Companion
 ```
 Shia Companion 4.5:
 • متتبع الأعمال: الأعمال المستحبة لرجب وشعبان وليالي القدر وسائر الليالي والأيام المخصوصة، تضع علامة على ما تؤديه
-• تعلّم الصلاة: الصلوات اليومية الخمس والوضوء خطوة بخطوة مع الصور
-• عرض الشرائح: دعاء أو سورة، آية واحدة في كل مرة بملء الشاشة
+• تعلّم الصلاة: الصلوات اليومية الخمس خطوة بخطوة مع الصور، والوضوء
+• عرض الشرائح: دعاء أو سورة، آية أو سطر في كل مرة بملء الشاشة
 • البحث عن الأدعية بأسمائها بأي أبجدية، وعن ميزات التطبيق وإعداداته
 • محدّد القبلة يتابع موقعك الدقيق، حتى قرب الكعبة
 • آداب الميت والتلقين والعقيقة وغيرها، وتلاوات لأدعية أيام شهر رمضان، وتصحيحات
@@ -396,11 +396,11 @@ Shia Companion
 ```
 Shia Companion 4.5:
 • اعمال ٹریکر: رجب، شعبان، شبِ قدر اور دیگر خاص دنوں کے مستحب اعمال، نشان لگاتے جائیں
-• نماز سیکھیں: پانچوں نمازیں اور وضو، مرحلہ وار، تصویروں کے ساتھ
+• نماز سیکھیں: پانچوں نمازیں مرحلہ وار، تصویروں کے ساتھ، اور وضو
 • سلائیڈ شو: ایک ایک آیت، پوری اسکرین پر، پسند کی زبانوں میں
 • تلاش: دعا کا نام کسی بھی رسم الخط میں، اور ایپ کی سہولیات
 • قبلہ نما آپ کے عین مقام کے مطابق
-• تجہیز و تکفین، تلقین، عقیقہ اور مزید، رمضان کے ہر دن کی دعا کی تلاوت، اور تصحیحات
+• تجہیز و تکفین، تلقین، عقیقہ اور مزید، رمضان کی روزانہ دعاؤں کی تلاوت، اور تصحیحات
 • سنک، اذان اور یاد دہانیوں میں بہتری
 
 آپ کی تصحیحات اور تجاویز کا شکریہ۔ جزاک اللہ۔
@@ -520,7 +520,7 @@ Shia Companion: دعا و قرآن
 ```
 Shia Companion 4.5:
 • دفتر اعمال: اعمال مستحب رجب، شعبان، شب‌های قدر و دیگر شب‌ها و روزهای ویژه، با امکان علامت زدن
-• آموزش نماز: نمازهای پنج‌گانه و وضو، گام‌به‌گام و با عکس
+• آموزش نماز: نمازهای پنج‌گانه، گام‌به‌گام و با عکس، و وضو
 • نمایش اسلایدی: هر بار یک فراز، تمام‌صفحه، به زبان‌های دلخواه
 • جستجوی دعا با نامش به هر خطی، و جستجوی تنظیمات
 • قبله‌نما بر اساس موقعیت دقیق شما
@@ -604,8 +604,8 @@ Shia Companion
 ```
 Shia Companion 4.5:
 • આમાલ ટ્રેકર: રજબ, શાબાન, શબે કદ્ર અને બીજી ખાસ રાતો અને દિવસોના મુસ્તહબ આમાલ, જે કરો તેના પર નિશાની કરતા જાઓ
-• નમાઝ શીખો: પાંચ વખતની નમાઝ અને વુઝૂ, એક એક પગલે, ફોટા સાથે
-• સ્લાઇડશો: દુઆ કે સૂરહ, એક એક આયત, આખી સ્ક્રીન પર, તમારી પસંદની ભાષાઓમાં
+• નમાઝ શીખો: પાંચ વખતની નમાઝ, એક એક પગલે, ફોટા સાથે, અને વુઝૂ
+• સ્લાઇડશો: દુઆ કે સૂરહ, એક એક આયત કે લીટી, આખી સ્ક્રીન પર, તમારી પસંદની ભાષાઓમાં
 • શોધ: કોઈ પણ લિપિમાં દુઆનું નામ, અને એપની સુવિધાઓ અને સેટિંગ્સ
 • કિબલા શોધક તમારા ચોક્કસ સ્થાન મુજબ, કાબાની નજીક પણ
 • દફનની વિધિ અને તલ્કીન, અકીકો, નાદે અલી અને બીજું ઘણું, રમઝાનની રોજની દુઆઓનું પઠન, અને સુધારા
@@ -685,7 +685,7 @@ notes for each release are kept here.
 ```
 Shia Companion 4.5 :
 • Suivi des a‘mal : les actes recommandés de Rajab, de Sha’aban, des nuits du Qadr et d’autres jours, à cocher
-• Apprendre la prière : les cinq prières et les ablutions, étape par étape, en photos
+• Apprendre la prière : les cinq prières, étape par étape, en photos, et les ablutions
 • Diaporama : un verset à la fois, en plein écran, dans les langues de votre choix
 • Recherche par nom dans toutes les écritures
 • Qibla selon votre position exacte
