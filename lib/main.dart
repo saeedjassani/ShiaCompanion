@@ -18,6 +18,7 @@ import 'package:shia_companion/pages/home/color_card.dart';
 import 'package:shia_companion/pages/setup/first_run_setup_page.dart';
 import 'package:shia_companion/services/audio_download_store.dart';
 import 'package:shia_companion/services/account_service.dart';
+import 'package:shia_companion/services/analytics_service.dart';
 import 'package:shia_companion/services/azan_playback_service.dart';
 import 'package:shia_companion/services/first_run_setup.dart';
 import 'package:shia_companion/services/whats_new_service.dart';
@@ -97,6 +98,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   debugPrint('Firebase initialized: ${app.name}');
+  unawaited(AnalyticsService.applyCollectionSetting());
 
   // Turn off Firestore's LRU cache garbage collection. Its periodic pass
   // (every few minutes for as long as the process lives, which with the

@@ -28,9 +28,15 @@ class AnalyticsService {
   static const String metricLibrary = 'library';
   static const String metricStream = 'stream';
 
-  /// Debug traffic is developer traffic, and counting it would skew the very
-  /// ranking this exists to produce. Flip to exercise the pipeline locally.
+  /// Debug traffic is developer traffic: it would skew the counters' ranking
+  /// and add a user to GA4, so a debug build reports to neither. Flip to
+  /// exercise the pipeline locally.
   static const bool recordUsageInDebug = false;
+
+  /// Lets a test, which always runs in debug mode, see the events that a
+  /// release build sends to GA4. The counters stay off.
+  @visibleForTesting
+  static bool sendEventsInTest = false;
 
   /// [date]'s key under `usage/daily`: "2026-12-22", in ASCII digits.
   ///
@@ -54,7 +60,25 @@ class AnalyticsService {
   /// funnels through here so a missing app is a no-op rather than an unhandled
   /// async error that takes the screen down with it.
   static bool get _isLive =>
-      Firebase.apps.isNotEmpty && !(kIsWeb && isDeveloperHost(Uri.base.host));
+      Firebase.apps.isNotEmpty &&
+      (!kDebugMode || recordUsageInDebug || sendEventsInTest) &&
+      !(kIsWeb && isDeveloperHost(Uri.base.host));
+
+  /// Turns the native SDK's own collection off in a debug build and on in any
+  /// other. The SDK logs `first_open`, `session_start` and `user_engagement`
+  /// by itself, which is enough to count a user without a single event from
+  /// here.
+  ///
+  /// Set both ways because the SDK remembers it across launches: on iOS a
+  /// debug build shares its bundle id with the release that may replace it.
+  static Future<void> applyCollectionSetting() async {
+    if (kIsWeb || Firebase.apps.isEmpty) return;
+    await _guard(
+      () => FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(
+        !kDebugMode || recordUsageInDebug,
+      ),
+    );
+  }
 
   /// Whether the web app is being served from [host] to us rather than to
   /// readers: a local build, which is what CI's visual tests (`test_visual/`)
