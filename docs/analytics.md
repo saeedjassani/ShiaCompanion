@@ -227,7 +227,7 @@ it on" are one report.
 | User property | Values |
 |---|---|
 | `show_translation`, `show_transliteration`, `focus_mode` | `on`, `off` |
-| `translation_language`, `app_language` | the code in effect: `en`, `ur`, `fa`, `ar`, `gu`, `fr` |
+| `translation_language`, `app_language` | the language's code: `en`, `ur`, `fa`, `ar`, `gu`, `fr` |
 | `arabic_font` | `Qalam`, `Scheherazade` |
 | `arabic_text_size` | rounded font size, `32` by default |
 | `app_text_size` | percent, `100` by default |
@@ -245,6 +245,18 @@ it on" are one report.
 event and sends the changed ones first, so a setting never has to report
 itself. To add one, add it to `AnalyticsUserProperties.current` and register
 it in GA4 (below). The web sends no Azan or permission properties.
+
+Two to read with care:
+
+- `show_translation` and `show_transliteration` are the switches, not what is
+  on screen. Transliteration never shows in Urdu, Persian, Arabic or
+  Gujarati, nor translation in Arabic, whatever the switch says: filter by
+  `translation_language`. And `show_transliteration` = `on` is not always a
+  choice: installs from before it went off by default keep it on unless
+  they turned it off.
+- `translation_language` is the saved choice, or the app language without
+  one. A web visit that opened at a language's own address (`/ur/zikr/...`)
+  reads in that language without changing it.
 
 They are not on the in-app dashboard, whose counters are events, not people.
 Compare settings within app versions that have them: older versions show as

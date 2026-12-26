@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/services/analytics_service.dart';
 import 'package:shia_companion/services/analytics_user_properties.dart';
+import 'package:shia_companion/services/event_notification_service.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/widgets/zikr_reading_preferences.dart';
@@ -90,7 +91,7 @@ void main() {
       'app_text_scale': 1.2,
       'hijri_automatic': false,
       'adjust_hijri_date': -1,
-      'prayer_calculation_method': 'nonsense',
+      'prayer_calculation_method': 'iraq_shrines',
       'themeMode': 'dark',
       'fajr_notification': true,
       'maghrib_notification': true,
@@ -111,6 +112,8 @@ void main() {
     expect(properties['theme_mode'], 'dark');
     expect(properties['azan'], 'on');
     expect(properties['azan_prayers'], '2');
+    expect(properties['azan_sound'], 'takbir');
+    expect(properties['prayer_method'], 'iraq_shrines');
     expect(properties['notifications_allowed'], 'no');
     expect(properties['exact_alarms_allowed'], 'yes');
   });
@@ -183,6 +186,15 @@ void main() {
         tap(id: 5, payload: '${ZikrReminderService.payloadPrefix}abc'),
       ),
       'zikr_reminder',
+    );
+    expect(
+      notificationKind(
+        tap(
+          id: 6,
+          payload: '${EventNotificationService.payloadPrefix}2027-1-5',
+        ),
+      ),
+      'event',
     );
   });
 }
