@@ -110,6 +110,7 @@ flutter:
     - assets/zikr_i18n/fa/
     - assets/zikr_i18n/fr/
     - assets/zikr_i18n/ur/
+    - assets/zikr_i18n/ur_Latn/
     - assets/hadith/
     - assets/hadith_i18n/hadith.json
     # Tanzil Uthmani text (CC BY 3.0, verbatim - see the notice at its end),

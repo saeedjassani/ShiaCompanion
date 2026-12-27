@@ -41,6 +41,7 @@ import 'package:shia_companion/utils/webview_registry.dart'
 
 import 'constants.dart';
 import 'l10n/l10n.dart';
+import 'l10n/roman_urdu.dart';
 import 'navigation/app_shell.dart';
 import 'navigation/keyboard_shortcuts.dart';
 import 'pages/widget_preview_page.dart';
@@ -259,6 +260,8 @@ class MyApp extends StatelessWidget {
                     supportedLocales: AppLocalizations.supportedLocales,
                     localizationsDelegates: const [
                       AppLocalizations.delegate,
+                      // Before Flutter's own, which would show it in Urdu.
+                      ...romanUrduFlutterDelegates,
                       // Cupertino, Material and widgets, from package:material_ui.
                       ...GlobalMaterialLocalizations.delegates,
                       // After Material's, whose first load resets intl's date symbols.

@@ -404,7 +404,7 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
                 _DayButton(
                   // intl has only the English letters for Urdu's narrow
                   // weekdays, so Urdu shows its short names instead.
-                  letter: l10n.localeName == 'ur'
+                  letter: l10n.localeName.startsWith('ur')
                       ? shortWeekdayName(day, l10n)
                       : DateFormat('EEEEE')
                             .format(DateTime(2024, 6, 16 + day % 7)),

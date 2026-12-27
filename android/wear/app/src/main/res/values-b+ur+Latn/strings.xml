@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="up_next">Agla waqt</string>
+    <string name="up_next_on">Agla waqt · %1$s</string>
+    <string name="refresh">Refresh karein</string>
+    <string name="sync_now">Abhi sync karein</string>
+    <string name="synced_ago">Synced: %1$s</string>
+
+    <string name="waiting_for_phone_title">Phone ka intezar</string>
+    <string name="waiting_for_phone_message">Namaz ke auqaat watch par bhejne ke liye apne phone par Shia Companion kholein.</string>
+    <string name="location_needed_title">Location chahiye</string>
+    <string name="location_needed_message">Apne phone par Shia Companion mein apni location chunein, phir dobara sync karein.</string>
+    <string name="phone_app_missing">Namaz ke auqaat sync karne ke liye apne phone par Shia Companion install karein.</string>
+    <string name="phone_unreachable">Phone se rabta nahin ho saka. Yaqeeni banaein ke phone qareeb aur connected hai.</string>
+
+    <string name="calendar">Calendar</string>
+    <string name="islamic_calendar">Islamic Calendar</string>
+    <string name="upcoming">Aane wale</string>
+    <string name="upcoming_events">Aane wale ayyam</string>
+    <string name="calendar_not_synced">Calendar sync karne ke liye apne phone par Shia Companion kholein.</string>
+    <string name="calendar_next_event">Agla: %1$s</string>
+    <string name="hijri_year">%1$d AH</string>
+    <string name="today">Aaj</string>
+    <string name="tomorrow">Kal</string>
+    <plurals name="in_days">
+        <item quantity="one">%d din mein</item>
+        <item quantity="other">%d din mein</item>
+    </plurals>
+    <string name="event_kind_when">%1$s · %2$s</string>
+
+    <string name="tasbeeh">Tasbeeh</string>
+    <string name="tasbeeh_counter">Tasbeeh Counter</string>
+    <string name="no_target">Koi had nahin</string>
+    <string name="target_progress">%1$d / %2$d</string>
+    <string name="lap">×%1$d</string>
+    <string name="tasbeeh_hint">Tap karein ya ghumaein</string>
+    <string name="add_one">Ek barhaein</string>
+    <string name="minus_one">Ek kam karein</string>
+    <string name="reset">Reset karein</string>
+    <string name="reset_question">0 se dobara shuru karein?</string>
+    <string name="change_target">Target badlein</string>
+
+    <string name="tile_prayer_label">Namaz ke auqaat</string>
+    <string name="tile_prayer_description">Agli namaz aur us ke baad ke auqaat.</string>
+    <string name="complication_next_prayer">Agli namaz</string>
+    <string name="complication_hijri_date">Hijri date</string>
+    <string name="complication_tasbeeh">Tasbeeh ki ginti</string>
+    <string name="tile_open_phone">Apne phone par Shia Companion kholein</string>
+</resources>

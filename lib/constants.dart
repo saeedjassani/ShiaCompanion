@@ -45,6 +45,7 @@ import 'package:shia_companion/utils/calendar_tradition.dart';
 import 'package:shia_companion/utils/prayer_calculation_method.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import 'l10n/app_language.dart';
 import 'l10n/l10n.dart';
 
 export 'utils/slug_registry.dart';
@@ -806,12 +807,13 @@ Future<bool> refreshLocationLabel() async {
   final longitude = long;
   if (latitude == null || longitude == null) return false;
   final language = L10n.current.localeName;
+  final placeNames = appLanguageFor(language)?.placeNamesCode ?? language;
   final http.Response response;
   try {
     response = await http
         .get(
           Uri.parse(
-            "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=$latitude&longitude=$longitude&localityLanguage=$language",
+            "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=$latitude&longitude=$longitude&localityLanguage=$placeNames",
           ),
         )
         // Bounded like every other network read on the startup path:
@@ -837,7 +839,7 @@ Future<bool> refreshLocationLabel() async {
     // Decoded as UTF-8 whatever the headers say: http falls back to Latin-1
     // without a charset, which would garble every name outside English.
     final data = jsonDecode(utf8.decode(response.bodyBytes));
-    final resolvedCity = _geocodeLocality(data, language);
+    final resolvedCity = _geocodeLocality(data, placeNames);
     final resolvedLabel =
         _validateGeocodeResult(data, resolvedCity) ??
         _validateGeocodeResult(data, _geocodeFallbackLabel(data));
