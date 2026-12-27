@@ -87,11 +87,18 @@ simply less precise.
 **A hamza after the lam.** `ٱلأَرْضِ` becomes `الْاَرْضِ`: the article's lam takes
 a sukūn and the hamza keeps its vowel. Before a joining alif (forms VII, VIII
 and X, `اسم`, `ابن`) the lam takes a kasra and the alif stays bare instead:
-`الِاغْتِبَاطَ`. The authored text also has `الْاِسْتِغْفَارَ`; leave it. Until 2026-12-25 the `لاَ -> لَا` rule
-moved that vowel onto the lam (`الَارْضِ`, a different reading). A lam that is
+`الِاغْتِبَاطَ`. The owner decided on 2026-12-25 that every such noun is written this
+way, so `الْاِسْتِغْفَارَ` becomes `الِاسْتِغْفَارَ`; nouns with a true hamza (`الْاِيمَان`,
+`الْاِنْسَان`, `الْاِنْجِيل`) stay as they are. A sukūn typed on the article's alif
+(`وَاْلاِنْسِ`) moves to its lam. A lam that is
 not the article's and has no vowel (`لأَمْرِكُمْ`, `لأَخْلَفَ`) may be li- or
 la-, so it is left as it is and counted under needs-review; the
 transliteration line under the verse settles it.
+
+**Do not apply `batch.py plan`'s vowel fills unread.** It adds `vowelgap.py`'s
+guesses to the patch, and in the 2026-12-26 pass most of those left were wrong:
+`اتَّكَلْتُ` mid-phrase is waṣl, not `اَتَّكَلْتُ`. Fill opening vowels from a list
+you have read against the transliteration.
 
 `python3 -I scripts/zikr_arabic/test_rules.py` holds the words these rules have
 got wrong before. Run it after changing `corpus.py`, `silah.py` or

@@ -77,7 +77,7 @@ def is_wasl(nxt):
 
 def classify(line, m, nextline=''):
     mark = m.group(2)
-    word = re.search(r'\S*$', line[:m.end(2)]).group(0)
+    word = line[:m.end(2)].rsplit(None, 1)[-1]
     j, mk = m.start(1) - 1, ''
     while j >= 0 and line[j] in MARKS:
         mk = line[j] + mk; j -= 1
