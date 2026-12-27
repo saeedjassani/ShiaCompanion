@@ -86,14 +86,10 @@
   `test/zikr_source_check_test.dart` fails on anything new it flags until
   you accept it with `source_check.py . baseline` (see "The check" there).
 
-- **Zikr Arabic proofreading: 171 entries left.** The `zikr-arabic` skill's
-  pass over the corpus. The 16 worst entries and four that had been restored
-  since their pass were done on 2026-12-25; the Quran surahs are done. Left:
-  mostly entries with a handful of fixes each
-  (`python3 -I scripts/zikr_arabic/batch.py status`, then `next`), and the
-  hamzas with no vowel, which need the owner (49 of them in AL11). AL5's
-  main text also lacks about 30 opening vowels its transliteration shows
-  (`امِيرَ`, `وَاشْهَدُ`), which `status` does not count.
+- **Zikr Arabic proofreading: the pass is done (PR #692, 2026-12-27).**
+  Two things are left to check:
+  - E155 has `وَانْعِشْ` where E17 has `وَانْعَشْ`; no source was found;
+  - AN1 writes the article without a sukūn (`الحُجَجِ`).
 
 - **Sahifa Sajjadiya (2026-11-12): in the app, a few readings to check.**
   The 54 supplications are a group at the top of Duas (`E~AS0`, opening
@@ -175,19 +171,6 @@
   does a `get()` before attaching its listener: reading through the listener
   alone would make every offline launch wait out the 8-second timeout, since
   a listener cannot tell "offline" from "slow" as `get()` does.
-
-- **Use tab-level aliases on the duplicates they were built for.** Links
-  can name a tab (`/zikr/<slug>?tab=N`), an alias can show only some tabs
-  of its target (`"tabs": [N]` on its `assets/zikr.json` entry) and a
-  retired uid can too (`RetiredZikrRedirect(..., tabs: [...])`, now used by
-  E50 -> I24); see "One text lives in one place" in
-  `docs/ZIKR_STRUCTURE.md`. Not yet applied to the cases that motivated it,
-  from the 2026-09-17 duplicate sweep (`scripts/RESTORING_MISSING_ZIKRS.md`,
-  PR #104): **AK5/G2, D3/I83, E15/F2/F3** - a famous dua living both as its
-  own entry and as one tab of a compilation. Each needs its two texts
-  compared before the standalone copy becomes an alias of the tab (and its
-  `assets/zikr_i18n/` translations are checked against the compilation's,
-  which then serve both).
 
 - **A Taqibaat tile in Home's Today: waiting for room (owner, 2026-12-25).**
   One tile that follows the prayer times ("Taqibaat of Namaz-e-Fajr" in the
@@ -298,7 +281,16 @@
   - make sure Crashlytics' dSYM upload still runs.
 
   It needs a Mac or the `iOS build` workflow to verify; a cloud session can only
-  resolve pods, not build.
+  resolve pods, not build. To run `pod install` on Linux (about 3 minutes):
+  - `gem install cocoapods json` (json 3.x, so plugin checksums match a
+    Mac's), `apt-get update && apt-get install rsync`;
+  - run it with `LANG=C.UTF-8 RUBYOPT=-EUTF-8 pod install --allow-root`;
+  - create empty `ios/` and `ios-release/` `Flutter.xcframework` dirs under
+    `/opt/flutter/bin/cache/artifacts/engine/` for Flutter's post-install
+    hook, and remove them afterwards;
+  - commit only `Podfile.lock`, never the Linux-rewritten `project.pbxproj`,
+    and put back the checksum of any pod whose version did not change
+    (AppAuth, GoogleSignIn and GTMAppAuth come out different on Linux).
 
 - **Drop the material_ui stopgaps once dependencies catch up.** Flutter
   3.47 moved Material and Cupertino into the `material_ui` and
@@ -307,28 +299,11 @@
   - `MaterialUiCompatibilityBridge` in `main.dart`'s `MaterialApp.builder`
     (and `legacy.Theme.of` in `lib/utils/reader_style.dart`), because
     `flutter_markdown_plus` and `fl_chart` still read the framework's
-    `Theme`. Remove them once both depend on `material_ui`.
+    `Theme`. Remove them once both depend on `material_ui` (neither does as
+    of 2026-12-27: `flutter_markdown_plus` 1.1.0, `fl_chart` 1.3.2).
   - `findTooltip` (`test/helpers/finders.dart`) instead of `find.byTooltip`,
     which misses `material_ui` tooltips with `excludeFromSemantics`. Go
     back once flutter_test recognises them.
-
-- **Drop the `firebase_analytics` pin workaround once FlutterFire fixes it.**
-  `RelaxFirebaseAnalyticsPin` in `ios/Podfile` exists because
-  `firebase_analytics` 13.0.1 pins `FirebaseAnalytics` to exactly
-  firebase_core's SDK version (12.19.3), which was never published; the
-  Podfile relaxes it to `~> 12.19.0`. When a newer `firebase_analytics` is
-  out, upgrade, delete the block and run `pod install`. If it resolves, the
-  workaround can go. Moving to SPM (above) retires it too. A cloud session
-  can run `pod install` on Linux:
-  - `gem install cocoapods json` (json 3.x, so plugin checksums match a
-    Mac's);
-  - `apt-get install rsync`;
-  - run it with `LANG=C.UTF-8 RUBYOPT=-EUTF-8 pod install --allow-root`;
-  - create empty `ios/` and `ios-release/` `Flutter.xcframework` dirs under
-    `/opt/flutter/bin/cache/artifacts/engine/` for Flutter's post-install
-    hook, and remove them afterwards;
-  - commit only `Podfile.lock`, never the Linux-rewritten
-    `project.pbxproj`.
 
 ## Translations
 

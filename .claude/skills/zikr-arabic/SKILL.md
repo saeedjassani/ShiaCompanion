@@ -104,6 +104,12 @@ you have read against the transliteration.
 got wrong before. Run it after changing `corpus.py`, `silah.py` or
 `rules.json`, and add to it.
 
+**Read `vowelgap.py`'s opening vowels before applying them.** A guess comes
+from other spellings of the same letters, or from a final ḍamma, which the
+script reads as a first-person imperfect: `اكْتَسَبْتُ` (iktasabtu) was offered as
+`اَكْتَسَبْتُ`. `takes_no_fatha` now blocks forms VII, VIII and X, but not every
+case: it still offers `اَكْشِفْ` for the imperative `اِكْشِفْ`.
+
 ### ṣilah al-hā'
 
 The pronoun suffix `ه` ("his/its") takes `هٗ`/`هٖ` when the letter before it

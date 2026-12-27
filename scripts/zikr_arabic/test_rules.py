@@ -8,6 +8,7 @@ import sys, unittest
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from corpus import normalize_source
 from silah import apply_to_text
+from vowelgap import is_wasl_perfect, takes_no_fatha
 
 
 class Normalize(unittest.TestCase):
@@ -90,6 +91,19 @@ class Silah(unittest.TestCase):
         self.assertEqual(apply_to_text('لَهُ وَلَهُمْ'), 'لَهٗ وَلَهُمْ')
         self.assertEqual(apply_to_text('لَهُ مَا\nلَهُ الْمُلْكُ'),
                          'لَهٗ مَا\nلَهُ الْمُلْكُ')
+
+
+class InitialAlif(unittest.TestCase):
+    def test_a_joining_perfect_is_never_given_a_fatha(self):
+        for word in ('اكْتَسَبْتُ', 'اكْتَسَبْتُهٗ', 'اتَّكَلْتُ', 'اغْتَبْتُهٗ', 'اعْتَصَمْتُ',
+                     'انْبَسَطَتْ', 'اسْتَغْفَرْتُ', 'ارْعَوَیْتُ', 'اقْبَلْ', 'ارْجِعِ'):
+            self.assertTrue(takes_no_fatha(word), word)
+
+    def test_a_real_hamza_still_is(self):
+        for word in ('اَنْزَلَ', 'اَنْكَرَكَ', 'اَنْفَقَتْ', 'اَنْطَقَنِيْ', 'اَنْقَذَنَا', 'اَنْزَلَهٗ',
+                     'اسْالُكَ', 'اكْبَرُ', 'اقْرَرْتَ', 'اكْتَسِبُ', 'اتَّكِلُ', 'ارْحَمَ', 'اَمْتَعَ', 'اصْلِحْ',
+                     'ارْضِهِ', 'اهْلِهِ', 'اهْلِكِ'):
+            self.assertFalse(takes_no_fatha(word) or is_wasl_perfect(word), word)
 
 
 if __name__ == '__main__':
