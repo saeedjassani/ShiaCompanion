@@ -176,19 +176,6 @@
   alone would make every offline launch wait out the 8-second timeout, since
   a listener cannot tell "offline" from "slow" as `get()` does.
 
-- **Use tab-level aliases on the duplicates they were built for.** Links
-  can name a tab (`/zikr/<slug>?tab=N`), an alias can show only some tabs
-  of its target (`"tabs": [N]` on its `assets/zikr.json` entry) and a
-  retired uid can too (`RetiredZikrRedirect(..., tabs: [...])`, now used by
-  E50 -> I24); see "One text lives in one place" in
-  `docs/ZIKR_STRUCTURE.md`. Not yet applied to the cases that motivated it,
-  from the 2026-09-17 duplicate sweep (`scripts/RESTORING_MISSING_ZIKRS.md`,
-  PR #104): **AK5/G2, D3/I83, E15/F2/F3** - a famous dua living both as its
-  own entry and as one tab of a compilation. Each needs its two texts
-  compared before the standalone copy becomes an alias of the tab (and its
-  `assets/zikr_i18n/` translations are checked against the compilation's,
-  which then serve both).
-
 - **A Taqibaat tile in Home's Today: waiting for room (owner, 2026-12-25).**
   One tile that follows the prayer times ("Taqibaat of Namaz-e-Fajr" in the
   morning, and so on). Held because the phone's strip is already crowded:
