@@ -244,9 +244,10 @@ Top to bottom, each section hidden when it has nothing to show:
    circles with the names under them, five across on a phone, fewer at a large
    text size, up to eight on a wide screen. A tap ticks or unticks. More than
    ten end in a "3 more" cell. "Show on Home" on its edit page turns it off.
-5. **Continue** — up to 4 cards, newest first: the Khatm read last and a
-   surah left part-way outside any Khatm (`RecitationTrackerManager`, a
-   card each), dua bookmark (`ZikrBookmarksManager`), library chapter
+5. **Continue** — up to 5 cards, newest first: the Khatm read last, the juz
+   taken in a shared khatm and read last (Khatm Together; opens it over the
+   khatm's page) and a surah left part-way outside either
+   (`RecitationTrackerManager`, a card each), dua bookmark (`ZikrBookmarksManager`), library chapter
    (`LibraryProgressStore`). Under Today. On a phone a sideways strip of
    compact cards, 236 wide: glyph, then a one-line title over one line of
    where to pick up (a bookmark's category, a Khatm's name before its
@@ -301,6 +302,8 @@ reading the surah is not stopped. Readers who read straight through the old "My 
 had it turned into a Khatm of that name, once, with a note whose Undo
 shows only until something is read in it (after that it would take that
 reading with it);
+under the Khatm cards, a **Khatm Together** row (what it is, or how the
+shared khatm opened last stands);
 **Go to a verse** button (opens the
 two-step picker: surah list with quick picks → verse number grid in
 groups of 50); Surahs / Juz / Collections as a segmented switcher; surah
@@ -626,6 +629,29 @@ the iPhone takbir.
 - **Downloads:** the total size in the sub-line, one card (a download in
   progress shows its bar and Stop; the rest a remove button), the older
   recordings card, and "Remove all downloads" in danger text.
+
+### Khatm Together
+A khatm several people read, a juz each, from a link sent to the group; how
+it works is in `docs/SHARED_KHATM.md`. No scores and no ranking of readers.
+
+- **List:** a card of the khatms started or opened here (name, "12 of 30 juz
+  read · Your juz: 7, 12", a thin bar), then **Start a Khatm Together**. Empty,
+  one card says what it is.
+- **A khatm:** its name as the large title, Share and ⋯ top-right (Edit and
+  **Delete for everyone** for whoever started it, **Remove from my list** for
+  the rest); a card with whom it is for, the day to finish by, "12 of 30 juz
+  read" and a bar (read in the accent, being read in a paler one); **Share the
+  link**, filled only right after starting. **Your juz**: a tick circle, how
+  far each has been read, and Start or Continue reading. **All juz**: a grid
+  of cells about 100 wide at the reader's text size - number, then **Open** in
+  the accent or the reader's name; read ones are tinted with a check, one's
+  own outlined.
+- **An open juz** asks who will read it (**I'll read it** / **Someone else**)
+  and a name, remembered for next time. **A taken one** can be marked read or
+  freed by anyone; taking off someone else's name asks first.
+- Coming back from the reader with all of a juz read asks "Finished Juz 7?".
+- **Complete:** the Khatm's own congratulation, Dua Khatm al-Quran, and for
+  whoever started it **Start another round**.
 
 ### Aamaal Tracker
 The recommended acts of special nights, days and months, to tick off. The

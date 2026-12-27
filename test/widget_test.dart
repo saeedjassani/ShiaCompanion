@@ -75,6 +75,7 @@ void main() {
         'Usage': 'usage',
         'My Stats': 'my_stats',
         'Aamaal Tracker': 'aamaal_tracker',
+        'Khatm Together': 'shared_khatm',
         'Mistake Reports': 'mistake_reports',
         'Content Requests': 'content_requests',
         'Manage Admins': 'manage_admins',

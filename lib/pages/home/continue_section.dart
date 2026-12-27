@@ -6,9 +6,11 @@ import '../../constants.dart';
 import '../../data/uid_title_data.dart';
 import '../../l10n/l10n.dart';
 import '../../models/recitation_tracker_state.dart';
+import '../../models/shared_khatm.dart';
 import '../../services/analytics_service.dart';
 import '../../services/library_progress_store.dart';
 import '../../services/recitation_tracker_manager.dart';
+import '../../services/shared_khatm_service.dart';
 import '../../services/zikr_bookmark_store.dart';
 import '../../services/zikr_bookmarks_manager.dart';
 import '../../services/zikr_translations.dart';
@@ -18,11 +20,12 @@ import '../../widgets/home_glyph.dart';
 import '../library_page.dart';
 import '../quran/quran_navigation.dart';
 import '../quran/recitation_track_sheet.dart' show openRecitationTrack;
+import '../quran/shared_khatm_page.dart';
 import '../zikr/zikr_page.dart';
 import 'home_section.dart';
 import '../../widgets/responsive_content.dart' show MouseDragScroll;
 
-enum ContinueKind { quran, bookmark, library }
+enum ContinueKind { quran, sharedKhatm, bookmark, library }
 
 /// One Continue card: where the reader left off in one kind of reading.
 @immutable
@@ -37,6 +40,8 @@ class ContinueEntry {
     this.progress,
     this.recitationLabel,
     this.verse,
+    this.khatmId,
+    this.juz,
     this.bookmark,
     this.library,
   });
@@ -55,6 +60,11 @@ class ContinueEntry {
 
   final String? recitationLabel;
   final VerseKey? verse;
+
+  /// The shared khatm, and the reader's juz in it.
+  final String? khatmId;
+  final int? juz;
+
   final ZikrBookmark? bookmark;
   final LibraryProgress? library;
 }
@@ -85,10 +95,14 @@ class ContinueEntry {
 /// a guess - Ya-Sin read on Thursday night is no reason to offer As-Saffat.
 /// Surahs from the list open at their top, so without this a half-read
 /// al-Baqarah would have no way back.
+///
+/// A juz being read for a shared khatm is no surah left part-way: its own
+/// card ([sharedJuz]) leads back to it.
 List<ContinueEntry> _quranEntries(
   RecitationTrackerState recitations,
-  AppLocalizations s,
-) {
+  AppLocalizations s, {
+  int? sharedJuz,
+}) {
   ContinueEntry? entryFor({
     required String? label,
     required VerseKey verse,
@@ -146,7 +160,8 @@ List<ContinueEntry> _quranEntries(
   if (everyday != null &&
       everyday.surah >= 1 &&
       everyday.surah <= surahAyahCounts.length &&
-      everyday.toAyah < surahAyahCounts[everyday.surah - 1]) {
+      everyday.toAyah < surahAyahCounts[everyday.surah - 1] &&
+      juzOf(everyday.surah, everyday.toAyah) != sharedJuz) {
     partWay = entryFor(
       label: null,
       verse: VerseKey(everyday.surah, everyday.toAyah),
@@ -156,21 +171,61 @@ List<ContinueEntry> _quranEntries(
   return [?khatm, ?partWay];
 }
 
-/// Up to four cards, newest first: the most recent Khatm, a surah left
-/// part-way outside one, the latest zikr bookmark and library book - one of
-/// each, so a busy week in one never pushes the others off Home. The first is also what the app icon's
+/// The juz the reader has taken in a shared khatm and not finished: the one
+/// read or taken last, of all of them.
+ContinueEntry? _sharedKhatmEntry(
+  Iterable<JoinedKhatm> khatms,
+  RecitationTrackerState recitations,
+  AppLocalizations s,
+) {
+  ContinueEntry? latest;
+  for (final joined in khatms) {
+    for (final juz in joined.myUnreadJuz) {
+      final takenAt = joined.takenAt(juz)!;
+      final reading = juzReadingSince(recitations, juz, takenAt);
+      final updatedAt = reading.lastReadAt ?? takenAt;
+      if (latest != null && !updatedAt.isAfter(latest.updatedAt)) continue;
+      latest = ContinueEntry(
+        kind: ContinueKind.sharedKhatm,
+        caption: joined.khatm.name,
+        glyph: HomeGlyphType.surahs,
+        title: s.quranJuzNumber(juz),
+        subtitle: reading.isStarted
+            ? s.readerPercentRead(reading.percent)
+            : s.quranStartReading,
+        progress: reading.isStarted ? reading.fraction : null,
+        updatedAt: updatedAt,
+        khatmId: joined.id,
+        juz: juz,
+      );
+    }
+  }
+  return latest;
+}
+
+/// Up to five cards, newest first: the most recent Khatm, a juz taken in a
+/// shared one, a surah left part-way outside either, the latest zikr
+/// bookmark and library book - one of each, so a busy week in one never
+/// pushes the others off Home. The first is also what the app icon's
 /// "Continue reading" shortcut opens (AppShortcutsService).
 List<ContinueEntry> continueEntries({
   required RecitationTrackerState recitations,
   required Iterable<ZikrBookmark> bookmarks,
   required List<LibraryProgress> library,
+  Iterable<JoinedKhatm> sharedKhatms = const [],
   bool includeQuran = true,
   Map<dynamic, dynamic> titles = const {},
   AppLocalizations? l10n,
 }) {
   final s = l10n ?? L10n.current;
   final entries = <ContinueEntry>[];
-  if (includeQuran) entries.addAll(_quranEntries(recitations, s));
+  if (includeQuran) {
+    final shared = _sharedKhatmEntry(sharedKhatms, recitations, s);
+    entries.addAll([
+      ..._quranEntries(recitations, s, sharedJuz: shared?.juz),
+      ?shared,
+    ]);
+  }
 
   ZikrBookmark? latestBookmark;
   for (final bookmark in bookmarks) {
@@ -248,6 +303,13 @@ Future<void> openContinueEntry(
           source: ZikrOpenSource.quranResume,
         );
       }
+    case ContinueKind.sharedKhatm:
+      // Over the khatm's own page, so that coming back from the last verse
+      // lands where the juz can be marked as read.
+      await pushPageRoute(
+        context,
+        SharedKhatmPage(khatmId: entry.khatmId!, openJuz: entry.juz),
+      );
     case ContinueKind.bookmark:
       final bookmark = entry.bookmark!;
       // The reader resumes at the bookmark on its own (ZikrPage reads it).
@@ -290,6 +352,7 @@ class ContinueSection extends StatelessWidget {
       listenable: Listenable.merge([
         RecitationTrackerManager.instance,
         ZikrBookmarksManager.instance,
+        SharedKhatmService.instance,
         // The titles, when the app language changes or they load.
         ZikrTranslations.instance,
       ]),
@@ -298,6 +361,7 @@ class ContinueSection extends StatelessWidget {
           recitations: RecitationTrackerManager.instance.state,
           bookmarks: ZikrBookmarksManager.instance.state.bookmarks.values,
           library: LibraryProgressStore.instance.readAll(),
+          sharedKhatms: SharedKhatmService.instance.joined,
           titles: items,
           l10n: context.l10n,
         );
@@ -477,9 +541,12 @@ class _CompactContinueCard extends StatelessWidget {
     final progress = entry.progress;
     final label = entry.recitationLabel;
     // A bookmark's caption names its category ("Dua · bookmark"), which the
-    // glyph alone leaves unsaid; a Quran track says whose it is when named.
+    // glyph alone leaves unsaid; a Quran track says whose it is when named,
+    // and a shared khatm always is.
     final subtitle = entry.kind == ContinueKind.bookmark
         ? entry.caption
+        : entry.kind == ContinueKind.sharedKhatm
+        ? '${entry.caption} · ${entry.subtitle}'
         : label == null
         ? entry.subtitle
         : '$label · ${entry.subtitle}';

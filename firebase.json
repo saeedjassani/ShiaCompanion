@@ -89,6 +89,10 @@
         "destination": "/index.html"
       },
       {
+        "source": "/khatm/**",
+        "destination": "/index.html"
+      },
+      {
         "source": "/play/**",
         "destination": "/index.html"
       },

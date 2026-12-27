@@ -65,6 +65,7 @@ enum OutlineGlyph {
   expand,
   collapse,
   checklist,
+  people,
 }
 
 class OutlineIcon extends StatelessWidget {
@@ -204,6 +205,16 @@ class _OutlinePainter extends CustomPainter {
           ..moveTo(5, 19.5)
           ..cubicTo(6.2, 16.2, 8.9, 14.5, 12, 14.5)
           ..cubicTo(15.1, 14.5, 17.8, 16.2, 19, 19.5);
+      case OutlineGlyph.people:
+        return _circle(9, 9, 3.2)
+          ..moveTo(3, 19)
+          ..cubicTo(3.9, 16, 6.2, 14.6, 9, 14.6)
+          ..cubicTo(11.8, 14.6, 14.1, 16, 15, 19)
+          ..moveTo(15.2, 6)
+          ..cubicTo(17, 6, 18.4, 7.3, 18.4, 9)
+          ..cubicTo(18.4, 10.7, 17, 12, 15.2, 12)
+          ..moveTo(17, 14.9)
+          ..cubicTo(19, 15.4, 20.4, 16.8, 21, 19);
       case OutlineGlyph.calendar:
         return _calendar();
       case OutlineGlyph.calendarCheck:

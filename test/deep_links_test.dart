@@ -304,6 +304,35 @@ void main() {
     });
   });
 
+  group('khatm links', () {
+    DeepLinkTarget? parse(String path) =>
+        parseDeepLinkUri(Uri.parse('https://shiacompanion.app$path'));
+
+    test('a shared khatm opens by its id', () {
+      final url = buildKhatmDeepLinkUrl('AbC123xyz');
+      expect(url, 'https://shiacompanion.app/khatm/AbC123xyz');
+      final target = parseDeepLinkUri(Uri.parse(url));
+      expect(target!.type, khatmDeepLinkType);
+      expect(target.segments, ['AbC123xyz']);
+    });
+
+    test('a bare /khatm names the list', () {
+      final target = parse('/khatm');
+      expect(target!.type, khatmDeepLinkType);
+      expect(target.segments, isEmpty);
+    });
+
+    test('nothing longer is one, nor a zikr called khatm', () {
+      expect(parse('/khatm/a/b'), isNull);
+    });
+
+    test('the browser can start on one', () {
+      final target = parseLaunchRouteName('/khatm/AbC123xyz');
+      expect(target!.type, khatmDeepLinkType);
+      expect(target.segments, ['AbC123xyz']);
+    });
+  });
+
   group('quran links', () {
     DeepLinkTarget? parse(String path) =>
         parseDeepLinkUri(Uri.parse('https://shiacompanion.app$path'));
