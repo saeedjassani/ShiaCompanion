@@ -112,3 +112,55 @@ Maula, Aaqa, rehmat, maghfirat, bakhshish, mehrban, azab, gunah, dua, namaz.
 | Location needed | Location chahiye | Location darkar hai |
 | Correction | Correction | Tasheeh |
 | Finding your location | Aap ki location maloom ki ja rahi hai | Aap ka maqam maloom kiya ja raha hai |
+
+## Drafting a batch
+
+`scripts/zikr_i18n/roman_urdu.py` lines the Roman up with the Urdu word by
+word, so a skipped, added or wrong word shows up. For each entry:
+
+1. **Word lists.** Two lists settle spellings before you start, and win over
+   your own habits: `roman_urdu.py words --lexicon` (every word of the
+   shipped zikrs, in lower case; `a | b` depends on meaning) and
+   `scripts/zikr_i18n/roman_urdu_words.tsv` (frequent words of the Quran and
+   the next duas that nothing shipped yet spells). If they differ, what has
+   shipped wins. `lib/l10n/app_ur_Latn.arb` has more words that
+   `--lexicon` does not read.
+2. **Source.** `roman_urdu.py dump G1`, or `dump A6:0-99` for part of a long
+   one, prints `<segment>TAB<Urdu>` lines; `m0`, `m1`... are the paragraphs
+   of the merits note.
+3. **Respell** each line into `G1.tsv` (or `A6_0.tsv`, `A6_100.tsv`...) as
+   `<segment>TAB<Roman>`. Do it by reading, not with a word-replacement
+   script: main/mein, tu/to, par/pur, kya/kiya, is/us, in/un and use/ise need
+   the sentence.
+4. **Check** with `roman_urdu.py check G1.tsv`. Fix errors, and read every
+   "look" line; names, honorifics and Arabic phrases are often fine. A
+   clean check is not a proofread: it can't see a wrong main/mein, is/us,
+   in/un, tu/to or kya/kiya, so reread for those.
+5. **Build** with `roman_urdu.py build *.tsv`, then `check <uid>` for lines
+   missing between the parts, then `roman_urdu.py words`
+   across everything: a spelling used once or twice against dozens is a slip,
+   unless its meaning differs.
+6. **Independent review** by an agent that did not draft it, reading Urdu and
+   Roman side by side. Then `zikr_i18n.py check` and
+   `flutter test test/zikr_translations_test.dart`.
+
+If the Urdu is wrong, fix `ur/<uid>.json` too and say so in the PR.
+
+More rules that came up:
+
+- Words the Urdu runs together are separate: کردیا "kar diya", ہوگیا "ho
+  gaya", ہوجائے "ho jaye", کرسکتے "kar sakte".
+- Write the izafat where it is said but not marked: راہ خدا "raah-e-Khuda",
+  روز قیامت "roz-e-qiyamat", اہل کتاب "ahl-e-kitab".
+- انہی **unhi** / **inhi**, اسی **usi** / **isi**, اسے **use** / **ise**, as
+  with us/is; یہی **yehi**, وہی **wohi**.
+- (ص) is (s.a.w.a.); (ع) is (a.s.), or (s.a.) for Lady Fatimah and Lady Zainab.
+  علیہ السلام written out in full is (a.s.) too.
+- غائب (absent) is **ghaaib**, apart from غیب (the unseen), **ghaib**.
+- The Quran's Basmala, عظیم اور دائمی رحمتوں والے خدا کے نام سے, is always
+  "Azeem aur daimi rehmaton wale Khuda ke naam se".
+- The letters that open surahs are spelled as read: الۤمۤ "Alif Laam Meem",
+  الۤرۤ "Alif Laam Raa", حمۤ "Haa Meem", یٰسۤ "Ya-Sin", طٰہٰ "Ta-Ha",
+  کۤہٰیٰعۤصۤ "Kaaf Haa Yaa Ain Saad", الۤمۤصۤ "Alif Laam Meem Saad", الۤمۤرۤ
+  "Alif Laam Meem Raa", طٰسۤ "Taa Seen", طٰسۤمۤ "Taa Seen Meem", عۤسۤقۤ "Ain Seen
+  Qaaf", صۤ "Saad", قۤ "Qaaf", نۤ "Noon".
