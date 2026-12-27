@@ -283,7 +283,8 @@
 
   It needs a Mac or the `iOS build` workflow to verify; a cloud session can only
   resolve pods, not build. To run `pod install` on Linux (about 3 minutes):
-  - `gem install cocoapods json`, `apt-get update && apt-get install rsync`;
+  - `gem install cocoapods json` (json 3.x, so plugin checksums match a
+    Mac's), `apt-get update && apt-get install rsync`;
   - run it with `LANG=C.UTF-8 RUBYOPT=-EUTF-8 pod install --allow-root`;
   - create empty `ios/` and `ios-release/` `Flutter.xcframework` dirs under
     `/opt/flutter/bin/cache/artifacts/engine/` for Flutter's post-install

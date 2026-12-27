@@ -34,8 +34,9 @@ String _arabicLetters(String text) => text
 
 /// Each tab's text; the first is `data`.
 List<String> _tabs(String uid) {
-  final zikr = jsonDecode(File('assets/zikr/$uid').readAsStringSync())
-      as Map<String, dynamic>;
+  final zikr = jsonDecode(
+    File('assets/zikr/$uid').readAsStringSync(),
+  ) as Map<String, dynamic>;
   return [zikr['data'] as String, ...?(zikr['tabs'] as List?)?.cast<String>()];
 }
 
@@ -54,8 +55,12 @@ void main() {
       final tab = _arabicLetters(_tabs(uid).last);
       final from = tab.indexOf(_arabicLetters('اناجيك'));
       expect(from, isNot(-1), reason: 'Dua Hazeen is not in the last tab');
-      // F3 goes on to the prostration after it.
-      expect(tab.substring(from), startsWith(dua.substring(start)));
+      final printed = tab.substring(from);
+      // F3 goes on to the prostration after it; F2 ends with the dua.
+      expect(
+        printed,
+        uid == 'F3' ? startsWith(dua.substring(start)) : dua.substring(start),
+      );
     });
   }
 }

@@ -97,11 +97,11 @@ transliteration line under the verse settles it.
 got wrong before. Run it after changing `corpus.py`, `silah.py` or
 `rules.json`, and add to it.
 
-**Read `vowelgap.py`'s opening vowels before applying them.** The guess comes
-from other spellings of the same letters, and `اكْتَسَبْتُ` (iktasabtu) shares
-them with `اَكْتَسِبُ` (aktasibu); `اَنْبَسَطَتْ` and `اَعْتَصَمْتُ` reached the app
-that way. `takes_no_fatha` now blocks forms VII, VIII and X, but not every
-case: it still offers `اِكْفِنِي` where the line reads *yā rabbi-kfinī*.
+**Read `vowelgap.py`'s opening vowels before applying them.** A guess comes
+from other spellings of the same letters, or from a final ḍamma, which the
+script reads as a first-person imperfect: `اكْتَسَبْتُ` (iktasabtu) was offered as
+`اَكْتَسَبْتُ`. `takes_no_fatha` now blocks forms VII, VIII and X, but not every
+case: it still offers `اَكْشِفْ` for the imperative `اِكْشِفْ`.
 
 ### ṣilah al-hā'
 

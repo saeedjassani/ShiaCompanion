@@ -88,10 +88,9 @@ def verb_shape(word):
     return 'other'
 
 # The perfect of forms VII, VIII and X: انْبَسَطَتْ, اكْتَسَبْتُ, اتَّكَلْتُ,
-# اسْتَغْفَرْتُ, and ارْعَوَى. Its alif joins (inbasatat, iktasabtu), but the first
-# person of the imperfect (اَكْتَسِبُ, attakilu) has the same letters and a real
-# fatha, so the corpus's own "precedent" for these words is the wrong vowel.
-# The fatha on the middle root letter is what tells them apart.
+# اسْتَغْفَرْتُ, and ارْعَوَى. Its alif joins (inbasatat, iktasabtu), but verb_shape
+# takes any final damma for the first person of the imperfect (اَكْتَسِبُ), which
+# has a real fatha. The fatha on the middle root letter tells them apart.
 _C = '[\u0621-\u064A\u06A9\u06CC\u06BE\u06C1]'
 WASL_PERFECT = re.compile(
     '^ا[\u064E-\u0650]?(?:'
@@ -114,10 +113,11 @@ def is_wasl_perfect(w):
 def takes_no_fatha(w):
     """A bare alif the corpus's precedents must not give a fatha to: a joining
     perfect, or a form-I imperative with a fatha on its middle letter
-    (اقْبَلْ, iqbal) or a helping kasra at its end (ثُمَّ ارْجِعِ الْبَصَرَ)."""
+    (اقْبَلْ, iqbal) or a helping kasra at its end (ثُمَّ ارْجِعِ الْبَصَرَ). A last
+    ha or kaf is a pronoun on a noun (فِي اَرْضِهِ), which does take one."""
     return bool(is_wasl_perfect(w)
                 or re.match('^ا' + _C + '\u0652' + _C + '\u064E' + _C + '\u0652$', w)
-                or re.match('^ا' + _C + '\u0652' + _C + '\u0650' + _C + '\u0650$', w))
+                or re.match('^ا' + _C + '\u0652' + _C + '\u0650(?![هك])' + _C + '\u0650$', w))
 
 def is_wasl(k, w):
     """Hamzat al-wasl: the wasl nouns and forms VII/VIII/X have a recognisable
