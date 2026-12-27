@@ -134,11 +134,11 @@ def fix_lam_alif(s):
 # The article before a word that opens with a vowelled hamza: ٱلأَرْضِ, ٱلإِيمَانِ,
 # لِلأَرْضِ, and ٱلاَرْضِ / الاَْرْضِ where the import already lost the hamza.
 _NOT_IN_WORD = '(?<![\u0621-\u0652\u0670\u0671\uFB50])'
-_ANY_MARK = '[\u064B-\u0652\u0656\u0657\u0670]'
+_ANY_MARK = '[\u064B-\u0653\u0656\u0657\u0670\u06E4]'
 _LETTER = '[\u0621-\u064A\u0679-\u06D3]'
 ARTICLE_LAM = re.compile(
     _NOT_IN_WORD + '((?:[وف]' + _ANY_MARK + '?)?'
-    '(?:(?:[بك]' + _ANY_MARK + '?)?[اٱﭐ]\u064E?|\u0644\u0650?)\u0644)'
+    '(?:(?:[بك]' + _ANY_MARK + '?)?[اٱﭐ]\u064E?|\u0644\u0650?)\u0644)(\u0652?)'
     '([أإاٱ])(' + _ANY_MARK + '*)(?=((?:' + _LETTER + _ANY_MARK + '*)+))')
 # Nouns whose own alif is a joining one (forms VII, VIII, X; ism, ibn, ithnan).
 # After the article it is silent and the lam takes the kasra: الِاغْتِبَاط.
@@ -156,18 +156,32 @@ _HELD = {'أ': '\uFFF0', 'إ': '\uFFF1'}
 REPEATED_MARK = re.compile('([\u064B-\u0652\u0670])\\1+')
 FATHA_AND_TANWEEN = re.compile('ا(?:\u064E\u064B|\u064B\u064E)')
 
+# وَاْلاِنْسِ, اْلَارْضِ: the article's sukun typed on its alif, and there the
+# hamza's fatha on the lam. مَاْلُوه keeps its own: that alif is a hamza.
+SUKUN_ON_ARTICLE = re.compile(
+    _NOT_IN_WORD + '((?:[وف]' + _ANY_MARK + '?)?(?:[بك]' + _ANY_MARK + '?)?)'
+    'ا\u0652ل(\u064Eا)?')
+
+def fix_article_sukun(s):
+    return SUKUN_ON_ARTICLE.sub(
+        lambda m: m.group(1) + 'الْ' + ('اَ' if m.group(2) else ''), s)
+
 def fix_article_lam(s):
     """ٱلأَرْضِ -> ٱلْأَرْضِ: the lam of the article takes a sukun and the hamza
-    keeps its vowel. Without this fix_lam_alif moves that vowel onto the lam
+    keeps its vowel. Before a joining alif the lam takes a kasra and the alif
+    stays bare, also where the text already reads الْاِسْتِغْفَار. Without this fix_lam_alif moves that vowel onto the lam
     and writes الَارْضِ, a different reading."""
     def mark(m):
-        lam, alif, marks, rest = m.groups()
+        lam, sukun, alif, marks, rest = m.groups()
         vowels = [c for c in marks if c in FATHA + DAMMA + KASRA]
         if not vowels:
             return m.group(0)
-        if KASRA in vowels and (WASL_NOUN.match(skeleton(rest))
+        letters = skeleton(rest).replace('\u06E4', '')
+        if KASRA in vowels and (WASL_NOUN.match(letters)
                                 or WASL_DOUBLED.match(rest)):
             return lam + KASRA + 'ا'
+        if sukun:
+            return m.group(0)
         if alif == 'ٱ':
             return m.group(0)
         if (alif == 'ا' and lam[0] in 'وف' and 'ٱ' not in lam
@@ -188,6 +202,9 @@ def normalize_source(s):
     fixed = FATHA_AND_TANWEEN.sub('اً', s)
     if fixed != s:
         changes.append(('اًَ', 'اً')); s = fixed
+    fixed = fix_article_sukun(s)
+    if fixed != s:
+        changes.append(('اْل', 'الْ')); s = fixed
     fixed = fix_article_lam(s)
     if fixed != s:
         changes.append(('ٱلأَ', 'الْاَ')); s = fixed

@@ -86,9 +86,8 @@
   `test/zikr_source_check_test.dart` fails on anything new it flags until
   you accept it with `source_check.py . baseline` (see "The check" there).
 
-- **Zikr Arabic proofreading: PR #692 finishes the pass** (the last 171
-  entries, AL11's hamzas and AL5's opening vowels). Once it is merged, two
-  things are left to check:
+- **Zikr Arabic proofreading: the pass is done (PR #692, 2026-12-27).**
+  Two things are left to check:
   - E155 has `وَانْعِشْ` where E17 has `وَانْعَشْ`; no source was found;
   - AN1 writes the article without a sukūn (`الحُجَجِ`).
 
