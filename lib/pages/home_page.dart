@@ -140,7 +140,7 @@ class _MyHomePageState extends State<MyHomePage>
     _setupAndroidWidgetLinks();
     setupPreferences();
     // For the juz a Continue card may offer: someone else may have ticked it.
-    unawaited(SharedKhatmService.instance.refresh());
+    unawaited(SharedKhatmService.instance.refreshUnread());
     _scrollController.addListener(_onScroll);
   }
 

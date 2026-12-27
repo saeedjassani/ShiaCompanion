@@ -266,6 +266,32 @@ void main() {
       expect(organizer.joined, hasLength(1));
     });
 
+    test('Home asks only about khatms with a juz still to read', () async {
+      final reading = await start();
+      final finished = await start();
+      await start();
+      await organizer.take(reading.id, 7, name: 'Ali');
+      await organizer.take(finished.id, 7, name: 'Ali');
+      await organizer.setDone(
+        finished.id,
+        7,
+        claim: organizer.byId(finished.id)!.khatm.parts[7]!.claim,
+        done: true,
+      );
+      await organizer.refreshUnread();
+      expect(remote.reads, 1);
+      // The list then asks about the two Home left out.
+      await organizer.refresh();
+      expect(remote.reads, 3);
+    });
+
+    test('a khatm just open on its page is not asked about again', () async {
+      final khatm = await start();
+      await organizer.watch(khatm.id).first;
+      await organizer.refresh();
+      expect(remote.reads, 0);
+    });
+
     test('Home offers the juz last read or taken, not its surah twice',
         () async {
       final khatm = await start();

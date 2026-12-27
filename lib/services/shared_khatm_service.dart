@@ -132,7 +132,9 @@ class SharedKhatmService extends ChangeNotifier {
   final DateTime Function() _now;
   final Map<String, JoinedKhatm> _joined = {};
   bool _restored = false;
-  DateTime? _refreshedAt;
+
+  /// When each khatm was last heard of from the server, this run.
+  final Map<String, DateTime> _checkedAt = {};
 
   /// Widget tests render pages without standing up Firebase.
   bool get _isLive => _hasOwnRemote || Firebase.apps.isNotEmpty;
@@ -194,6 +196,7 @@ class SharedKhatmService extends ChangeNotifier {
     var opened = false;
     return _remote.watch(id).map((lookup) {
       if (lookup case SharedKhatmFound(:final khatm)) {
+        _checkedAt[id] = _now();
         _seen(khatm, opened: !opened);
         opened = true;
       }
@@ -215,27 +218,39 @@ class SharedKhatmService extends ChangeNotifier {
     );
   }
 
-  /// Brings the copies in the list up to date, at most every
-  /// [refreshAfter]. One the server no longer has is dropped.
-  Future<void> refresh() async {
-    restore();
-    if (!_isLive || _joined.isEmpty) return;
-    final last = _refreshedAt;
-    if (last != null && _now().difference(last) < refreshAfter) return;
-    _refreshedAt = _now();
-    await Future.wait([
-      for (final id in _joined.keys.toList())
-        _remote.read(id).then((lookup) {
-          switch (lookup) {
-            case SharedKhatmFound(:final khatm):
-              _seen(khatm);
-            case SharedKhatmGone():
-              unawaited(leave(id));
-            case SharedKhatmUnreachable():
-              _refreshedAt = null;
-          }
-        }),
-    ]);
+  /// Brings [khatms] (all of [joined] when left out) up to date, each at
+  /// most every [refreshAfter]. One the server no longer has is dropped.
+  ///
+  /// Every khatm asked about is a billed read, on each launch of every
+  /// reader: a screen asks only for those it shows something of.
+  Future<void> refresh([Iterable<JoinedKhatm>? khatms]) async {
+    final due = [
+      for (final khatm in khatms ?? joined)
+        if (!_isFresh(khatm.id)) khatm.id,
+    ];
+    if (!_isLive || due.isEmpty) return;
+    await Future.wait([for (final id in due) _refreshOne(id)]);
+  }
+
+  /// For Home, which only shows a juz still to be read.
+  Future<void> refreshUnread() =>
+      refresh(joined.where((khatm) => khatm.myUnreadJuz.isNotEmpty));
+
+  bool _isFresh(String id) {
+    final at = _checkedAt[id];
+    return at != null && _now().difference(at) < refreshAfter;
+  }
+
+  Future<void> _refreshOne(String id) async {
+    _checkedAt[id] = _now();
+    switch (await _remote.read(id)) {
+      case SharedKhatmFound(:final khatm):
+        _seen(khatm);
+      case SharedKhatmGone():
+        await leave(id);
+      case SharedKhatmUnreachable():
+        _checkedAt.remove(id);
+    }
   }
 
   /// Starts a khatm and returns it; throws a [SharedKhatmException] when it

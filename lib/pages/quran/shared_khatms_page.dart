@@ -173,7 +173,9 @@ class _SharedKhatmEntryCardState extends State<SharedKhatmEntryCard> {
   @override
   void initState() {
     super.initState();
-    unawaited(SharedKhatmService.instance.refresh());
+    final service = SharedKhatmService.instance;
+    // Only the one it shows.
+    unawaited(service.refresh(service.joined.take(1)));
   }
 
   @override

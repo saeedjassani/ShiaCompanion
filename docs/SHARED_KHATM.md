@@ -59,6 +59,16 @@ give-back names it, so that neither lands on a juz that has since changed
 hands. Changes are transactions: when two people tap the same juz, the second
 is told who has it.
 
+## What it costs
+
+Firestore's free quota is 50,000 reads and 20,000 writes a day. A change is
+one read and one write, plus a read for everyone else with the page open;
+opening a page is a read. On launch, Home asks only about khatms in which the
+reader has a juz still to read, the Quran screen only about the one it shows,
+and none twice within ten minutes. Estimated: about 60 writes and 600-900 reads
+a month for a khatm of 30 people, most of the reads on its first evening and
+while juz are unread.
+
 ## Where things are
 
 | Piece | Where |
