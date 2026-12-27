@@ -75,6 +75,10 @@
   "date": "2026-12-26",
   "state": "applied"
  },
+ "AC11": {
+  "date": "2026-12-26",
+  "state": "applied"
+ },
  "AC12": {
   "date": "2026-12-26",
   "state": "applied"
@@ -124,7 +128,7 @@
   "state": "applied"
  },
  "AG8": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "state": "applied"
  },
  "AH2": {
@@ -292,7 +296,7 @@
   "state": "applied"
  },
  "E11": {
-  "date": "2026-08-22",
+  "date": "2026-12-26",
   "state": "applied"
  },
  "E113": {
@@ -624,7 +628,7 @@
   "state": "applied"
  },
  "E8": {
-  "date": "2026-08-22",
+  "date": "2026-12-26",
   "state": "applied"
  },
  "E81": {
@@ -656,6 +660,10 @@
   "state": "applied"
  },
  "E92": {
+  "date": "2026-12-26",
+  "state": "applied"
+ },
+ "F2": {
   "date": "2026-12-26",
   "state": "applied"
  },
