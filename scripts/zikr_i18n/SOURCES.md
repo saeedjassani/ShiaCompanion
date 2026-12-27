@@ -2313,8 +2313,14 @@ written (ص)/(ع), as the booklet has them.
 `ur_Latn/` is not from a source: each file is the matching `ur/` file
 respelled in English letters by `docs/ROMAN_URDU.md`, so its source is
 whatever the Urdu's is, listed above. Done (2026-12-27): Kumayl (E31),
-Ziyarat Ashura (G4, without its long merits note), Hadith al-Kisa (E14),
-Tawassul (E24), Ahad (E18), Ziyarat Warith (G6) and Aminullah (G2).
+Ziyarat Ashura (G4), Hadith al-Kisa (E14), Tawassul (E24), Ahad (E18),
+Ziyarat Warith (G6), Aminullah (G2), Aal-e-Yasin (G1), Arbaeen (G3), Jamia
+Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama (E8), Jawshan Kabir (E29)
+and Munajat Shabaniyah (Y4), each with its merits note where the Urdu has one.
+Next: the Quran (A2-A118).
+
+Slips in the Urdu found while respelling are fixed in `ur/` too (typos, lost
+words, agreement; each checked against the Arabic).
 
 ## Persian
 
