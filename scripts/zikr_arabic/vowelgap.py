@@ -87,11 +87,44 @@ def verb_shape(word):
         return 'imperfect'           # hamzat al-qat`, needs a zabar
     return 'other'
 
+# The perfect of forms VII, VIII and X: انْبَسَطَتْ, اكْتَسَبْتُ, اتَّكَلْتُ,
+# اسْتَغْفَرْتُ, and ارْعَوَى. Its alif joins (inbasatat, iktasabtu), but the first
+# person of the imperfect (اَكْتَسِبُ, attakilu) has the same letters and a real
+# fatha, so the corpus's own "precedent" for these words is the wrong vowel.
+# The fatha on the middle root letter is what tells them apart.
+_C = '[\u0621-\u064A\u06A9\u06CC\u06BE\u06C1]'
+WASL_PERFECT = re.compile(
+    '^ا[\u064E-\u0650]?(?:'
+    'ن\u0652' + _C + '\u064E' + _C + '\u064E' + _C + '|'          # VII: four letters after it
+    + _C + '\u0652ت\u064E' + _C + '(?:\u064E' + _C + '|\u0652[تن])|'  # VIII, and hollow اغْتَبْتُ
+    '[تدطذ](?:\u0651\u064E|\u064E\u0651)' + _C + '\u064E|'       # VIII, doubled
+    'س\u0652ت\u064E' + _C + '\u0652' + _C + '\u064E|'             # X
+    'ر\u0652ع\u064Eو)')
+
+def is_wasl_perfect(w):
+    if not WASL_PERFECT.match(w):
+        return False
+    # اَنْزَلَ, اَنْكَرَكَ and اَنْفَقَتْ are form IV of roots that begin with ن: a
+    # suffix, not a fourth root letter, follows. Only a vowelled last letter
+    # with something after it (انْبَسَطَتْ, انْقَطَعَ) is form VII.
+    if re.match('^ا[\u064E-\u0650]?ن', w):
+        return len(LETTERS.sub('', skeleton(SUFFIX.sub('', re.sub('تْ$', '', w))))) >= 5
+    return True
+
+def takes_no_fatha(w):
+    """A bare alif the corpus's precedents must not give a fatha to: a joining
+    perfect, or a form-I imperative with a fatha on its middle letter
+    (اقْبَلْ, iqbal) or a helping kasra at its end (ثُمَّ ارْجِعِ الْبَصَرَ)."""
+    return bool(is_wasl_perfect(w)
+                or re.match('^ا' + _C + '\u0652' + _C + '\u064E' + _C + '\u0652$', w)
+                or re.match('^ا' + _C + '\u0652' + _C + '\u0650' + _C + '\u0650$', w))
+
 def is_wasl(k, w):
     """Hamzat al-wasl: the wasl nouns and forms VII/VIII/X have a recognisable
     stem, but a form-I imperative is just ا + three root letters, so it has to
     be caught by shape (jussive, ends in sukun) instead."""
-    return bool(WASL_STEM.match(k)) or verb_shape(w) == 'imperative'
+    return (bool(WASL_STEM.match(k)) or is_wasl_perfect(w)
+            or verb_shape(w) == 'imperative')
 
 def survey(uids=None):
     """(bare, vowelled) — occurrences of each skeleton with and without a
@@ -156,7 +189,9 @@ def proposals(uids=None):
             continue
         if not ex[3] and shape == 'imperative':
             continue          # mid-line wasl imperative: bare is correct
-        if state == 'no-precedent' and shape == 'imperative':
+        if mark == '\u064E' and takes_no_fatha(ex[2]):
+            state, mark = 'joining-alif', None
+        elif state == 'no-precedent' and shape == 'imperative':
             state = 'wasl-imperative'
         elif state == 'no-precedent' and shape == 'imperfect' and not mark:
             state, mark = 'qat-imperfect', 'َ'
@@ -182,7 +217,7 @@ def main(argv):
     tot = sum(r['n'] for r in rows)
     print(f'{tot} bare word-initial alif, {len(rows)} distinct words')
     for st in ('confident', 'qat-imperfect', 'qat-double-hamza', 'ambiguous',
-               'wasl-imperative', 'leave-wasl-vowel', 'no-precedent'):
+               'joining-alif', 'wasl-imperative', 'leave-wasl-vowel', 'no-precedent'):
         rs = [r for r in rows if r['state'] == st]
         print(f'  {st:<13} {len(rs):>4} words / {sum(r["n"] for r in rs):>5} occurrences')
     print()

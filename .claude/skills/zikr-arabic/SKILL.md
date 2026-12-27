@@ -97,6 +97,12 @@ transliteration line under the verse settles it.
 got wrong before. Run it after changing `corpus.py`, `silah.py` or
 `rules.json`, and add to it.
 
+**Read `vowelgap.py`'s opening vowels before applying them.** The guess comes
+from other spellings of the same letters, and `اكْتَسَبْتُ` (iktasabtu) shares
+them with `اَكْتَسِبُ` (aktasibu); `اَنْبَسَطَتْ` and `اَعْتَصَمْتُ` reached the app
+that way. `takes_no_fatha` now blocks forms VII, VIII and X, but not every
+case: it still offers `اِكْفِنِي` where the line reads *yā rabbi-kfinī*.
+
 ### ṣilah al-hā'
 
 The pronoun suffix `ه` ("his/its") takes `هٗ`/`هٖ` when the letter before it
