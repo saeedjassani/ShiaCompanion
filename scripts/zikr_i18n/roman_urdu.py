@@ -11,13 +11,14 @@ partner, and a word spelled two ways across the files shows up in `words`.
     python3 -I scripts/zikr_i18n/roman_urdu.py dump G1 [A6:0-99 ...]
 
     # Files of "<segment>\\t<Roman>" lines into ur_Latn/<uid>.json. The file
-    # name up to the first "." or "_" is the uid (A6_1.tsv, A6_2.tsv -> A6).
+    # name up to its "_" or ".tsv" is the uid (A6_1.tsv, A6_2.tsv -> A6).
     # Segments already in the json are kept unless a file replaces them.
     python3 -I scripts/zikr_i18n/roman_urdu.py build DRAFT.tsv [...]
 
     # Missing segments, letters outside plain English, and words that don't
     # line up. Exits non-zero on errors; "look" lines are for a person to
-    # judge (a name or honorific spelled the English way is fine).
+    # judge (a name or honorific spelled the English way is fine). It can't
+    # see a wrong main/mein, is/us, tu/to...: those are for the reader.
     # A uid checks its shipped file, a DRAFT.tsv just the lines in it.
     python3 -I scripts/zikr_i18n/roman_urdu.py check [G1 DRAFT.tsv ...] [--quiet]
 
@@ -41,7 +42,11 @@ RO = os.path.join(ROOT, 'assets', 'zikr_i18n', 'ur_Latn')
 URDU_WORD = re.compile(r'[\u0620-\u065f\u0670-\u06d3\u06d5-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u0610-\u061a]+')
 # (ع), (ص), علیہ السلام... become (a.s.), (s.a.w.a.): not words to line up.
 HONORIFIC_UR = re.compile(
-    r'\((?:ع|ص|س|عج|رح|رض|ره|رہ|علیہ ?السلام|علیہا ?السلام|علیہم ?السلام|صلی اللہ علیہ و ?آلہ(?: وسلم| و سلم)?)\)|ﷺ|[\u0610-\u0614]')
+    r'\((?:ع|ص|س|عج|رح|رض|ره|رہ|علیہ ?السلام|علیہا ?السلام|علیہم ?السلام|صلی اللہ علیہ و ?آلہ(?: وسلم| و سلم)?)\)|علیہ(?:ا|م|ما)? ?ال[سّ]+لام|ﷺ|[\u0610-\u0614]')
+# A dropped "not" turns a verse round, and these short words are too weak for
+# the alignment to miss, so they are counted.
+NEGATION_UR = {'نہ', 'نہیں', 'مت'}
+NEGATION_RO = {'na', 'nahin', 'mat'}
 HONORIFIC_RO = re.compile(r'\((?:[a-z]\.)+\)', re.I)
 ROMAN_WORD = re.compile(r"[A-Za-z']+")
 ALLOWED = re.compile(r"[A-Za-z0-9 ,.?!:;()'\"/\[\]*%&+=\u2013\u2014-]")
@@ -170,9 +175,13 @@ def roman_uids():
 def dump(args):
     for spec in args.uids:
         uid, _, span = spec.partition(':')
-        lines = lines_of(load(UR, uid))
+        ur = load(UR, uid)
+        if not ur or not re.fullmatch(r'(\d+(-\d+)?)?', span):
+            sys.exit(f'{spec}: no Urdu file, or not <uid>:<from>-<to>')
+        lines = lines_of(ur)
         if span:
-            a, b = map(int, span.split('-'))
+            a, _, b = span.partition('-')
+            a, b = int(a), int(b or a)
             lines = {k: v for k, v in lines.items() if k.isdigit() and a <= int(k) <= b}
         for k, v in lines.items():
             print(f'{k}\t{v}')
@@ -180,7 +189,10 @@ def dump(args):
 
 def read_draft(path):
     """(uid, {key: text}) of a draft; exits on a line it can't place."""
-    uid = re.split(r'[._]', os.path.basename(path))[0]
+    name = re.match(r'([A-Z]+\d+(?:\.\d+)?)[._]', os.path.basename(path))
+    if not name:
+        sys.exit(f'{path}: name a draft <uid>.tsv or <uid>_<part>.tsv')
+    uid = name[1]
     lines = {}
     with open(path, encoding='utf-8') as f:
         for number, line in enumerate(f, 1):
@@ -231,6 +243,9 @@ def check(args):
         else:
             uid, ur, ro = name, load(UR, name), load(RO, name)
             b = ro and lines_of(ro)
+            if ur and ro and ur.get('merits') and not ro.get('merits'):
+                print(f'look {uid} has no merits note; the Urdu has one')
+                looks += 1
         if not ur or not b:
             print(f'ERROR {uid}: no {"ur" if not ur else "ur_Latn"} file')
             errors += 1
@@ -256,6 +271,11 @@ def check(args):
                 errors += 1
             if re.findall(r'\d+', a[k]) != re.findall(r'\d+', b[k]):
                 print(f'look {uid}:{k} numbers differ')
+                looks += 1
+            count_ur = sum(w in NEGATION_UR for w in urdu_words(a[k]))
+            count_ro = sum(w.lower() in NEGATION_RO for w in roman_words(b[k]))
+            if count_ur != count_ro:
+                print(f'look {uid}:{k} "not" x{count_ur} in the Urdu, x{count_ro} in the Roman')
                 looks += 1
             if b[k][0].islower():
                 print(f'look {uid}:{k} starts with a small letter')

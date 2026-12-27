@@ -92,7 +92,7 @@
 معلوم	maloom
 شیطان	shaitan
 شیاطین	shayateen
-ابلیس	iblees
+ابلیس	Iblees
 طاغوت	taghoot
 فرعون	Firaun
 گمراہ	gumrah
@@ -163,7 +163,7 @@
 عدل	adl
 ذرا	zara
 دادا	dada
-ملک	mulk (country) | malik (king)
+ملک	mulk (country) | malik (king) | malak (angel)
 غلبہ	ghalba
 غیب	ghaib
 حقیقت	haqeeqat
@@ -189,7 +189,7 @@
 لشکر	lashkar
 کنارہ	kinara
 فتح	fatah
-روئے	roo-e
+روئے	roo-e (face of) | roye (wept)
 مہلت	mohlat
 سفر	safar
 آزاد	aazad
@@ -224,14 +224,14 @@
 عاجز	aajiz
 تعلیم	taleem
 زوجہ	zauja
-ازواج	azwaj
+ازواج	azwaaj
 عبرت	ibrat
 غور	ghaur
 اعتبار	aitebar
 نگاہ	nigah
 حد	had
 بردبار	burdbar
-واقعا	waqai
+واقعا	waqian
 پشت	pusht
 تیز	tez
 الزام	ilzaam
@@ -262,7 +262,7 @@
 پھل	phal
 حج	hajj
 اذیت	aziyat
-گرد	gird
+گرد	gird (around) | gard (dust)
 مردہ	murda
 مُردوں	murdon
 جنات	jinnaat
@@ -286,13 +286,13 @@
 امانت	amanat
 امانتدار	amanatdar
 دریافت	daryaft
-سیر	sair
+سیر	sair (journey) | ser (sated)
 تقسیم	taqseem
 انتہائی	intehai
 خزانہ	khazana
 خزانے	khazane
 بیزار	bezar
-رس	ras
+رس	ras (faryad-ras) | Rass (Ashab-e-Rass)
 برپا	barpa
 اطمینان	itminan
 پرہیز	parhez
@@ -375,7 +375,7 @@
 ناحق	nahaq
 انحراف	inhiraf
 اقرار	iqrar
-منکر	munkir
+منکر	munkir (denier) | Munkar (the angel)
 حقدار	haqdar
 فرمانبردار	farmanbardar
 ذریت	zurriyat
@@ -383,7 +383,7 @@
 ملامت	malamat
 مقدار	miqdar
 سیراب	sairab
-ریزہ	reza
+ریزہ	reeza
 طویل	taweel
 شبہ	shubha
 چشمہ	chashma
@@ -402,7 +402,7 @@
 اخلاص	ikhlas
 حزن	huzn
 رکوع	ruku
-سجدہ	sajda
+سجدہ	sajdah
 شگافتہ	shigafta
 نافرمان	nafarman
 صاف	saaf
@@ -502,7 +502,7 @@
 دیوانہ	deewana
 معبودوں	maboodon
 فوج	fauj
-افواج	afwaj
+افواج	afwaaj
 رکاوٹ	rukawat
 عمدہ	umda
 مجسم	mujassam
@@ -537,7 +537,7 @@
 پھیر	pher
 پیٹھ	peeth
 پیٹ	pet
-پہاڑ	pahaar
+پہاڑ	pahar
 دریا	darya
 ہوا	hawa (wind) | hua (became)
 دئیے	diye
@@ -599,3 +599,4 @@
 مدینہ	Madinah
 بنی اسرائیل	Bani Israil
 یاجوج ماجوج	Yajuj Majuj
+غائب	ghaaib (absent; ghaib is غیب, the unseen)

@@ -823,7 +823,7 @@ const _romanUrdu = QuranCollectionsText(
     '98:7': 'Rasool-e-Akram (s.a.w.a.) ne Imam Ali (a.s.) se farmaya: "behtareen makhlooq" tum aur tumhare Shia hain.',
   },
   imamMahdi: {
-    '2:3': '"Jo ghaib par iman rakhte hain": Imam Jafar al-Sadiq (a.s.) ne in se woh log murad liye jo Imam-e-Ghaib aur aap ke zuhoor par iman rakhte hain.',
+    '2:3': '"Jo ghaib par iman rakhte hain": Imam Jafar al-Sadiq (a.s.) ne in se woh log murad liye jo Imam-e-Ghaaib aur aap ke zuhoor par iman rakhte hain.',
     '2:148': '"Tum jahan kahin bhi hoge, Allah tum sab ko ikattha kar layega": Imam al-Mahdi (a.t.f.s.) ke 313 ashab, jo ek hi raat mein aap ke paas jama kiye jaenge.',
     '6:158': '"Jis din tumhare Rab ki baaz nishaniyan aa jaengi": Aimmah (a.s.) ki ahadith mein is se murad Imam al-Mahdi (a.t.f.s.) ke zuhoor ka din hai.',
     '9:33': 'Ke Islam ko har deen par ghalib kiya jaye: ek wada jo Aimmah (a.s.) ke farman ke mutabiq Imam al-Mahdi (a.t.f.s.) ke zuhoor par poora hoga.',
@@ -836,7 +836,7 @@ const _romanUrdu = QuranCollectionsText(
     '26:4': 'Aasman se aisi nishani jis ke aage gardanein jhuk jaein: Imam al-Mahdi (a.t.f.s.) ke naam ki aasmani nida, jo aap ke zuhoor ki alamaat mein se ek hai.',
     '28:5': 'Mustazafeen par ehsan karna aur unhein Imam aur waris banana: Ahl al-Bayt (a.s.), jin ki hukumat Imam al-Mahdi (a.t.f.s.) ke zariye laut aayegi.',
     '57:17': '"Allah zameen ko us ke murda ho jane ke baad zinda karta hai": Imam al-Mahdi (a.t.f.s.) ke zariye, jo zulm-o-jaur se bhar jane ke baad ise adl-o-insaf se bhar denge.',
-    '67:30': '"Agar tumhara pani zameen mein utar jaye to kaun tumhare liye behta hua pani layega?": Aimmah (a.s.) ne is se woh Imam murad liya jo nigahon se ghaib hai - Allah ke siwa koi unhein wapas nahin la sakta.',
+    '67:30': '"Agar tumhara pani zameen mein utar jaye to kaun tumhare liye behta hua pani layega?": Aimmah (a.s.) ne is se woh Imam murad liya jo nigahon se ghaaib hai - Allah ke siwa koi unhein wapas nahin la sakta.',
     '81:15': 'Peechhe hatne wale, chhup jane wale sitare: Imam Muhammad al-Baqir (a.s.) ne in se woh Imam murad liya jo ghaibat ikhtiyar karega, phir damakte sitare ki tarah jalwagar hoga.',
   },
   prophets: {
