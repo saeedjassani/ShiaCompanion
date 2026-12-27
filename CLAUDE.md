@@ -164,6 +164,13 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
+- **Roman Urdu: app text and seven famous duas shipped, the rest English.**
+  Kumayl, Ashura, Hadith al-Kisa, Tawassul, Ahad, Warith and Aminullah are
+  respelled from the Urdu by `docs/ROMAN_URDU.md`. Next: Aal-e-Yasin (G1),
+  Arbaeen (G3), Jamia Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama
+  (E8), Jawshan Kabir (E29), Munajat Shabaniyah (Y4), G4's merits, then the
+  Quran.
+
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in
   one transaction and record removals (`lib/utils/sync_removals.dart`), so a
@@ -263,7 +270,7 @@
   stays dormant until a watch has the app. `internal-testing.yml` with
   *platforms* `wear` uploads it to Play's `wear:internal` track, in its own
   version-code range (100000+); see `docs/WEAR_OS.md`. Its UI strings
-  live in `android/wear/app/src/main/res/values*/strings.xml` - keep all six
+  live in `android/wear/app/src/main/res/values*/strings.xml` - keep all seven
   languages in step there.
 
 - **Move iOS to Swift Package Manager before the next Firebase update.**
@@ -307,15 +314,15 @@
 
 ## Translations
 
-The app is set up for Urdu, Persian, Arabic, Gujarati and French (app
-text only); see
+The app is set up for Urdu, Persian, Arabic, Gujarati, French (app
+text only) and Roman Urdu (`ur_Latn`, the Urdu in English letters); see
 `docs/TRANSLATIONS.md`. **Never hardcode user-facing English in Dart**: add
 it to `lib/l10n/app_en.arb` and read it with `context.l10n.key` (or
 `L10n.current.key` where there is no `BuildContext`), then run
 `flutter gen-l10n` (`flutter pub get` does it too). The generated
 `lib/l10n/app_localizations*.dart` are gitignored - never commit them.
 **A PR that adds or changes a key adds it to every `app_<code>.arb` too**
-(Urdu, Persian, Arabic, Gujarati, French), in the same PR, using the wording those
+(Urdu, Roman Urdu, Persian, Arabic, Gujarati, French), in the same PR, using the wording those
 files already use for the same ideas; `build/untranslated_messages.json`
 (written by `flutter gen-l10n`) should list none of the new keys. See
 "Keeping translations in step" in `docs/TRANSLATIONS.md`.
@@ -330,9 +337,11 @@ stay English literals. Zikr translations are overlays in
 line and tab label of a zikr, numbered 0, 1, 2...), never by English text -
 see "Zikr content" in `docs/TRANSLATIONS.md`. **Outside English the reader
 sees no English at all**: untranslated lines, merits and labels are hidden
-(the Arabic alone shows), and transliteration is off. French is the one
-exception (`AppLanguage.readsEnglishWhereUntranslated`): a zikr with no
-French file reads wholly in English, and transliteration stays. If you change the
+(the Arabic alone shows), and transliteration is off. French and
+Roman Urdu are the exceptions (`AppLanguage.readsEnglishWhereUntranslated`):
+a zikr with no file in them reads wholly in English, and transliteration
+stays. Correcting the Urdu of a zikr that has a `ur_Latn` file means
+correcting that file too. If you change the
 content of a translated zikr (one with a file under `assets/zikr_i18n/`),
 run `python3 scripts/zikr_i18n/zikr_i18n.py rebase` and commit what it
 renumbers; `test/zikr_translations_test.dart` fails until you do.

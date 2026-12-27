@@ -2308,6 +2308,14 @@ written (ص)/(ع), as the booklet has them.
 - **duas.pro** (the first batch, never merged): its Persian is a machine
   translation of the English.
 
+## Roman Urdu
+
+`ur_Latn/` is not from a source: each file is the matching `ur/` file
+respelled in English letters by `docs/ROMAN_URDU.md`, so its source is
+whatever the Urdu's is, listed above. Done (2026-12-27): Kumayl (E31),
+Ziyarat Ashura (G4, without its long merits note), Hadith al-Kisa (E14),
+Tawassul (E24), Ahad (E18), Ziyarat Warith (G6) and Aminullah (G2).
+
 ## Persian
 
 ### erfan.ir — AH2, AL5 (2026-10-25)

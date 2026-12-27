@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'roman_urdu.dart' show romanUrduLanguageCode;
+
 /// A language the app knows how to present, whether or not anything has been
 /// translated into it yet.
 ///
@@ -20,7 +22,9 @@ class AppLanguage {
     String? formattingLocale,
   }) : _formattingLocale = formattingLocale;
 
-  /// ISO 639-1 code, as used in ARB file names, asset folders and [Locale].
+  /// ISO 639-1 code, as used in ARB file names, asset folders and [Locale] -
+  /// followed by a script for a language in other letters than its usual
+  /// ones (`ur_Latn`, Roman Urdu).
   final String code;
 
   final String englishName;
@@ -55,7 +59,17 @@ class AppLanguage {
   /// 0-9, `ar_EG` the Arabic-Indic ٠-٩ Arabic readers expect.
   String get formattingLocale => _formattingLocale ?? code;
 
-  Locale get locale => Locale(code);
+  /// The script part of [code] ("Latn"), null for most languages.
+  String? get scriptCode => code.contains('_') ? code.split('_').last : null;
+
+  Locale get locale => Locale.fromSubtags(
+    languageCode: code.split('_').first,
+    scriptCode: scriptCode,
+  );
+
+  /// The language to ask an online service for place names in: English for a
+  /// language in Latin letters of its own, which no service writes.
+  String get placeNamesCode => scriptCode == null ? code : englishLanguageCode;
 
   /// [text] with its digits 0-9 written in this language's digits.
   String nativeDigits(String text) {
@@ -91,6 +105,12 @@ const List<AppLanguage> appLanguages = [
     zeroDigit: '\u06F0',
   ),
   AppLanguage(
+    code: romanUrduLanguageCode,
+    englishName: 'Roman Urdu',
+    nativeName: 'Roman Urdu',
+    readsEnglishWhereUntranslated: true,
+  ),
+  AppLanguage(
     code: 'fa',
     englishName: 'Persian',
     nativeName: 'فارسی',
@@ -118,6 +138,12 @@ const List<AppLanguage> appLanguages = [
     readsEnglishWhereUntranslated: true,
   ),
 ];
+
+/// The catalog entry for [locale], whatever its region: a phone in Urdu
+/// written in Latin letters gets Roman Urdu, any other Urdu gets Urdu.
+AppLanguage? appLanguageForLocale(Locale locale) =>
+    appLanguageFor('${locale.languageCode}_${locale.scriptCode}') ??
+    appLanguageFor(locale.languageCode);
 
 /// The catalog entry for [code], or null for a language the app does not
 /// know.

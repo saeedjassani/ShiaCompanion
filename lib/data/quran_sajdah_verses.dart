@@ -79,10 +79,11 @@ class _SajdahTexts {
 }
 
 _SajdahTexts _texts(String? languageCode) {
-  final lang = (languageCode ?? L10n.current.localeName)
-      .split(RegExp('[_-]'))
-      .first;
-  return _translations[lang] ?? _translations['en']!;
+  final code = languageCode ?? L10n.current.localeName;
+  // The whole code first: Roman Urdu (`ur_Latn`) is not Urdu.
+  return _translations[code] ??
+      _translations[code.split(RegExp('[_-]')).first] ??
+      _translations['en']!;
 }
 
 const Map<String, _SajdahTexts> _translations = {
@@ -108,6 +109,18 @@ const Map<String, _SajdahTexts> _translations = {
         'فقہ جعفریہ کے مطابق اس آیت پر سجدہ کرنا مستحب ہے، واجب نہیں ہے۔',
     duaHeading: 'سجدۂ تلاوت کی مسنون دعا:',
     duaTranslation: 'اللہ کے سوا کوئی معبود نہیں، حق ہے حق۔ اللہ کے سوا کوئی معبود نہیں، ایمان اور تصدیق کے ساتھ۔ اللہ کے سوا کوئی معبود نہیں، بندگی اور غلامی کے ساتھ۔ اے پروردگار! میں نے بندگی اور غلامی کے طور پر تجھے سجدہ کیا، نہ عار سمجھتے ہوئے اور نہ تکبر کرتے ہوئے، بلکہ میں ایک حقیر، کمزور، خوفزدہ اور پناہ کا طلبگار بندہ ہوں۔',
+  ),
+  'ur_Latn': _SajdahTexts(
+    titleWajib: 'Wajib Sajdah (Fiqh-e-Jafariya)',
+    titleMustahabb: 'Mustahab Sajdah (Fiqh-e-Jafariya)',
+    badgeWajib: 'Wajib Sajdah',
+    badgeMustahabb: 'Mustahab Sajdah',
+    wajibPill: 'WAJIB',
+    rulingWajib: 'Is ayat ki tilawat karne ya sunne par fauran sajdah karna wajib hai. (Fiqh-e-Jafariya ke mutabiq wajib namaz mein is surah ki tilawat jaiz nahin hai).',
+    rulingMustahabb:
+        'Fiqh-e-Jafariya ke mutabiq is ayat par sajdah karna mustahab hai, wajib nahin hai.',
+    duaHeading: 'Sajdah-e-tilawat ki masnoon dua:',
+    duaTranslation: 'Allah ke siwa koi mabood nahin, haq hai haq. Allah ke siwa koi mabood nahin, iman aur tasdeeq ke saath. Allah ke siwa koi mabood nahin, bandagi aur ghulami ke saath. Ae Parwardigar! Main ne bandagi aur ghulami ke taur par tujhe sajdah kiya, na aar samajhte hue aur na takabbur karte hue, balke main ek haqeer, kamzor, khaufzada aur panah ka talabgar banda hoon.',
   ),
   'fa': _SajdahTexts(
     titleWajib: 'سجده واجب (فقه جعفری)',

@@ -533,7 +533,8 @@ Uri? _fragmentPathUri(Uri uri) {
 
 /// The languages a zikr's web page can be in besides English, as the first
 /// segment of its path: the zikr translation languages of `appLanguages`
-/// (lib/l10n/app_language.dart). scripts/generate_zikr_seo_pages.js writes
+/// (lib/l10n/app_language.dart), except Roman Urdu, which has too few zikrs
+/// for pages of its own yet. scripts/generate_zikr_seo_pages.js writes
 /// pages for those it has enough of, under PAGE_LANGUAGES.
 const Set<String> zikrPageLanguages = {'ur', 'fa', 'ar', 'gu', 'fr'};
 

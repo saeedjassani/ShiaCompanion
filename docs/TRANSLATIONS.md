@@ -1,7 +1,7 @@
 # Translations
 
 The app is prepared for **Urdu (`ur`), Persian (`fa`), Arabic (`ar`),
-Gujarati (`gu`) and French (`fr`)** alongside English. Nothing is translated yet: until a
+Gujarati (`gu`), French (`fr`) and Roman Urdu (`ur_Latn`)** alongside English. Nothing is translated yet: until a
 language ships files of its own, the app looks and behaves exactly as it
 always has, and no language picker appears anywhere.
 
@@ -169,8 +169,8 @@ zikrs and their titles, the calendar events, the hadith of the day and the
 Ziyarat Guide are French by machine translation (see "Machine translation"
 in `SOURCES.md`).
 
-**French reads English where nothing is translated.** French is the one
-language whose `AppLanguage` sets `readsEnglishWhereUntranslated`, since its
+**French reads English where nothing is translated.** French and Roman Urdu are
+the languages whose `AppLanguage` sets `readsEnglishWhereUntranslated`, since their
 readers read Latin letters. So, unlike the
 rules below:
 
@@ -186,6 +186,26 @@ rules below:
 - the Text & reading sheet keeps the translation switch for an
   untranslated zikr and adds the "Not yet available in French" request row
   below it.
+
+### Roman Urdu
+
+Roman Urdu (`ur_Latn`) is the app's Urdu in English letters, for readers who
+speak Urdu but don't read its script. `docs/ROMAN_URDU.md` is its spelling
+guide; read it before writing any.
+
+- **It is respelled from the Urdu, never translated afresh.** A dua's
+  `ur_Latn/<uid>.json` follows `ur/<uid>.json` word for word, so **a
+  correction to the Urdu of a zikr that has a `ur_Latn` file goes into both**.
+- App text says the same as `app_ur.arb` in everyday words.
+- Its locale has a script code (`Locale.fromSubtags(languageCode: 'ur',
+  scriptCode: 'Latn')`). Look locales up with `appLanguageForLocale`, never by
+  `languageCode` alone, which would give Urdu. `lib/l10n/roman_urdu.dart`
+  gives it Flutter's English strings, left-to-right layout, its own day names
+  and 0-9 digits; without it Flutter falls back to Urdu script.
+- Like French, it `readsEnglishWhereUntranslated`: titles, place names,
+  events, the hadith, the guides and every zikr without a `ur_Latn` file show
+  in English.
+- It has no web pages of its own.
 
 ## Zikr content (`assets/zikr_i18n/<code>/`)
 

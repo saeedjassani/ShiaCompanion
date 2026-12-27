@@ -10,7 +10,7 @@ void main() {
   final latin = RegExp('[A-Za-z]');
   // Languages written in Latin letters: still English means the English
   // text itself, not any Latin letter.
-  const latinScript = {'fr'};
+  const latinScript = {'fr', 'ur_Latn'};
 
   test('every app language but English has the collections translated', () {
     expect(

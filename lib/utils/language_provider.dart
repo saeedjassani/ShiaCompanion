@@ -60,7 +60,7 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   /// Languages whose app text has shipped, English first.
   static List<AppLanguage> get appTextLanguages {
     final codes = AppLocalizations.supportedLocales
-        .map((locale) => locale.languageCode)
+        .map((locale) => appLanguageForLocale(locale)?.code)
         .toSet();
     return [
       for (final language in appLanguages)
@@ -86,9 +86,8 @@ class LanguageProvider extends ChangeNotifier with WidgetsBindingObserver {
   static AppLanguage _deviceLanguage() {
     final available = appTextLanguages;
     for (final locale in ui.PlatformDispatcher.instance.locales) {
-      for (final language in available) {
-        if (language.code == locale.languageCode) return language;
-      }
+      final language = appLanguageForLocale(locale);
+      if (language != null && available.contains(language)) return language;
     }
     return englishLanguage;
   }

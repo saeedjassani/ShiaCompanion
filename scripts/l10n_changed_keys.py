@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LANGS = ["ur", "fa", "ar", "gu", "fr"]
+LANGS = ["ur", "ur_Latn", "fa", "ar", "gu", "fr"]
 L10N = Path("lib/l10n")
 
 

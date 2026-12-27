@@ -34,8 +34,8 @@ the most complete Shia app there is, built by the community.
   prayer times during flights.
 - **Library**, hadith, favorites, playlists and personal reading stats, synced
   across devices when signed in.
-- **In your language**: the app in English, Urdu, Persian, Arabic, Gujarati
-  and French, with zikr translations in Urdu, Persian, Gujarati and French.
+- **In your language**: the app in English, Urdu, Roman Urdu, Persian, Arabic,
+  Gujarati and French, with zikr translations in all but Arabic.
 - **Everywhere**: Android, iPhone, a Wear OS watch app and the web.
 
 ## Tech stack
