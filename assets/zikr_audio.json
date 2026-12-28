@@ -2567,5 +2567,33 @@
       "label": "Pardon & Well-Being",
       "reciter": "Unknown (Mafatih reader)"
     }
+  ],
+  "F16": [
+    {
+      "file": "f16_namaz-imam-al-hasan_muhammad-jallawi_96k.mp3",
+      "label": "Namaz of Imam al-Hasan",
+      "reciter": "Muhammad Jallawi"
+    }
+  ],
+  "F18": [
+    {
+      "file": "f18_namaz-imam-zayn-al-abidin_mahmoud-issa-abu-ayman_96k.mp3",
+      "label": "Namaz of Imam Zayn al-Abidin",
+      "reciter": "Mahmoud Issa Abu Ayman"
+    }
+  ],
+  "F20": [
+    {
+      "file": "f20_namaz-of-imam-al-sadiq_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Sadiq",
+      "reciter": "Unknown"
+    }
+  ],
+  "F21": [
+    {
+      "file": "f21_namaz-imam-al-kazim_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Kazim",
+      "reciter": "Unknown"
+    }
   ]
 }
