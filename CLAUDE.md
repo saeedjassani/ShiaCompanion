@@ -164,17 +164,18 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
-- **Roman Urdu: app text and seven famous duas shipped, the rest English.**
-  Kumayl, Ashura, Hadith al-Kisa, Tawassul, Ahad, Warith and Aminullah are
-  respelled from the Urdu by `docs/ROMAN_URDU.md`. Next: Aal-e-Yasin (G1),
-  Arbaeen (G3), Jamia Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama
-  (E8), Jawshan Kabir (E29), Munajat Shabaniyah (Y4) (~21,000 words), G4's
-  merits (2,500), then the Quran (A2-A118 in `assets/zikr_i18n/ur/`, 117
-  entries, ~205,000 words with merits; split it by word count, since A6-A11
-  are a quarter of it). None of these is drafted yet. Follow "Drafting a
-  batch" in `docs/ROMAN_URDU.md`: `scripts/zikr_i18n/roman_urdu.py` dumps,
-  checks and builds drafts, and `roman_urdu_words.tsv` beside it fixes the
-  frequent words' spelling. It needs no app code.
+- **Roman Urdu: app text and fifteen famous duas shipped, the Quran next.**
+  Done, each respelled from the Urdu by `docs/ROMAN_URDU.md`: Kumayl, Ashura
+  (with its merits), Hadith al-Kisa, Tawassul, Ahad, Warith, Aminullah,
+  Aal-e-Yasin, Arbaeen, Jamia Kabira, Mashlool, Mujeer, Alqama, Jawshan Kabir
+  and Munajat Shabaniyah. Next: the Quran (the entries A2-A118 in
+  `assets/zikr_i18n/ur/`, ~205,000 words with merits; those without a file
+  in `ur_Latn/` are left). Follow "Drafting a batch" in `docs/ROMAN_URDU.md`:
+  `scripts/zikr_i18n/roman_urdu.py` dumps, checks and builds drafts, and
+  `roman_urdu_words.tsv` beside it fixes the frequent words' spelling. It
+  needs no app code. Arabic to check in Jawshan Kabir (E29): segment 575's
+  second يُضِلُّ (يُذِلُّ, as the transliteration has it) and 261's يُنْقِدُ
+  (يُنْقِذُ).
 
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in
