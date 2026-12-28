@@ -170,13 +170,15 @@
   zikr reads in English. Next, when wanted: any other entry with an Urdu file
   in `assets/zikr_i18n/ur/` and none in `ur_Latn/`, the most-opened first, by
   "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
-  - Urdu lines that need the printed Jawadi translation: A9:110 (5:110 shows
-    5:116's text), A6:284 (2:282 lacks its last sentence), A13:93 (9:94 lost
-    words), A45:47 (تِوروں for أكمام); smaller doubts are in PRs #696-#702;
-  - merits with a wrong verse count, fixed in Urdu only: A83 (46, not 42),
-    A51 (38, not 37), A57 (62, not 26) in the other languages;
-  - Arabic of Jawshan Kabir (E29): segment 575's second يُضِلُّ (يُذِلُّ, as
-    the transliteration has it) and 261's يُنْقِدُ (يُنْقِذُ).
+  - Urdu lines that need a printed Jawadi translation: A9:110 (5:110 shows
+    5:116's text), A13:93 (9:94 lost words), A45:47 (تِوروں for أكمام). The
+    copies online (Tanzil, hajij.com, quran.shiatiger.com, archive.org's
+    `anwar-ul-quran-Quran-kareem-mukamal-tarjuma-by-zeeshan-jawadi`) share the
+    slips, and the scanned *Anwar-ul-Quran* on archive.org has Jawadi's own
+    translation in Al-Baqarah but another translator's in those surahs.
+    Smaller doubts are in PRs #696-#702;
+  - the merits' place of revelation for Al-Hajj, Ar-Rahman (both say Makki)
+    and An-Nas (Madani) differs from the usual print, but sources disagree.
 
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in
