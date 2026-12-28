@@ -2324,6 +2324,12 @@ words, agreement; each checked against the Arabic). The Quran's Urdu is Allama
 Zeeshan Haider Jawadi's; Tanzil's copy (`tanzil.net/trans/ur.jawadi`) has the
 same slips, so it can't settle them, and a fresh import from it would bring
 them back.
+Three verses are mended from the scanned *Anwar-ul-Quran*
+(archive.org, `anwaar-ul-quran-para-01-10-...`, `-11-20-...`, `-21-30-...`),
+which prints another translator's text outside Al-Baqarah, and the Arabic: 5:110
+is that book's translation whole (Jawadi's copies repeat 5:116 there), 9:94
+regains "کرو ہم تصدیق" and 41:47 has شگوفوں for the meaningless تِوروں
+(owner, 2026-12-28: no need to keep to Jawadi where he is wrong).
 
 ## Persian
 
