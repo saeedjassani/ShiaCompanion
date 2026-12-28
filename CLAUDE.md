@@ -164,18 +164,19 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
-- **Roman Urdu: app text and fifteen famous duas shipped, the Quran next.**
-  Done, each respelled from the Urdu by `docs/ROMAN_URDU.md`: Kumayl, Ashura
-  (with its merits), Hadith al-Kisa, Tawassul, Ahad, Warith, Aminullah,
-  Aal-e-Yasin, Arbaeen, Jamia Kabira, Mashlool, Mujeer, Alqama, Jawshan Kabir
-  and Munajat Shabaniyah. Next: the Quran (the entries A2-A118 in
-  `assets/zikr_i18n/ur/`, ~205,000 words with merits; those without a file
-  in `ur_Latn/` are left). Follow "Drafting a batch" in `docs/ROMAN_URDU.md`:
-  `scripts/zikr_i18n/roman_urdu.py` dumps, checks and builds drafts, and
-  `roman_urdu_words.tsv` beside it fixes the frequent words' spelling. It
-  needs no app code. Arabic to check in Jawshan Kabir (E29): segment 575's
-  second يُضِلُّ (يُذِلُّ, as the transliteration has it) and 261's يُنْقِدُ
-  (يُنْقِذُ).
+- **Roman Urdu: app text, fifteen famous duas and the whole Quran shipped.**
+  Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
+  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-28); every other
+  zikr reads in English. Next, when wanted: any other entry with an Urdu file
+  in `assets/zikr_i18n/ur/` and none in `ur_Latn/`, the most-opened first, by
+  "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
+  - Urdu lines that need the printed Jawadi translation: A9:110 (5:110 shows
+    5:116's text), A6:284 (2:282 lacks its last sentence), A13:93 (9:94 lost
+    words), A45:47 (تِوروں for أكمام); smaller doubts are in PRs #696-#702;
+  - merits with a wrong verse count, fixed in Urdu only: A83 (46, not 42),
+    A51 (38, not 37), A57 (62, not 26) in the other languages;
+  - Arabic of Jawshan Kabir (E29): segment 575's second يُضِلُّ (يُذِلُّ, as
+    the transliteration has it) and 261's يُنْقِدُ (يُنْقِذُ).
 
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in
