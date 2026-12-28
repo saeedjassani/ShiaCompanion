@@ -164,3 +164,12 @@ More rules that came up:
   کۤہٰیٰعۤصۤ "Kaaf Haa Yaa Ain Saad", الۤمۤصۤ "Alif Laam Meem Saad", الۤمۤرۤ
   "Alif Laam Meem Raa", طٰسۤ "Taa Seen", طٰسۤمۤ "Taa Seen Meem", عۤسۤقۤ "Ain Seen
   Qaaf", صۤ "Saad", قۤ "Qaaf", نۤ "Noon".
+- A masculine noun in ہ before ke/ki/ka/ko/se/mein/par is written as it is
+  said: راستہ پر "raaste par", بندہ کو "bande ko". Inside an izafat it stays:
+  "ahl-e-khana ko".
+- نکالنا (take out) is **nikaal-**, نکلنا (come out) **nikal-**; مارا (struck)
+  is **maara**. دار (abode) is **daar**: daar-e-aakhirat.
+- Settled spellings: humein, hum, saara, baahar, pohanch-, pukaar-, jabke,
+  beniyaz, zimma dar, Bani Israel, Taurat, Rab-ul-aalameen. "khuda" is
+  small only for false gods, paighambar is small, Rasool is capital for the
+  Prophet.
