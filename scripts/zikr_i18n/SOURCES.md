@@ -2316,8 +2316,15 @@ whatever the Urdu's is, listed above. Done (2026-12-28): the
 Quran (A2-A118) with its merits, and Kumayl (E31),
 Ziyarat Ashura (G4), Hadith al-Kisa (E14), Tawassul (E24), Ahad (E18),
 Ziyarat Warith (G6), Aminullah (G2), Aal-e-Yasin (G1), Arbaeen (G3), Jamia
-Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama (E8), Jawshan Kabir (E29)
-and Munajat Shabaniyah (Y4), each with its merits note where the Urdu has one.
+Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama (E8), Jawshan Kabir (E29),
+Munajat Shabaniyah (Y4), Nudba (E34), Simat (E26), Iftitah (AA10), Sabah (E35),
+the taqibaat of the five prayers (D1-D10) and D12, the seven weekday duas (J4,
+K1, L1, M1, N1, O1, Q1), the short duas E1, E4 (Adeela), E5, E16, E19 (Faraj),
+E20, E21, E33 (Noor) and E160 (Nad-e-Ali), and the short ziyarats G12 and G76,
+each with its merits note where the Urdu has one.
+
+Doubts left in the Urdu as they are: E26:32 سنگسار بنایا (the Arabic is رُجُومًا,
+missiles), E4:26 دلیل for وَالْعِلَّةِ, E34:249 ہم پر and ہمارے لیے together.
 
 Slips in the Urdu found while respelling are fixed in `ur/` too (typos, lost
 words, agreement; each checked against the Arabic). The Quran's Urdu is Allama

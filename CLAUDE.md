@@ -164,7 +164,9 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
-- **Roman Urdu: app text, fifteen famous duas and the whole Quran shipped.**
+- **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
+  the five prayers and the weekday duas shipped (48 zikrs besides the
+  Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
   "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-28); every other
   zikr reads in English. Next, when wanted: any other entry with an Urdu file
