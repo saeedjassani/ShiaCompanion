@@ -1,6 +1,14 @@
+// The framework's own Material and Cupertino strings are deprecated, but
+// `LegacyMaterialBridge` still needs them in Roman Urdu.
+// ignore_for_file: deprecated_member_use
+
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/cupertino.dart' as legacy show CupertinoLocalizations;
+import 'package:flutter/material.dart' as legacy show MaterialLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' as legacy
+    show GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:intl/date_symbol_data_custom.dart';
 import 'package:intl/date_symbol_data_local.dart' as intl_dates;
 import 'package:intl/date_symbols.dart';
@@ -29,6 +37,20 @@ const List<LocalizationsDelegate<dynamic>> romanUrduFlutterDelegates = [
   ),
   _EnglishForRomanUrdu<CupertinoLocalizations>(
     GlobalCupertinoLocalizations.delegate,
+  ),
+  _EnglishForRomanUrdu<WidgetsLocalizations>(
+    GlobalWidgetsLocalizations.delegate,
+  ),
+];
+
+/// The same for the `package:flutter/material.dart` classes that
+/// `LegacyMaterialBridge` provides, which are not material_ui's.
+const List<LocalizationsDelegate<dynamic>> romanUrduLegacyDelegates = [
+  _EnglishForRomanUrdu<legacy.MaterialLocalizations>(
+    legacy.GlobalMaterialLocalizations.delegate,
+  ),
+  _EnglishForRomanUrdu<legacy.CupertinoLocalizations>(
+    legacy.GlobalCupertinoLocalizations.delegate,
   ),
   _EnglishForRomanUrdu<WidgetsLocalizations>(
     GlobalWidgetsLocalizations.delegate,

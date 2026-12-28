@@ -6,6 +6,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'widgets/azan_playing_banner.dart';
+import 'widgets/legacy_material_bridge.dart';
 import 'widgets/now_playing_capsule.dart';
 
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -270,14 +271,7 @@ class MyApp extends StatelessWidget {
                     // The in-app Text size setting, layered over the system's own
                     // text scale for every route, dialog and sheet under the navigator.
                     builder: (context, child) => BackOnEscape(
-                      // flutter_markdown_plus (the reader) and fl_chart still read
-                      // package:flutter/material.dart's Theme, a different class from
-                      // material_ui's since Flutter 3.47. The bridge mirrors the app's
-                      // colours and text styles into it - without it they'd get the
-                      // light fallback theme even in dark mode. Drop it once they move
-                      // to material_ui.
-                      // ignore: deprecated_member_use
-                      child: MaterialUiCompatibilityBridge(
+                      child: LegacyMaterialBridge(
                         child: textScaleProvider.apply(
                           context,
                           // The Azan's controls and a playing playlist float over every

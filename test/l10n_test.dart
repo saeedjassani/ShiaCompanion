@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show MaterialLocalizations;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -13,6 +15,7 @@ import 'package:shia_companion/l10n/roman_urdu.dart';
 import 'package:shia_companion/services/zikr_translations.dart';
 import 'package:shia_companion/utils/language_provider.dart';
 import 'package:shia_companion/utils/prayer_times.dart';
+import 'package:shia_companion/widgets/legacy_material_bridge.dart';
 
 /// Serves [files] as assets, with an AssetManifest.bin listing them - all
 /// [ZikrTranslations] needs to discover a language and load its titles.
@@ -259,6 +262,7 @@ void main() {
         (tester) async {
       late TextDirection direction;
       late String okLabel;
+      late String legacyLabel;
       late String date;
       late String time;
       late String number;
@@ -271,9 +275,13 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
           IntlSymbolsDelegate(),
         ],
+        // As in main.dart: the bridge has localizations of its own.
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
         home: Builder(builder: (context) {
           direction = Directionality.of(context);
           okLabel = MaterialLocalizations.of(context).cancelButtonLabel;
+          legacyLabel =
+              legacy.MaterialLocalizations.of(context).cancelButtonLabel;
           final when = DateTime(2026, 12, 24, 17, 5);
           date = DateFormat('EEEE d MMMM', 'ur_Latn').format(when);
           time = DateFormat('h:mm a', 'ur_Latn').format(when);
@@ -283,6 +291,7 @@ void main() {
       ));
       expect(direction, TextDirection.ltr);
       expect(okLabel, 'Cancel');
+      expect(legacyLabel, 'Cancel');
       expect(date, 'Jumerat 24 December');
       expect(time, '5:05 pm');
       expect(number, '1,448');
@@ -291,6 +300,30 @@ void main() {
       expect(DateFormat('MMMM', 'en').format(DateTime(2026, 1)), 'January');
       expect(DateFormat('MMMM', 'ur').format(DateTime(2026, 1)), 'جنوری');
     });
+  });
+
+  testWidgets('every language reads its own way under the legacy bridge',
+      (tester) async {
+    for (final language in LanguageProvider.appTextLanguages) {
+      late TextDirection direction;
+      await tester.pumpWidget(MaterialApp(
+        locale: language.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...romanUrduFlutterDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+          IntlSymbolsDelegate(),
+        ],
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
+        home: Builder(builder: (context) {
+          direction = Directionality.of(context);
+          return const SizedBox();
+        }),
+      ));
+      await tester.pumpAndSettle();
+      expect(direction, language.textDirection, reason: language.code);
+    }
   });
 
   test('the language catalog has the languages the app is prepared for', () {

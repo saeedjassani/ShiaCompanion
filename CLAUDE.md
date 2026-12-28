@@ -164,7 +164,9 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
-- **Roman Urdu: app text, fifteen famous duas and the whole Quran shipped.**
+- **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
+  the five prayers and the weekday duas shipped (48 zikrs besides the
+  Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
   "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-28); every other
   zikr reads in English. Next, when wanted: any other entry with an Urdu file
@@ -306,7 +308,8 @@
   3.47 moved Material and Cupertino into the `material_ui` and
   `cupertino_ui` packages; the app imports those, never
   `package:flutter/material.dart`. Two temporary pieces remain:
-  - `MaterialUiCompatibilityBridge` in `main.dart`'s `MaterialApp.builder`
+  - `LegacyMaterialBridge` (`lib/widgets/`) in `main.dart`'s `MaterialApp.builder`, with
+    `romanUrduLegacyDelegates` in `lib/l10n/roman_urdu.dart`
     (and `legacy.Theme.of` in `lib/utils/reader_style.dart`), because
     `flutter_markdown_plus` and `fl_chart` still read the framework's
     `Theme`. Remove them once both depend on `material_ui` (neither does as

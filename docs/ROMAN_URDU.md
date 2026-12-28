@@ -173,3 +173,10 @@ More rules that came up:
   beniyaz, zimma dar, Bani Israel, Taurat, Rab-ul-aalameen. "khuda" is
   small only for false gods, paighambar is small, Rasool is capital for the
   Prophet.
+- More of them: Ahl al-Bayt (اہل بیت), Aimmah and Aimmah-e-masoomeen, Nabi for
+  the Prophet himself (nabi for any other), Rooh al-Qudus, Koh-e-Toor,
+  Aan-Hazrat, jaye panah, qarar gah, bilakhir, behosh.
+- A verb in وں is **-oon** (پاؤں "I find" is paoon); paon is feet. The suffix
+  باز is **-baz** (paakbazon, dhoke bazon); baazuon is arms. آلام (sufferings)
+  is aalaam, عالم (world) aalam; سیر (sated) is ser, سیر (journey) sair;
+  دھوئیں (wash) is dhoein, دھوئیں (smoke) dhuein.
