@@ -1,5 +1,5 @@
 // MarkdownStyleSheet.fromTheme takes the framework's ThemeData, which
-// MaterialUiCompatibilityBridge (in main.dart's MaterialApp.builder) mirrors
+// LegacyMaterialBridge (in main.dart's MaterialApp.builder) mirrors
 // from the app's material_ui theme.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;

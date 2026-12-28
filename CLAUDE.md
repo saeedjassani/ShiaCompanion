@@ -306,7 +306,8 @@
   3.47 moved Material and Cupertino into the `material_ui` and
   `cupertino_ui` packages; the app imports those, never
   `package:flutter/material.dart`. Two temporary pieces remain:
-  - `MaterialUiCompatibilityBridge` in `main.dart`'s `MaterialApp.builder`
+  - `LegacyMaterialBridge` (`lib/widgets/`) in `main.dart`'s `MaterialApp.builder`, with
+    `romanUrduLegacyDelegates` in `lib/l10n/roman_urdu.dart`
     (and `legacy.Theme.of` in `lib/utils/reader_style.dart`), because
     `flutter_markdown_plus` and `fl_chart` still read the framework's
     `Theme`. Remove them once both depend on `material_ui` (neither does as
