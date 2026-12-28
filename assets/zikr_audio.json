@@ -2637,5 +2637,26 @@
       "label": "9th Whispered Prayer - Munajat al-Muhibbeen",
       "reciter": "Muhammad al-Hujairat"
     }
+  ],
+  "H11": [
+    {
+      "file": "h11_munajat-al-muftaqireen_muhammad-al-hujairat_96k.mp3",
+      "label": "11th Whispered Prayer - Munajat al-Muftaqireen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H14": [
+    {
+      "file": "h14_munajat-al-mutasimeen_ali-reza-mahmoudi_96k.mp3",
+      "label": "14th Whispered Prayer - Munajat al-Mutasimeen",
+      "reciter": "Ali Reza Mahmoudi"
+    }
+  ],
+  "H15": [
+    {
+      "file": "h15_munajat-al-zahideen_amer-al-kadhimi_96k.mp3",
+      "label": "15th Whispered Prayer - Munajat al-Zahideen",
+      "reciter": "Amer al-Kadhimi"
+    }
   ]
 }
