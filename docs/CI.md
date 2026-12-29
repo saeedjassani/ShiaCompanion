@@ -36,7 +36,8 @@ first job decides whether that push was actually a release: it is one when no
 which is also what makes a re-push or a revert-and-redo harmless.
 
 Once past the gate it re-runs analysis and tests, builds, runs the visual suite
-against the built bundle, deploys to `live`, and only then tags the deployed
+against the built bundle, deploys to `live` (and to Cloudflare once that is set
+up, see `docs/CLOUDFLARE_HOSTING.md`), and only then tags the deployed
 commit `v3.3.2`. The tag is a record of what shipped rather than a trigger, so
 pushing one by hand no longer deploys anything.
 

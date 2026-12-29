@@ -82,12 +82,14 @@ class AnalyticsService {
 
   /// Whether the web app is being served from [host] to us rather than to
   /// readers: a local build, which is what CI's visual tests (`test_visual/`)
-  /// open, or a Firebase Hosting preview channel (`<site>--<channel>-<hash>`).
+  /// open, a Firebase Hosting preview channel (`<site>--<channel>-<hash>`), or
+  /// the copy at Cloudflare's own address (docs/CLOUDFLARE_HOSTING.md).
   /// Those are release builds, so [kDebugMode] does not catch them, and the
   /// tests alone were four fifths of the "web users" in GA4.
   @visibleForTesting
   static bool isDeveloperHost(String host) =>
       const {'localhost', '127.0.0.1', '::1', '[::1]'}.contains(host) ||
+      host.endsWith('.workers.dev') ||
       (host.endsWith('.web.app') && host.contains('--'));
 
   static bool get _shouldCount =>

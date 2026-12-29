@@ -108,6 +108,7 @@ void main() {
       '127.0.0.1',
       'shia-companion--pr12-abc-1x2y3z.web.app',
       'shia-companion--staging-1x2y3z.web.app',
+      'shia-companion-web.example.workers.dev',
     ]) {
       expect(AnalyticsService.isDeveloperHost(host), isTrue, reason: host);
     }
