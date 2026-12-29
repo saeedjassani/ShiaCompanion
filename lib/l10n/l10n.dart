@@ -7,6 +7,7 @@ import 'package:intl/number_symbols_data.dart';
 import 'app_language.dart';
 import 'app_localizations.dart';
 import 'app_localizations_en.dart';
+import 'roman_urdu.dart';
 
 export 'app_localizations.dart';
 
@@ -81,6 +82,10 @@ String localizeClockTime(String time, [AppLocalizations? l10n]) {
 /// load replaces intl's date symbols with Flutter's own copies.
 void applyIntlSymbols(AppLanguage language, AppLocalizations strings) {
   if (language.code == 'en') return;
+  if (language.code == romanUrduLanguageCode) {
+    registerRomanUrduFormats(am: strings.timeAm, pm: strings.timePm);
+    return;
+  }
   for (final name in {language.code, language.formattingLocale}) {
     final numbers = numberFormatSymbols[name];
     if (numbers is NumberSymbols && numbers.ZERO_DIGIT != language.zeroDigit) {
@@ -125,7 +130,7 @@ class IntlSymbolsDelegate extends LocalizationsDelegate<IntlSymbolsDelegate> {
 
   @override
   Future<IntlSymbolsDelegate> load(Locale locale) {
-    final language = appLanguageFor(locale.languageCode);
+    final language = appLanguageForLocale(locale);
     if (language != null) {
       applyIntlSymbols(language, lookupAppLocalizations(language.locale));
     }

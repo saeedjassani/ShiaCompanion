@@ -94,14 +94,18 @@
   `test/zikr_source_check_test.dart` fails on anything new it flags until
   you accept it with `source_check.py . baseline` (see "The check" there).
 
-- **Zikr Arabic proofreading: 171 entries left.** The `zikr-arabic` skill's
-  pass over the corpus. The 16 worst entries and four that had been restored
-  since their pass were done on 2026-12-25; the Quran surahs are done. Left:
-  mostly entries with a handful of fixes each
-  (`python3 -I scripts/zikr_arabic/batch.py status`, then `next`), and the
-  hamzas with no vowel, which need the owner (49 of them in AL11). AL5's
-  main text also lacks about 30 opening vowels its transliteration shows
-  (`امِيرَ`, `وَاشْهَدُ`), which `status` does not count.
+- **Zikr Arabic proofreading: the pass is done (PR #692, 2026-12-27).**
+  Left to check:
+  - the Munajat (H1-H14) still have typos, seen 2026-12-29 while respelling
+    their Urdu and not yet checked against a source: H1 بِالْاِنَايَةِ
+    (بِالْاِنَابَةِ), بَابً (بَابًا), اسْتَثْفَعْتُ (اسْتَشْفَعْتُ); H2 يُغْوِنِىْ
+    (يُغْوِيْنِىْ); H3 تُضِمُ (تُصِمُّ); H5 اَنَا مَتْنِى (اَنَامَتْنِى); H6 بِسَاحَتِ
+    (بِسَاحَتِكَ), عَاجِلًا وَاجِلًا (وَاٰجِلًا); H9 مَقْعَدَا لصِّدْقِ (مَقْعَدَ الصِّدْقِ);
+    H10 طَبَعِىْ (طَمَعِىْ); H11 وَلِنَفَخَاتِ (وَلِنَفَحَاتِ); H12 لَمْ تَجْعَلَ
+    (تَجْعَلْ), وَانْقَنَتْ (وَانْتَفَتْ); H13 لِتَقْدِيْسِيْكَ (لِتَقْدِيْسِكَ), بِالْعَلِىِّ
+    (بِالْعَمَلِ); H14 الْمُفْقَتِرِيْنَ (الْمُفْتَقِرِيْنَ), جِمَايَتِكَ (حِمَايَتِكَ);
+  - E155 has `وَانْعِشْ` where E17 has `وَانْعَشْ`; no source was found;
+  - AN1 writes the article without a sukūn (`الحُجَجِ`).
 
 - **Sahifa Sajjadiya (2026-11-12): in the app, a few readings to check.**
   The 54 supplications are a group at the top of Duas (`E~AS0`, opening
@@ -176,6 +180,19 @@
     Most city names have no `gn`/`tr` fill-in: ~1,100 places show their
     English, which French mostly spells the same.
 
+- **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
+  the five prayers, the weekday duas and ziyarats and the Munajat shipped
+  (96 zikrs besides the Quran).**
+  Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
+  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-29); every other
+  zikr reads in English. Next, when wanted: any other entry with an Urdu file
+  in `assets/zikr_i18n/ur/` and none in `ur_Latn/`, the most-opened first, by
+  "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
+  - smaller doubts about the Urdu, listed in PRs #696-#702 and under "Doubts
+    left" in SOURCES.md;
+  - the merits' place of revelation for Al-Hajj, Ar-Rahman (both say Makki)
+    and An-Nas (Madani) differs from the usual print, but sources disagree.
+
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in
   one transaction and record removals (`lib/utils/sync_removals.dart`), so a
@@ -183,19 +200,6 @@
   does a `get()` before attaching its listener: reading through the listener
   alone would make every offline launch wait out the 8-second timeout, since
   a listener cannot tell "offline" from "slow" as `get()` does.
-
-- **Use tab-level aliases on the duplicates they were built for.** Links
-  can name a tab (`/zikr/<slug>?tab=N`), an alias can show only some tabs
-  of its target (`"tabs": [N]` on its `assets/zikr.json` entry) and a
-  retired uid can too (`RetiredZikrRedirect(..., tabs: [...])`, now used by
-  E50 -> I24); see "One text lives in one place" in
-  `docs/ZIKR_STRUCTURE.md`. Not yet applied to the cases that motivated it,
-  from the 2026-09-17 duplicate sweep (`scripts/RESTORING_MISSING_ZIKRS.md`,
-  PR #104): **AK5/G2, D3/I83, E15/F2/F3** - a famous dua living both as its
-  own entry and as one tab of a compilation. Each needs its two texts
-  compared before the standalone copy becomes an alias of the tab (and its
-  `assets/zikr_i18n/` translations are checked against the compilation's,
-  which then serve both).
 
 - **A Taqibaat tile in Home's Today: waiting for room (owner, 2026-12-25).**
   One tile that follows the prayer times ("Taqibaat of Namaz-e-Fajr" in the
@@ -288,7 +292,7 @@
   stays dormant until a watch has the app. `internal-testing.yml` with
   *platforms* `wear` uploads it to Play's `wear:internal` track, in its own
   version-code range (100000+); see `docs/WEAR_OS.md`. Its UI strings
-  live in `android/wear/app/src/main/res/values*/strings.xml` - keep all six
+  live in `android/wear/app/src/main/res/values*/strings.xml` - keep all seven
   languages in step there.
 
 - **Move iOS to Swift Package Manager before the next Firebase update.**
@@ -306,49 +310,42 @@
   - make sure Crashlytics' dSYM upload still runs.
 
   It needs a Mac or the `iOS build` workflow to verify; a cloud session can only
-  resolve pods, not build.
+  resolve pods, not build. To run `pod install` on Linux (about 3 minutes):
+  - `gem install cocoapods json` (json 3.x, so plugin checksums match a
+    Mac's), `apt-get update && apt-get install rsync`;
+  - run it with `LANG=C.UTF-8 RUBYOPT=-EUTF-8 pod install --allow-root`;
+  - create empty `ios/` and `ios-release/` `Flutter.xcframework` dirs under
+    `/opt/flutter/bin/cache/artifacts/engine/` for Flutter's post-install
+    hook, and remove them afterwards;
+  - commit only `Podfile.lock`, never the Linux-rewritten `project.pbxproj`,
+    and put back the checksum of any pod whose version did not change
+    (AppAuth, GoogleSignIn and GTMAppAuth come out different on Linux).
 
 - **Drop the material_ui stopgaps once dependencies catch up.** Flutter
   3.47 moved Material and Cupertino into the `material_ui` and
   `cupertino_ui` packages; the app imports those, never
   `package:flutter/material.dart`. Two temporary pieces remain:
-  - `MaterialUiCompatibilityBridge` in `main.dart`'s `MaterialApp.builder`
+  - `LegacyMaterialBridge` (`lib/widgets/`) in `main.dart`'s `MaterialApp.builder`, with
+    `romanUrduLegacyDelegates` in `lib/l10n/roman_urdu.dart`
     (and `legacy.Theme.of` in `lib/utils/reader_style.dart`), because
     `flutter_markdown_plus` and `fl_chart` still read the framework's
-    `Theme`. Remove them once both depend on `material_ui`.
+    `Theme`. Remove them once both depend on `material_ui` (neither does as
+    of 2026-12-27: `flutter_markdown_plus` 1.1.0, `fl_chart` 1.3.2).
   - `findTooltip` (`test/helpers/finders.dart`) instead of `find.byTooltip`,
     which misses `material_ui` tooltips with `excludeFromSemantics`. Go
     back once flutter_test recognises them.
 
-- **Drop the `firebase_analytics` pin workaround once FlutterFire fixes it.**
-  `RelaxFirebaseAnalyticsPin` in `ios/Podfile` exists because
-  `firebase_analytics` 13.0.1 pins `FirebaseAnalytics` to exactly
-  firebase_core's SDK version (12.19.3), which was never published; the
-  Podfile relaxes it to `~> 12.19.0`. When a newer `firebase_analytics` is
-  out, upgrade, delete the block and run `pod install`. If it resolves, the
-  workaround can go. Moving to SPM (above) retires it too. A cloud session
-  can run `pod install` on Linux:
-  - `gem install cocoapods json` (json 3.x, so plugin checksums match a
-    Mac's);
-  - `apt-get install rsync`;
-  - run it with `LANG=C.UTF-8 RUBYOPT=-EUTF-8 pod install --allow-root`;
-  - create empty `ios/` and `ios-release/` `Flutter.xcframework` dirs under
-    `/opt/flutter/bin/cache/artifacts/engine/` for Flutter's post-install
-    hook, and remove them afterwards;
-  - commit only `Podfile.lock`, never the Linux-rewritten
-    `project.pbxproj`.
-
 ## Translations
 
-The app is set up for Urdu, Persian, Arabic, Gujarati and French (app
-text only); see
+The app is set up for Urdu, Persian, Arabic, Gujarati, French (app
+text only) and Roman Urdu (`ur_Latn`, the Urdu in English letters); see
 `docs/TRANSLATIONS.md`. **Never hardcode user-facing English in Dart**: add
 it to `lib/l10n/app_en.arb` and read it with `context.l10n.key` (or
 `L10n.current.key` where there is no `BuildContext`), then run
 `flutter gen-l10n` (`flutter pub get` does it too). The generated
 `lib/l10n/app_localizations*.dart` are gitignored - never commit them.
 **A PR that adds or changes a key adds it to every `app_<code>.arb` too**
-(Urdu, Persian, Arabic, Gujarati, French), in the same PR, using the wording those
+(Urdu, Roman Urdu, Persian, Arabic, Gujarati, French), in the same PR, using the wording those
 files already use for the same ideas; `build/untranslated_messages.json`
 (written by `flutter gen-l10n`) should list none of the new keys. See
 "Keeping translations in step" in `docs/TRANSLATIONS.md`.
@@ -363,9 +360,11 @@ stay English literals. Zikr translations are overlays in
 line and tab label of a zikr, numbered 0, 1, 2...), never by English text -
 see "Zikr content" in `docs/TRANSLATIONS.md`. **Outside English the reader
 sees no English at all**: untranslated lines, merits and labels are hidden
-(the Arabic alone shows), and transliteration is off. French is the one
-exception (`AppLanguage.readsEnglishWhereUntranslated`): a zikr with no
-French file reads wholly in English, and transliteration stays. If you change the
+(the Arabic alone shows), and transliteration is off. French and
+Roman Urdu are the exceptions (`AppLanguage.readsEnglishWhereUntranslated`):
+a zikr with no file in them reads wholly in English, and transliteration
+stays. Correcting the Urdu of a zikr that has a `ur_Latn` file means
+correcting that file too. If you change the
 content of a translated zikr (one with a file under `assets/zikr_i18n/`),
 run `python3 scripts/zikr_i18n/zikr_i18n.py rebase` and commit what it
 renumbers; `test/zikr_translations_test.dart` fails until you do.

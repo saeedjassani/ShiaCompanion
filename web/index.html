@@ -125,6 +125,18 @@
       color: #5d4037;
     }
 
+    /* For AI assistants and screen readers, which find nothing else to read
+       in the canvas until they turn accessibility on. Out of the tab order,
+       so keyboard users go straight to the app. */
+    #text-version-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     /* Once Flutter has painted, take the crawler HTML out of layout. Left in,
        it is taller and wider than the app on many screens, so it peeked out
        around the app wherever the browser showed more than the app's view:
@@ -183,6 +195,7 @@
       <li><a href="/zikr">All duas, ziyarats and zikr</a></li>
       <li><a href="/quran">The Holy Quran: all surahs and juz</a></li>
       <li><a href="/library">Islamic library: Shia books to read free</a></li>
+      <li><a href="/llms.txt">Plain text versions, for AI assistants and tools</a></li>
       <li><a href="/privacy.html">Privacy policy</a></li>
       <li><a href="/delete_account.html">Delete your account</a></li>
     </ul>
@@ -201,6 +214,7 @@
       <li><a href="/zikr/ziyarat-e-aale-yaseen">Ziyarat Aal-e-Yasin</a></li>
     </ul>
   </nav>
+  <a id="text-version-link" href="/llms.txt" tabindex="-1">Plain text versions of these duas, ziyarats and Quran verses</a>
   <div id="app-loading" role="status" aria-label="Loading Shia Companion">
     <div id="app-loading-content">
       <img src="icons/Icon-192.png" width="72" height="72" alt="">
@@ -221,11 +235,25 @@
         loadingShell.remove();
       }
 
+      // The app is a canvas: without Flutter's semantics tree a browser
+      // driven by an AI agent finds one "Enable accessibility" button and
+      // nothing else. Pressed here only for browsers that say they are
+      // automated, never for everyone: with it on, scrolling a long dua drew
+      // 12-18% fewer frames (measured 2026-12-28, see docs/CI.md).
+      function turnOnSemanticsForAutomation() {
+        if (navigator.webdriver !== true) return;
+        window.setTimeout(function () {
+          const button = document.querySelector('flt-semantics-placeholder');
+          if (button) button.click();
+        }, 0);
+      }
+
       window.addEventListener(
         'flutter-first-frame',
         function () {
           document.documentElement.classList.add('flutter-ready');
           removeLoadingShell();
+          turnOnSemanticsForAutomation();
         },
         { once: true }
       );

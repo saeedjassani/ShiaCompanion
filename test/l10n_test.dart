@@ -2,16 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy show MaterialLocalizations;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/l10n/app_language.dart';
 import 'package:shia_companion/l10n/hijri_l10n.dart';
 import 'package:shia_companion/l10n/l10n.dart';
+import 'package:shia_companion/l10n/roman_urdu.dart';
 import 'package:shia_companion/services/zikr_translations.dart';
 import 'package:shia_companion/utils/language_provider.dart';
 import 'package:shia_companion/utils/prayer_times.dart';
+import 'package:shia_companion/widgets/legacy_material_bridge.dart';
 
 /// Serves [files] as assets, with an AssetManifest.bin listing them - all
 /// [ZikrTranslations] needs to discover a language and load its titles.
@@ -44,8 +48,8 @@ void main() {
   group('app text', () {
     test('every shipped ARB file is a language the app knows', () {
       for (final locale in AppLocalizations.supportedLocales) {
-        expect(appLanguageFor(locale.languageCode), isNotNull,
-            reason: 'Add ${locale.languageCode} to appLanguages in '
+        expect(appLanguageFor(locale.toString()), isNotNull,
+            reason: 'Add $locale to appLanguages in '
                 'lib/l10n/app_language.dart');
       }
       expect(LanguageProvider.appTextLanguages.first.code, 'en');
@@ -231,8 +235,99 @@ void main() {
     });
   });
 
+  group('Roman Urdu', () {
+    const locale = Locale.fromSubtags(languageCode: 'ur', scriptCode: 'Latn');
+
+    test('a phone in either Urdu gets its own', () {
+      expect(appLanguageForLocale(const Locale('ur'))?.code, 'ur');
+      expect(appLanguageForLocale(const Locale('ur', 'PK'))?.code, 'ur');
+      expect(appLanguageForLocale(locale)?.code, 'ur_Latn');
+      expect(appLanguageForLocale(const Locale('de')), isNull);
+      expect(appLanguageFor('ur_Latn')?.locale, locale);
+      expect(
+        LanguageProvider.appTextLanguages.map((l) => l.code),
+        containsAll(['ur', 'ur_Latn']),
+      );
+    });
+
+    test('has no Urdu script in the app text', () {
+      final arabicScript = RegExp('[\u0600-\u06FF]');
+      for (final entry in _arb('lib/l10n/app_ur_Latn.arb').entries) {
+        expect(arabicScript.hasMatch('${entry.value}'), isFalse,
+            reason: entry.key);
+      }
+    });
+
+    testWidgets('reads left to right, with its own dates and 0-9',
+        (tester) async {
+      late TextDirection direction;
+      late String okLabel;
+      late String legacyLabel;
+      late String date;
+      late String time;
+      late String number;
+      await tester.pumpWidget(MaterialApp(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...romanUrduFlutterDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+          IntlSymbolsDelegate(),
+        ],
+        // As in main.dart: the bridge has localizations of its own.
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
+        home: Builder(builder: (context) {
+          direction = Directionality.of(context);
+          okLabel = MaterialLocalizations.of(context).cancelButtonLabel;
+          legacyLabel =
+              legacy.MaterialLocalizations.of(context).cancelButtonLabel;
+          final when = DateTime(2026, 12, 24, 17, 5);
+          date = DateFormat('EEEE d MMMM', 'ur_Latn').format(when);
+          time = DateFormat('h:mm a', 'ur_Latn').format(when);
+          number = NumberFormat.decimalPattern('ur_Latn').format(1448);
+          return Text(context.l10n.commonToday);
+        }),
+      ));
+      expect(direction, TextDirection.ltr);
+      expect(okLabel, 'Cancel');
+      expect(legacyLabel, 'Cancel');
+      expect(date, 'Jumerat 24 December');
+      expect(time, '5:05 pm');
+      expect(number, '1,448');
+      expect(find.text('Aaj'), findsOneWidget);
+      // Urdu's and English's own are left alone.
+      expect(DateFormat('MMMM', 'en').format(DateTime(2026, 1)), 'January');
+      expect(DateFormat('MMMM', 'ur').format(DateTime(2026, 1)), 'جنوری');
+    });
+  });
+
+  testWidgets('every language reads its own way under the legacy bridge',
+      (tester) async {
+    for (final language in LanguageProvider.appTextLanguages) {
+      late TextDirection direction;
+      await tester.pumpWidget(MaterialApp(
+        locale: language.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...romanUrduFlutterDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+          IntlSymbolsDelegate(),
+        ],
+        builder: (context, child) => LegacyMaterialBridge(child: child!),
+        home: Builder(builder: (context) {
+          direction = Directionality.of(context);
+          return const SizedBox();
+        }),
+      ));
+      await tester.pumpAndSettle();
+      expect(direction, language.textDirection, reason: language.code);
+    }
+  });
+
   test('the language catalog has the languages the app is prepared for', () {
-    expect(appLanguages.map((l) => l.code), ['en', 'ur', 'fa', 'ar', 'gu', 'fr']);
+    expect(appLanguages.map((l) => l.code), ['en', 'ur', 'ur_Latn', 'fa', 'ar', 'gu', 'fr']);
     expect(
       appLanguages.where((l) => l.isRtl).map((l) => l.code),
       ['ur', 'fa', 'ar'],

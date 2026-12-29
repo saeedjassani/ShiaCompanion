@@ -1241,7 +1241,7 @@ PODS:
   - Firebase/Firestore (12.19.3):
     - Firebase/CoreOnly
     - FirebaseFirestore (~> 12.19.3)
-  - firebase_analytics (13.0.1):
+  - firebase_analytics (13.2.0):
     - firebase_core
     - FirebaseAnalytics (~> 12.19.0)
     - Flutter
@@ -1720,7 +1720,7 @@ SPEC CHECKSUMS:
   device_calendar_plus_ios: 655745d124102b995010c48b167c9196456dcb9e
   file_picker_darwin: 4c2b9a50ea44cb3b071381ea0cf48591bdd80251
   Firebase: e3c5ab38229ae085490d02398d97b9f5374bbe6e
-  firebase_analytics: 7e0ffff77143a7259fe7f637daa1b526fc5dd48f
+  firebase_analytics: 380738aee0023fa1175d5c3594d2f0c90f8951dc
   firebase_auth: 1be750cad742730e67d5b6d959b563368eab05de
   firebase_core: 80d50cac10fc9dff2597c55ed43e296d9a0bc90a
   firebase_crashlytics: a2af9cc2455b53c53af479e7712711a2758e9f99
@@ -1774,6 +1774,6 @@ SPEC CHECKSUMS:
   wakelock_plus: d4ca1e4e4bc9de42cb55d57b5bdc158af318e3c6
   webview_flutter_wkwebview: 8ebf4fded22593026f7dbff1fbff31ea98573c8d
 
-PODFILE CHECKSUM: 0e45344a738876f9ea1ea157931f0119bb46319b
+PODFILE CHECKSUM: 50dc5629fa6c13a4e70e8199de980f17774f10b3
 
 COCOAPODS: 1.17.0

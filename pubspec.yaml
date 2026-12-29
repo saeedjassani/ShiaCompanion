@@ -37,7 +37,7 @@ dependencies:
   google_sign_in: ^7.2.0
   flutter_timezone: ^5.0.1
   timezone: ^0.11.0
-  firebase_analytics: ^13.0.1
+  firebase_analytics: ^13.1.0
   package_info_plus: ^10.1.0
   cloud_firestore: ^7.1.0
   arabic_reshaper: ^0.0.1
@@ -110,6 +110,7 @@ flutter:
     - assets/zikr_i18n/fa/
     - assets/zikr_i18n/fr/
     - assets/zikr_i18n/ur/
+    - assets/zikr_i18n/ur_Latn/
     - assets/hadith/
     - assets/hadith_i18n/hadith.json
     # Tanzil Uthmani text (CC BY 3.0, verbatim - see the notice at its end),

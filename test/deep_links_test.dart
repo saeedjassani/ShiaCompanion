@@ -705,10 +705,12 @@ void main() {
       );
     });
 
-    test('covers every zikr translation language', () {
+    test('covers every zikr translation language with web pages', () {
       expect(zikrPageLanguages, {
         for (final language in appLanguages)
-          if (language != englishLanguage) language.code,
+          // Roman Urdu has no web pages yet.
+          if (language != englishLanguage && language.scriptCode == null)
+            language.code,
       });
     });
   });

@@ -883,6 +883,20 @@ formulas (tasbeeh, "laa hawla wa laa quwwata") independently quoted by
 otherwise-unrelated entries - the exact false-positive shape this doc's
 Step 1.5 section already warns about.
 
+**Compared again on 2026-12-27, for tab-level aliases** - none of the three
+needs one:
+- **AK5/G2**: AK5's Aminullah tab is now only a link to G2, so there is one
+  text.
+- **D3/I83**: not the same thing. D3's tab opens with the four Quls and
+  leaves a pause for the reader's wish; I83 is the hirz, opening with the
+  Basmalah, with no Quls. An alias would put D3's instructions under the
+  hirz's title.
+- **E15/F2/F3**: kept in full in all three, so nobody has to leave the page
+  in the middle of Namaz-e-Shab (and F3's tab goes on to a prostration). The
+  copies had drifted, each with its own mistakes; they were corrected from
+  the vowelled Mafatih (mafatih.duas.co/dua-hazeen), and
+  `test/zikr_shared_text_test.dart` keeps their words the same.
+
 **As of 2026-09-08:** 483 UIDs are missing from `assets/zikr.json`; of those,
 274 are favorited by at least one real user, across 890 favorite-entries and
 131 distinct users (out of 269 users who have any favorites at all). The

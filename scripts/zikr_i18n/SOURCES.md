@@ -2308,6 +2308,47 @@ written (ص)/(ع), as the booklet has them.
 - **duas.pro** (the first batch, never merged): its Persian is a machine
   translation of the English.
 
+## Roman Urdu
+
+`ur_Latn/` is not from a source: each file is the matching `ur/` file
+respelled in English letters by `docs/ROMAN_URDU.md`, so its source is
+whatever the Urdu's is, listed above. Done (2026-12-28): the
+Quran (A2-A118) with its merits, and Kumayl (E31),
+Ziyarat Ashura (G4), Hadith al-Kisa (E14), Tawassul (E24), Ahad (E18),
+Ziyarat Warith (G6), Aminullah (G2), Aal-e-Yasin (G1), Arbaeen (G3), Jamia
+Kabira (G13), Mashlool (E27), Mujeer (E28), Alqama (E8), Jawshan Kabir (E29),
+Munajat Shabaniyah (Y4), Nudba (E34), Simat (E26), Iftitah (AA10), Sabah (E35),
+the taqibaat of the five prayers (D1-D10) and D12, the seven weekday duas (J4,
+K1, L1, M1, N1, O1, Q1), the short duas E1, E4 (Adeela), E5, E16, E19 (Faraj),
+E20, E21, E33 (Noor) and E160 (Nad-e-Ali), and the short ziyarats G12 and G76,
+each with its merits note where the Urdu has one. Added 2026-12-29: the
+ziyarats of the weekdays (J3, K3, L3, M3, N3, O3, Q3), the fifteen Whispered
+Prayers (H1-H15) and Munajat Amir al-Mu'minin (H17), Dua Amaan (E9), Asharat
+(E10), Yastasheer (E11), Sanamay Quraish (E37), Marifat (E155), Sad Subhan
+(E36), the short duas E6, E7, E12, E22, E38 and E45, the ziyarats G5, G7
+(Hazrat Abbas), G52 (Lady Fatimah), G68 (Imam Reza), G72 and G77 (Imam
+al-Mahdi), G73 (Lady Zainab) and G82 (Lady Ruqayya), and for Rajab and Shaban
+X17, Y2, Y3, Y7 and Y11.
+
+Doubts left in the Urdu as they are: E26:32 سنگسار بنایا (the Arabic is رُجُومًا,
+missiles), E4:26 دلیل for وَالْعِلَّةِ, E34:249 ہم پر and ہمارے لیے together, G72:12
+سمیٹیں گے (the Arabic's subject is Allah, سمیٹے گا), G5:12 (the Urdu follows a
+source without our Arabic's صاحب), H17:7-8 (لَا يَجْزِي is "won't avail", not
+"won't be punished for"), Y11:12 صرف (not in the Arabic), E6:28 ادا کر دے (perhaps
+ادا کرا دے).
+
+Slips in the Urdu found while respelling are fixed in `ur/` too (typos, lost
+words, agreement; each checked against the Arabic). The Quran's Urdu is Allama
+Zeeshan Haider Jawadi's; Tanzil's copy (`tanzil.net/trans/ur.jawadi`) has the
+same slips, so it can't settle them, and a fresh import from it would bring
+them back.
+Three verses are mended from the scanned *Anwar-ul-Quran*
+(archive.org, `anwaar-ul-quran-para-01-10-...`, `-11-20-...`, `-21-30-...`),
+which prints another translator's text outside Al-Baqarah, and the Arabic: 5:110
+is that book's translation whole (Jawadi's copies repeat 5:116 there), 9:94
+regains "کرو ہم تصدیق" and 41:47 has شگوفوں for the meaningless تِوروں
+(owner, 2026-12-28: no need to keep to Jawadi where he is wrong).
+
 ## Persian
 
 ### erfan.ir — AH2, AL5 (2026-10-25)
