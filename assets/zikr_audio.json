@@ -2754,5 +2754,26 @@
       "label": "Dua Ya Man Amara bil-Afw",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "AI11": [
+    {
+      "file": "ai11_imam-sadiq-bench-kufah_mafatihuljinan-channel_96k.mp3",
+      "label": "Imam al-Sadiq's Bench, Masjid al-Kufah",
+      "reciter": "Unknown (Mafatihuljinan channel)"
+    }
+  ],
+  "AC23": [
+    {
+      "file": "ac23_last-day-dhul-hijjah_duas-org_96k.mp3",
+      "label": "Last Day of Dhul Hijjah",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AQ7": [
+    {
+      "file": "aq7_ziyarat-qasim-son-of-prophet_abather-al-halwachi_96k.mp3",
+      "label": "Ziyarat of Qasim, Son of the Prophet (s.a.w.a.)",
+      "reciter": "Abather Al-Halwachi"
+    }
   ]
 }
