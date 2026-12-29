@@ -3,10 +3,10 @@
 Firebase Hosting gives 360 MB of downloads a day free and charges for the rest.
 It was the only thing Google billed for in 2026 ($0.13). Cloudflare serves
 static files free and without a limit, and shiacompanion.app's DNS is already
-there, so the site can be served from a Cloudflare Worker instead.
+there, so a Cloudflare Worker serves the site instead.
 
-**Status (2026-12-28): built and compared, not switched on.** Until the steps
-below are done, Firebase Hosting serves the site as before.
+**Status: live since 2026-12-28.** The route `shiacompanion.app/*` sends the
+domain to the Worker. `www` still redirects to it from Firebase.
 
 ## How it works
 
@@ -29,7 +29,7 @@ every address in the sitemap answered the same. `/x/` and `/x/index.html`
 redirect to `/x` with a 307 (Firebase: 301, and 200), and `/privacy` shows the
 privacy page rather than opening the app.
 
-## Switching it on
+## How it was switched on
 
 1. In Cloudflare, create an API token with **Workers Scripts: Edit** on this
    account and nothing else. In GitHub, save it as the secret
@@ -39,12 +39,19 @@ privacy page rather than opening the app.
    A tag from before this change has no Cloudflare step.
 3. Try the site at its `workers.dev` address. It is kept out of search results
    and its visits are not counted.
-4. In Cloudflare, add the route `shiacompanion.app/*` to the Worker. The DNS
-   record stays as it is, pointing at Firebase.
+4. In Cloudflare, under the domain's Workers Routes, add the route
+   `shiacompanion.app/*` to the Worker, with the failure mode "Fail open": past
+   the daily Worker limit, requests go to Firebase instead of being blocked.
+   The DNS record stays as it is, pointing at Firebase.
 5. Check `/`, a zikr page, a wrong address (404), `/sitemap.xml`, `/llms.txt`
    and both files in `/.well-known/`, which app links depend on.
 
-**To go back:** delete the route. Firebase serves the domain again at once.
+**To go back:** delete the route. Firebase serves the domain again within a
+minute.
+
+Sign-in on the web is not affected: it uses `shia-comapnion.firebaseapp.com`.
+Firebase's special `/__/` addresses do not exist on Cloudflare, so do not make
+`shiacompanion.app` the `authDomain`.
 
 `shia-companion.web.app` is Firebase's own address and always stays there. Old
 shared links use it, so keep deploying to Firebase.
