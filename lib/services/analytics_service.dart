@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../constants.dart' show items;
 import 'analytics_user_properties.dart';
+import 'usage_counters.dart';
 
 /// Two sinks behind one call site.
 ///
@@ -16,7 +16,7 @@ import 'analytics_user_properties.dart';
 /// feature — additionally increment counters in the Realtime Database, because
 /// GA4 refuses to slice a custom parameter until it is registered as a custom
 /// dimension, lags a day behind, and thins out older data. Those counters are
-/// what [UsageDashboardPage] reads, and they are live.
+/// what [UsageDashboardPage] reads, a few hours behind (see [UsageCounters]).
 class AnalyticsService {
   const AnalyticsService._();
 
@@ -434,35 +434,27 @@ class AnalyticsService {
   // Counter plumbing
   // ---------------------------------------------------------------------------
 
-  /// Bumps the all-time and per-day counters for one key in one round trip.
-  ///
-  /// Deliberately not awaited by callers: a counter is never worth delaying a
-  /// screen for, and a failed write is worth less than a crash.
+  /// Bumps the all-time and per-day counters for one key. They are sent later,
+  /// with others (see [UsageCounters]).
   static void _count(String metric, String rawKey, {String? label}) {
     if (!_shouldCount) return;
 
     final key = safeKey(rawKey);
     if (key == null) return;
 
-    final day = dayKey(DateTime.now());
-    final updates = <String, Object?>{
-      'totals/$metric/$key': ServerValue.increment(1),
-      'daily/$day/$metric/$key': ServerValue.increment(1),
-    };
-
-    final labelId = '$metric/$key';
-    final trimmedLabel = label?.trim();
-    if (trimmedLabel != null &&
-        trimmedLabel.isNotEmpty &&
-        _labelledThisSession.add(labelId)) {
-      // Labels are capped because a title is a display string, not a payload.
-      updates['labels/$metric/$key'] = trimmedLabel.length > 120
-          ? trimmedLabel.substring(0, 120)
-          : trimmedLabel;
-    }
-
-    unawaited(
-      _guard(() => FirebaseDatabase.instance.ref('usage').update(updates)),
+    final trimmed = label?.trim() ?? '';
+    final isNew =
+        trimmed.isNotEmpty && _labelledThisSession.add('$metric/$key');
+    UsageCounters.instance.add(
+      metric,
+      key,
+      day: dayKey(DateTime.now()),
+      // Capped because a title is a display string, not a payload.
+      label: !isNew
+          ? null
+          : trimmed.length > 120
+          ? trimmed.substring(0, 120)
+          : trimmed,
     );
   }
 

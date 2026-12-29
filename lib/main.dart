@@ -47,6 +47,7 @@ import 'navigation/app_shell.dart';
 import 'navigation/keyboard_shortcuts.dart';
 import 'pages/widget_preview_page.dart';
 import 'services/smart_actions_service.dart';
+import 'services/usage_counters.dart';
 import 'utils/deep_links.dart';
 import 'widgets/app_toast.dart';
 import 'widgets/audio_download_button.dart';
@@ -147,6 +148,7 @@ void main() async {
   // Decided before the first frame, so a fresh install opens straight on
   // setup rather than on Home with setup sliding over it.
   await SP.init();
+  UsageCounters.instance.start();
   final urduFont = LanguageProvider.savedLanguagesUseUrduFont()
       ? UrduFont.ensureLoaded()
       : null;
