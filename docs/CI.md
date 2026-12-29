@@ -64,6 +64,7 @@ Three things have to line up, and all three ship in the same bundle:
 | `/quran`, `/quran/juz/<n>` | same script: the Quran index and one page per juz with its text; `/quran/<n>` is a redirect page to the surah's `/zikr/<slug>` |
 | `/library`, `/library/<book>` | same script, from `LIBRARY_INDEX`: the build-web action sparse-clones `shiavault-library`'s `metadata.yml` files and condenses them with `scripts/library_seo_index.dart`. One page per book (credits, description, chapter titles, source); no chapter text, since every book is copied from another site. Search Console filed the book pages as thin duplicates when all 1,163 were listed (60% of the sitemap), so a book page is indexed and listed only with at least 100 words of its own (`MIN_BOOK_OWN_WORDS`: title, credits, description, chapter titles); the rest are `noindex, follow`. Each book page carries `Book` structured data and the author's other books, and every author with three or more books gets an indexed `/library/author/<slug>` page (slugs from `lib/utils/library_authors.dart`, which the app also uses to open that link as the library filtered to the author). Skipped when `LIBRARY_INDEX` is unset, as in the pre-push hook |
 | `robots.txt` | checked in at `web/robots.txt`, points at `SITE_ORIGIN/sitemap.xml` |
+| `llms.txt`, `*.md` | for AI assistants, see below |
 
 `test_visual/specs/seo.spec.js` asserts all of it against the built bundle.
 The failure it exists to catch is quiet: if `sitemap.xml` is missing from
@@ -87,6 +88,27 @@ slash-less form is what serves.
 If you ever change `trailingSlash`, change the canonical form in
 `generate_zikr_seo_pages.js` with it — they have to agree, and `serve.js`
 mirrors the setting so the suite will tell you when they don't.
+
+### Text for AI assistants
+
+`web/llms.txt` (checked in) tells an assistant where the text is. The same
+script writes the text as Markdown beside the pages: `/zikr/<slug>.md`,
+`/quran/<surah>.md` and `/quran/<surah>/<ayah>.md`, listed in `/zikr.md` and
+`/quran.md`. They are English only, hold no library text, and carry
+`X-Robots-Tag: noindex`, so they never compete with the pages in search. The
+app never loads them.
+
+A path at the root, or under `/quran`, that ends in a file extension is not
+rewritten to the app, so a file that does not exist (`/openapi.json`) is a real
+404. A word without a dot still opens the app: old `/<slug>` links depend on it.
+
+**Flutter's semantics stay off for readers.** Without them a browser agent sees
+only an "Enable accessibility" button. Turned on for everyone, scrolling Dua
+Kumayl or Al-Baqarah drew 12-18% fewer frames, and Dua Kumayl took 25-30% more
+main-thread time (desktop Chromium, software rendering, 2026-12-28). So
+`web/index.html` presses that button only when `navigator.webdriver` is true.
+An agent working in someone's own Chrome is not marked that way: it presses the
+button itself, or follows the hidden link to `llms.txt`.
 
 ## Domains
 

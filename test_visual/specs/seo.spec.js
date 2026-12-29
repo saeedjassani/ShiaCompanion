@@ -375,6 +375,81 @@ test('no two pages in the sitemap share a title or a description', async ({reque
   expect(clashes).toEqual(KNOWN_TITLE_CLASHES);
 });
 
+test.describe('text for AI assistants', () => {
+  test('llms.txt is served as text, and every link in it opens', async ({request}) => {
+    const response = await request.get('/llms.txt');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/plain');
+
+    const body = await response.text();
+    expect(body.startsWith('# Shia Companion')).toBe(true);
+    const links = [...body.matchAll(/\]\((https:\/\/shiacompanion\.app[^)]*)\)/g)]
+      .map((match) => match[1].slice('https://shiacompanion.app'.length))
+      // Only built when the build was handed LIBRARY_INDEX.
+      .filter((urlPath) => urlPath !== '/library');
+    expect(links.length).toBeGreaterThan(8);
+    expect(links.filter((urlPath) => resolveBundleFile(urlPath) === null)).toEqual([]);
+  });
+
+  test('zikr.md lists a Markdown file for every indexed English zikr page', async ({request}) => {
+    const locs = locsFrom(await (await request.get('/sitemap.xml')).text())
+      .filter((loc) => loc.startsWith(`${SITE_ORIGIN}/zikr/`));
+    const list = await (await request.get('/zikr.md')).text();
+    const missing = locs.filter((loc) =>
+      !list.includes(`(${loc}.md)`) ||
+      resolveBundleFile(`${loc.slice(SITE_ORIGIN.length)}.md`) === null);
+    expect(missing).toEqual([]);
+
+    const kumayl = await (await request.get('/zikr/dua-kumayl.md')).text();
+    expect(kumayl).toContain('# Dua Kumayl\n');
+    expect(kumayl).toContain(`Source: ${SITE_ORIGIN}/zikr/dua-kumayl\n`);
+    expect(kumayl).not.toContain('<');
+    const page = await (await request.get('/zikr/dua-kumayl')).text();
+    expect(page).toContain('<link rel="alternate" type="text/markdown" href="/zikr/dua-kumayl.md">');
+  });
+
+  test('every verse of the Quran has a file of its own', async ({request}) => {
+    let verses = 0;
+    for (let surah = 1; surah <= 114; surah++) {
+      verses += fs.readdirSync(path.join(BUILD_DIR, 'quran', `${surah}`))
+        .filter((name) => /^\d+\.md$/.test(name)).length;
+    }
+    expect(verses).toBe(6236);
+
+    const kursi = await (await request.get('/quran/2/255.md')).text();
+    expect(kursi).toContain('# Quran 2:255 (');
+    expect(kursi).toContain('(255)');
+    expect(kursi).not.toContain('(256)');
+  });
+
+  test('none of it is in the sitemap', async ({request}) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    expect(xml).not.toContain('.md<');
+    expect(xml).not.toContain('llms.txt');
+  });
+
+  test('a missing file is a 404, while app links still open the app', async ({request}) => {
+    for (const urlPath of ['/openapi.json', '/nothing.md', '/quran/2/999.md', '/zikr/nothing.md']) {
+      expect((await request.get(urlPath)).status(), urlPath).toBe(404);
+    }
+    for (const urlPath of [
+      '/', '/calendar', '/delete-account', '/ziyarat-e-ashura', '/quran/2/255',
+      '/quran/2:255', '/quran/2.255', '/quran/2-255', '/play/E31', '/playlist/abc',
+      '/zikr/2-al-baqarah/255', '/zikr/2-al-baqarah:255',
+    ]) {
+      const response = await request.get(urlPath);
+      expect(response.status(), urlPath).toBe(200);
+      expect(await response.text(), urlPath).toContain('id="app-loading"');
+    }
+  });
+
+  test('an automated browser finds the app\'s controls without help', async ({page}) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', {name: 'Calendar'}).first())
+      .toBeAttached({timeout: 60000});
+  });
+});
+
 test('robots.txt allows crawling and advertises the sitemap', async ({request}) => {
   const response = await request.get('/robots.txt');
   expect(response.status()).toBe(200);

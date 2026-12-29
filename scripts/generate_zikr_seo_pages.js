@@ -346,6 +346,9 @@ function applySeoHead(html, seo) {
     '</head>',
     [
       `  <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}">`,
+      ...(seo.markdownPath
+        ? [`  <link rel="alternate" type="text/markdown" href="${escapeHtml(seo.markdownPath)}">`]
+        : []),
       ...(seo.alternates ?? []).map((alternate) =>
         `  <link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}">`),
       '  <meta name="twitter:card" content="summary">',
@@ -445,6 +448,70 @@ function writePage(relativePath, html) {
   const directoryPath = path.join(BUILD_WEB_DIR, relativePath);
   fs.mkdirSync(directoryPath, {recursive: true});
   fs.writeFileSync(path.join(directoryPath, 'index.html'), html, 'utf8');
+}
+
+// --- Markdown for AI assistants ----------------------------------------------
+//
+// `<page>.md` beside a page holds its text alone, without the 17 KB of app
+// shell every page carries: /zikr/<slug>.md, /quran/<surah>.md and
+// /quran/<surah>/<ayah>.md, listed in /zikr.md and /quran.md. web/llms.txt
+// describes them. firebase.json marks them noindex, so they never compete
+// with the pages in search. The app never loads any of them.
+
+function writeMarkdown(urlPath, blocks) {
+  const filePath = path.join(BUILD_WEB_DIR, `${urlPath}.md`);
+  fs.mkdirSync(path.dirname(filePath), {recursive: true});
+  fs.writeFileSync(filePath, `${blocks.filter(Boolean).join('\n\n')}\n`, 'utf8');
+}
+
+function zikrMarkdown({title, canonicalUrl, content}) {
+  const merits = displayLines(content.merits);
+  return [
+    `# ${title}`,
+    `Source: ${canonicalUrl}`,
+    ...(merits.length > 0 ? ['## Merits', ...merits] : []),
+    ...(merits.length > 0 ? ['## Text'] : []),
+    ...documentSegments(content).map((segment) => {
+      if (segment.kind === 'verse') {
+        return [segment.arabic, segment.translit, segment.english]
+          .map(displayLine)
+          .filter(Boolean)
+          .join('\n');
+      }
+      const text = displayLine(segment.text);
+      return segment.kind === 'header' && text ? `## ${text}` : text;
+    }),
+  ];
+}
+
+function writeQuranMarkdown(surahs, ayahCounts) {
+  for (const surah of surahs) {
+    const ayahs = surah.spans.filter((span) => span.ayah != null);
+    const numbers = new Set(ayahs.map((span) => span.ayah));
+    if (ayahs.length !== ayahCounts[surah.number - 1] || numbers.size !== ayahs.length) {
+      throw new Error(`Surah ${surah.number}: ${ayahs.length} numbered verses, `
+        + `expected ${ayahCounts[surah.number - 1]}`);
+    }
+    writeMarkdown(`/quran/${surah.number}`, [
+      `# Quran ${surah.title}`,
+      `Source: ${SITE_ORIGIN}${surah.canonicalPath}`,
+      ...surah.spans.map((span) => span.lines.join('\n')),
+    ]);
+    for (const span of ayahs) {
+      const ref = `${surah.number}:${span.ayah}`;
+      writeMarkdown(`/quran/${surah.number}/${span.ayah}`, [
+        `# Quran ${ref} (${surah.name})`,
+        `Source: ${SITE_ORIGIN}/quran/${surah.number}/${span.ayah}`,
+        span.lines.join('\n'),
+      ]);
+    }
+  }
+  writeMarkdown('/quran', [
+    '# The Holy Quran',
+    'One verse: /quran/<surah>/<ayah>.md, for example /quran/2/255.md. A whole surah:',
+    surahs.map((surah) => `- [${surah.title}](${SITE_ORIGIN}/quran/${surah.number}.md): `
+      + `${ayahCounts[surah.number - 1]} verses`).join('\n'),
+  ]);
 }
 
 function buildPageHtml(templateHtml, page) {
@@ -1203,7 +1270,7 @@ function buildQuranIndexPage(templateHtml, surahs, juzList) {
 
 // Writes the Quran pages and returns the paths that belong in the sitemap.
 function generateQuranPages(templateHtml, index) {
-  const {uidOffset, juz: juzList} = readQuranStructure();
+  const {uidOffset, ayahCounts, juz: juzList} = readQuranStructure();
   const surahs = loadSurahs(index, uidOffset);
 
   fs.rmSync(GENERATED_QURAN_DIR, {recursive: true, force: true});
@@ -1228,6 +1295,8 @@ function generateQuranPages(templateHtml, index) {
     buildQuranIndexPage(templateHtml, surahs, juzList),
     'utf8',
   );
+
+  writeQuranMarkdown(surahs, ayahCounts);
 
   console.log(`Generated the /quran index and ${juzList.length} juz pages in ${GENERATED_QURAN_DIR}`);
   console.log(`Generated ${surahs.length} /quran/<n> surah redirect pages`);
@@ -1800,10 +1869,12 @@ function main() {
         description,
         canonicalUrl,
         alternates,
+        markdownPath: page.redirectTo ? null : `${canonicalPath}.md`,
         structuredData: buildStructuredData({title, description, canonicalUrl}),
       },
       staticContent: buildStaticContent({title, description, canonicalPath, content}),
     });
+    page.markdown = zikrMarkdown({title, canonicalUrl, content});
     delete page.content;
 
     for (const [lang, translated] of Object.entries(page.translations)) {
@@ -1878,6 +1949,7 @@ function main() {
       continue;
     }
     writePage(path.join('zikr', page.slug), page.html);
+    writeMarkdown(page.canonicalPath, page.markdown);
     for (const translated of Object.values(page.translations)) {
       writePage(translated.path, translated.html);
       delete translated.html;
@@ -1943,6 +2015,13 @@ function main() {
     );
     redirectCount += 1;
   }
+
+  writeMarkdown('/zikr', [
+    '# Duas, ziyarats, aamal and surahs',
+    indexedPages
+      .map((page) => `- [${page.title}](${page.canonicalUrl}.md)`)
+      .join('\n'),
+  ]);
 
   const quranPaths = generateQuranPages(templateHtml, index);
   const libraryPaths = generateLibraryPages(templateHtml);

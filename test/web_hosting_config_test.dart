@@ -50,6 +50,20 @@ void main() {
     }
   });
 
+  // Turning it on for everyone draws fewer frames while scrolling.
+  test('semantics are turned on for automated browsers only', () {
+    final indexHtml = File('web/index.html').readAsStringSync();
+    final guard = indexHtml.indexOf('if (navigator.webdriver !== true) return;');
+    final press = indexHtml.indexOf('flt-semantics-placeholder');
+
+    expect(guard, greaterThan(0));
+    expect(press, greaterThan(guard));
+    expect(
+      File('lib/main.dart').readAsStringSync(),
+      isNot(contains('ensureSemantics')),
+    );
+  });
+
   test('zikr SEO content stays covered until Flutter renders', () {
     final indexHtml = File('web/index.html').readAsStringSync();
 
