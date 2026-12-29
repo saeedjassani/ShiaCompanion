@@ -284,6 +284,14 @@ const Set<String> _readingContentFeatureKeys = {
   'quran_juz_step',
   // The end-of-surah offer to read Dua Khatm al-Quran.
   'quran_khatm_dua',
+  // Khatm Together: khatms read by several people, a juz each.
+  'shared_khatm_started',
+  'shared_khatm_link_shared',
+  'shared_khatm_juz_taken',
+  'shared_khatm_juz_read',
+  'shared_khatm_juz_freed',
+  'shared_khatm_round_started',
+  'shared_khatm_dua',
   'zikr_auto_scroll_started',
   'zikr_slideshow_started',
 };
@@ -624,6 +632,7 @@ const Map<String, String> zikrSourceShortLabels = {
 const Map<String, String> _zikrSourceOtherLabels = {
   'zikr_source_zikr_link': 'A link inside another zikr',
   'zikr_source_home_continue': 'Continue on Home',
+  'zikr_source_shared_khatm': 'Khatm Together',
   'zikr_source_downloads': 'Downloaded recitations',
   'zikr_source_home_widget_recitation': "Today's Recitation widget",
   'zikr_source_home_widget_favorites': 'Favorites widget',

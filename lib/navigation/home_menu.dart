@@ -28,6 +28,7 @@ import '../pages/prayer_notifications_page.dart';
 import '../pages/qaza_tracker_page.dart';
 import '../pages/qibla_finder.dart';
 import '../pages/quran/quran_page.dart';
+import '../pages/quran/shared_khatms_page.dart';
 import '../pages/settings_page.dart';
 import '../pages/tasbeeh_page.dart';
 import '../pages/ziyarat_guide/ziyarat_guide_page.dart';
@@ -228,6 +229,7 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
     pageBuilder: () => ItemList("I", L10n.current.menuBaaqeyaat),
   ),
   playlistsMenuItem,
+  sharedKhatmMenuItem,
   aamaalTrackerMenuItem,
   myStatsMenuItem,
   HomeMenuItem(
@@ -347,6 +349,15 @@ final HomeMenuItem playlistsMenuItem = HomeMenuItem(
   outlineGlyph: OutlineGlyph.playlist,
   icon: Icons.playlist_play_rounded,
   pageBuilder: () => const PlaylistsPage(),
+);
+
+/// Khatms read by several people, a juz each (docs/SHARED_KHATM.md).
+final HomeMenuItem sharedKhatmMenuItem = HomeMenuItem(
+  label: 'Khatm Together',
+  analyticsId: 'shared_khatm',
+  outlineGlyph: OutlineGlyph.people,
+  icon: Icons.groups_rounded,
+  pageBuilder: () => const SharedKhatmsPage(),
 );
 
 /// The aamaal of special nights, days and months to tick off, and the way to
@@ -568,6 +579,7 @@ String homeMenuDisplayLabel(String label, [AppLocalizations? l10n]) {
     'Quran' => strings.menuQuran,
     'Playlists' => strings.menuPlaylists,
     'Aamaal Tracker' => strings.aamaalTrackerTitle,
+    'Khatm Together' => strings.sharedKhatmTitle,
     'My Stats' => strings.menuMyStats,
     'News' => strings.menuNews,
     'Azan' => strings.azanTitle,

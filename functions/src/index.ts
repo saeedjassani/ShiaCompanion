@@ -44,6 +44,36 @@ export const pruneUsageCounters = functions.scheduler.onSchedule(
   }
 );
 
+/** Days a shared khatm is kept after anyone last changed it. The privacy
+ * policy (`web/privacy.html`) promises this number. */
+const SHARED_KHATM_RETENTION_DAYS = 180;
+
+/**
+ * Deletes shared khatms (Khatm Together, docs/SHARED_KHATM.md) nobody has
+ * touched in a long while.
+ *
+ * They hold names people typed, and nobody signs in for them, so no account
+ * deletion ever reaches them: without this they would be kept for good.
+ */
+export const pruneSharedKhatms = functions.scheduler.onSchedule(
+  {schedule: "every day 04:30", timeZone: "UTC"},
+  async () => {
+    const cutoff = admin.firestore.Timestamp.fromMillis(
+      Date.now() - SHARED_KHATM_RETENTION_DAYS * 24 * 60 * 60 * 1000
+    );
+    const stale = await admin.firestore()
+      .collection("shared_khatms")
+      .where("updatedAt", "<", cutoff)
+      .limit(500)
+      .get();
+    // With the organizer's proof beside each, which a plain delete leaves.
+    for (const doc of stale.docs) {
+      await admin.firestore().recursiveDelete(doc.ref);
+    }
+    console.log(`Pruned ${stale.size} shared khatms`);
+  }
+);
+
 /** Where the public community summary is published. `database.rules.json`
  * makes exactly this node world-readable and client-unwritable. */
 const COMMUNITY_PATH = "public/community";

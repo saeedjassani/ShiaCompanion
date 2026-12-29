@@ -190,6 +190,7 @@ class AnalyticsService {
     ZikrOpenSource.downloads: 'Zikr opened from downloaded recitations',
     ZikrOpenSource.quran: 'Surah opened from the Quran screen',
     ZikrOpenSource.quranResume: 'Recitation resumed from where it left off',
+    ZikrOpenSource.sharedKhatm: 'Juz opened from Khatm Together',
     ZikrOpenSource.quranListenAndFollow:
         'Verse opened by listening to a recitation',
     ZikrOpenSource.homeWidgetFavorites:
@@ -537,6 +538,9 @@ class ZikrOpenSource {
   /// Resumed from the Continue card, which is the signal that says whether
   /// daily recitation is actually being kept up.
   static const String quranResume = 'quran_resume';
+
+  /// A juz opened from the shared khatm it was taken in (Khatm Together).
+  static const String sharedKhatm = 'shared_khatm';
 
   /// Opened by listening to a recitation and matching it to a verse. Kept apart
   /// from [quran] because it is the only entry point whose accuracy is in

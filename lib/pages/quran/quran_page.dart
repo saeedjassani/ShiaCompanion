@@ -28,6 +28,7 @@ import 'quran_navigation.dart';
 import '../../data/quran_sajdah_verses.dart';
 import 'recent_recitations_page.dart';
 import 'recitation_track_sheet.dart';
+import 'shared_khatms_page.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/responsive_content.dart' show MouseDragScroll;
 
@@ -180,6 +181,10 @@ class _QuranPageState extends State<QuranPage>
         // gutter rather than being cut off at it.
         SliverToBoxAdapter(child: _RecitationTrackCards(gutter: gutter)),
         const SliverToBoxAdapter(child: _MyReadingPortNotice()),
+        SliverPadding(
+          padding: gutter.copyWith(top: 10),
+          sliver: const SliverToBoxAdapter(child: SharedKhatmEntryCard()),
+        ),
         const SliverToBoxAdapter(child: _TrackingHint()),
         SliverPadding(
           padding: gutter.copyWith(top: 14, bottom: 14),

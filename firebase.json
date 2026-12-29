@@ -59,6 +59,15 @@
         ]
       },
       {
+        "source": "/khatm/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
         "source": "/llms.txt",
         "headers": [
           {
@@ -116,6 +125,10 @@
       },
       {
         "regex": "^/quran/[^.]*([.][0-9]+)?$",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/khatm/**",
         "destination": "/index.html"
       },
       {

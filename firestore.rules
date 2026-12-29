@@ -86,6 +86,42 @@ service cloud.firestore {
       allow read: if true;
       allow write: if _isAdmin();
     }
+    // Khatm Together (SharedKhatmService, docs/SHARED_KHATM.md): one doc per
+    // shared khatm. No account is needed: whoever has the link, whose id
+    // cannot be guessed, can read the khatm and take, tick or free one juz at
+    // a time. Renaming, a new round and deleting need the organizer's key.
+    match /shared_khatms/{khatmId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if _isValidSharedKhatmCreate(request.resource.data);
+      allow update: if _isSharedKhatmJuzChange(
+                         resource.data, request.resource.data) ||
+                       (_isSharedKhatmEdit(
+                          resource.data, request.resource.data) &&
+                        _provesSharedKhatmOrganizer(khatmId));
+      allow delete: if _provesSharedKhatmOrganizer(khatmId);
+
+      // The organizer's key, written in the same batch as what it allows and
+      // never readable. The khatm holds only the key's SHA-256, in hex: the
+      // rules' toBase64 is the URL-safe kind, which most hashes fail against.
+      match /organizer/{docId} {
+        allow read, delete: if false;
+        allow create, update: if docId == 'proof' &&
+          request.resource.data.keys().hasOnly(['key', 'at']) &&
+          request.resource.data.at == request.time &&
+          request.resource.data.key is string &&
+          request.resource.data.key.size() <= 100 &&
+          hashing.sha256(request.resource.data.key).toHexString().lower() ==
+            get(/databases/$(database)/documents/shared_khatms/$(khatmId))
+              .data.organizerKeyHash;
+      }
+
+      function _provesSharedKhatmOrganizer(id) {
+        return getAfter(
+          /databases/$(database)/documents/shared_khatms/$(id)/organizer/proof
+        ).data.at == request.time;
+      }
+    }
     // You can add more collections here...
   }
 
@@ -143,5 +179,74 @@ service cloud.firestore {
            data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
            data.details is string && data.details.size() <= 1000 &&
            data.createdAt == request.time;
+  }
+
+  // A khatm's own words: its name, who it is for, and the day to finish by
+  // ('' for none).
+  //
+  // The lengths, here and for a reader's name, are four times what the app's
+  // fields allow (shared_khatm.dart): size() counts code points and a field
+  // counts letters as they are seen, and one Gujarati letter with its vowel
+  // sign, or one Arabic letter with its marks, is several code points.
+  function _isValidSharedKhatmText(data) {
+    return data.name is string && data.name.size() > 0 &&
+           data.name.size() <= 240 &&
+           data.dedication is string && data.dedication.size() <= 320 &&
+           data.finishBy is string &&
+           data.finishBy.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$');
+  }
+
+  function _isValidSharedKhatmCreate(data) {
+    return data.keys().hasOnly(
+             ['name', 'dedication', 'finishBy', 'round', 'juz', 'last',
+              'organizerKeyHash', 'createdAt', 'updatedAt']
+           ) &&
+           _isValidSharedKhatmText(data) &&
+           data.round == 1 && data.juz == {} && data.last == '' &&
+           data.organizerKeyHash is string &&
+           data.organizerKeyHash.matches('^[0-9a-f]{64}$') &&
+           data.createdAt == request.time &&
+           data.updatedAt == request.time;
+  }
+
+  // One juz, named by `last`: taken while open, ticked or unticked, or
+  // freed. A juz someone has cannot be written over with another name, so
+  // two people taking the same one at once cannot both get it.
+  function _isSharedKhatmJuzChange(before, after) {
+    let juz = after.last;
+    return after.diff(before).affectedKeys().hasOnly(
+             ['juz', 'last', 'updatedAt']) &&
+           after.updatedAt == request.time &&
+           juz is string && juz.matches('^([1-9]|[12][0-9]|30)$') &&
+           after.juz is map &&
+           after.juz.diff(before.juz).affectedKeys().hasOnly([juz]) &&
+           (!(juz in after.juz) ||
+            (_isValidSharedKhatmJuz(after.juz[juz]) &&
+             (!(juz in before.juz) ||
+              (after.juz[juz].name == before.juz[juz].name &&
+               after.juz[juz].claim == before.juz[juz].claim))));
+  }
+
+  function _isValidSharedKhatmJuz(entry) {
+    return entry.keys().hasOnly(['name', 'claim', 'done']) &&
+           entry.name is string && entry.name.size() > 0 &&
+           entry.name.size() <= 160 &&
+           entry.claim is string && entry.claim.size() > 0 &&
+           entry.claim.size() <= 40 &&
+           entry.done is bool;
+  }
+
+  // The organizer's changes: the khatm's words, or a new round, which opens
+  // every juz again.
+  function _isSharedKhatmEdit(before, after) {
+    return after.diff(before).affectedKeys().hasOnly(
+             ['name', 'dedication', 'finishBy', 'round', 'juz', 'last',
+              'updatedAt']) &&
+           _isValidSharedKhatmText(after) &&
+           after.updatedAt == request.time &&
+           (!after.diff(before).affectedKeys().hasAny(
+              ['round', 'juz', 'last']) ||
+            (after.round == before.round + 1 && after.juz == {} &&
+             after.last == ''));
   }
 }

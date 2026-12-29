@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../pages/home/continue_section.dart';
 import 'library_progress_store.dart';
 import 'recitation_tracker_manager.dart';
+import 'shared_khatm_service.dart';
 import 'zikr_bookmarks_manager.dart';
 import 'zikr_translations.dart';
 
@@ -86,6 +87,7 @@ class AppShortcutsService with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     RecitationTrackerManager.instance.addListener(refresh);
     ZikrBookmarksManager.instance.addListener(refresh);
+    SharedKhatmService.instance.addListener(refresh);
     // The titles, once the zikr language's translations load.
     ZikrTranslations.instance.addListener(refresh);
     refresh();
@@ -157,6 +159,7 @@ class AppShortcutsService with WidgetsBindingObserver {
       recitations: RecitationTrackerManager.instance.state,
       bookmarks: ZikrBookmarksManager.instance.state.bookmarks.values,
       library: LibraryProgressStore.instance.readAll(),
+      sharedKhatms: SharedKhatmService.instance.joined,
       titles: items,
     ).firstOrNull;
   }

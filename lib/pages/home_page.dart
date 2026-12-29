@@ -15,6 +15,7 @@ import 'package:shia_companion/pages/chapter_list_page.dart';
 import 'package:shia_companion/pages/chapter_page.dart';
 import 'package:shia_companion/pages/deep_link_not_found_page.dart';
 import 'package:shia_companion/pages/quran/quran_page.dart';
+import 'package:shia_companion/pages/quran/shared_khatms_page.dart';
 import 'package:shia_companion/pages/zikr/zikr_page.dart';
 import 'package:shia_companion/utils/quran_index.dart';
 import 'package:shia_companion/utils/quran_portion.dart';
@@ -35,6 +36,7 @@ import 'package:shia_companion/services/rating_prompt_service.dart';
 import 'package:shia_companion/services/recitation_tracker_manager.dart';
 import 'package:shia_companion/services/schedule_refresh_service.dart';
 import 'package:shia_companion/services/session_refresh_service.dart';
+import 'package:shia_companion/services/shared_khatm_service.dart';
 import 'package:shia_companion/services/smart_actions_service.dart';
 import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
@@ -137,6 +139,8 @@ class _MyHomePageState extends State<MyHomePage>
     _setupDeepLinks();
     _setupAndroidWidgetLinks();
     setupPreferences();
+    // For the juz a Continue card may offer: someone else may have ticked it.
+    unawaited(SharedKhatmService.instance.refreshUnread());
     _scrollController.addListener(_onScroll);
   }
 
@@ -323,6 +327,15 @@ class _MyHomePageState extends State<MyHomePage>
 
     if (target.type == libraryDeepLinkType) {
       await _resolveLibraryDeepLink(target);
+      return;
+    }
+
+    if (target.type == khatmDeepLinkType) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final route = sharedKhatmDestination(target);
+        pushRootPageRoute(route) ?? pushPageRoute(context, route);
+      });
       return;
     }
 

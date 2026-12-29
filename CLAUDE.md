@@ -49,6 +49,14 @@
   devices (tick on one, open the other). Ideas not built: a reminder on
   the night, a What's new entry, a home screen widget.
 
+- **Khatm Together (shared khatm): built, not deployed.** A khatm read by a
+  group, a juz each, from a link; no sign-in; open to everyone (owner,
+  2026-12-27). Read `docs/SHARED_KHATM.md` first. Left, in this order: deploy
+  the Firestore rules and the `pruneSharedKhatms` function, then the web app
+  with or before the store releases (Ramazan is about 8 Feb 2027); a What's
+  new entry; the stores' privacy forms; a try on two phones. After touching
+  its rules or what it writes, run the tests in `scripts/firestore_rules`.
+
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
   in Firestore, edited in the admin *Centers Directory*). Following a center

@@ -6135,5 +6135,330 @@
   "prayerGuidePostureSitting": "Photo: worshippers sitting on their feet with hands on their thighs",
   "@prayerGuidePostureSitting": {
     "description": "Read by screen readers for a photo."
+  },
+  "sharedKhatmTitle": "Khatm Together",
+  "@sharedKhatmTitle": {
+    "description": "Name of the feature: a khatm (full reading of the Quran) several people read together, each taking a juz. Title of its page, its tile in All features and its row on the Quran screen."
+  },
+  "sharedKhatmIntro": "Read the whole Quran with family or friends, each person taking a juz.",
+  "@sharedKhatmIntro": {
+    "description": "Line under sharedKhatmTitle, saying what it is."
+  },
+  "sharedKhatmStart": "Start a Khatm Together",
+  "@sharedKhatmStart": {
+    "description": "Button that opens the form for starting a shared Khatm."
+  },
+  "sharedKhatmEmptyBody": "Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
+  "@sharedKhatmEmptyBody": {
+    "description": "Shown on the Khatm Together page before the reader has started or opened one, over the sharedKhatmStart button."
+  },
+  "sharedKhatmProgress": "{done} of {total} juz read",
+  "@sharedKhatmProgress": {
+    "description": "How much of a shared Khatm has been read. {total} is always 30.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmCounts": "{reading} being read · {open} open",
+  "@sharedKhatmCounts": {
+    "description": "Under sharedKhatmProgress: how many of the other juz someone is reading, and how many nobody has taken.",
+    "placeholders": {
+      "reading": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "open": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmYourJuzList": "Your juz: {list}",
+  "@sharedKhatmYourJuzList": {
+    "description": "In the list of shared Khatms and on Home: the juz the reader has taken and not read yet. {list} is numbers, e.g. \"7, 12\".",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmYourJuz": "Your juz",
+  "@sharedKhatmYourJuz": {
+    "description": "Heading over the juz the reader has taken, on a shared Khatm page."
+  },
+  "sharedKhatmAllJuz": "All juz",
+  "@sharedKhatmAllJuz": {
+    "description": "Heading over the grid of all thirty juz."
+  },
+  "sharedKhatmTapToTake": "Tap an open juz to take it",
+  "@sharedKhatmTapToTake": {
+    "description": "Hint beside sharedKhatmAllJuz, while some juz are open."
+  },
+  "sharedKhatmDedicated": "For the soul of {name}",
+  "@sharedKhatmDedicated": {
+    "description": "Under the name of a Khatm read for the reward to reach someone who has died. {name} is a person's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmFinishBy": "Finish by {date}",
+  "@sharedKhatmFinishBy": {
+    "description": "The day the group means to finish by. {date} is e.g. \"8 March\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmRound": "Round {number}",
+  "@sharedKhatmRound": {
+    "description": "Shown once a Khatm has been started over. {number} is 2 or more.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmOpen": "Open",
+  "@sharedKhatmOpen": {
+    "description": "On a juz in the grid that nobody has taken. Very short: the cell is narrow."
+  },
+  "sharedKhatmReadingBy": "{name} is reading it",
+  "@sharedKhatmReadingBy": {
+    "description": "Said by a screen reader for a juz someone is reading, and the first line of its sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmDoneBy": "{name} has read it",
+  "@sharedKhatmDoneBy": {
+    "description": "Said by a screen reader for a juz someone has read, and the first line of its sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmNameHint": "e.g. Family Khatm, Ramazan",
+  "@sharedKhatmNameHint": {
+    "description": "Example in the name field of the form for a shared Khatm."
+  },
+  "sharedKhatmDedicationLabel": "For the soul of (optional)",
+  "@sharedKhatmDedicationLabel": {
+    "description": "Label of an optional field: the name of someone who has died, whom the Khatm is for (sharedKhatmDedicated shows it)."
+  },
+  "sharedKhatmDateLabel": "Finish by",
+  "@sharedKhatmDateLabel": {
+    "description": "Row of the form that picks the day to finish by."
+  },
+  "sharedKhatmNoDate": "No date",
+  "@sharedKhatmNoDate": {
+    "description": "Value of sharedKhatmDateLabel when no day is set."
+  },
+  "sharedKhatmClearDate": "Remove date",
+  "@sharedKhatmClearDate": {
+    "description": "Button that removes the day set in sharedKhatmDateLabel."
+  },
+  "sharedKhatmPrivacy": "Anyone with the link can see the names, take a juz and mark it as read. A first name or nickname is enough.",
+  "@sharedKhatmPrivacy": {
+    "description": "Note under the form and on a shared Khatm page."
+  },
+  "sharedKhatmEditTitle": "Edit Khatm",
+  "@sharedKhatmEditTitle": {
+    "description": "Title of the form when the organizer changes a shared Khatm."
+  },
+  "sharedKhatmDelete": "Delete for everyone",
+  "@sharedKhatmDelete": {
+    "description": "Organizer's action, on the menu of a shared Khatm."
+  },
+  "sharedKhatmDeleteBody": "The Khatm and the list of who read what go for everyone with the link. This can't be undone.",
+  "@sharedKhatmDeleteBody": {
+    "description": "Body of the dialog confirming sharedKhatmDelete."
+  },
+  "sharedKhatmLeave": "Remove from my list",
+  "@sharedKhatmLeave": {
+    "description": "Action on the menu of a shared Khatm someone else started: takes it off this device's list only."
+  },
+  "sharedKhatmLeft": "\"{name}\" removed from your list",
+  "@sharedKhatmLeft": {
+    "description": "Toast after sharedKhatmLeave, with Undo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmForMe": "I'll read it",
+  "@sharedKhatmForMe": {
+    "description": "Choice when taking a juz: the reader will read it. Beside sharedKhatmForOther, in a two-part switch; short."
+  },
+  "sharedKhatmForOther": "Someone else",
+  "@sharedKhatmForOther": {
+    "description": "Choice when taking a juz: it is for somebody else, whose name is typed in (a grandparent without a phone, say)."
+  },
+  "sharedKhatmYourName": "Your name",
+  "@sharedKhatmYourName": {
+    "description": "Label of the name field, with sharedKhatmForMe chosen."
+  },
+  "sharedKhatmTheirName": "Their name",
+  "@sharedKhatmTheirName": {
+    "description": "Label of the name field, with sharedKhatmForOther chosen."
+  },
+  "sharedKhatmNameHelp": "A first name or nickname. Anyone with the link can see it.",
+  "@sharedKhatmNameHelp": {
+    "description": "Help under the name field."
+  },
+  "sharedKhatmNameMissing": "Enter a name",
+  "@sharedKhatmNameMissing": {
+    "description": "Error under the name field when it is empty."
+  },
+  "sharedKhatmTake": "Take Juz {number}",
+  "@sharedKhatmTake": {
+    "description": "Button that takes the juz for the reader.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmGive": "Add their name",
+  "@sharedKhatmGive": {
+    "description": "Button that puts someone else's name on the juz."
+  },
+  "sharedKhatmTakenFirst": "{name} has just taken Juz {number}. Choose another.",
+  "@sharedKhatmTakenFirst": {
+    "description": "Toast when someone else took the juz a moment earlier.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmChanged": "This juz has just changed. Check it and try again.",
+  "@sharedKhatmChanged": {
+    "description": "Toast when the juz changed on someone else's device just before the reader's own change."
+  },
+  "sharedKhatmMarkRead": "Mark as read",
+  "@sharedKhatmMarkRead": {
+    "description": "Button that marks a juz as read."
+  },
+  "sharedKhatmMarkUnread": "Mark as not read",
+  "@sharedKhatmMarkUnread": {
+    "description": "Button that takes the read mark off a juz."
+  },
+  "sharedKhatmMarkedRead": "Juz {number} marked as read",
+  "@sharedKhatmMarkedRead": {
+    "description": "Toast after a juz is marked as read, with Undo.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmGiveBack": "Give this juz back",
+  "@sharedKhatmGiveBack": {
+    "description": "Button by which the reader gives up a juz they took."
+  },
+  "sharedKhatmFree": "Take their name off",
+  "@sharedKhatmFree": {
+    "description": "Button that takes someone else's name off a juz."
+  },
+  "sharedKhatmFreeTitle": "Take {name}'s name off Juz {number}?",
+  "@sharedKhatmFreeTitle": {
+    "description": "Title of the dialog confirming sharedKhatmFree.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmFreeBody": "The juz opens again for anyone to take. Do this only if they can't read it.",
+  "@sharedKhatmFreeBody": {
+    "description": "Body of that dialog."
+  },
+  "sharedKhatmFinishedTitle": "Finished Juz {number}?",
+  "@sharedKhatmFinishedTitle": {
+    "description": "Dialog on coming back from the reader after the last verse of a juz the reader took.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sharedKhatmFinishedBody": "Everyone in the Khatm will see it as read.",
+  "@sharedKhatmFinishedBody": {
+    "description": "Body of that dialog. Its answers are sharedKhatmMarkRead and sharedKhatmNotYet."
+  },
+  "sharedKhatmNotYet": "Not yet",
+  "@sharedKhatmNotYet": {
+    "description": "Answer to sharedKhatmFinishedTitle: not finished yet."
+  },
+  "sharedKhatmGoneTitle": "This Khatm isn't here",
+  "@sharedKhatmGoneTitle": {
+    "description": "Shown when a Khatm's link leads nowhere."
+  },
+  "sharedKhatmGoneBody": "It may have been deleted, or part of the link may be missing. Ask whoever sent it for the link again.",
+  "@sharedKhatmGoneBody": {
+    "description": "Under sharedKhatmGoneTitle."
+  },
+  "sharedKhatmLastSeen": "No connection. This is how the Khatm looked last time.",
+  "@sharedKhatmLastSeen": {
+    "description": "Line on a shared Khatm page while there is no connection."
+  },
+  "sharedKhatmCompleteBody": "All 30 juz have been read. Complete it with Dua Khatm al-Quran.",
+  "@sharedKhatmCompleteBody": {
+    "description": "Under statsKhatmComplete, once all thirty juz of a shared Khatm have been read. A button to Dua Khatm al-Quran follows."
+  },
+  "sharedKhatmNewRound": "Start another round",
+  "@sharedKhatmNewRound": {
+    "description": "Organizer's button, once the Khatm is complete: starts it over."
+  },
+  "sharedKhatmNewRoundBody": "All 30 juz open again for everyone, and the names from this round are cleared.",
+  "@sharedKhatmNewRoundBody": {
+    "description": "Body of the dialog confirming sharedKhatmNewRound."
+  },
+  "sharedKhatmShareLink": "Share the link",
+  "@sharedKhatmShareLink": {
+    "description": "Button that shares the link to a shared Khatm."
+  },
+  "sharedKhatmShareOpen": "Still open: {list}",
+  "@sharedKhatmShareOpen": {
+    "description": "A line of the message sharedKhatmShareLink sends: the juz nobody has taken. {list} is numbers and ranges, e.g. \"4, 11, 19-22\".",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedKhatmShareInvite": "Take a juz here, in the latest Shia Companion app or any browser:",
+  "@sharedKhatmShareInvite": {
+    "description": "Last line of that message, just before the link, while some juz are open."
+  },
+  "sharedKhatmShareFollow": "See how it is going, in the latest Shia Companion app or any browser:",
+  "@sharedKhatmShareFollow": {
+    "description": "In place of sharedKhatmShareInvite once every juz is taken."
   }
 }

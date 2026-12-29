@@ -80,6 +80,12 @@ const int playlistDeepLinkType = 5;
 
 const String playlistDeepLinkPath = '/playlist';
 
+/// Khatm Together links: `/khatm/<id>` opens the shared khatm its organizer
+/// sent out, and bare `/khatm` the list of them. Segments are `[id]` or `[]`.
+const int khatmDeepLinkType = 6;
+
+const String khatmDeepLinkPath = '/khatm';
+
 /// Set when the web launch URL generated its own route, so the home page knows
 /// not to open the same link a second time.
 ///
@@ -179,6 +185,9 @@ String buildPlayDeepLinkPath({required String uid, String? slug}) {
 String buildPlaylistDeepLinkPath(String playlistId) =>
     '$playlistDeepLinkPath/${Uri.encodeComponent(playlistId)}';
 
+String buildKhatmDeepLinkPath(String id) =>
+    '$khatmDeepLinkPath/${Uri.encodeComponent(id)}';
+
 bool isReservedNonZikrRouteName(String? routeName) {
   if (routeName == null || routeName.isEmpty) return false;
   final uri = Uri.tryParse(routeName);
@@ -260,6 +269,15 @@ DeepLinkTarget? parseDeepLinkUri(Uri uri) {
     );
   }
 
+  if (segments.first == 'khatm') {
+    if (segments.length > 2) return null;
+    return DeepLinkTarget(
+      type: khatmDeepLinkType,
+      segments: segments.sublist(1),
+      source: source,
+    );
+  }
+
   if (segments.first == 'library') {
     if (segments.length > 3) return null;
     return DeepLinkTarget(
@@ -302,7 +320,8 @@ DeepLinkTarget? parseLaunchRouteName(String? name) {
   if (target == null) return null;
   if (target.type != zikrDeepLinkType &&
       target.type != libraryDeepLinkType &&
-      target.type != quranDeepLinkType) {
+      target.type != quranDeepLinkType &&
+      target.type != khatmDeepLinkType) {
     return null;
   }
   return target;
@@ -465,6 +484,7 @@ const Set<String> _reservedNonZikrPaths = {
   'callback',
   'calendar-prayer-times',
   'delete-account',
+  'khatm',
   'play',
   'playlist',
   'quran',
@@ -574,6 +594,10 @@ String buildPlayDeepLinkUrl({required String uid, String? slug}) {
 
 String buildPlaylistDeepLinkUrl(String playlistId) {
   return '$appWebOrigin${buildPlaylistDeepLinkPath(playlistId)}';
+}
+
+String buildKhatmDeepLinkUrl(String id) {
+  return '$appWebOrigin${buildKhatmDeepLinkPath(id)}';
 }
 
 String buildQuranDeepLinkUrl({required int surah, int? ayah}) {
