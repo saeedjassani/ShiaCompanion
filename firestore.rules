@@ -183,10 +183,15 @@ service cloud.firestore {
 
   // A khatm's own words: its name, who it is for, and the day to finish by
   // ('' for none).
+  //
+  // The lengths, here and for a reader's name, are four times what the app's
+  // fields allow (shared_khatm.dart): size() counts code points and a field
+  // counts letters as they are seen, and one Gujarati letter with its vowel
+  // sign, or one Arabic letter with its marks, is several code points.
   function _isValidSharedKhatmText(data) {
     return data.name is string && data.name.size() > 0 &&
-           data.name.size() <= 60 &&
-           data.dedication is string && data.dedication.size() <= 80 &&
+           data.name.size() <= 240 &&
+           data.dedication is string && data.dedication.size() <= 320 &&
            data.finishBy is string &&
            data.finishBy.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$');
   }
@@ -225,7 +230,7 @@ service cloud.firestore {
   function _isValidSharedKhatmJuz(entry) {
     return entry.keys().hasOnly(['name', 'claim', 'done']) &&
            entry.name is string && entry.name.size() > 0 &&
-           entry.name.size() <= 40 &&
+           entry.name.size() <= 160 &&
            entry.claim is string && entry.claim.size() > 0 &&
            entry.claim.size() <= 40 &&
            entry.done is bool;

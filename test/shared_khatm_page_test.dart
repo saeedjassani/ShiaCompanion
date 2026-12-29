@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/l10n/l10n.dart';
+import 'package:shia_companion/l10n/roman_urdu.dart';
 import 'package:shia_companion/models/recitation_tracker_state.dart';
 import 'package:shia_companion/models/shared_khatm.dart';
 import 'package:shia_companion/pages/quran/shared_khatm_page.dart';
@@ -32,7 +33,14 @@ Future<void> _pump(
   await tester.pumpWidget(
     MaterialApp(
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // The app's own (main.dart), not the generated list, whose Material
+      // delegate is flutter_localizations'.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...romanUrduFlutterDelegates,
+        ...GlobalMaterialLocalizations.delegates,
+        IntlSymbolsDelegate(),
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(

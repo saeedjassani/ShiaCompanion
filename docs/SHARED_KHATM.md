@@ -21,7 +21,8 @@ the start, not admin-only.
 **The link is the permission.** The khatm's id is a random 20-character
 Firestore id, and `firestore.rules` allows reading one by id but never listing
 them. This is the same trust as the list a group already passes round and
-edits on WhatsApp.
+edits on WhatsApp. `firebase.json` serves `/khatm/**` as `noindex`, so that a
+link posted on a public page does not put its names in a search engine.
 
 **Why anyone may tick or free any juz.** Many readers open the link in a
 phone's browser, where Safari clears a site's storage after about a week, and

@@ -75,11 +75,24 @@ test('anyone can start a khatm, and read it by its id only', async () => {
 
 test('a khatm has to start empty and well formed', async () => {
   for (const bad of [
-    {name: ''}, {name: 'x'.repeat(61)}, {dedication: 'x'.repeat(81)},
+    {name: ''}, {name: 'x'.repeat(241)}, {dedication: 'x'.repeat(321)},
     {finishBy: 'soon'}, {round: 2}, {juz: {1: entry('A')}}, {last: '1'},
     {organizerKeyHash: 'short'}, {extra: 1}, {updatedAt: new Date(0)},
   ]) {
     await assertFails(setDoc(khatm(), fresh(bad)));
+  }
+});
+
+// The app's fields count letters as they are seen (60, 80 and 40), the rules
+// code points: a Gujarati letter with its vowel sign is two, a vowelled
+// Arabic one with a shadda three.
+test('names as long as the fields allow fit in any script', async () => {
+  for (const letter of ['x', 'કુ', 'مَّ']) {
+    await env.clearFirestore();
+    await assertSucceeds(setDoc(khatm(), fresh({
+      name: letter.repeat(60), dedication: letter.repeat(80),
+    })));
+    await assertSucceeds(change(7, entry(letter.repeat(40), false, 'c')));
   }
 });
 
@@ -106,7 +119,7 @@ test('only one well-formed juz changes at a time', async () => {
     await assertFails(change(juz, entry('A')));
   }
   for (const bad of [
-    entry(''), entry('x'.repeat(41)), {...entry('A'), done: 'yes'},
+    entry(''), entry('x'.repeat(161)), {...entry('A'), done: 'yes'},
     {...entry('A'), phone: '1'}, {name: 'A', done: false}, 'A',
   ]) {
     await assertFails(change(3, bad));

@@ -7,8 +7,9 @@ import 'recitation_tracker_state.dart';
 /// How many juz a shared khatm is divided into.
 const int sharedKhatmJuzCount = 30;
 
-/// The longest a khatm's name, its dedication and a reader's name can be.
-/// `firestore.rules` refuses anything longer.
+/// The longest a khatm's name, its dedication and a reader's name can be, in
+/// letters as they are seen. `firestore.rules` counts code points, of which a
+/// letter can have several, and so allows four times as many.
 const int sharedKhatmNameMax = 60;
 const int sharedKhatmDedicationMax = 80;
 const int sharedKhatmReaderNameMax = 40;
