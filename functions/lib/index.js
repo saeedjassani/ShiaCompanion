@@ -33,10 +33,11 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.processAdminRequest = exports.publishCommunityStats = exports.pruneSharedKhatms = exports.pruneUsageCounters = void 0;
+exports.cutOffBilling = exports.processAdminRequest = exports.publishCommunityStats = exports.pruneSharedKhatms = exports.pruneUsageCounters = void 0;
 const functions = __importStar(require("firebase-functions"));
 const admin = __importStar(require("firebase-admin"));
 const firestore_1 = require("firebase-functions/v2/firestore");
+const pubsub_1 = require("firebase-functions/v2/pubsub");
 admin.initializeApp();
 /** Days of per-day usage counters to keep. All-time totals are never pruned. */
 const USAGE_RETENTION_DAYS = 400;
@@ -444,5 +445,42 @@ exports.processAdminRequest = (0, firestore_1.onDocumentCreated)(`${ADMIN_REQUES
         console.error(`Admin request ${event.params.requestId} failed`, known ? error.message : error);
         await finish("error", known ? error.message : "Something went wrong. Try again.");
     }
+});
+/**
+ * Takes the project off its billing account once the month's cost reaches the
+ * budget, so that nothing more can be charged.
+ *
+ * It takes this function down too, along with every other: only the owner can
+ * link billing again. Its own service account may do this one thing and no
+ * other.
+ */
+exports.cutOffBilling = (0, pubsub_1.onMessagePublished)({
+    topic: "billing-budget",
+    serviceAccount: "billing-cutoff@",
+    maxInstances: 1,
+}, async (event) => {
+    const { costAmount: cost, budgetAmount: budget } = (event.data.message.json ?? {});
+    // Anything unexpected is an error to look at, never a reason to cut off.
+    if (typeof cost !== "number" || typeof budget !== "number" || budget <= 0) {
+        throw new Error("Not a budget notice");
+    }
+    if (cost < budget) {
+        console.log(`Billing: ${cost} of ${budget} this month`);
+        return;
+    }
+    const { access_token: token } = await admin.credential.applicationDefault().getAccessToken();
+    const response = await fetch("https://cloudbilling.googleapis.com/v1/projects/" +
+        `${process.env.GCLOUD_PROJECT}/billingInfo`, {
+        method: "PUT",
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ billingAccountName: "" }),
+    });
+    if (!response.ok) {
+        throw new Error(`Could not cut off billing: ${response.status} ${await response.text()}`);
+    }
+    console.warn(`Billing cut off at ${cost} of ${budget}`);
 });
 //# sourceMappingURL=index.js.map

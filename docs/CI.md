@@ -150,6 +150,9 @@ Firebase Realtime Database Admin. Viewer can read the data but gets a 401 on
 the rules, and the key is a repo-wide secret, so after merging a change to
 `database.rules.json` or `functions/`, deploy it by hand.
 
+`cutOffBilling` needs its service account first (`docs/BILLING_CUTOFF.md`); a
+deploy of all functions fails without it.
+
 ### One-time setup
 
 The check uses the `FIREBASE_SERVICE_ACCOUNT_SHIA_COMAPNION` secret that the
