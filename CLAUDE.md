@@ -87,7 +87,15 @@
   you accept it with `source_check.py . baseline` (see "The check" there).
 
 - **Zikr Arabic proofreading: the pass is done (PR #692, 2026-12-27).**
-  Two things are left to check:
+  Left to check:
+  - the Munajat (H1-H14) still have typos, seen 2026-12-29 while respelling
+    their Urdu and not yet checked against a source: H1 بِالْاِنَايَةِ
+    (بِالْاِنَابَةِ), بَابً (بَابًا), اسْتَثْفَعْتُ (اسْتَشْفَعْتُ); H2 يُغْوِنِىْ
+    (يُغْوِيْنِىْ); H3 تُضِمُ (تُصِمُّ); H5 اَنَا مَتْنِى (اَنَامَتْنِى); H6 بِسَاحَتِ
+    (بِسَاحَتِكَ), عَاجِلًا وَاجِلًا (وَاٰجِلًا); H9 مَقْعَدَا لصِّدْقِ (مَقْعَدَ الصِّدْقِ);
+    H10 طَبَعِىْ (طَمَعِىْ); H11 وَلِنَفَخَاتِ (وَلِنَفَحَاتِ); H12 لَمْ تَجْعَلَ
+    (تَجْعَلْ), وَانْقَنَتْ (وَانْتَفَتْ); H13 لِتَقْدِيْسِيْكَ (لِتَقْدِيْسِكَ), بِالْعَلِىِّ
+    (بِالْعَمَلِ); H14 الْمُفْقَتِرِيْنَ (الْمُفْتَقِرِيْنَ), جِمَايَتِكَ (حِمَايَتِكَ);
   - E155 has `وَانْعِشْ` where E17 has `وَانْعَشْ`; no source was found;
   - AN1 writes the article without a sukūn (`الحُجَجِ`).
 
@@ -165,14 +173,15 @@
     English, which French mostly spells the same.
 
 - **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
-  the five prayers and the weekday duas shipped (48 zikrs besides the
-  Quran).**
+  the five prayers, the weekday duas and ziyarats and the Munajat shipped
+  (96 zikrs besides the Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
-  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-28); every other
+  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-29); every other
   zikr reads in English. Next, when wanted: any other entry with an Urdu file
   in `assets/zikr_i18n/ur/` and none in `ur_Latn/`, the most-opened first, by
   "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
-  - smaller doubts about the Urdu, listed in PRs #696-#702;
+  - smaller doubts about the Urdu, listed in PRs #696-#702 and under "Doubts
+    left" in SOURCES.md;
   - the merits' place of revelation for Al-Hajj, Ar-Rahman (both say Makki)
     and An-Nas (Madani) differs from the usual print, but sources disagree.
 

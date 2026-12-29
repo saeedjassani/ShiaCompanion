@@ -2321,10 +2321,21 @@ Munajat Shabaniyah (Y4), Nudba (E34), Simat (E26), Iftitah (AA10), Sabah (E35),
 the taqibaat of the five prayers (D1-D10) and D12, the seven weekday duas (J4,
 K1, L1, M1, N1, O1, Q1), the short duas E1, E4 (Adeela), E5, E16, E19 (Faraj),
 E20, E21, E33 (Noor) and E160 (Nad-e-Ali), and the short ziyarats G12 and G76,
-each with its merits note where the Urdu has one.
+each with its merits note where the Urdu has one. Added 2026-12-29: the
+ziyarats of the weekdays (J3, K3, L3, M3, N3, O3, Q3), the fifteen Whispered
+Prayers (H1-H15) and Munajat Amir al-Mu'minin (H17), Dua Amaan (E9), Asharat
+(E10), Yastasheer (E11), Sanamay Quraish (E37), Marifat (E155), Sad Subhan
+(E36), the short duas E6, E7, E12, E22, E38 and E45, the ziyarats G5, G7
+(Hazrat Abbas), G52 (Lady Fatimah), G68 (Imam Reza), G72 and G77 (Imam
+al-Mahdi), G73 (Lady Zainab) and G82 (Lady Ruqayya), and for Rajab and Shaban
+X17, Y2, Y3, Y7 and Y11.
 
 Doubts left in the Urdu as they are: E26:32 سنگسار بنایا (the Arabic is رُجُومًا,
-missiles), E4:26 دلیل for وَالْعِلَّةِ, E34:249 ہم پر and ہمارے لیے together.
+missiles), E4:26 دلیل for وَالْعِلَّةِ, E34:249 ہم پر and ہمارے لیے together, G72:12
+سمیٹیں گے (the Arabic's subject is Allah, سمیٹے گا), G5:12 (the Urdu follows a
+source without our Arabic's صاحب), H17:7-8 (لَا يَجْزِي is "won't avail", not
+"won't be punished for"), Y11:12 صرف (not in the Arabic), E6:28 ادا کر دے (perhaps
+ادا کرا دے).
 
 Slips in the Urdu found while respelling are fixed in `ur/` too (typos, lost
 words, agreement; each checked against the Arabic). The Quran's Urdu is Allama

@@ -178,5 +178,10 @@ More rules that came up:
   Aan-Hazrat, jaye panah, qarar gah, bilakhir, behosh.
 - A verb in وں is **-oon** (پاؤں "I find" is paoon); paon is feet. The suffix
   باز is **-baz** (paakbazon, dhoke bazon); baazuon is arms. آلام (sufferings)
-  is aalaam, عالم (world) aalam; سیر (sated) is ser, سیر (journey) sair;
+  is aalaam, عالم (world) aalam, عالموں **aalamon** (worlds, as in "aalamon ka
+  Rab") or **aalimon** (scholars); سیر (sated) is ser, سیر (journey) sair;
   دھوئیں (wash) is dhoein, دھوئیں (smoke) dhuein.
+- مبعث is Mab'ath, یکم yakum, ضریح zarih, مٹھاس mithas, حامیوں haamiyon, دوحہ (tree)
+  dauha, میل کچیل mail kuchail, مندمل mundamil.
+- Vocative plurals keep no nasal, in the Urdu too: اے حجتو "ae hujjato", اے اماموں
+  is a slip for اے امامو "ae Imamo".
