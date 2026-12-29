@@ -98,7 +98,8 @@ void main() {
     test('lists the ticked times of each day, soonest first', () {
       final planned = planPrayerCalendarEvents(
         prayerTime: getPrayerTimeObject(),
-        firstDay: DateTime(2026, 12, 1),
+        // London's own clock, whatever the machine's is.
+        firstDay: DateTime.utc(2026, 12, 1),
         days: 2,
         timeIds: {'fajr', 'maghrib', 'midnight'},
         latitude: 51.5074,

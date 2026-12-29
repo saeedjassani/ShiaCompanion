@@ -1,9 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/utils/prayer_time_entries.dart';
+import 'package:shia_companion/utils/timezone_database.dart';
 import 'package:shia_companion/utils/widget_prayer_time_selection.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 void main() {
+  ensureTimeZoneDatabaseInitialized();
+
+  // On Mecca's clock, as the 3.0 passed with it: Midnight is worked out on
+  // the date's own.
+  final meccaDate = tz.TZDateTime(tz.getLocation('Asia/Riyadh'), 2024, 6, 16);
+
   test('dateTimeForTime24 parses HH:mm and rejects malformed input', () {
     final date = DateTime(2024, 6, 16);
 
@@ -52,7 +60,7 @@ void main() {
       () {
     final readings = readWidgetPrayerTimes(
       prayerTime: getPrayerTimeObject(),
-      date: DateTime(2024, 6, 16),
+      date: meccaDate,
       latitude: 21.4225,
       longitude: 39.8262,
       timeZone: 3.0,
@@ -119,7 +127,7 @@ void main() {
 
     final entries = buildExtendedPrayerTimeEntries(
       prayerTime: prayerTime,
-      date: DateTime(2024, 6, 16),
+      date: meccaDate,
       latitude: 21.4225,
       longitude: 39.8262,
       timeZone: 3.0,
@@ -142,7 +150,7 @@ void main() {
 
   test('shiaMidnightForDate falls halfway between sunset and next fajr', () {
     final prayerTime = getPrayerTimeObject();
-    final date = DateTime(2024, 6, 16);
+    final date = meccaDate;
 
     final midnight = shiaMidnightForDate(
       prayerTime: prayerTime,
@@ -161,5 +169,21 @@ void main() {
     expect(midnight, isNotNull);
     expect(midnight!.isAfter(sunset!), isTrue);
     expect(midnight.isBefore(nextFajr!), isTrue);
+  });
+
+  test('shiaMidnightForDate is the same night on a phone far from the city',
+      () {
+    DateTime? londonMidnight(DateTime date) => shiaMidnightForDate(
+          prayerTime: getPrayerTimeObject(),
+          date: date,
+          latitude: 51.5074,
+          longitude: -0.1278,
+        );
+
+    // London's 6 am Fajr is 10 pm in Los Angeles, the evening before.
+    final there = londonMidnight(DateTime.utc(2026, 12, 1))!;
+    final onPhone = londonMidnight(
+        tz.TZDateTime(tz.getLocation('America/Los_Angeles'), 2026, 12, 1))!;
+    expect(onPhone.difference(there).inMinutes.abs(), lessThanOrEqualTo(2));
   });
 }

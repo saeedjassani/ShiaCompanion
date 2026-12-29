@@ -74,12 +74,12 @@ void main() {
     });
 
     test("is that evening's Maghrib where the reader is", () {
-      // Accra, on UTC like the test machine's clock (times come out on the
-      // device's): Maghrib is around 6 pm all year.
+      // Accra, which keeps UTC (times come out on the clock of the date
+      // given): Maghrib is around 6 pm all year.
       lat = 5.6;
       long = -0.2;
       final maghrib =
-          EventNotificationService.eventMaghrib(DateTime(2026, 12, 7));
+          EventNotificationService.eventMaghrib(DateTime.utc(2026, 12, 7));
       expect(DateTime(maghrib.year, maghrib.month, maghrib.day),
           DateTime(2026, 12, 7));
       expect(maghrib.hour, inInclusiveRange(17, 18));
