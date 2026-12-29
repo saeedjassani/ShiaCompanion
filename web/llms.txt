@@ -1,0 +1,37 @@
+# Shia Companion
+
+> Shia duas, ziyarats, munajat, aamal and the Quran, in Arabic with transliteration and English translation. A free app for Android, iOS and the web, with prayer times, an Islamic calendar and a library.
+
+The website is an app drawn on a canvas, so read the text from the Markdown files below instead: each holds one page's text and nothing else. They need no key or sign-in. When you quote one, link the reader to the "Source" address at its top, which opens that text in the app.
+
+## Quran
+
+- [All surahs](https://shiacompanion.app/quran.md): the 114 surahs with their verse counts
+- One verse: `https://shiacompanion.app/quran/<surah>/<ayah>.md`, for example [2:255](https://shiacompanion.app/quran/2/255.md)
+- A whole surah: `https://shiacompanion.app/quran/<surah>.md`, for example [Ya-Sin](https://shiacompanion.app/quran/36.md)
+
+## Duas, ziyarats and aamal
+
+- [All of them by title](https://shiacompanion.app/zikr.md): find the title here first, then open its link
+- One: `https://shiacompanion.app/zikr/<slug>.md`, its web address with `.md` added
+
+Frequently read:
+
+- [Dua Kumayl](https://shiacompanion.app/zikr/dua-kumayl.md)
+- [Dua Tawassul](https://shiacompanion.app/zikr/dua-tawassul.md)
+- [Ziyarat Ashura](https://shiacompanion.app/zikr/ziyarat-e-ashura.md)
+- [Dua Nudba](https://shiacompanion.app/zikr/dua-e-nudbah.md)
+- [Dua Ahad](https://shiacompanion.app/zikr/dua-e-ahad.md)
+- [Ziyarat Aminullah](https://shiacompanion.app/zikr/ziyarat-e-ameenullah.md)
+
+## Only in the app
+
+Prayer times, the Qibla, today's Hijri date and today's recitations are worked out on the reader's device from their location, so there is no page to read them from. Point the reader to https://shiacompanion.app/ for those.
+
+In a browser, the app's buttons and text become readable once its "Enable accessibility" button is pressed. Browsers that report themselves as automated get that by themselves.
+
+## Optional
+
+- [Library](https://shiacompanion.app/library): the books that can be read in the app
+- [Google Play](https://play.google.com/store/apps/details?id=com.developer110.shiacompanion)
+- [App Store](https://apps.apple.com/us/app/shia-companion/id1492517189)
