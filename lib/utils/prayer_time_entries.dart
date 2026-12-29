@@ -103,7 +103,12 @@ DateTime? shiaMidnightForDate({
       prayerTimeZoneFor(nextDate),
     );
     final sunset = prayerDateTimeAt(date, todayTimes, prayerIndexSunset);
-    final nextFajr = dateTimeForTime24(nextDate, nextDayTimes[prayerIndexFajr]);
+    // With a city far from the phone's clock, the Fajr after this sunset can
+    // fall on [date] itself: 6 am in London is 10 pm in Los Angeles.
+    final fajr = dateTimeForTime24(date, todayTimes[prayerIndexFajr]);
+    final nextFajr = sunset != null && fajr != null && fajr.isAfter(sunset)
+        ? fajr
+        : dateTimeForTime24(nextDate, nextDayTimes[prayerIndexFajr]);
     if (sunset == null || nextFajr == null || !nextFajr.isAfter(sunset)) {
       return null;
     }

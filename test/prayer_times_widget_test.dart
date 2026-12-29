@@ -24,7 +24,14 @@ import 'helpers/finders.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  ensureTimeZoneDatabaseInitialized();
+
   final service = LocationService.instance;
+
+  /// 16 June 2024 on Najaf's clock, where these tests are set: on the
+  /// machine's, which prayer comes next would depend on its time zone.
+  DateTime najafTime([int hour = 0]) =>
+      tz.TZDateTime(tz.getLocation('Asia/Baghdad'), 2024, 6, 16, hour);
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -36,7 +43,7 @@ void main() {
     service.resetForTest();
     // Midnight, so every default-selection prayer is still ahead of "now" and
     // the card's "next 5" is deterministic regardless of when the suite runs.
-    PrayerTimesState.debugNow = () => DateTime(2024, 6, 16);
+    PrayerTimesState.debugNow = () => najafTime();
   });
 
   tearDown(() {
@@ -263,7 +270,7 @@ void main() {
     long = 44.34;
     city = 'Najaf';
     GeolocatorPlatform.instance = _FakeGeolocator();
-    final now = DateTime(2024, 6, 16, 13, 0);
+    final now = najafTime(13);
     PrayerTimesState.debugNow = () => now;
     // A small phone, where the row after the next time has the least room.
     tester.view.physicalSize = const Size(320, 720);
@@ -308,7 +315,7 @@ void main() {
     city = 'Najaf';
     GeolocatorPlatform.instance = _FakeGeolocator();
     // Past Maghrib, the last of the default times.
-    PrayerTimesState.debugNow = () => DateTime(2024, 6, 16, 22, 0);
+    PrayerTimesState.debugNow = () => najafTime(22);
 
     await pumpCard(tester);
 
@@ -322,7 +329,7 @@ void main() {
     long = 44.34;
     city = 'Najaf';
     GeolocatorPlatform.instance = _FakeGeolocator();
-    var now = DateTime(2024, 6, 16, 13, 0, 0);
+    var now = najafTime(13);
     PrayerTimesState.debugNow = () => now;
     final semantics = tester.ensureSemantics();
 
@@ -348,7 +355,7 @@ void main() {
     city = 'Najaf';
     hijriDate = 0;
     GeolocatorPlatform.instance = _FakeGeolocator();
-    HomeHeader.debugNow = () => DateTime(2024, 6, 16, 12);
+    HomeHeader.debugNow = () => najafTime(12);
     addTearDown(() => HomeHeader.debugNow = DateTime.now);
 
     await pumpCard(tester);
@@ -369,7 +376,7 @@ void main() {
     city = 'Najaf';
     hijriDate = 0;
     GeolocatorPlatform.instance = _FakeGeolocator();
-    HomeHeader.debugNow = () => DateTime(2024, 6, 16, 21);
+    HomeHeader.debugNow = () => najafTime(21);
     addTearDown(() => HomeHeader.debugNow = DateTime.now);
 
     await pumpCard(tester);

@@ -35,7 +35,12 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         locale: Locale('ur'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        // As main.dart: before Flutter 3.50.2 the generated list had no
+        // material_ui strings in it.
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: ZikrReminderFormPage(),
       ),
