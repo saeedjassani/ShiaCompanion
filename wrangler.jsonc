@@ -1,0 +1,21 @@
+// The website on Cloudflare: build/web as static files, which are free and
+// unmetered, and a small Worker for the rest (docs/CLOUDFLARE_HOSTING.md).
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "shia-companion-web",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "build/web",
+    "binding": "ASSETS",
+    // <dir>/index.html at /<dir>, and /<dir>/ redirected to it, as
+    // firebase.json's "trailingSlash": false does.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+    // Cloudflare would redirect /privacy.html to /privacy. Google's site
+    // verification and the stores' links want the file at its own address.
+    "run_worker_first": ["/*.html"]
+  }
+}

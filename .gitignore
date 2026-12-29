@@ -328,3 +328,6 @@ functions/lib/*.map
 
 # Raw OpenStreetMap answers, web pages and feeds behind scripts/islamic_centers.
 scripts/islamic_centers/cache/
+
+# Cloudflare's local state (wrangler.jsonc).
+.wrangler/
