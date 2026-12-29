@@ -6,7 +6,7 @@ Everything goes to **Firebase Analytics**, which is where retention, geography
 and funnels come for free. The events worth *ranking* also increment counters in
 the **Realtime Database**, because GA4 will not slice a custom parameter until it
 is registered as a custom dimension, lags a day behind, and thins out older data.
-Those counters are what the in-app **Usage Dashboard** reads, and they are live.
+Those counters are what the in-app **Usage Dashboard** reads, a few hours behind.
 
 ## Seeing the numbers
 
@@ -378,9 +378,21 @@ release is out: that is the fix, not growth.
 metric means adding it to the whitelist in `database.rules.json` too, or the
 writes bounce.
 
+**Counters are sent in batches** (`UsageCounters`,
+`lib/services/usage_counters.dart`). Each device adds its counts up, keeps them
+across launches, and sends them in one REST request at most every six hours, as
+the reader leaves the app or 15 seconds after a launch. The database bills for
+downloads, which here were almost all connection overhead: in December 2026,
+24,000 separate writes and 32 MB a day for counters whose data was under 2 MB.
+A batch counts under the day each thing happened, so day totals fill in late but
+right; what a reader did last before never coming back can be lost. Releases
+before this one still write one at a time, which the rules also allow.
+Deploy `database.rules.json` before a release that batches: the older rules
+refuse anything but +1, and a refused batch is dropped.
+
 Counters are written unauthenticated, because most users are guests and a
 signed-out reader is still a reader. The rules bound the damage: writes must be
-an increment of exactly one, keys must match `^[A-Za-z0-9_~-]{1,60}$`, the
+an increment of 1 to 100, keys must match `^[A-Za-z0-9_~-]{1,60}$`, the
 metric must be whitelisted, and deletions are refused. Only an admin can read.
 
 Every one of those conditions sits in the `.validate` on the **leaf** node, not
@@ -410,23 +422,11 @@ Deploy rules alone with:
 firebase deploy --only database --project shia-comapnion
 ```
 
-**Known issue, deliberately preserved:** `new_favs` carries `".read": true` at
-the subtree root, so anyone — signed in or not — can read every user's legacy
-favorites. Both code paths that touch it (`_loadLegacyRealtimeFavorites` and
-`_deleteLegacyRealtimeFavorites`) are only ever called with the signed-in
-`user.uid`, so scoping the read would not break the migration:
-
-```json
-"new_favs": {
-  "$user_id": {
-    ".read": "$user_id === auth.uid",
-    ".write": "$user_id === auth.uid"
-  }
-}
-```
-
-It is left as-is here because the analytics change should not quietly alter an
-unrelated access rule. `hadiths` and `favorites` are vestigial — nothing in
+Until 2026-12 `new_favs` had `".read": true` at its root, so anyone, signed in
+or not, could read (and, at $1 a GB, be billed to us for downloading) every
+reader's legacy favorites. It is now read by its owner only: the code that
+touches it (`_loadLegacyRealtimeFavorites`, `_deleteLegacyRealtimeFavorites`)
+only ever asks for the signed-in `user.uid`. `hadiths` and `favorites` are vestigial — nothing in
 `lib/` reads or writes either path.
 
 ## GA4 setup, one time
@@ -479,7 +479,7 @@ built-in screen reports already read.
 
 ### Unique users
 
-The RTDB counters are plain `ServerValue.increment(1)` writes made
+The RTDB counters are plain increments made
 unauthenticated, so every number here is **events, not people**. Nothing in the
 schema can tell one device from another, and nothing should be added lightly:
 de-duplicating per person means a `seen/{metric}/{key}/{identity}` marker per
