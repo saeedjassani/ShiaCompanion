@@ -2330,6 +2330,18 @@ Prayers (H1-H15) and Munajat Amir al-Mu'minin (H17), Dua Amaan (E9), Asharat
 al-Mahdi), G73 (Lady Zainab) and G82 (Lady Ruqayya), and for Rajab and Shaban
 X17, Y2, Y3, Y7 and Y11.
 
+Added 2026-12-30, for Shaban and Ramazan: the rest of Shaban (Y1, Y5, Y6, Y9,
+Y10), the ziyarat of 15 Shaban (G74) and Namaz of Jafar Tayyar (F11); the
+Ramazan aamaal and duas (AA1-AA5, AA9, AA11-AA27, AA29-AA49, Abu Hamza being
+AA12), the daily duas of its days (Z1-Z31), G14, G51, G53, G79, and Eid
+al-Fitr (AD1-AD5, AS46). Jawshan Saghir (E30) and AS31 are not done.
+
+Left from that pass: AA1's merits lack the English's opening paragraph in Urdu
+(Persian, Arabic and Gujarati too); Y9:11-13 reads as one person where the
+Arabic speaks of the Imams; AA19:12 ان کے بدلے and 18 کے بجائے could be clearer;
+AA22:234 الْمَعْصِيَة may be a source slip for الْمُصِيْبَة; G74:73 uses آپ among
+تم (the published wording).
+
 Doubts left in the Urdu as they are: E26:32 سنگسار بنایا (the Arabic is رُجُومًا,
 missiles), E4:26 دلیل for وَالْعِلَّةِ, E34:249 ہم پر and ہمارے لیے together, G72:12
 سمیٹیں گے (the Arabic's subject is Allah, سمیٹے گا), G5:12 (the Urdu follows a
