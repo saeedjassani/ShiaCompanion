@@ -3317,6 +3317,14 @@ E160 (Nad-e-Ali) and F66 (Azan & Iqamah) (2026-12-23), added for reader
 requests: machine-drafted in all five languages from the Arabic and reviewed by
 an independent agent.
 
+E161 (Nad-e-Ali Kabir) (2026-12-30): the Arabic follows the longer form
+attributed to Majlisi's Zad al-Ma'ad as printed on znaki.fm and an Arabic
+forum (alsh3er.com); duas.org's `naad-e-ali` page was the second witness (it
+drops lines and reads "كلما رميت متقاضي في الله" for lines 3-4). Vowels and
+English are ours; the translations are machine-drafted from the Arabic and
+reviewed by an independent agent. Zad al-Ma'ad itself was not seen.
+Line 4 (كلما أمرته) is vowelled كُلُّ مَا, so that it is a whole sentence.
+
 The owner's review decisions (2026-12-25), machine-drafted in every language
 that shows the line and read by an independent agent per language: AL11's
 restored clauses and moved instructions, AG2's link lines, AH5's tab labels,
