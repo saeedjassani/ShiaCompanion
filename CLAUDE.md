@@ -178,8 +178,8 @@
     English, which French mostly spells the same.
 
 - **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
-  the five prayers, the weekday duas and ziyarats and the Munajat shipped
-  (96 zikrs besides the Quran).**
+  the five prayers, the weekday duas and ziyarats, the Munajat and the Shaban
+  and Ramazan entries shipped (189 zikrs besides the Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
   "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-29); every other
   zikr reads in English. Next, when wanted: any other entry with an Urdu file
@@ -187,6 +187,11 @@
   "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
   - smaller doubts about the Urdu, listed in PRs #696-#702 and under "Doubts
     left" in SOURCES.md;
+  - two want a new Urdu translation, not a respelling: AA1's merits lack
+    the English's opening paragraph (Persian, Arabic and Gujarati too), and
+    Y9:11-13 reads as one person where the Arabic speaks of the Imams;
+  - `app_ur_Latn.arb` still spells "Mah-e-Ramazan" in three strings, against
+    the zikrs' "Maah-e-Ramazan";
   - the merits' place of revelation for Al-Hajj, Ar-Rahman (both say Makki)
     and An-Nas (Madani) differs from the usual print, but sources disagree.
 
