@@ -96,14 +96,11 @@
 
 - **Zikr Arabic proofreading: the pass is done (PR #692, 2026-12-27).**
   Left to check:
-  - the Munajat (H1-H14) still have typos, seen 2026-12-29 while respelling
-    their Urdu and not yet checked against a source: H1 بِالْاِنَايَةِ
-    (بِالْاِنَابَةِ), بَابً (بَابًا), اسْتَثْفَعْتُ (اسْتَشْفَعْتُ); H2 يُغْوِنِىْ
-    (يُغْوِيْنِىْ); H3 تُضِمُ (تُصِمُّ); H5 اَنَا مَتْنِى (اَنَامَتْنِى); H6 بِسَاحَتِ
-    (بِسَاحَتِكَ), عَاجِلًا وَاجِلًا (وَاٰجِلًا); H9 مَقْعَدَا لصِّدْقِ (مَقْعَدَ الصِّدْقِ);
-    H10 طَبَعِىْ (طَمَعِىْ); H11 وَلِنَفَخَاتِ (وَلِنَفَحَاتِ); H12 لَمْ تَجْعَلَ
-    (تَجْعَلْ), وَانْقَنَتْ (وَانْتَفَتْ); H13 لِتَقْدِيْسِيْكَ (لِتَقْدِيْسِكَ), بِالْعَلِىِّ
-    (بِالْعَمَلِ); H14 الْمُفْقَتِرِيْنَ (الْمُفْتَقِرِيْنَ), جِمَايَتِكَ (حِمَايَتِكَ);
+  - the fifteen Munajat (H1-H15) were compared word by word with three
+    vowelled Mafatih texts (mafatih.duas.co, lechiisme.com, fa.wikisource)
+    and corrected, Arabic and transliteration (2026-12-30). Kept, as sound
+    words the English follows, though all three read otherwise: H4 سَعِدَ
+    (سَعَدَ), H8 طَلِبَتِيْ (طَلَبِىْ), H9 شَآئِقَةٌ (شَآئِفَةٌ);
   - E155 has `وَانْعِشْ` where E17 has `وَانْعَشْ`; no source was found;
   - AN1 writes the article without a sukūn (`الحُجَجِ`).
 
