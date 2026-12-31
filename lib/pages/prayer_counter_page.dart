@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../constants.dart';
 import '../l10n/l10n.dart';
@@ -12,6 +11,7 @@ import '../services/analytics_service.dart';
 import '../services/proximity_sensor_service.dart';
 import '../theme/shia_colors.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/zikr_wakelock.dart';
 import '../widgets/choice_sheet.dart';
 import '../widgets/outline_icon.dart';
 import '../widgets/page_chrome.dart';
@@ -65,7 +65,7 @@ class _PrayerCounterPageState extends State<PrayerCounterPage>
     WidgetsBinding.instance.addObserver(this);
     _counter = _loadCounter();
     unawaited(trackScreen('Rakaat Counter Page'));
-    unawaited(WakelockPlus.enable());
+    unawaited(setScreenWakelock(true));
     unawaited(_checkSensorAvailability());
   }
 
@@ -349,7 +349,7 @@ class _PrayerCounterPageState extends State<PrayerCounterPage>
     WidgetsBinding.instance.removeObserver(this);
     _dimTimer?.cancel();
     _proximitySubscription?.cancel();
-    unawaited(WakelockPlus.disable());
+    unawaited(setScreenWakelock(false));
     super.dispose();
   }
 
