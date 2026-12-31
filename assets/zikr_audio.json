@@ -2868,5 +2868,55 @@
       "label": "Masjid al-Sahlah — Station of Prophet Khizr (as)",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "E160": [
+    {
+      "file": "e160_nad-e-ali_yaimam_96k.mp3",
+      "label": "Nad-e-Ali",
+      "reciter": "Unknown (YAIMAM.com)"
+    }
+  ],
+  "I71": [
+    {
+      "file": "i71_ya-man-azhara_alwasela_96k.mp3",
+      "label": "Dua Ya Man Azhara al-Jamil",
+      "reciter": "Unknown (Alwasela)"
+    },
+    {
+      "file": "i71_allahumma-anta-thiqati_youtube_96k.mp3",
+      "label": "Dua Allahumma Anta Thiqati",
+      "reciter": "Unknown"
+    }
+  ],
+  "O1": [
+    {
+      "file": "o1_wednesday-dua_almerja_96k.mp3",
+      "label": "The Supplication of Wednesday",
+      "reciter": "Unknown (almerja.com)"
+    }
+  ],
+  "G32": [
+    {
+      "file": "g32_greeting-prophet-for-others_mafatih-yt_96k.mp3",
+      "label": "Greeting the Holy Prophet for Others",
+      "reciter": "Unknown (Kitab Mafatih al-Jinan, YouTube)"
+    },
+    {
+      "file": "g32_fellow-believer-1_mafatih-yt_96k.mp3",
+      "label": "Ziyarat for a Fellow Believer (1)",
+      "reciter": "Unknown (Kitab Mafatih al-Jinan, YouTube)"
+    }
+  ],
+  "F66": [
+    {
+      "file": "f66_azan_almehdi_96k.mp3",
+      "label": "Azan",
+      "reciter": "Almehdi Online Quran Academy"
+    },
+    {
+      "file": "f66_iqamah_almehdi_96k.mp3",
+      "label": "Iqamah",
+      "reciter": "Almehdi Online Quran Academy"
+    }
   ]
 }
