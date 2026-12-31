@@ -2342,6 +2342,10 @@ and Imam Ali's ziyarat of that day (AK19), and for 25 Rajab the ziyarats of
 Imam al-Kazim (G67, AH2) and his salawat (E135). The first night and the
 13th-15th (X6, X7, X11-X14) are not done.
 
+Also 2026-12-30, the most-opened still in English: Namaz-e-Ghufaila (F5),
+Namaz-e-Shab and its short form (F2, F3), E2, E3, E15, E25, E61, E154, E156
+and the ziyarats G64, G65, G69, G70 and G81.
+
 Left from that pass: AA1's merits lack the English's opening paragraph in Urdu
 (Persian, Arabic and Gujarati too); Y9:11-13 reads as one person where the
 Arabic speaks of the Imams; AA19:12 ان کے بدلے and 18 کے بجائے could be clearer;
