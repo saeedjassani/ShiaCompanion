@@ -179,7 +179,8 @@
 
 - **Roman Urdu: app text, the whole Quran, the famous duas, the taqibaat of
   the five prayers, the weekday duas and ziyarats, the Munajat and the Shaban
-  and Ramazan entries shipped (189 zikrs besides the Quran).**
+  and Ramazan entries and the end of Rajab shipped (201 zikrs besides the
+  Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
   "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-29); every other
   zikr reads in English. Next, when wanted: any other entry with an Urdu file

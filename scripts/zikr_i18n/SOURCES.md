@@ -2336,6 +2336,12 @@ Ramazan aamaal and duas (AA1-AA5, AA9, AA11-AA27, AA29-AA49, Abu Hamza being
 AA12), the daily duas of its days (Z1-Z31), G14, G51, G53, G79, and Eid
 al-Fitr (AD1-AD5, AS46). Jawshan Saghir (E30) and AS31 are not done.
 
+Added 2026-12-30, for the last week of Rajab: X1-X5 (with their daily and
+general aamaal), Namaz-e-Salman (X10), the Mab'ath night and day (X15, X18)
+and Imam Ali's ziyarat of that day (AK19), and for 25 Rajab the ziyarats of
+Imam al-Kazim (G67, AH2) and his salawat (E135). The first night and the
+13th-15th (X6, X7, X11-X14) are not done.
+
 Left from that pass: AA1's merits lack the English's opening paragraph in Urdu
 (Persian, Arabic and Gujarati too); Y9:11-13 reads as one person where the
 Arabic speaks of the Imams; AA19:12 ان کے بدلے and 18 کے بجائے could be clearer;
