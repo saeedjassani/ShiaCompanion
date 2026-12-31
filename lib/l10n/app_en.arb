@@ -6460,5 +6460,235 @@
   "sharedKhatmShareFollow": "See how it is going, in the latest Shia Companion app or any browser:",
   "@sharedKhatmShareFollow": {
     "description": "In place of sharedKhatmShareInvite once every juz is taken."
+  },
+  "quranCircleTitle": "Quran Circle",
+  "@quranCircleTitle": {
+    "description": "Name of the feature where one person recites the Quran and everyone else's page follows the verse. A gathering in a circle to recite the Quran together."
+  },
+  "quranCircleIntro": "One person recites, and everyone's page follows the verse.",
+  "@quranCircleIntro": {
+    "description": "Line under quranCircleTitle, saying what it is."
+  },
+  "quranCircleEmptyBody": "Start one and send its link to your group. If someone has sent you a link, open it and their circle is kept here.",
+  "@quranCircleEmptyBody": {
+    "description": "Shown on the Quran Circle page before the reader has started or opened one, over the quranCircleStart button."
+  },
+  "quranCircleStart": "Start a Quran Circle",
+  "@quranCircleStart": {
+    "description": "Button that opens the form for a new circle, the form's title, and the button that sends it."
+  },
+  "quranCircleNameHint": "e.g. Thursday night Quran",
+  "@quranCircleNameHint": {
+    "description": "Example in the field for a circle's name."
+  },
+  "quranCircleNameMissing": "Give the circle a name",
+  "@quranCircleNameMissing": {
+    "description": "Error under the field for a circle's name, left empty."
+  },
+  "quranCircleYourName": "Your name (optional)",
+  "@quranCircleYourName": {
+    "description": "Label of the field for the name others in the circle see."
+  },
+  "quranCircleByJuz": "Juz by juz",
+  "@quranCircleByJuz": {
+    "description": "Choice of how the circle reads: a juz at a time. Beside quranCircleBySurah, in a two-part switch; short."
+  },
+  "quranCircleBySurah": "Surah by surah",
+  "@quranCircleBySurah": {
+    "description": "Choice of how the circle reads: a surah at a time. Beside quranCircleByJuz; short."
+  },
+  "quranCircleBeginAt": "Begin at",
+  "@quranCircleBeginAt": {
+    "description": "Row of the form that starts a circle; under it is the juz, surah or verse chosen."
+  },
+  "quranCircleSoundNote": "The app shares the verse, not the sound. People hear you in the room or on your call.",
+  "@quranCircleSoundNote": {
+    "description": "Note in the form that starts a circle: the app does not carry the reciter's voice."
+  },
+  "quranCircleReciting": "{name} is reciting",
+  "@quranCircleReciting": {
+    "description": "Who is reciting in the circle now. {name} can be a man or a woman.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ahmed"
+      }
+    }
+  },
+  "quranCircleRecitingNoName": "Following the reciter",
+  "@quranCircleRecitingNoName": {
+    "description": "In place of quranCircleReciting when the person reciting gave no name."
+  },
+  "quranCircleYourTurn": "You're reciting",
+  "@quranCircleYourTurn": {
+    "description": "In place of quranCircleReciting for the reader whose turn it is."
+  },
+  "quranCircleYourTurnToast": "Your turn. Tap each verse as you recite it, and everyone's page follows.",
+  "@quranCircleYourTurnToast": {
+    "description": "Message to the person who has just been given the turn to recite."
+  },
+  "quranCirclePaused": "Not reciting now",
+  "@quranCirclePaused": {
+    "description": "Where quranCircleReciting is, between sittings, when nobody is reciting."
+  },
+  "quranCircleAway": "Waiting for {name}",
+  "@quranCircleAway": {
+    "description": "Where quranCircleReciting is, when the reciter's phone has lost its connection.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ahmed"
+      }
+    }
+  },
+  "quranCircleAwayNoName": "Waiting for the reciter",
+  "@quranCircleAwayNoName": {
+    "description": "In place of quranCircleAway when the reciter gave no name."
+  },
+  "quranCircleOffline": "No connection. Trying again…",
+  "@quranCircleOffline": {
+    "description": "Where quranCircleReciting is, when this phone has lost its connection. Short."
+  },
+  "quranCircleNext": "Next verse",
+  "@quranCircleNext": {
+    "description": "Button the reciter taps to move everyone on."
+  },
+  "quranCirclePrevious": "Previous verse",
+  "@quranCirclePrevious": {
+    "description": "Button beside quranCircleNext."
+  },
+  "quranCircleBegin": "Start reciting",
+  "@quranCircleBegin": {
+    "description": "Button that starts a sitting again, for the person whose turn it is."
+  },
+  "quranCircleReturn": "Goes back to the verse being recited",
+  "@quranCircleReturn": {
+    "description": "Read out by a screen reader: what tapping the verse's name does."
+  },
+  "quranCircleGoTo": "Go to another verse",
+  "@quranCircleGoTo": {
+    "description": "Button for the reciter: choose another surah, juz or verse to go on from."
+  },
+  "quranCirclePeople": "People in the circle",
+  "@quranCirclePeople": {
+    "description": "Button that lists who is in the circle."
+  },
+  "quranCircleHere": "{count, plural, =1{1 here} other{{count} here}}",
+  "@quranCircleHere": {
+    "description": "How many people have the circle open now, the reader included.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "12"
+      }
+    }
+  },
+  "quranCircleGuests": "{count, plural, =1{1 guest} other{{count} guests}}",
+  "@quranCircleGuests": {
+    "description": "How many of the people here have not given a name.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "12"
+      }
+    }
+  },
+  "quranCircleGuestsHint": "They need to add a name before they can be given the turn.",
+  "@quranCircleGuestsHint": {
+    "description": "Under quranCircleGuests, for whoever can pass the turn to recite."
+  },
+  "quranCircleYou": "You",
+  "@quranCircleYou": {
+    "description": "The reader's own row in the list of people, when they gave no name."
+  },
+  "quranCircleYouNamed": "{name} (you)",
+  "@quranCircleYouNamed": {
+    "description": "The reader's own row in the list of people, with the name they gave.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ahmed"
+      }
+    }
+  },
+  "quranCircleHost": "Host",
+  "@quranCircleHost": {
+    "description": "Beside a person who started the circle. A man or a woman; short."
+  },
+  "quranCircleReciter": "Reciting",
+  "@quranCircleReciter": {
+    "description": "Beside the person whose turn it is to recite. A man or a woman; short."
+  },
+  "quranCircleAddName": "Add your name",
+  "@quranCircleAddName": {
+    "description": "Button for someone in the circle without a name."
+  },
+  "quranCircleChangeName": "Change your name",
+  "@quranCircleChangeName": {
+    "description": "In place of quranCircleAddName once a name is given."
+  },
+  "quranCircleGiveTurn": "Give the turn",
+  "@quranCircleGiveTurn": {
+    "description": "Button beside a person in the list: they recite next. Short."
+  },
+  "quranCircleGiveTurnTo": "Give the turn to {name}",
+  "@quranCircleGiveTurnTo": {
+    "description": "quranCircleGiveTurn as a screen reader reads it out.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ahmed"
+      }
+    }
+  },
+  "quranCircleTakeTurn": "Take the turn back",
+  "@quranCircleTakeTurn": {
+    "description": "Button for the host while someone else is reciting."
+  },
+  "quranCircleHandBack": "Give the turn back",
+  "@quranCircleHandBack": {
+    "description": "Button for someone the host gave the turn to: the host recites again."
+  },
+  "quranCircleStop": "Stop for now",
+  "@quranCircleStop": {
+    "description": "Button that ends the sitting. The circle and its link stay, to go on another time."
+  },
+  "quranCircleStopTitle": "Stop for now?",
+  "@quranCircleStopTitle": {
+    "description": "Title of the dialog when the host leaves while reciting. Its button is quranCircleStop."
+  },
+  "quranCircleStopBody": "Everyone will see that the recitation has stopped. The link keeps working, and next time the circle goes on from this verse.",
+  "@quranCircleStopBody": {
+    "description": "Body of that dialog."
+  },
+  "quranCircleLeaveTitle": "Leave the circle?",
+  "@quranCircleLeaveTitle": {
+    "description": "Title of the dialog when someone the host gave the turn to leaves while reciting."
+  },
+  "quranCircleLeaveBody": "The turn goes back to the host.",
+  "@quranCircleLeaveBody": {
+    "description": "Body of quranCircleLeaveTitle."
+  },
+  "quranCircleLeave": "Leave",
+  "@quranCircleLeave": {
+    "description": "Button of quranCircleLeaveTitle."
+  },
+  "quranCircleDeleteBody": "The circle goes for everyone with the link. This can't be undone.",
+  "@quranCircleDeleteBody": {
+    "description": "Body of the dialog confirming that a circle is deleted for everyone."
+  },
+  "quranCircleGoneTitle": "This circle isn't here",
+  "@quranCircleGoneTitle": {
+    "description": "Shown when a circle's link leads to nothing."
+  },
+  "quranCircleGoneBody": "It may have been deleted, or part of the link may be missing. Ask whoever sent it for the link again.",
+  "@quranCircleGoneBody": {
+    "description": "Under quranCircleGoneTitle."
+  },
+  "quranCircleShareInvite": "Follow the recitation here, in the latest Shia Companion app or any browser:",
+  "@quranCircleShareInvite": {
+    "description": "Last line of the message that invites people to a circle, just before its link."
   }
 }

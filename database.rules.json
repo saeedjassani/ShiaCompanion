@@ -66,6 +66,84 @@
           }
         }
       }
+    },
+
+    "quran_circles": {
+      "$circle": {
+        ".read": true,
+        ".write": "newData.parent().parent().child('quran_circle_keys/' + $circle).child('proof/at').val() === now && (newData.parent().parent().child('quran_circle_keys/' + $circle).child('proof/key').val() === newData.parent().parent().child('quran_circle_keys/' + $circle).child('host').val() || (data.exists() && newData.exists() && newData.parent().parent().child('quran_circle_keys/' + $circle).child('proof/key').val() === newData.parent().parent().child('quran_circle_keys/' + $circle).child('people/' + data.child('by').val()).val() && newData.child('name').val() === data.child('name').val() && newData.child('host').val() === data.child('host').val()))",
+        ".validate": "newData.hasChildren(['name', 'host', 'by', 'who', 'p', 'on', 'n'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 240"
+        },
+        "host": {
+          ".validate": "newData.parent().parent().parent().child('quran_circle_keys/' + $circle + '/people/' + newData.val()).exists()"
+        },
+        "by": {
+          ".validate": "newData.parent().parent().parent().child('quran_circle_keys/' + $circle + '/people/' + newData.val()).exists()"
+        },
+        "who": {
+          ".validate": "newData.isString() && newData.val().length <= 160"
+        },
+        "p": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,3}:[0-9]{1,3}(\\/[0-9]{1,2})?$/)"
+        },
+        "on": {
+          ".validate": "newData.isBoolean()"
+        },
+        "n": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+
+    "quran_circle_people": {
+      "$circle": {
+        ".read": true,
+        ".write": "!newData.exists() && !newData.parent().parent().child('quran_circles/' + $circle).exists()",
+        "$person": {
+          ".write": "!newData.exists() || (newData.parent().parent().parent().child('quran_circles/' + $circle).exists() && newData.parent().parent().parent().child('quran_circle_keys/' + $circle + '/people/' + $person).exists())",
+          ".validate": "newData.isString() && newData.val().length <= 160"
+        }
+      }
+    },
+
+    "quran_circle_keys": {
+      ".indexOn": [
+        "proof/at"
+      ],
+      "$circle": {
+        ".write": "!newData.exists() && !newData.parent().parent().child('quran_circles/' + $circle).exists()",
+        "host": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.isString() && newData.val().length === 32 && newData.parent().parent().parent().child('quran_circles/' + $circle).exists()"
+        },
+        "people": {
+          "$person": {
+            ".write": "newData.exists() && (!data.exists() || data.val() === newData.val())",
+            ".validate": "$person.matches(/^[A-Za-z0-9]{16}$/) && newData.isString() && newData.val().length === 32 && newData.parent().parent().parent().parent().child('quran_circles/' + $circle).exists()"
+          }
+        },
+        "proof": {
+          ".write": "newData.exists()",
+          ".validate": "newData.hasChildren(['key', 'at'])",
+          "key": {
+            ".validate": "newData.isString() && newData.val().length === 32"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }

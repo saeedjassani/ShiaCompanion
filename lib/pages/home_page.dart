@@ -15,6 +15,7 @@ import 'package:shia_companion/pages/chapter_list_page.dart';
 import 'package:shia_companion/pages/chapter_page.dart';
 import 'package:shia_companion/pages/deep_link_not_found_page.dart';
 import 'package:shia_companion/pages/quran/quran_page.dart';
+import 'package:shia_companion/pages/quran/quran_circles_page.dart';
 import 'package:shia_companion/pages/quran/shared_khatms_page.dart';
 import 'package:shia_companion/pages/zikr/zikr_page.dart';
 import 'package:shia_companion/utils/quran_index.dart';
@@ -330,10 +331,12 @@ class _MyHomePageState extends State<MyHomePage>
       return;
     }
 
-    if (target.type == khatmDeepLinkType) {
+    if (target.type == khatmDeepLinkType || target.type == circleDeepLinkType) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        final route = sharedKhatmDestination(target);
+        final route = target.type == khatmDeepLinkType
+            ? sharedKhatmDestination(target)
+            : quranCircleDestination(target);
         pushRootPageRoute(route) ?? pushPageRoute(context, route);
       });
       return;

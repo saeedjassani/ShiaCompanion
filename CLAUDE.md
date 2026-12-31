@@ -57,6 +57,17 @@
   new entry; the stores' privacy forms; a try on two phones. After touching
   its rules or what it writes, run the tests in `scripts/firestore_rules`.
 
+- **Quran Circle: built, not deployed.** One person recites and everyone
+  else's page follows the verse, from a link; no sign-in; the host can pass the
+  turn; open to everyone (owner, 2026-12-31). Read `docs/QURAN_CIRCLE.md`
+  first. It is in the Realtime Database, not Firestore, for the cost. Left, in
+  this order: deploy `database.rules.json` and the `pruneQuranCircles`
+  function, then the web app with or before the store releases (Ramazan is
+  about 8 Feb 2027); a try on two phones and a browser; a What's new entry; the
+  stores' privacy forms; the owner's call on the name in Urdu, Roman Urdu and
+  Gujarati (its reviewers would say Mehfil-e-Quran). After touching its rules
+  or what it writes, run the tests in `scripts/firestore_rules`.
+
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
   in Firestore, edited in the admin *Centers Directory*). Following a center

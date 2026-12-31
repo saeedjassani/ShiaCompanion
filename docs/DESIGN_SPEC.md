@@ -302,8 +302,9 @@ reading the surah is not stopped. Readers who read straight through the old "My 
 had it turned into a Khatm of that name, once, with a note whose Undo
 shows only until something is read in it (after that it would take that
 reading with it);
-under the Khatm cards, a **Khatm Together** row (what it is, or how the
-shared khatm opened last stands);
+under the Khatm cards, one card with a **Khatm Together** row (what it is, or
+how the shared khatm opened last stands) and a **Quran Circle** row (what it
+is, or the circle opened last and its verse);
 **Go to a verse** button (opens the
 two-step picker: surah list with quick picks → verse number grid in
 groups of 50); Surahs / Juz / Collections as a segmented switcher; surah
@@ -652,6 +653,30 @@ it works is in `docs/SHARED_KHATM.md`. No scores and no ranking of readers.
 - Coming back from the reader with all of a juz read asks "Finished Juz 7?".
 - **Complete:** the Khatm's own congratulation, Dua Khatm al-Quran, and for
   whoever started it **Start another round**.
+
+### Quran Circle
+One person recites and everyone else's page follows, from a link; how it works
+is in `docs/QURAN_CIRCLE.md`.
+
+- **List:** the circles started or opened here (name, "Host · Al-Baqarah 6",
+  ⋯), then **Start a Quran Circle**. Empty, one card says what it is.
+- **The form:** name, the reader's own name (optional), **Juz by juz** or
+  **Surah by surah**, where to begin, and a line that the app carries no sound.
+  It opens the circle with the people sheet up, **Share the link** filled.
+- **A circle** is the Quran reader, in each reader's own script, translation
+  and text size, with the verse being recited marked and kept in view. The
+  capsule holds the circle in place of the reader's tools: the verse, a dot
+  and "Ahmed is reciting", Text, and people with their number. It slides away
+  in Focus mode for followers while the recitation goes on, and stays for the
+  reciter, or when it has stopped or dropped out.
+- **The reciter** has **Next verse**, the capsule's one filled button, under
+  the thumb, and Previous at its start. Tapping a verse goes to it, and so
+  does scrolling on and resting there. Leaving asks first.
+- **A follower** who scrolls away is left alone for a while, as with a
+  recording; tapping the verse's name in the capsule goes back to it.
+- **People:** the reader first, then those with a name, then "3 guests". For
+  whoever has the turn or started the circle, **Give the turn** beside each
+  name; for the host while another recites, **Take the turn back**.
 
 ### Aamaal Tracker
 The recommended acts of special nights, days and months, to tick off. The

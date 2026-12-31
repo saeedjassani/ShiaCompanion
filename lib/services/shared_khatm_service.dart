@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/shared_khatm.dart';
+import '../utils/random_token.dart';
 import '../utils/shared_preferences.dart';
 import 'shared_khatm_remote.dart';
 
@@ -263,7 +263,7 @@ class SharedKhatmService extends ChangeNotifier {
       dedication: details.dedication,
       finishBy: details.finishBy,
     );
-    final key = _randomToken(32);
+    final key = randomToken(32);
     await _remote.create(khatm, organizerKey: key);
     await _keep(
       JoinedKhatm(khatm: khatm, openedAt: _now(), organizerKey: key),
@@ -281,7 +281,7 @@ class SharedKhatmService extends ChangeNotifier {
     bool forSomeoneElse = false,
   }) async {
     _checkLive();
-    final part = SharedKhatmPart(name: name, claim: _randomToken(12));
+    final part = SharedKhatmPart(name: name, claim: randomToken(12));
     if (!forSomeoneElse) {
       if (SP.isInitialized) unawaited(SP.prefs.setString(_nameKey, name));
       // Before the server is asked, so a juz it gives is never left
@@ -433,16 +433,5 @@ class SharedKhatmService extends ChangeNotifier {
     final claims = {...joined.claims};
     change(claims);
     await _keep(joined.copyWith(claims: claims));
-  }
-
-  static final Random _random = Random.secure();
-
-  static String _randomToken(int length) {
-    const letters =
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    return String.fromCharCodes([
-      for (var i = 0; i < length; i++)
-        letters.codeUnitAt(_random.nextInt(letters.length)),
-    ]);
   }
 }

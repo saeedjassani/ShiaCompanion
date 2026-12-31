@@ -86,6 +86,12 @@ const int khatmDeepLinkType = 6;
 
 const String khatmDeepLinkPath = '/khatm';
 
+/// Quran Circle links: `/circle/<id>` opens the circle its host sent out, and
+/// follows it; bare `/circle` is the list of them. Segments are `[id]` or `[]`.
+const int circleDeepLinkType = 7;
+
+const String circleDeepLinkPath = '/circle';
+
 /// Set when the web launch URL generated its own route, so the home page knows
 /// not to open the same link a second time.
 ///
@@ -188,6 +194,9 @@ String buildPlaylistDeepLinkPath(String playlistId) =>
 String buildKhatmDeepLinkPath(String id) =>
     '$khatmDeepLinkPath/${Uri.encodeComponent(id)}';
 
+String buildCircleDeepLinkPath(String id) =>
+    '$circleDeepLinkPath/${Uri.encodeComponent(id)}';
+
 bool isReservedNonZikrRouteName(String? routeName) {
   if (routeName == null || routeName.isEmpty) return false;
   final uri = Uri.tryParse(routeName);
@@ -278,6 +287,15 @@ DeepLinkTarget? parseDeepLinkUri(Uri uri) {
     );
   }
 
+  if (segments.first == 'circle') {
+    if (segments.length > 2) return null;
+    return DeepLinkTarget(
+      type: circleDeepLinkType,
+      segments: segments.sublist(1),
+      source: source,
+    );
+  }
+
   if (segments.first == 'library') {
     if (segments.length > 3) return null;
     return DeepLinkTarget(
@@ -321,7 +339,8 @@ DeepLinkTarget? parseLaunchRouteName(String? name) {
   if (target.type != zikrDeepLinkType &&
       target.type != libraryDeepLinkType &&
       target.type != quranDeepLinkType &&
-      target.type != khatmDeepLinkType) {
+      target.type != khatmDeepLinkType &&
+      target.type != circleDeepLinkType) {
     return null;
   }
   return target;
@@ -483,6 +502,7 @@ bool _isNumber(String value) => _numberPattern.hasMatch(value);
 const Set<String> _reservedNonZikrPaths = {
   'callback',
   'calendar-prayer-times',
+  'circle',
   'delete-account',
   'khatm',
   'play',
@@ -598,6 +618,10 @@ String buildPlaylistDeepLinkUrl(String playlistId) {
 
 String buildKhatmDeepLinkUrl(String id) {
   return '$appWebOrigin${buildKhatmDeepLinkPath(id)}';
+}
+
+String buildCircleDeepLinkUrl(String id) {
+  return '$appWebOrigin${buildCircleDeepLinkPath(id)}';
 }
 
 String buildQuranDeepLinkUrl({required int surah, int? ayah}) {

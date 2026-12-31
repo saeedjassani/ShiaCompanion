@@ -193,6 +193,7 @@ class AnalyticsService {
     ZikrOpenSource.quran: 'Surah opened from the Quran screen',
     ZikrOpenSource.quranResume: 'Recitation resumed from where it left off',
     ZikrOpenSource.sharedKhatm: 'Juz opened from Khatm Together',
+    ZikrOpenSource.quranCircle: 'Surah or juz opened in a Quran Circle',
     ZikrOpenSource.quranListenAndFollow:
         'Verse opened by listening to a recitation',
     ZikrOpenSource.homeWidgetFavorites:
@@ -535,6 +536,9 @@ class ZikrOpenSource {
 
   /// A juz opened from the shared khatm it was taken in (Khatm Together).
   static const String sharedKhatm = 'shared_khatm';
+
+  /// A surah or juz a Quran circle was at, or moved on to.
+  static const String quranCircle = 'quran_circle';
 
   /// Opened by listening to a recitation and matching it to a verse. Kept apart
   /// from [quran] because it is the only entry point whose accuracy is in

@@ -76,6 +76,7 @@ void main() {
         'My Stats': 'my_stats',
         'Aamaal Tracker': 'aamaal_tracker',
         'Khatm Together': 'shared_khatm',
+        'Quran Circle': 'quran_circle',
         'Mistake Reports': 'mistake_reports',
         'Content Requests': 'content_requests',
         'Manage Admins': 'manage_admins',

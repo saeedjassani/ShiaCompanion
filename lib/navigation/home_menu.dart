@@ -27,6 +27,7 @@ import '../pages/prayer_guide/prayer_guide_page.dart';
 import '../pages/prayer_notifications_page.dart';
 import '../pages/qaza_tracker_page.dart';
 import '../pages/qibla_finder.dart';
+import '../pages/quran/quran_circles_page.dart';
 import '../pages/quran/quran_page.dart';
 import '../pages/quran/shared_khatms_page.dart';
 import '../pages/settings_page.dart';
@@ -230,6 +231,7 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
   ),
   playlistsMenuItem,
   sharedKhatmMenuItem,
+  quranCircleMenuItem,
   aamaalTrackerMenuItem,
   myStatsMenuItem,
   HomeMenuItem(
@@ -358,6 +360,15 @@ final HomeMenuItem sharedKhatmMenuItem = HomeMenuItem(
   outlineGlyph: OutlineGlyph.people,
   icon: Icons.groups_rounded,
   pageBuilder: () => const SharedKhatmsPage(),
+);
+
+/// One person recites, and everyone's page follows (docs/QURAN_CIRCLE.md).
+final HomeMenuItem quranCircleMenuItem = HomeMenuItem(
+  label: 'Quran Circle',
+  analyticsId: 'quran_circle',
+  outlineGlyph: OutlineGlyph.reciter,
+  icon: Icons.record_voice_over_rounded,
+  pageBuilder: () => const QuranCirclesPage(),
 );
 
 /// The aamaal of special nights, days and months to tick off, and the way to
@@ -580,6 +591,7 @@ String homeMenuDisplayLabel(String label, [AppLocalizations? l10n]) {
     'Playlists' => strings.menuPlaylists,
     'Aamaal Tracker' => strings.aamaalTrackerTitle,
     'Khatm Together' => strings.sharedKhatmTitle,
+    'Quran Circle' => strings.quranCircleTitle,
     'My Stats' => strings.menuMyStats,
     'News' => strings.menuNews,
     'Azan' => strings.azanTitle,

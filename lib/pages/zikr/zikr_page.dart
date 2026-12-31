@@ -22,6 +22,7 @@ import 'package:shia_companion/services/zikr_audio_index.dart';
 import 'package:shia_companion/services/zikr_bookmark_store.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
 import 'package:shia_companion/services/zikr_counter_session.dart';
+import 'package:shia_companion/models/quran_circle.dart';
 import 'package:shia_companion/models/recitation_tracker_state.dart';
 import 'package:shia_companion/models/saved_verse.dart';
 import 'package:shia_companion/services/recitation_tracker_manager.dart';
@@ -49,6 +50,7 @@ import '../../widgets/zikr_auto_scroll.dart';
 import '../../widgets/zikr_reading_preferences.dart';
 import '../../widgets/favorite_icon.dart';
 import '../../services/playlist_audio_service.dart';
+import '../../services/quran_circle_service.dart';
 import '../../services/preferences_sync_service.dart';
 import '../../utils/shared_preferences.dart';
 import '../../widgets/now_playing_capsule.dart';
@@ -57,6 +59,7 @@ import '../../widgets/page_chrome.dart';
 import '../../widgets/reader_text_sheet.dart';
 import '../../widgets/reader_top_bar.dart';
 import '../../widgets/zikr_counter.dart';
+import '../quran/quran_circle_reading.dart';
 import '../quran/quran_navigation.dart';
 import '../quran/verse_note_sheet.dart';
 import '../zikr_reminder_form_page.dart';
@@ -237,6 +240,10 @@ class ZikrPage extends StatefulWidget {
   /// the one the first reader in the chain was opened from.
   final Uri? returnBrowserUri;
 
+  /// The Quran circle this surah or juz is open in, if any. Its page keeps
+  /// the browser's address and swaps this one as the circle moves on.
+  final QuranCircleReading? circle;
+
   ZikrPage(
     this.item, {
     this.source = ZikrOpenSource.unknown,
@@ -245,6 +252,7 @@ class ZikrPage extends StatefulWidget {
     this.portion,
     this.recitationLabel,
     this.returnBrowserUri,
+    this.circle,
   });
 
   @override
@@ -450,11 +458,15 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     PlaylistAudioService.instance.visible.addListener(_handlePlaylistShown);
     PlaylistAudioService.instance.playingVerse.addListener(_handlePlayingVerse);
     quranRecordingRequest.addListener(_handleRecordingRequest);
+    widget.circle?.session.addListener(_handleCircle);
     // A portion spans surahs, so it has no single surah of its own; its index
     // carries one per verse instead.
     _surahNumber = widget.portion != null
         ? null
         : surahForUid(widget.item.getFirstUId());
+    if (_circle?.place?.verse case final verse? when _showsVerse(verse)) {
+      _playingVerse = verse;
+    }
     // A surah opened while its verses are being recited marks the one
     // playing from the start.
     WidgetsBinding.instance.addPostFrameCallback((_) => _handlePlayingVerse());
@@ -627,6 +639,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// already finished.
   void _handleAyahPositionChanged(QuranReadingPosition position) {
     if (!position.fromUserScroll) return;
+    _noteCirclePosition(position);
     final top = position.verse;
     final ayah = top.ayah;
     if (ayah == null) return;
@@ -834,6 +847,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final juz = widget.portion?.juz;
     final surah = _surahNumber;
     if (juz == null && surah == null) return null;
+    // Whoever is following goes on when the reciter does.
+    if (!_canStepQuran) return null;
 
     final String? previousLabel;
     String? nextLabel;
@@ -895,6 +910,16 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
 
   Future<void> _openQuranSequenceStep(int delta) async {
     final juz = widget.portion?.juz;
+    final circle = _circle;
+    if (circle != null) {
+      // The circle's page opens the next one, here as for everyone.
+      circle.moveTo(
+        juz != null
+            ? allJuz()[juz + delta - 1].start
+            : VerseKey(_surahNumber! + delta, 1),
+      );
+      return;
+    }
     final returnUri = _previousBrowserUri;
     unawaited(
       AnalyticsService.feature(
@@ -933,7 +958,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// buttons do. Touch only: a mouse dragging sideways is selecting text.
   /// Left alone where there are tabs, whose pager the swipe already turns.
   Widget _withQuranSwipe({required bool hasTabs, required Widget child}) {
-    if (!_isQuran || hasTabs) return child;
+    if (!_isQuran || hasTabs || !_canStepQuran) return child;
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       supportedDevices: const {
@@ -973,7 +998,82 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// [PlaylistAudioService.playingVerse].
   VerseKey? _playingVerse;
 
+  QuranCircleSession? get _circle => widget.circle?.session;
+
+  /// Whether this page may be left for the next surah or juz: not by someone
+  /// following a circle.
+  bool get _canStepQuran => _circle?.setsVerse ?? true;
+
+  /// Marks the circle's verse as it moves on.
+  void _handleCircle() {
+    if (!mounted) return;
+    final verse = _circle?.place?.verse;
+    final mine = verse != null && _showsVerse(verse) ? verse : null;
+    if (_holdsChrome) {
+      _chromeVisible.value = true;
+      _chromeIdleTimer?.cancel();
+    } else if (!(_chromeIdleTimer?.isActive ?? false) && _chromeVisible.value) {
+      _scheduleChromeIdleHide();
+    }
+    final previous = _playingVerse;
+    if (previous != null && verse != null && verse != previous) {
+      _countRecitedInCircle(previous, verse);
+    }
+    setState(() => _playingVerse = mine);
+  }
+
+  /// The furthest a circle moves in one go and is still being read along
+  /// with, rather than skipping ahead.
+  static const int _circleReadAlong = 20;
+
+  /// The verses the circle has gone past while this page followed are read,
+  /// as fast as [_pacer] allows.
+  void _countRecitedInCircle(VerseKey from, VerseKey to) {
+    var place = QuranCirclePlace(from, byJuz: false);
+    final passed = <VerseKey>[];
+    while (place.verse != to && passed.length < _circleReadAlong) {
+      passed.add(place.verse);
+      final next = place.next;
+      if (next == null) return;
+      place = next;
+    }
+    if (place.verse != to) return;
+    _recitationPacer.see(passed);
+    _releasePacedVerses();
+  }
+
+  Timer? _circleScrollTimer;
+  QuranReadingPosition? _circlePosition;
+
+  /// How long a reciter's scroll has to rest before the circle goes with it,
+  /// so that a look further down the page takes nobody along.
+  static const Duration _circleScrollRest = Duration(milliseconds: 1500);
+
+  /// A reciter who only scrolls takes the circle along too: once the verse
+  /// marked is off their screen, the one at the top is where they are.
+  void _noteCirclePosition(QuranReadingPosition position) {
+    if (!(_circle?.setsVerse ?? false)) return;
+    _circlePosition = position;
+    _circleScrollTimer?.cancel();
+    _circleScrollTimer = Timer(_circleScrollRest, _moveCircleToScreen);
+  }
+
+  void _moveCircleToScreen() {
+    final position = _circlePosition;
+    final marked = _playingVerse;
+    // With no verse marked here, the circle is on its way to another page.
+    if (!mounted || position == null || marked == null) return;
+    int ordinal(VerseKey verse) => verseOrdinal(verse.surah, verse.ayah ?? 1);
+    if (ordinal(marked) >= ordinal(position.verse) &&
+        // The verse the bottom of the screen cuts through is on it too.
+        ordinal(marked) <= ordinal(position.lastVisibleVerse) + 1) {
+      return;
+    }
+    _circle?.moveTo(position.verse);
+  }
+
   void _handlePlayingVerse() {
+    if (_circle != null) return;
     final verse = PlaylistAudioService.instance.playingVerse.value;
     final mine = verse != null && _showsVerse(verse) ? verse : null;
     if (mine == _playingVerse || !mounted) return;
@@ -1122,8 +1222,13 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final verse = request.verse;
     final ayah = verse.ayah;
     if (ayah == null) return;
+    final circle = _circle;
+    if (!request.longPress && circle != null && circle.setsVerse) {
+      circle.moveTo(verse);
+      return;
+    }
     final audio = PlaylistAudioService.instance;
-    if (!request.longPress && audio.hasVerse(verse)) {
+    if (!request.longPress && circle == null && audio.hasVerse(verse)) {
       await audio.skipToVerse(verse);
       return;
     }
@@ -1224,15 +1329,18 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
               const SizedBox(height: 10),
               CardList(
                 children: [
+                  // Not over someone reciting.
+                  if (_circle == null)
+                    action(
+                      sheetContext,
+                      first: true,
+                      glyph: OutlineGlyph.play,
+                      label: context.l10n.quranPlayFromVerse,
+                      onTap: () => unawaited(_playFromVerse(verse)),
+                    ),
                   action(
                     sheetContext,
-                    first: true,
-                    glyph: OutlineGlyph.play,
-                    label: context.l10n.quranPlayFromVerse,
-                    onTap: () => unawaited(_playFromVerse(verse)),
-                  ),
-                  action(
-                    sheetContext,
+                    first: _circle != null,
                     glyph: OutlineGlyph.bookmark,
                     filled: isSaved,
                     label: isSaved
@@ -1368,6 +1476,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       _handlePlayingVerse,
     );
     quranRecordingRequest.removeListener(_handleRecordingRequest);
+    widget.circle?.session.removeListener(_handleCircle);
+    _circleScrollTimer?.cancel();
     ZikrTranslations.instance.removeListener(_loadTranslation);
     SavedVersesManager.instance.removeListener(_handleSavedVersesChanged);
     VerseNotesManager.instance.removeListener(_handleVerseNotesChanged);
@@ -1598,7 +1708,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     syncZikrWakelockPreference(
       owner: this,
       isActive: _isCurrentRoute,
-      forceAwake: _autoScroll.running,
+      // Following a circle takes no touch to keep the screen on.
+      forceAwake: _autoScroll.running || _circle != null,
     );
   }
 
@@ -1740,6 +1851,17 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// global settings page, and [didPopNext].
   bool get _focusModeEnabled => zikrFocusModeEnabled();
 
+  /// Whether the capsule holds controls that must not slide away: the
+  /// player's, auto-scroll's, a reciter's in a circle - or news that a circle
+  /// has stopped.
+  bool get _holdsChrome {
+    final circle = _circle;
+    return _showAudioPlayer ||
+        _autoScroll.active ||
+        (circle != null &&
+            (circle.isMyTurn || circle.status != QuranCircleStatus.live));
+  }
+
   /// The one place the chrome is hidden. With Focus mode off the chrome is
   /// pinned, so a hide request from the scroll handler or the idle timer is
   /// dropped here rather than having to be caught at every call site.
@@ -1784,7 +1906,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       return false;
     }
     if (notification is! ScrollUpdateNotification) return false;
-    if (_showAudioPlayer || _autoScroll.active || !_focusModeEnabled) {
+    if (_holdsChrome || !_focusModeEnabled) {
       return false;
     }
 
@@ -1887,10 +2009,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _chromeIdleTimer = Timer(_chromeIdleDuration, () {
       // Re-checked here, not just at scheduling time: the setting can change
       // while this timer is already in flight.
-      if (mounted &&
-          !_showAudioPlayer &&
-          !_autoScroll.active &&
-          _focusModeEnabled) {
+      if (mounted && !_holdsChrome && _focusModeEnabled) {
         _setChromeVisible(false);
       }
     });
@@ -1962,6 +2081,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   }
 
   void _scheduleCurrentWebRouteSync({bool replace = false}) {
+    if (_circle != null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_isCurrentRoute) return;
       syncWebRoutePath(_currentWebRoutePath(), replace: replace);
@@ -2824,7 +2944,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _isCurrentRoute = false;
     _syncWakelock();
     final previousBrowserUri = _previousBrowserUri;
-    if (previousBrowserUri != null) {
+    if (previousBrowserUri != null && _circle == null) {
       syncWebRouteUri(previousBrowserUri, replace: true);
     }
   }
@@ -3011,7 +3131,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final khatm = _isQuran && label != null && label != unlabeledRecitationLabel
         ? l10n.readerKhatmFor(recitationTrackName(label, l10n))
         : null;
-    final lead = [?khatm, ?part].join(' · ');
+    final lead = [?_circle?.circle?.name, ?khatm, ?part].join(' · ');
     return ValueListenableBuilder<double>(
       valueListenable: _readingProgress,
       builder: (context, progress, _) {
@@ -3051,6 +3171,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// From tablet width up there is room for the slideshow's own button too,
   /// on the screens it is mostly for; a phone starts it from the Text sheet.
   Widget _buildTopBarAction(BuildContext context) {
+    // A circle's own actions are in its bar.
+    if (_circle != null) return const SizedBox(width: 44);
     final primary = _buildPrimaryTopBarAction(context);
     final showSlideshow =
         ScreenClass.of(context).atLeastTablet && _canStartSlideshow;
@@ -3138,8 +3260,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       showReaderTextSheet(
         context,
         onChanged: refreshState,
-        onStartAutoScroll: _startAutoScroll,
-        onStartSlideshow: _canStartSlideshow
+        // The circle moves the page.
+        onStartAutoScroll: _circle == null ? _startAutoScroll : null,
+        onStartSlideshow: _canStartSlideshow && _circle == null
             ? () => unawaited(_startSlideshow())
             : null,
         untranslated: _untranslatedZikr,
@@ -3307,6 +3430,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
                               onAyahPositionChanged: _handleAyahPositionChanged,
                               onAyahAction: _isQuran ? _showAyahActions : null,
                               playingVerse: _playingVerse,
+                              returnToPlayingVerse:
+                                  widget.circle?.returnToVerse,
                               arabicFontFamily: arabicFontFamilyOf(zikrData),
                               onBookmarkLineResolved:
                                   _handleBookmarkLineResolved,
@@ -3465,7 +3590,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
                                           ? ZikrAutoScrollControls(
                                               controller: _autoScroll,
                                             )
-                                          : null,
+                                          : widget.circle?.buildBar(
+                                              context,
+                                              onText: _openTextSheet,
+                                            ),
                                       player:
                                           _showAudioPlayer &&
                                               audioTracks.isNotEmpty

@@ -2,7 +2,7 @@
   "name": "firestore-rules-tests",
   "private": true,
   "scripts": {
-    "test": "firebase emulators:exec --only firestore --project demo-shia-companion --config ../../firebase.json \"node --test\""
+    "test": "firebase emulators:exec --only firestore,database --project demo-shia-companion --config ../../firebase.json \"node --test\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.0",
