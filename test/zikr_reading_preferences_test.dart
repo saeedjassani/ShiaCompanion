@@ -14,11 +14,13 @@ import 'package:wakelock_plus_platform_interface/wakelock_plus_platform_interfac
 
 class _FakeWakelockPlatform extends WakelockPlusPlatformInterface {
   bool isEnabled = false;
+  bool refuses = false;
   final List<bool> toggles = <bool>[];
 
   @override
   Future<void> toggle({required bool enable}) async {
     toggles.add(enable);
+    if (refuses) throw Exception('Wake Lock permission request denied');
     isEnabled = enable;
   }
 
@@ -72,6 +74,17 @@ void main() {
     expect(SP.prefs.getBool('keep_awake'), isTrue);
     expect(fakeWakelock.isEnabled, isTrue);
     expect(fakeWakelock.toggles.last, isTrue);
+  });
+
+  testWidgets('a refused wakelock is not an uncaught error', (tester) async {
+    await _initPrefs(<String, Object>{});
+    fakeWakelock.refuses = true;
+
+    syncZikrWakelockPreference(owner: wakelockOwner, isActive: true);
+    syncZikrWakelockPreference(owner: wakelockOwner, isActive: false);
+    await tester.pump();
+
+    expect(fakeWakelock.toggles, <bool>[true, false]);
   });
 
   testWidgets('boolean reading preferences persist and update runtime flags',
