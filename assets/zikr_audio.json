@@ -2827,5 +2827,46 @@
       "label": "Dua al-Mubahala",
       "reciter": "AbdulHai Qambar"
     }
+  ],
+  "AC18": [
+    {
+      "file": "ac18_dua-shaykh-al-mufid_duas-org_96k.mp3",
+      "label": "Dua of Shaykh al-Mufid — Eid al-Ghadir",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AI3": [
+    {
+      "file": "ai3_gabriel_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Station of Gabriel (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_zayn-al-abidin_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Station of Imam Zayn al-Abidin (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_courtyard_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Courtyard",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_mihrab_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Mihrab of Imam Ali (as)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AI15": [
+    {
+      "file": "ai15_idris_duasorg_96k.mp3",
+      "label": "Masjid al-Sahlah — Station of Prophet Idris (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai15_khizr_duasorg_96k.mp3",
+      "label": "Masjid al-Sahlah — Station of Prophet Khizr (as)",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
