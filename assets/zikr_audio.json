@@ -2487,5 +2487,85 @@
       "label": "The Last Day of Ramazan",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "F5": [
+    {
+      "file": "f5_ghufaila_complete_unknown_96k.mp3",
+      "label": "Namaz-e-Ghufaila (complete)",
+      "reciter": "Unknown"
+    }
+  ],
+  "F13": [
+    {
+      "file": "f13_dua-after-namaz_unknown-duas-org_96k.mp3",
+      "label": "Dua after the Namaz of the Holy Prophet",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "F14": [
+    {
+      "file": "f14_two-units-litany_unknown-erfan_96k.mp3",
+      "label": "Two Units with the Litany",
+      "reciter": "Unknown (erfan.ir)"
+    },
+    {
+      "file": "f14_shaykh-al-tusi-form_unknown-duas-org_96k.mp3",
+      "label": "Shaykh al-Tusi's Form — prostration dua",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I9": [
+    {
+      "file": "i9_tasbeeh-al-zahra_sahar_96k.mp3",
+      "label": "Tasbeeh al-Zahra",
+      "reciter": "Unknown (Sahar)"
+    },
+    {
+      "file": "i9_shaybah-guidance_duas-org_96k.mp3",
+      "label": "Dua of Shaybah al-Huzali (guidance)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_asking-every-good_duas-org_96k.mp3",
+      "label": "Asking for Every Good",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_tasbeeh-every-blessing_duas-org_96k.mp3",
+      "label": "Tasbeeh for Every Blessing",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_salaams-prophet-imams_duas-org_96k.mp3",
+      "label": "Salaams on the Prophet & the Imams",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I14": [
+    {
+      "file": "i14_redeeming-dua_duas-org_96k.mp3",
+      "label": "Surah al-Tawhid & Redeeming Dua",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i14_three-verses-saffat-closing_mafatih-reader_96k.mp3",
+      "label": "Three Verses after Maghrib (Saffat closing)",
+      "reciter": "Unknown (Mafatih reader)"
+    },
+    {
+      "file": "i14_ya-rabba-muhammad_mafatih-reader_96k.mp3",
+      "label": "Ya Rabba Muhammad",
+      "reciter": "Unknown (Mafatih reader)"
+    },
+    {
+      "file": "i14_offering-the-prayer_duas-org_96k.mp3",
+      "label": "Offering the Prayer to Allah",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i14_pardon-well-being_mafatih-reader_96k.mp3",
+      "label": "Pardon & Well-Being",
+      "reciter": "Unknown (Mafatih reader)"
+    }
   ]
 }
