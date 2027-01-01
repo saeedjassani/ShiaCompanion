@@ -128,5 +128,9 @@
 	     ever encrypts data itself. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- Screens are named by AnalyticsService.screen. Left on, the SDK also
+	     logs the one view controller behind them all, as "(not set)". -->
+	<key>FirebaseAutomaticScreenReportingEnabled</key>
+	<false/>
 </dict>
 </plist>

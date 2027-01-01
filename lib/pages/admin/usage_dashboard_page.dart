@@ -292,8 +292,14 @@ const Set<String> _readingContentFeatureKeys = {
   'shared_khatm_juz_freed',
   'shared_khatm_round_started',
   'shared_khatm_dua',
+  // Quran Circle: one person recites, everyone's page follows.
+  'quran_circle_started',
+  'quran_circle_opened',
+  'quran_circle_link_shared',
+  'quran_circle_turn_passed',
   'zikr_auto_scroll_started',
   'zikr_slideshow_started',
+  'zikr_text_opened',
 };
 
 const Set<String> _findingContentFeatureKeys = {
@@ -633,6 +639,7 @@ const Map<String, String> _zikrSourceOtherLabels = {
   'zikr_source_zikr_link': 'A link inside another zikr',
   'zikr_source_home_continue': 'Continue on Home',
   'zikr_source_shared_khatm': 'Khatm Together',
+  'zikr_source_quran_circle': 'Quran Circle',
   'zikr_source_downloads': 'Downloaded recitations',
   'zikr_source_home_widget_recitation': "Today's Recitation widget",
   'zikr_source_home_widget_favorites': 'Favorites widget',

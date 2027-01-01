@@ -1239,6 +1239,11 @@
   ],
   "H17": [
     {
+      "file": "munajat_imam_ali_ali_fani_96k.mp3",
+      "label": "The Whispered Prayer (Munajat) of Amir al-Mu'minin (a.s.)",
+      "reciter": "Ali Fani"
+    },
+    {
       "file": "munajat_imam_ali_murtada_quraish_96k.mp3",
       "label": "The Whispered Prayer (Munajat) of Amir al-Mu'minin (a.s.)",
       "reciter": "Murtada Quraish"
@@ -2486,6 +2491,562 @@
       "file": "aa45_last-day-of-ramazan_duas-org_96k.mp3",
       "label": "The Last Day of Ramazan",
       "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "F5": [
+    {
+      "file": "f5_ghufaila_complete_unknown_96k.mp3",
+      "label": "Namaz-e-Ghufaila (complete)",
+      "reciter": "Unknown"
+    }
+  ],
+  "F13": [
+    {
+      "file": "f13_dua-after-namaz_unknown-duas-org_96k.mp3",
+      "label": "Dua after the Namaz of the Holy Prophet",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "F14": [
+    {
+      "file": "f14_two-units-litany_unknown-erfan_96k.mp3",
+      "label": "Two Units with the Litany",
+      "reciter": "Unknown (erfan.ir)"
+    },
+    {
+      "file": "f14_shaykh-al-tusi-form_unknown-duas-org_96k.mp3",
+      "label": "Shaykh al-Tusi's Form — prostration dua",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I9": [
+    {
+      "file": "i9_tasbeeh-al-zahra_sahar_96k.mp3",
+      "label": "Tasbeeh al-Zahra",
+      "reciter": "Unknown (Sahar)"
+    },
+    {
+      "file": "i9_shaybah-guidance_duas-org_96k.mp3",
+      "label": "Dua of Shaybah al-Huzali (guidance)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_asking-every-good_duas-org_96k.mp3",
+      "label": "Asking for Every Good",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_tasbeeh-every-blessing_duas-org_96k.mp3",
+      "label": "Tasbeeh for Every Blessing",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i9_salaams-prophet-imams_duas-org_96k.mp3",
+      "label": "Salaams on the Prophet & the Imams",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I14": [
+    {
+      "file": "i14_redeeming-dua_duas-org_96k.mp3",
+      "label": "Surah al-Tawhid & Redeeming Dua",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i14_three-verses-saffat-closing_mafatih-reader_96k.mp3",
+      "label": "Three Verses after Maghrib (Saffat closing)",
+      "reciter": "Unknown (Mafatih reader)"
+    },
+    {
+      "file": "i14_ya-rabba-muhammad_mafatih-reader_96k.mp3",
+      "label": "Ya Rabba Muhammad",
+      "reciter": "Unknown (Mafatih reader)"
+    },
+    {
+      "file": "i14_offering-the-prayer_duas-org_96k.mp3",
+      "label": "Offering the Prayer to Allah",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "i14_pardon-well-being_mafatih-reader_96k.mp3",
+      "label": "Pardon & Well-Being",
+      "reciter": "Unknown (Mafatih reader)"
+    }
+  ],
+  "F16": [
+    {
+      "file": "f16_namaz-imam-al-hasan_muhammad-jallawi_96k.mp3",
+      "label": "Namaz of Imam al-Hasan",
+      "reciter": "Muhammad Jallawi"
+    }
+  ],
+  "F18": [
+    {
+      "file": "f18_namaz-imam-zayn-al-abidin_mahmoud-issa-abu-ayman_96k.mp3",
+      "label": "Namaz of Imam Zayn al-Abidin",
+      "reciter": "Mahmoud Issa Abu Ayman"
+    }
+  ],
+  "F20": [
+    {
+      "file": "f20_namaz-of-imam-al-sadiq_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Sadiq",
+      "reciter": "Unknown"
+    }
+  ],
+  "F21": [
+    {
+      "file": "f21_namaz-imam-al-kazim_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Kazim",
+      "reciter": "Unknown"
+    }
+  ],
+  "F22": [
+    {
+      "file": "f22_namaz-imam-al-reza_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Reza",
+      "reciter": "Unknown"
+    }
+  ],
+  "F23": [
+    {
+      "file": "f23_namaz-imam-al-jawad_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Jawad",
+      "reciter": "Unknown"
+    }
+  ],
+  "F25": [
+    {
+      "file": "f25_namaz-imam-al-askari_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Askari",
+      "reciter": "Unknown"
+    }
+  ],
+  "H7": [
+    {
+      "file": "h7_munajat-al-muteeen_muhammad-al-hujairat_96k.mp3",
+      "label": "7th Whispered Prayer - Munajat al-Muteeen Lillah",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H8": [
+    {
+      "file": "h8_munajat-al-mureedeen_muhammad-al-hujairat_96k.mp3",
+      "label": "8th Whispered Prayer - Munajat al-Mureedeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H9": [
+    {
+      "file": "h9_munajat-al-muhibbeen_muhammad-al-hujairat_96k.mp3",
+      "label": "9th Whispered Prayer - Munajat al-Muhibbeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H11": [
+    {
+      "file": "h11_munajat-al-muftaqireen_muhammad-al-hujairat_96k.mp3",
+      "label": "11th Whispered Prayer - Munajat al-Muftaqireen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H14": [
+    {
+      "file": "h14_munajat-al-mutasimeen_ali-reza-mahmoudi_96k.mp3",
+      "label": "14th Whispered Prayer - Munajat al-Mutasimeen",
+      "reciter": "Ali Reza Mahmoudi"
+    }
+  ],
+  "H15": [
+    {
+      "file": "h15_munajat-al-zahideen_amer-al-kadhimi_96k.mp3",
+      "label": "15th Whispered Prayer - Munajat al-Zahideen",
+      "reciter": "Amer al-Kadhimi"
+    }
+  ],
+  "H1": [
+    {
+      "file": "h1_munajat-al-taibeen_shubbar-maalla_96k.mp3",
+      "label": "1st Whispered Prayer of the Repenters - Munajat al-Taibeen",
+      "reciter": "Shubbar Ma'alla"
+    }
+  ],
+  "H3": [
+    {
+      "file": "h3_munajat-al-khaifeen_muhammad-al-hujairat_96k.mp3",
+      "label": "3rd Whispered Prayer of the Fearful - Munajat al-Khaifeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H4": [
+    {
+      "file": "h4_munajat-al-rajeen_muhammad-al-hujairat_96k.mp3",
+      "label": "4th Whispered Prayer of the Hopeful - Munajat al-Rajeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H6": [
+    {
+      "file": "h6_munajat-al-shakireen_muhammad-al-hujairat_96k.mp3",
+      "label": "6th Whispered Prayer of the Thankful - Munajat al-Shakireen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H20": [
+    {
+      "file": "h20_munajat-travel_hani-mahfoodh_96k.mp3",
+      "label": "Munajat for Help in Travel",
+      "reciter": "Hani Mahfoodh"
+    }
+  ],
+  "H21": [
+    {
+      "file": "h21_munajat-sustenance_hani-al-khazali_96k.mp3",
+      "label": "Munajat for Sustenance",
+      "reciter": "Hani al-Khazali"
+    }
+  ],
+  "H22": [
+    {
+      "file": "h22_munajat-protection_muhammad-jalawi_96k.mp3",
+      "label": "Munajat for Seeking Protection",
+      "reciter": "Muhammad Jalawi"
+    }
+  ],
+  "H23": [
+    {
+      "file": "h23_munajat-acceptance-of-repentance_unknown-duas-org_96k.mp3",
+      "label": "Munajat for Acceptance of Repentance",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "H24": [
+    {
+      "file": "h24_munajat-hajj_murtada-quraish_96k.mp3",
+      "label": "Munajat for Hajj",
+      "reciter": "Murtada Quraish"
+    }
+  ],
+  "H25": [
+    {
+      "file": "h25_munajat-safety-from-persecution_muhammad-jalawi_96k.mp3",
+      "label": "Munajat for Safety from Persecution",
+      "reciter": "Muhammad Jalawi"
+    }
+  ],
+  "H27": [
+    {
+      "file": "h27_munajat-granting-of-requests_unknown-duas-org_96k.mp3",
+      "label": "Munajat for Granting of Requests",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "X12": [
+    {
+      "file": "x12_day-four-unit-prayer-and-dua_shiadevotions_96k.mp3",
+      "label": "Day: Four-Unit Prayer and Dua",
+      "reciter": "Unknown (Shia Devotions)"
+    }
+  ],
+  "X18": [
+    {
+      "file": "x18_dua-ya-man-amara-bil-afw_duas-org_96k.mp3",
+      "label": "Dua Ya Man Amara bil-Afw",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AI11": [
+    {
+      "file": "ai11_imam-sadiq-bench-kufah_mafatihuljinan-channel_96k.mp3",
+      "label": "Imam al-Sadiq's Bench, Masjid al-Kufah",
+      "reciter": "Unknown (Mafatihuljinan channel)"
+    }
+  ],
+  "AC23": [
+    {
+      "file": "ac23_last-day-dhul-hijjah_duas-org_96k.mp3",
+      "label": "Last Day of Dhul Hijjah",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AQ7": [
+    {
+      "file": "aq7_ziyarat-qasim-son-of-prophet_abather-al-halwachi_96k.mp3",
+      "label": "Ziyarat of Qasim, Son of the Prophet (s.a.w.a.)",
+      "reciter": "Abather Al-Halwachi"
+    }
+  ],
+  "AB3": [
+    {
+      "file": "ab3_morning-prayer-ya-muqil-al-atharat_unknown-duas-org_96k.mp3",
+      "label": "Morning Prayer & Ya Muqil al-Atharat",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ab3_dua-dahiyal-kabah_unknown-alhawra_96k.mp3",
+      "label": "Dua Dahiyal Ka'bah",
+      "reciter": "Unknown (al-Hawra)"
+    }
+  ],
+  "AC6": [
+    {
+      "file": "ac6_wa-waadna_maher-al-muaiqly_96k.mp3",
+      "label": "Salat of Wa Wa'adna (Quran 7:142)",
+      "reciter": "Maher Al Muaiqly"
+    }
+  ],
+  "AC7": [
+    {
+      "file": "ac7_main_hassan-al-mansouri_96k.mp3",
+      "label": "1st Day of Dhul Hijjah",
+      "reciter": "Hassan al-Mansouri"
+    },
+    {
+      "file": "ac7_protection_hassan-al-mansouri_96k.mp3",
+      "label": "Protection from an Oppressor",
+      "reciter": "Hassan al-Mansouri"
+    }
+  ],
+  "AC14": [
+    {
+      "file": "ac14_ya-daim-al-fadl_unknown-shiadevotions_96k.mp3",
+      "label": "Night of Eid al-Adha — Ya Daim al-Fadl",
+      "reciter": "Unknown (Shia Devotions)"
+    }
+  ],
+  "Y10": [
+    {
+      "file": "y10_rest-of-shaban_unknown-youtube_96k.mp3",
+      "label": "Rest of Shaban — Allahumma in lam takun ghafarta lana",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "AC21": [
+    {
+      "file": "ac21_dua-mubahala_abdulhai-qambar_96k.mp3",
+      "label": "Dua al-Mubahala",
+      "reciter": "AbdulHai Qambar"
+    }
+  ],
+  "AC18": [
+    {
+      "file": "ac18_dua-shaykh-al-mufid_duas-org_96k.mp3",
+      "label": "Dua of Shaykh al-Mufid — Eid al-Ghadir",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AI3": [
+    {
+      "file": "ai3_gabriel_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Station of Gabriel (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_zayn-al-abidin_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Station of Imam Zayn al-Abidin (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_courtyard_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Courtyard",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai3_mihrab_duas-org_96k.mp3",
+      "label": "Masjid al-Kufah — Mihrab of Imam Ali (as)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "AI15": [
+    {
+      "file": "ai15_idris_duasorg_96k.mp3",
+      "label": "Masjid al-Sahlah — Station of Prophet Idris (as)",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ai15_khizr_duasorg_96k.mp3",
+      "label": "Masjid al-Sahlah — Station of Prophet Khizr (as)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "E160": [
+    {
+      "file": "e160_nad-e-ali_yaimam_96k.mp3",
+      "label": "Nad-e-Ali",
+      "reciter": "Unknown (YAIMAM.com)"
+    }
+  ],
+  "I71": [
+    {
+      "file": "i71_ya-man-azhara_alwasela_96k.mp3",
+      "label": "Dua Ya Man Azhara al-Jamil",
+      "reciter": "Unknown (Alwasela)"
+    },
+    {
+      "file": "i71_allahumma-anta-thiqati_youtube_96k.mp3",
+      "label": "Dua Allahumma Anta Thiqati",
+      "reciter": "Unknown"
+    }
+  ],
+  "O1": [
+    {
+      "file": "o1_wednesday-dua_almerja_96k.mp3",
+      "label": "The Supplication of Wednesday",
+      "reciter": "Unknown (almerja.com)"
+    }
+  ],
+  "G32": [
+    {
+      "file": "g32_greeting-prophet-for-others_mafatih-yt_96k.mp3",
+      "label": "Greeting the Holy Prophet for Others",
+      "reciter": "Unknown (Kitab Mafatih al-Jinan, YouTube)"
+    },
+    {
+      "file": "g32_fellow-believer-1_mafatih-yt_96k.mp3",
+      "label": "Ziyarat for a Fellow Believer (1)",
+      "reciter": "Unknown (Kitab Mafatih al-Jinan, YouTube)"
+    }
+  ],
+  "F66": [
+    {
+      "file": "f66_azan_almehdi_96k.mp3",
+      "label": "Azan",
+      "reciter": "Almehdi Online Quran Academy"
+    },
+    {
+      "file": "f66_iqamah_almehdi_96k.mp3",
+      "label": "Iqamah",
+      "reciter": "Almehdi Online Quran Academy"
+    }
+  ],
+  "J6": [
+    {
+      "file": "j6_maqultu_duasorg_96k.mp3",
+      "label": "Dua before Speaking on Friday",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "j6_tamadtu_duasorg_96k.mp3",
+      "label": "Dua after Fajr Prayer on Friday",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "j6_salawat-ajjil_youtube-maythamkadhim_96k.mp3",
+      "label": "Salawat (x1)",
+      "reciter": "Maytham Kadhim"
+    },
+    {
+      "file": "j6_istighfar_youtube_96k.mp3",
+      "label": "Istighfar (x1)",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "J7": [
+    {
+      "file": "j7_ya-sabighan-niam_mohamad-al-ali-youtube_96k.mp3",
+      "label": "Dua at Midday on Friday (Ya Sabighan Ni'am)",
+      "reciter": "Unknown (Mohamad Al-Ali, YouTube)"
+    }
+  ],
+  "J8": [
+    {
+      "file": "j8_salawat-ajjil_nebras-yt_96k.mp3",
+      "label": "Salawat after Asr on Friday (x1)",
+      "reciter": "Maytham Kadhim"
+    },
+    {
+      "file": "j8_salawat-awsiya_erfan_96k.mp3",
+      "label": "Salawat of the Awsiya (1)",
+      "reciter": "Unknown (erfan.ir)"
+    }
+  ],
+  "F57": [
+    {
+      "file": "f57_hijab-kazim_youtube-mulla-saleh-alshaykh_96k.mp3",
+      "label": "Imam al-Kazim (a.s.)",
+      "reciter": "Mulla Saleh al-Shaykh"
+    }
+  ],
+  "E145": [
+    {
+      "file": "e145_madinat-al-hikma_youtube_96k.mp3",
+      "label": "Dua for Release from Prison",
+      "reciter": "Unknown (Madinat al-Hikma, YouTube)"
+    }
+  ],
+  "I84": [
+    {
+      "file": "i84_qunut-husayn_unknown-madinat-alhikma_96k.mp3",
+      "label": "Qunut of Imam Husayn (a.s.)",
+      "reciter": "Unknown (Madinat al-Hikma, YouTube)"
+    }
+  ],
+  "I85": [
+    {
+      "file": "i85_prayer-security_unknown-duas_96k.mp3",
+      "label": "Holy Prophet (s.a.w.a.)'s Prayer for Security",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "E98": [
+    {
+      "file": "e98_khatna_unknown-youtube_96k.mp3",
+      "label": "Dua at Circumcision (Khatna)",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "P1": [
+    {
+      "file": "p1_tab3_allahumma-anta-rabbi_unknown-duasorg_96k.mp3",
+      "label": "Dua Allahumma Anta Rabbi",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "p1_tab4_allahumma-man-taabbaa_muhammad-al-batti_96k.mp3",
+      "label": "Dua Allahumma Man Ta'abba'a",
+      "reciter": "Muhammad al-Batti"
+    }
+  ],
+  "B1": [
+    {
+      "file": "b1_astawdiuka_youtube-mafatih_96k.mp3",
+      "label": "Entrusting Oneself and Family",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_ilayka-wajjahtu_youtube-mafatih_96k.mp3",
+      "label": "Ilayka Wajjahtu Wajhi",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_ishtaraytu-sadaqah_youtube-mafatih_96k.mp3",
+      "label": "Buying Safety with Sadaqah",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_qasas22-28_muaiqly_96k.mp3",
+      "label": "Surah al-Qasas, Verses 22-28",
+      "reciter": "Maher al-Muaiqly"
+    },
+    {
+      "file": "b1_tinat-qabr-husayn_youtube-mafatih_96k.mp3",
+      "label": "Dust of Imam Husayn's (a.s.) Grave",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_masiri-ibaran_youtube-mafatih_96k.mp3",
+      "label": "Masiri 'Ibaran",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_bismillah-hifz_youtube-mafatih_96k.mp3",
+      "label": "Bismillah, Protection on the Way",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_tasbih-arbaa_ghareeb_96k.mp3",
+      "label": "Tasbih al-Arba'a (x1)",
+      "reciter": "Hussein Ghareeb"
     }
   ]
 }

@@ -304,6 +304,29 @@ void main() {
     });
   });
 
+  group('circle links', () {
+    DeepLinkTarget? parse(String path) =>
+        parseDeepLinkUri(Uri.parse('https://shiacompanion.app$path'));
+
+    test('a Quran circle opens by its id', () {
+      final url = buildCircleDeepLinkUrl('AbC123xyz');
+      expect(url, 'https://shiacompanion.app/circle/AbC123xyz');
+      for (final target in [
+        parseDeepLinkUri(Uri.parse(url)),
+        parseLaunchRouteName('/circle/AbC123xyz'),
+      ]) {
+        expect(target!.type, circleDeepLinkType);
+        expect(target.segments, ['AbC123xyz']);
+      }
+    });
+
+    test('a bare /circle names the list, and nothing longer is one', () {
+      expect(parse('/circle')!.type, circleDeepLinkType);
+      expect(parse('/circle')!.segments, isEmpty);
+      expect(parse('/circle/a/b'), isNull);
+    });
+  });
+
   group('khatm links', () {
     DeepLinkTarget? parse(String path) =>
         parseDeepLinkUri(Uri.parse('https://shiacompanion.app$path'));

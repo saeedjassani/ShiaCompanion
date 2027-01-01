@@ -952,7 +952,12 @@ class FavoritesManager extends ChangeNotifier {
     'type': favorite.type,
   };
 
-  Future<void> addFavorite(UniversalData item) async {
+  /// [source] is where the heart was tapped (a [FavoriteSource]), for
+  /// analytics only.
+  Future<void> addFavorite(
+    UniversalData item, {
+    String source = FavoriteSource.unknown,
+  }) async {
     final normalizedItem = _normalizeFavorite(item);
     final immediateItem = normalizedItem.title.trim().isNotEmpty
         ? normalizedItem
@@ -969,7 +974,7 @@ class FavoritesManager extends ChangeNotifier {
       AnalyticsService.feature(
         'favorite_added',
         label: 'Favorite added',
-        parameters: {'content_type': normalizedItem.type},
+        parameters: {'content_type': normalizedItem.type, 'source': source},
       ),
     );
 
@@ -1099,11 +1104,14 @@ class FavoritesManager extends ChangeNotifier {
     return _favorites.contains(_normalizeFavorite(item));
   }
 
-  Future<void> toggleFavorite(UniversalData item) async {
+  Future<void> toggleFavorite(
+    UniversalData item, {
+    required String source,
+  }) async {
     if (isFavorite(item)) {
       await removeFavorite(item);
     } else {
-      await addFavorite(item);
+      await addFavorite(item, source: source);
       // Only the toggle - the one path a person's own tap takes - counts as
       // a positive action; addFavorite is also how sync/import restore them.
       RatingPromptService.recordPositiveAction('favorite');

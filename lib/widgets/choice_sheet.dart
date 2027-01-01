@@ -151,9 +151,15 @@ class SheetFrame extends StatelessWidget {
                   ),
                 ),
               ),
-              PageTextAction(
-                label: closeLabel ?? context.l10n.commonDone,
-                onPressed: () => Navigator.of(context).maybePop(),
+              // Wraps in large text rather than pushing the title out.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+                ),
+                child: PageTextAction(
+                  label: closeLabel ?? context.l10n.commonDone,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
               ),
             ],
           ),

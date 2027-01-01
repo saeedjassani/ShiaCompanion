@@ -62,10 +62,12 @@ enum OutlineGlyph {
   eye,
   pencil,
   slideshow,
+  autoScroll,
   expand,
   collapse,
   checklist,
   people,
+  reciter,
 }
 
 class OutlineIcon extends StatelessWidget {
@@ -215,6 +217,16 @@ class _OutlinePainter extends CustomPainter {
           ..cubicTo(18.4, 10.7, 17, 12, 15.2, 12)
           ..moveTo(17, 14.9)
           ..cubicTo(19, 15.4, 20.4, 16.8, 21, 19);
+      // Someone reciting: a head and shoulders, and the sound of it.
+      case OutlineGlyph.reciter:
+        return _circle(9, 9, 3.2)
+          ..moveTo(3, 19)
+          ..cubicTo(3.9, 16, 6.2, 14.6, 9, 14.6)
+          ..cubicTo(11.8, 14.6, 14.1, 16, 15, 19)
+          ..moveTo(15.4, 6.6)
+          ..quadraticBezierTo(17.2, 9, 15.4, 11.4)
+          ..moveTo(18.2, 4.4)
+          ..quadraticBezierTo(21.6, 9, 18.2, 13.6);
       case OutlineGlyph.calendar:
         return _calendar();
       case OutlineGlyph.calendarCheck:
@@ -650,6 +662,15 @@ class _OutlinePainter extends CustomPainter {
           ..lineTo(10.3, 13.1)
           ..lineTo(14.6, 10.5)
           ..close();
+      case OutlineGlyph.autoScroll:
+        // Lines of text with an arrow running down beside them.
+        return _line(4, 5.5, 12, 5.5)
+          ..addPath(_line(4, 12, 12, 12), Offset.zero)
+          ..addPath(_line(4, 18.5, 12, 18.5), Offset.zero)
+          ..addPath(_line(18, 4.5, 18, 19), Offset.zero)
+          ..moveTo(14.8, 15.8)
+          ..lineTo(18, 19)
+          ..lineTo(21.2, 15.8);
       case OutlineGlyph.expand:
         return Path()
           ..moveTo(4.5, 9)

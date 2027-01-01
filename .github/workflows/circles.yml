@@ -1,0 +1,42 @@
+name: Quran Circle server
+
+# Tests cloudflare/circles as Cloudflare runs it. It deploys nothing: that is
+# web-release.yml's (docs/QURAN_CIRCLE.md).
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'cloudflare/circles/**'
+      - '.github/workflows/circles.yml'
+  pull_request:
+    paths:
+      - 'cloudflare/circles/**'
+      - '.github/workflows/circles.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: circles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test the server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Test
+        working-directory: cloudflare/circles
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm test

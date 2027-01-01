@@ -173,6 +173,12 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund \
             --prefix "$RUNNER_TEMP/wrangler" wrangler@4.177.0
           "$RUNNER_TEMP/wrangler/node_modules/.bin/wrangler" deploy
+          # The Quran Circle server, a Worker of its own (docs/QURAN_CIRCLE.md).
+          # A tag from before it has none.
+          if [ -d cloudflare/circles ]; then
+            "$RUNNER_TEMP/wrangler/node_modules/.bin/wrangler" deploy \
+              --config cloudflare/circles/wrangler.jsonc
+          fi
 
       # Marks the commit that is actually live. Nothing triggers off this tag —
       # the push trigger is branch-scoped — so it cannot start a second run.

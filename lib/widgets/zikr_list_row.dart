@@ -44,6 +44,7 @@ class ZikrListRow extends StatelessWidget {
   const ZikrListRow({
     super.key,
     required this.item,
+    required this.favoriteSource,
     required this.onTap,
     this.title,
     this.subtitle,
@@ -55,6 +56,9 @@ class ZikrListRow extends StatelessWidget {
 
   /// What the heart keeps.
   final UniversalData item;
+
+  /// Where the heart is, for analytics: a [FavoriteSource].
+  final String favoriteSource;
   final VoidCallback onTap;
 
   /// Shown instead of [item]'s title (an admin's uid prefix).
@@ -115,7 +119,7 @@ class ZikrListRow extends StatelessWidget {
                 if (today) const TodayPill(),
               ],
             ),
-      trailing: FavoriteHeartButton(favorite: item),
+      trailing: FavoriteHeartButton(favorite: item, source: favoriteSource),
       onTap: onTap,
     );
   }

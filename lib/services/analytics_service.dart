@@ -193,6 +193,7 @@ class AnalyticsService {
     ZikrOpenSource.quran: 'Surah opened from the Quran screen',
     ZikrOpenSource.quranResume: 'Recitation resumed from where it left off',
     ZikrOpenSource.sharedKhatm: 'Juz opened from Khatm Together',
+    ZikrOpenSource.quranCircle: 'Surah or juz opened in a Quran Circle',
     ZikrOpenSource.quranListenAndFollow:
         'Verse opened by listening to a recitation',
     ZikrOpenSource.homeWidgetFavorites:
@@ -358,6 +359,40 @@ class AnalyticsService {
     if (countOnDashboard) _count(metricFeature, name, label: label ?? name);
   }
 
+  /// Records the reader's Tasbeeh being shown over [uid].
+  static Future<void> zikrCounterShown(String uid) => feature(
+    'zikr_counter_shown',
+    label: 'Tasbeeh counter shown',
+    parameters: {'zikr_uid': uid.split('|').last.trim()},
+  );
+
+  /// Records that the reader's Tasbeeh was counted on over [uid], as the
+  /// page closes or the app goes to the background: [count] taps since the
+  /// last time, sent as a range ([countedRange]). Beside [zikrCounterShown]
+  /// it tells counting from trying the button.
+  ///
+  /// GA4 only: on the dashboard it would rank one use of the counter twice.
+  static Future<void> zikrCounterUsed(String uid, {required int count}) =>
+      feature(
+        'zikr_counter_used',
+        parameters: {
+          'zikr_uid': uid.split('|').last.trim(),
+          'counted': countedRange(count),
+        },
+        countOnDashboard: false,
+      );
+
+  /// One or two taps are someone seeing what it does; a tasbeeh is 33 or
+  /// more.
+  @visibleForTesting
+  static String countedRange(int count) => switch (count) {
+    <= 2 => '1-2',
+    <= 9 => '3-9',
+    <= 32 => '10-32',
+    <= 99 => '33-99',
+    _ => '100+',
+  };
+
   /// Records the "Prayer Times Shown" selection being saved — which times the
   /// home card, the list widget and the Up Next countdown treat as the next
   /// prayer.
@@ -495,6 +530,28 @@ class AnalyticsService {
   }
 }
 
+/// Where a heart was tapped, sent with `favorite_added`.
+///
+/// GA4's own screen name can't say: it stays at the last page *opened*, so
+/// a heart tapped in a list after coming back from a zikr counted as the
+/// zikr's page. The ids are [ZikrOpenSource]'s where both have the place.
+class FavoriteSource {
+  const FavoriteSource._();
+
+  static const String unknown = ZikrOpenSource.unknown;
+  static const String list = ZikrOpenSource.list;
+  static const String search = ZikrOpenSource.search;
+  static const String todaysRecitation = ZikrOpenSource.todaysRecitation;
+  static const String quran = ZikrOpenSource.quran;
+  static const String library = ZikrOpenSource.library;
+  static const String favorites = ZikrOpenSource.favorites;
+  static const String ziyaratGuide = ZikrOpenSource.ziyaratGuide;
+  static const String prayerGuide = ZikrOpenSource.prayerGuide;
+
+  /// The heart in the reader's top bar, which only the web has.
+  static const String reader = 'reader';
+}
+
 /// Where a zikr open came from. Stable ids, because they become database keys
 /// and a renamed source would fork its own history.
 class ZikrOpenSource {
@@ -535,6 +592,9 @@ class ZikrOpenSource {
 
   /// A juz opened from the shared khatm it was taken in (Khatm Together).
   static const String sharedKhatm = 'shared_khatm';
+
+  /// A surah or juz a Quran circle was at, or moved on to.
+  static const String quranCircle = 'quran_circle';
 
   /// Opened by listening to a recitation and matching it to a verse. Kept apart
   /// from [quran] because it is the only entry point whose accuracy is in

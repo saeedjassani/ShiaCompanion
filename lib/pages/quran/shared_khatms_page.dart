@@ -162,14 +162,14 @@ class _KhatmRow extends StatelessWidget {
 
 /// Khatm Together on the Quran screen, under the reader's own Khatms: what
 /// it is, or how the shared khatm opened last stands.
-class SharedKhatmEntryCard extends StatefulWidget {
-  const SharedKhatmEntryCard({super.key});
+class SharedKhatmEntryRow extends StatefulWidget {
+  const SharedKhatmEntryRow({super.key});
 
   @override
-  State<SharedKhatmEntryCard> createState() => _SharedKhatmEntryCardState();
+  State<SharedKhatmEntryRow> createState() => _SharedKhatmEntryRowState();
 }
 
-class _SharedKhatmEntryCardState extends State<SharedKhatmEntryCard> {
+class _SharedKhatmEntryRowState extends State<SharedKhatmEntryRow> {
   @override
   void initState() {
     super.initState();
@@ -186,36 +186,31 @@ class _SharedKhatmEntryCardState extends State<SharedKhatmEntryCard> {
       listenable: SharedKhatmService.instance,
       builder: (context, _) {
         final latest = SharedKhatmService.instance.joined.firstOrNull;
-        return CardList(
-          children: [
-            CardListRow(
-              first: true,
-              last: true,
-              minHeight: 60,
-              leading: OutlineIcon(
-                OutlineGlyph.people,
-                size: 24,
-                color: colors.accent,
-              ),
-              title: Text(l10n.sharedKhatmTitle),
-              subtitle: Text(
-                latest == null
-                    ? l10n.sharedKhatmIntro
-                    : '${latest.khatm.name}: '
-                          '${sharedKhatmSummary(latest, l10n)}',
-              ),
-              trailing: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
-                child: OutlineIcon(
-                  OutlineGlyph.chevronRight,
-                  size: 16,
-                  color: colors.chevron,
-                  strokeWidth: 2.4,
-                ),
-              ),
-              onTap: () => pushPageRoute(context, const SharedKhatmsPage()),
+        return CardListRow(
+          first: true,
+          minHeight: 60,
+          leading: OutlineIcon(
+            OutlineGlyph.people,
+            size: 24,
+            color: colors.accent,
+          ),
+          title: Text(l10n.sharedKhatmTitle),
+          subtitle: Text(
+            latest == null
+                ? l10n.sharedKhatmIntro
+                : '${latest.khatm.name}: '
+                      '${sharedKhatmSummary(latest, l10n)}',
+          ),
+          trailing: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
+            child: OutlineIcon(
+              OutlineGlyph.chevronRight,
+              size: 16,
+              color: colors.chevron,
+              strokeWidth: 2.4,
             ),
-          ],
+          ),
+          onTap: () => pushPageRoute(context, const SharedKhatmsPage()),
         );
       },
     );

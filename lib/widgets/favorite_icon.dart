@@ -30,10 +30,14 @@ class FavoriteHeartButton extends StatelessWidget {
   const FavoriteHeartButton({
     super.key,
     required this.favorite,
+    required this.source,
     this.round = false,
   });
 
   final UniversalData favorite;
+
+  /// Where this heart is, for analytics: a [FavoriteSource].
+  final String source;
 
   /// Drawn as a round button on the surface with a 1 px line, like the
   /// page's Back button beside it (the reader's top bar).
@@ -47,7 +51,7 @@ class FavoriteHeartButton extends StatelessWidget {
       listenable: manager,
       builder: (context, _) {
         final kept = manager.isFavorite(favorite);
-        void toggle() => manager.toggleFavorite(favorite);
+        void toggle() => manager.toggleFavorite(favorite, source: source);
         final heart = SizedBox.square(
           dimension: 44,
           child: Center(

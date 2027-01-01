@@ -68,6 +68,15 @@
         ]
       },
       {
+        "source": "/circle/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
         "source": "/llms.txt",
         "headers": [
           {
@@ -129,6 +138,10 @@
       },
       {
         "source": "/khatm/**",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/circle/**",
         "destination": "/index.html"
       },
       {

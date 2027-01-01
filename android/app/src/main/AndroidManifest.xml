@@ -112,6 +112,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Screens are named by AnalyticsService.screen. Left on, the SDK
+             also logs the one activity behind them all, as "(not set)". -->
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
         <!-- just_audio_background: keeps zikr audio alive as a foreground
              media-playback service, with lock-screen/notification controls. -->
         <service
