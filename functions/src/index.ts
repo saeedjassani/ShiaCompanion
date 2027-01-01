@@ -1,6 +1,7 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
 import {onDocumentCreated} from "firebase-functions/v2/firestore";
+import {onMessagePublished} from "firebase-functions/v2/pubsub";
 
 admin.initializeApp();
 
@@ -505,5 +506,61 @@ export const processAdminRequest = onDocumentCreated(
         known ? (error as Error).message : "Something went wrong. Try again."
       );
     }
+  }
+);
+
+// ---------------------------------------------------------------------------
+// The billing cut-off (docs/BILLING_CUTOFF.md).
+// ---------------------------------------------------------------------------
+
+/** What a Cloud Billing budget publishes, several times a day. */
+type BudgetNotice = {costAmount?: unknown; budgetAmount?: unknown};
+
+/**
+ * Takes the project off its billing account once the month's cost reaches the
+ * budget, so that nothing more can be charged.
+ *
+ * It takes this function down too, along with every other: only the owner can
+ * link billing again. Its own service account may do this one thing and no
+ * other.
+ */
+export const cutOffBilling = onMessagePublished(
+  {
+    topic: "billing-budget",
+    serviceAccount: "billing-cutoff@",
+    maxInstances: 1,
+  },
+  async (event) => {
+    const {costAmount: cost, budgetAmount: budget} =
+      (event.data.message.json ?? {}) as BudgetNotice;
+    // Anything unexpected is an error to look at, never a reason to cut off.
+    if (typeof cost !== "number" || typeof budget !== "number" || budget <= 0) {
+      throw new Error("Not a budget notice");
+    }
+    if (cost < budget) {
+      console.log(`Billing: ${cost} of ${budget} this month`);
+      return;
+    }
+
+    const {access_token: token} =
+      await admin.credential.applicationDefault().getAccessToken();
+    const response = await fetch(
+      "https://cloudbilling.googleapis.com/v1/projects/" +
+        `${process.env.GCLOUD_PROJECT}/billingInfo`,
+      {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({billingAccountName: ""}),
+      }
+    );
+    if (!response.ok) {
+      throw new Error(
+        `Could not cut off billing: ${response.status} ${await response.text()}`
+      );
+    }
+    console.warn(`Billing cut off at ${cost} of ${budget}`);
   }
 );
