@@ -196,6 +196,50 @@ void main() {
     await close(tester);
   });
 
+  testWidgets("at Maghrib a special day gives way to the month's night", (
+    tester,
+  ) async {
+    // 1 Ramazan, then 27 Rajab, whose fast stays.
+    DateTime dayOf(String id) => upcomingAamaalOccasions(
+      plans,
+      _rajab,
+    ).firstWhere((occurrence) => occurrence.plan.id == id).date;
+    final first = dayOf('ramazan-1-day');
+    await show(tester, home(), now: first.add(const Duration(hours: 13)));
+    expect(find.text('1st of Ramazan'), findsOneWidget);
+    await close(tester);
+    await show(tester, home(), now: first.add(const Duration(hours: 21)));
+    expect(find.text('1st of Ramazan'), findsNothing);
+    expect(find.text('Dua Iftitah'), findsOneWidget);
+    await close(tester);
+
+    final mabath = dayOf('rajab-27-day');
+    await show(tester, home(), now: mabath.add(const Duration(hours: 21)));
+    expect(find.text("Eid al-Mab'ath"), findsOneWidget);
+    expect(find.text('Fast'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('Home counts Ya Man Arjuhu after each prayer', (tester) async {
+    await show(tester, home(), now: _rajab);
+    final row = find.ancestor(
+      of: find.text('Dua Ya Man Arjuhu'),
+      matching: find.byType(AamaalActRow),
+    );
+    final circle = find.descendant(of: row, matching: find.byType(AamaalTick));
+    expect(find.text('After each prayer · 0 of 5'), findsOneWidget);
+    await tester.tap(circle);
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.tap(circle);
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('After each prayer · 2 of 5'), findsOneWidget);
+    await tester.tap(find.text('Undo'));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('After each prayer · 1 of 5'), findsOneWidget);
+    expect(tester.widget<AamaalTick>(circle).done, isFalse);
+    await close(tester);
+  });
+
   testWidgets('a long dhikr is counted, a tap at a time', (tester) async {
     await show(tester, const AamaalPeriodPage(planId: 'rajab'), now: _rajab);
     final row = find.text('Istighfar Dhal Jalali wal-Ikram, 1,000 times');

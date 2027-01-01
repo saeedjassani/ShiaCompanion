@@ -1181,6 +1181,7 @@
   "aamaalWholeMonth": "આખો મહિનો",
   "aamaalEachDay": "દરેક દિવસે",
   "aamaalEachNight": "દરેક રાત્રે",
+  "aamaalAfterEachPrayer": "દરેક નમાઝ પછી",
   "aamaalAnyTime": "મહિનામાં ગમે ત્યારે",
   "aamaalNotInMonth": "આ દિવસ આ મહિનામાં નથી.",
   "aamaalFastsKept": "{count, plural, =1{આ મહિને {count} રોજો રાખ્યો} other{આ મહિને {count} રોજા રાખ્યા}}",

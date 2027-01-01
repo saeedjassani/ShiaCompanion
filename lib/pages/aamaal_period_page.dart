@@ -124,7 +124,7 @@ class _AamaalPeriodPageState extends State<AamaalPeriodPage> {
                   isStartedOn: (date) {
                     final day = aamaalPeriodDay(plan, date);
                     return day != null &&
-                        _store.state.occasion(day.key).marks.isNotEmpty;
+                        !_store.state.occasion(day.key).isEmpty;
                   },
                   today: today,
                   end: end,

@@ -23,7 +23,19 @@ enum AamaalActKind {
 }
 
 /// When in a month an act of its plan is for.
-enum AamaalRepeat { day, night, month }
+enum AamaalRepeat {
+  day,
+
+  /// Of the day, but still open in the night after it: the evening's
+  /// istighfar.
+  evening,
+
+  /// After each obligatory prayer of the day and the night after it, and
+  /// counted: [AamaalAct.times] is how many of those prayers are in the month.
+  prayer,
+  night,
+  month,
+}
 
 /// One recommended act of a special night, day or month: one thing to tick.
 @immutable
@@ -124,12 +136,35 @@ class AamaalAct {
   final String? insteadOf;
 
   /// Whether it is something said many times over, and so can be counted.
-  bool get isCounted => (times ?? 0) > 1 && kind != AamaalActKind.prayer;
+  bool get isCounted =>
+      (times ?? 0) > 1 && kind != AamaalActKind.prayer && !isAfterEachPrayer;
+
+  /// Whether it is said once after each obligatory prayer: its circle counts
+  /// them, and its row opens the words.
+  bool get isAfterEachPrayer => repeat == AamaalRepeat.prayer;
 
   String? get opensUid => openUid ?? uid;
 
   bool isForWeekday(int weekday) =>
       weekdays.isEmpty || weekdays.contains(weekday);
+
+  /// This act, to be done [times] times.
+  AamaalAct withTimes(int times) => AamaalAct(
+    id: id,
+    kind: kind,
+    main: main,
+    uid: uid,
+    times: times,
+    arabic: arabic,
+    label: label,
+    openUid: openUid,
+    openTab: openTab,
+    repeat: repeat,
+    weekdays: weekdays,
+    when: when,
+    isDoneByReading: isDoneByReading,
+    insteadOf: insteadOf,
+  );
 }
 
 /// The aamaal of one special night or day ("19th Night of Ramazan") or of a

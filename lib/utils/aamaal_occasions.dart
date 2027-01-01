@@ -76,17 +76,60 @@ class AamaalPeriodDay {
         act,
   ];
 
-  List<AamaalAct> get dayActs =>
-      hasDay ? _acts(AamaalRepeat.day, date) : const [];
+  /// Fajr, Zuhr and Asr of its day; Maghrib and Isha of its night.
+  int get _prayers => (hasDay ? 3 : 0) + (hasNight ? 2 : 0);
 
-  /// Those of the night leading into the next day.
-  List<AamaalAct> get nightActs =>
-      hasNight ? _acts(AamaalRepeat.night, _addDays(date, 1)) : const [];
+  /// What is begun by day and goes on into the night.
+  List<AamaalAct> get _dayAndNightActs => [
+    for (final act in plan.acts)
+      if (act.repeat == AamaalRepeat.prayer) act.withTimes(_prayers),
+    if (hasDay) ..._acts(AamaalRepeat.evening, date),
+  ];
+
+  /// The day's fast, and what may be done instead of it: ticked once it is
+  /// over, so listed until midnight.
+  List<AamaalAct> get _fastActs {
+    final acts = hasDay ? _acts(AamaalRepeat.day, date) : const <AamaalAct>[];
+    final fasts = {
+      for (final act in acts)
+        if (act.kind == AamaalActKind.fast) act.id,
+    };
+    return [
+      for (final act in acts)
+        if (fasts.contains(act.id) || fasts.contains(act.insteadOf)) act,
+    ];
+  }
+
+  /// In the order of the plan, whatever part of the day each is for.
+  List<AamaalAct> _inOrder(List<AamaalAct> acts) {
+    final order = {for (final (i, act) in plan.acts.indexed) act.id: i};
+    return acts..sort((a, b) => order[a.id]!.compareTo(order[b.id]!));
+  }
+
+  List<AamaalAct> get dayActs => hasDay
+      ? _inOrder([..._acts(AamaalRepeat.day, date), ..._dayAndNightActs])
+      : const [];
+
+  /// Those of the night leading into the next day. What goes on from the day
+  /// is among [dayActs], but for the month's first night, which has none.
+  List<AamaalAct> get nightActs => hasNight
+      ? _inOrder([
+          ..._acts(AamaalRepeat.night, _addDays(date, 1)),
+          if (!hasDay) ..._dayAndNightActs,
+        ])
+      : const [];
 
   /// The acts of the part of it open at [now]: the night's from Maghrib to
-  /// Fajr, the day's before.
-  List<AamaalAct> actsAt(DateTime now) =>
-      _openNight(now) == _addDays(date, 1) ? nightActs : dayActs;
+  /// Fajr, with what goes on from the day, and the day's before.
+  List<AamaalAct> actsAt(DateTime now) {
+    if (_openNight(now) != _addDays(date, 1)) return dayActs;
+    if (!hasDay || !hasNight) return nightActs;
+    return _inOrder([
+      ...nightActs,
+      ..._dayAndNightActs,
+      if (civilDateOf(now) == civilDateOf(date)) ..._fastActs,
+    ]);
+  }
 
   List<AamaalAct> get monthActs => [
     for (final act in plan.acts)
@@ -148,6 +191,11 @@ List<AamaalOccurrence> currentAamaalOccasions(AamaalPlans plans, DateTime now) {
     if (dayHasBegun) ..._occurrencesOn(plans, today, night: false),
   ];
 }
+
+/// Whether [occurrence] is a day whose Maghrib has passed by [now], and which
+/// [currentAamaalOccasions] still gives for its fast.
+bool isAamaalDayOver(AamaalOccurrence occurrence, DateTime now) =>
+    !occurrence.isNight && _openNight(now) == _addDays(occurrence.date, 1);
 
 /// The next [limit] occasions after those of [now], soonest first, each once.
 List<AamaalOccurrence> upcomingAamaalOccasions(

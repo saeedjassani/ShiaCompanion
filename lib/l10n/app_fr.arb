@@ -1181,6 +1181,7 @@
   "aamaalWholeMonth": "Mois entier",
   "aamaalEachDay": "Chaque jour",
   "aamaalEachNight": "Chaque nuit",
+  "aamaalAfterEachPrayer": "Après chaque prière",
   "aamaalAnyTime": "À tout moment du mois",
   "aamaalNotInMonth": "Ce jour n’est pas dans le mois.",
   "aamaalFastsKept": "{count, plural, =1{{count} jour de jeûne ce mois-ci} other{{count} jours de jeûne ce mois-ci}}",

@@ -43,8 +43,12 @@ both: a night is `N09-19`, the evening before the 19th) and `periods`. An act:
 - `open`: the zikr, and the tab as the reader counts them, that explains it.
 - `auto`: finishing `uid` in the reader ticks it. Only where reading is the
   whole act: never a prayer or a page of instructions.
-- In periods, `every`: `day`, `night` or `month` (once, any time), and `when`
-  to limit an act to some days. A night's `when` is the day it leads into.
+- In periods, `every`: `day`, `night`, `month` (once, any time), `evening` (the
+  day's, but still listed in the night after it) or `prayer` (after each
+  obligatory prayer: counted out of five, or of those the month's first night
+  and last day have; no `n`, and the source line must say so;
+  the count is stored as `<id>-prayers`, which 4.5.0 ignores). `when` limits an
+  act to some days. A night's `when` is the day it leads into.
 
 Names, notes and labels are translated in `assets/aamaal_tracker_i18n/<code>.json`
 by `name.<plan id>`, `note.<plan id>` and `label.<English label>`; everything else
@@ -64,7 +68,7 @@ Mainly the Urdu Mafatih al-Jinan with its Arabic, `https://mafatih.duas.co/<page
 | Rabi al-Awwal to Jumada al-Akhirah | `rabi-awal-1to14`, `rabi-awal-17`, `rabi-sani`, `jamadi-awal`, `jamadi-sani-day3`, `jamadi-sani-day20` |
 | Rajab | `rajab-merits`, `rajab-daily-duas`, `rajab-regular-dua`, `rajab-common2`, `raghaib`, `umm-daud`, `rajab-night1`, `-day1`, `-night13`, `-day13`, `-night15`, `-day15`, `-night27`, `-day27`, `-day-last` |
 | Shaban | `shaban-common`, `shaban-roza`, `shaban-night1`, `-day1`, `-day3`, `-night13`, `-night15`, `-day15`, `-end` |
-| Ramazan | `ramadan-common`, `ramadan-nights-common1` to `3`, `ramadan-days-common1` to `3`, `shabe-qadr`, `ramadan-night19`, `-night21`, `-night23`, `-night27`, `-night-last`, `-day-last` |
+| Ramazan | `ramadan-common`, `ramadan-nights-common1` to `3`, `dua-sahar-mafza`, `ramadan-days-common1` to `3`, `shabe-qadr`, `ramadan-night19`, `-night21`, `-night23`, `-night27`, `-night-last`, `-day-last` |
 | Shawwal | `shawal-night1`, `shawal-day1`, `ziarat-eids` |
 | Dhul Qa'dah, Dhul Hijjah | `zeeqad-common`, `zeeqad-day23`, `zeeqad-day25`, `zilhajj-first10`, `zilhajj-day1` to `-day25`, `amaal-roz-arafa`, `zilhajj-day-last` |
 
