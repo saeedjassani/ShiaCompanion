@@ -64,8 +64,8 @@
   this order: deploy `database.rules.json` and the `pruneQuranCircles`
   function, then the web app with or before the store releases (Ramazan is
   about 8 Feb 2027); a try on two phones and a browser; a What's new entry; the
-  stores' privacy forms; the owner's call on the name in Urdu, Roman Urdu and
-  Gujarati (its reviewers would say Mehfil-e-Quran). After touching its rules
+  stores' privacy forms. Its name stays Halqa-e-Quran in Urdu and Roman Urdu
+  (owner, 2026-12-31; not Mehfil or Quran Khaani). After touching its rules
   or what it writes, run the tests in `scripts/firestore_rules`.
 
 - **Islamic centers: admin-only, not shipped.** Home
