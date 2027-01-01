@@ -15,6 +15,7 @@ import '../constants.dart';
 import 'chapter_list_page.dart';
 import 'chapter_page.dart';
 import 'deep_link_not_found_page.dart';
+import 'quran/quran_circles_page.dart';
 import 'quran/quran_page.dart';
 import 'quran/shared_khatms_page.dart';
 import 'zikr/zikr_page.dart';
@@ -91,6 +92,9 @@ class _DeepLinkLaunchPageState extends State<DeepLinkLaunchPage> {
     }
     if (widget.target.type == khatmDeepLinkType) {
       return sharedKhatmDestination(widget.target);
+    }
+    if (widget.target.type == circleDeepLinkType) {
+      return quranCircleDestination(widget.target);
     }
     if (widget.target.segments.isEmpty) return null;
 

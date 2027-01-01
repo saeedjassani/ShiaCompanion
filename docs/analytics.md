@@ -98,6 +98,10 @@ not do that day is theirs.
 `someone_else`), `shared_khatm_round_started`, `shared_khatm_dua` (Dua Khatm
 al-Quran from a finished one). Names, and which khatm, are never sent.
 
+**Quran Circle** — `quran_circle_started` (+`by`: `juz` or `surah`),
+`quran_circle_opened` (+`as`: `host` or `guest`), `quran_circle_link_shared`,
+`quran_circle_turn_passed`. Names, and which circle, are never sent.
+
 **Where a zikr open came from** — `zikr_source_*`, one per `ZikrOpenSource`
 (see below), bumped by `AnalyticsService.zikrView` with every open. Not a
 feature group: see [Features used, grouped](#features-used-grouped).
@@ -203,6 +207,7 @@ them do not explain themselves.
 | `home_today` | Tapped in the Today section on Home (the full Today's Recitations page is `todays_recitation`) |
 | `daily_aamaal` | Tapped on the Daily Aamaal page |
 | `shared_khatm` | A juz opened from the shared khatm it was taken in, or Dua Khatm al-Quran from a finished one |
+| `quran_circle` | A surah or juz shown in a Quran Circle; one open each time the circle moves to another |
 | `aamaal_tracker` | An act tapped in Aamaal Tracker, or on its card on Home |
 | `unknown` | Default — an entry point that forgot to pass a source |
 

@@ -52,6 +52,7 @@ dependencies:
   http: ^1.6.0
   flutter_compass: ^0.8.1
   web: ^1.1.1
+  web_socket_channel: ^3.0.3
   just_audio: ^0.10.6
   just_audio_background: ^0.0.1-beta.17
   speech_to_text: ^7.5.0

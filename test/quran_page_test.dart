@@ -54,6 +54,12 @@ void main() {
   });
 
   Future<void> pump(WidgetTester tester) async {
+    // A phone's height, so that the list starts on screen under the cards.
+    tester.view.physicalSize = Size(
+      tester.view.physicalSize.width,
+      800 * tester.view.devicePixelRatio,
+    );
+    addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(const MaterialApp(home: QuranPage()));
     await tester.pumpAndSettle();
   }

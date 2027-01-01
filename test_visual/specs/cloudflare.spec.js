@@ -24,8 +24,8 @@ function rulesFor(paths) {
 }
 
 test('the app answers its own routes, and no others', () => {
-  const routes = ['/settings', '/khatm/abc', '/no-such-page/at/all'];
-  expect(rulesFor(routes).map(([isApp]) => isApp)).toEqual([true, true, false]);
+  const routes = ['/settings', '/khatm/abc', '/circle/abc', '/no-such-page/at/all'];
+  expect(rulesFor(routes).map(([isApp]) => isApp)).toEqual([true, true, true, false]);
 });
 
 test('the headers in firebase.json are carried over', () => {

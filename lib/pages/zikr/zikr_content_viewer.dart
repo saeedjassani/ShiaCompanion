@@ -628,6 +628,10 @@ class ZikrContentViewerWidget extends StatefulWidget {
   /// to read somewhere else.
   final VerseKey? playingVerse;
 
+  /// Brings [playingVerse] back into view when it fires, however recently
+  /// the reader scrolled away from it.
+  final Listenable? returnToPlayingVerse;
+
   const ZikrContentViewerWidget({
     Key? key,
     required this.tabContents,
@@ -660,6 +664,7 @@ class ZikrContentViewerWidget extends StatefulWidget {
     this.autoScroll,
     this.sections,
     this.playingVerse,
+    this.returnToPlayingVerse,
   }) : super(key: key);
 
   @override
@@ -889,6 +894,18 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
     widget.autoScroll?.addListener(_syncAutoScrollTicker);
     _syncAutoScrollTicker();
     widget.sections?.attach(_jumpToSection);
+    widget.returnToPlayingVerse?.addListener(_returnToPlayingVerse);
+  }
+
+  /// Forgets the reader's own scroll and follows the verse being recited
+  /// again, once the page has been told which it is.
+  void _returnToPlayingVerse() {
+    _lastUserScrollAt = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final playing = widget.playingVerse;
+      if (mounted && playing != null) unawaited(_followPlayingVerse(playing));
+    });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   @override
@@ -902,6 +919,10 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
     if (oldWidget.sections != widget.sections) {
       oldWidget.sections?.detach(_jumpToSection);
       widget.sections?.attach(_jumpToSection);
+    }
+    if (oldWidget.returnToPlayingVerse != widget.returnToPlayingVerse) {
+      oldWidget.returnToPlayingVerse?.removeListener(_returnToPlayingVerse);
+      widget.returnToPlayingVerse?.addListener(_returnToPlayingVerse);
     }
     final playing = widget.playingVerse;
     if (playing != null && playing != oldWidget.playingVerse) {
@@ -1110,6 +1131,7 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
   void dispose() {
     widget.autoScroll?.removeListener(_syncAutoScrollTicker);
     widget.sections?.detach(_jumpToSection);
+    widget.returnToPlayingVerse?.removeListener(_returnToPlayingVerse);
     _autoScrollTicker.dispose();
     _bookmarkAutoScrollTimer?.cancel();
     _pageController.dispose();
