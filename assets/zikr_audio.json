@@ -2973,5 +2973,80 @@
       "label": "Dua for Release from Prison",
       "reciter": "Unknown (Madinat al-Hikma, YouTube)"
     }
+  ],
+  "I84": [
+    {
+      "file": "i84_qunut-husayn_unknown-madinat-alhikma_96k.mp3",
+      "label": "Qunut of Imam Husayn (a.s.)",
+      "reciter": "Unknown (Madinat al-Hikma, YouTube)"
+    }
+  ],
+  "I85": [
+    {
+      "file": "i85_prayer-security_unknown-duas_96k.mp3",
+      "label": "Holy Prophet (s.a.w.a.)'s Prayer for Security",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "E98": [
+    {
+      "file": "e98_khatna_unknown-youtube_96k.mp3",
+      "label": "Dua at Circumcision (Khatna)",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "P1": [
+    {
+      "file": "p1_tab3_allahumma-anta-rabbi_unknown-duasorg_96k.mp3",
+      "label": "Dua Allahumma Anta Rabbi",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "p1_tab4_allahumma-man-taabbaa_muhammad-al-batti_96k.mp3",
+      "label": "Dua Allahumma Man Ta'abba'a",
+      "reciter": "Muhammad al-Batti"
+    }
+  ],
+  "B1": [
+    {
+      "file": "b1_astawdiuka_youtube-mafatih_96k.mp3",
+      "label": "Entrusting Oneself and Family",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_ilayka-wajjahtu_youtube-mafatih_96k.mp3",
+      "label": "Ilayka Wajjahtu Wajhi",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_ishtaraytu-sadaqah_youtube-mafatih_96k.mp3",
+      "label": "Buying Safety with Sadaqah",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_qasas22-28_muaiqly_96k.mp3",
+      "label": "Surah al-Qasas, Verses 22-28",
+      "reciter": "Maher al-Muaiqly"
+    },
+    {
+      "file": "b1_tinat-qabr-husayn_youtube-mafatih_96k.mp3",
+      "label": "Dust of Imam Husayn's (a.s.) Grave",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_masiri-ibaran_youtube-mafatih_96k.mp3",
+      "label": "Masiri 'Ibaran",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_bismillah-hifz_youtube-mafatih_96k.mp3",
+      "label": "Bismillah, Protection on the Way",
+      "reciter": "Unknown (Mafatih read-aloud, YouTube)"
+    },
+    {
+      "file": "b1_tasbih-arbaa_ghareeb_96k.mp3",
+      "label": "Tasbih al-Arba'a (x1)",
+      "reciter": "Hussein Ghareeb"
+    }
   ]
 }
