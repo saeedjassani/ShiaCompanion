@@ -356,7 +356,9 @@ Duration? zikrTabCompletionWait({
 /// backwards. Holding the displayed fraction at its best-so-far value while
 /// the reader keeps moving forward (or stands still) hides that noise; an
 /// actual backward scroll - the offset itself decreasing - is the one case
-/// let through, since that is the reader deliberately looking back up.
+/// let through, since that is the reader deliberately looking back up. So is
+/// a drop too large to be noise: the page has jumped, as Listen does on its
+/// way to the first verse.
 double zikrSmoothedTabFraction({
   required double rawFraction,
   required double scrollOffset,
@@ -365,7 +367,9 @@ double zikrSmoothedTabFraction({
 }) {
   final scrolledBackward =
       previousScrollOffset != null && scrollOffset < previousScrollOffset;
-  if (scrolledBackward || previousDisplayedFraction == null) {
+  if (scrolledBackward ||
+      previousDisplayedFraction == null ||
+      previousDisplayedFraction - rawFraction > 0.15) {
     return rawFraction;
   }
   return rawFraction > previousDisplayedFraction

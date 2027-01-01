@@ -1,3 +1,5 @@
+import '../../utils/quran_percent.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -467,10 +469,7 @@ class _TrackCard extends StatelessWidget {
     );
     final progress = percent > 0
         ? context.l10n.quranPercentRead(
-            localizeDigits(
-              percent.toStringAsFixed(percent < 10 ? 1 : 0),
-              context.l10n,
-            ),
+            localizeDigits(quranPercentDigits(percent), context.l10n),
           )
         : target.isStart
         ? context.l10n.quranStartReading
@@ -685,6 +684,7 @@ class _TrackingHintState extends State<_TrackingHint> {
     if (views >= _TrackingHint._maxViews) return;
     // Not beside the note that "My reading" became a Khatm, which says more.
     if (RecitationTrackerManager.instance.myReadingPortNotice != null) return;
+    if (RecitationTrackerManager.instance.state.labels.isEmpty) return;
     _visible = true;
     unawaited(SP.prefs.setInt(_TrackingHint.viewsKey, views + 1));
   }
@@ -702,7 +702,10 @@ class _TrackingHintState extends State<_TrackingHint> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_visible) return const SizedBox.shrink();
+    // It points at a Khatm's card, so it waits for there to be one.
+    if (!_visible || RecitationTrackerManager.instance.state.labels.isEmpty) {
+      return const SizedBox.shrink();
+    }
     final colors = ShiaColors.of(context);
     final gutter = pageGutter(context, maxWidth: widePageWidth);
 

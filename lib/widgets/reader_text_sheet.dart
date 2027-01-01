@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../constants.dart';
+import '../l10n/app_language.dart';
 import '../l10n/l10n.dart';
 import '../theme/shia_colors.dart';
 import '../utils/font_preferences.dart';
@@ -310,7 +311,9 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
               // Read in Arabic there are no translation lines to size.
               if (!ZikrTranslations.instance.isArabic)
                 _SizeRow(
-                  label: l10n.readerEnglishSize,
+                  label: translations.language == englishLanguage
+                      ? l10n.readerEnglishSize
+                      : l10n.readerTranslationSize,
                   value: englishFontSize,
                   smallerLabel: l10n.readerEnglishSmaller,
                   biggerLabel: l10n.readerEnglishBigger,
@@ -382,7 +385,9 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
                 _TranslationUnavailableRow(zikr: untranslated),
               CardSwitchRow(
                 label: l10n.readerArabicParagraph,
-                hint: l10n.readerArabicParagraphHint,
+                hint: ZikrTranslations.instance.showsTransliteration
+                    ? l10n.readerArabicParagraphHint
+                    : l10n.readerArabicParagraphHintTranslation,
                 value:
                     paragraphAvailable && ReadingSwitch.arabicParagraph.value,
                 onChanged: paragraphAvailable

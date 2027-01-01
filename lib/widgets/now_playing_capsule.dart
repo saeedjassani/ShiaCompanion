@@ -686,7 +686,10 @@ class _RingPlayButton extends StatelessWidget {
         final loading =
             state?.processingState == ProcessingState.loading ||
             state?.processingState == ProcessingState.buffering;
-        final playing = state?.playing ?? false;
+        // A player that has reached the end still reports `playing`.
+        final playing =
+            (state?.playing ?? false) &&
+            state?.processingState != ProcessingState.completed;
         return Tooltip(
           message: playing ? l10n.commonPause : l10n.commonPlay,
           excludeFromSemantics: true,

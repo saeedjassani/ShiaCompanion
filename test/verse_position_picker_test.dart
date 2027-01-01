@@ -5,7 +5,9 @@ import 'package:shia_companion/pages/quran/verse_position_picker.dart';
 import 'package:shia_companion/utils/quran_index.dart';
 
 void main() {
-  Future<void> open(WidgetTester tester, {
+  VerseKey? chosen;
+  Future<void> open(
+    WidgetTester tester, {
     double textScale = 1,
     bool byJuz = false,
   }) async {
@@ -18,7 +20,7 @@ void main() {
       MaterialApp(
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () => showVersePositionPicker(
+            onPressed: () async => chosen = await showVersePositionPicker(
               context,
               initial: const VerseKey(2, 142),
               browseByJuz: byJuz,
@@ -42,6 +44,22 @@ void main() {
     final node = tester.getSemantics(find.bySemanticsLabel('Ayah 142'));
     expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
     semantics.dispose();
+  });
+
+  testWidgets('Choose takes a verse typed but not gone to', (tester) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField), '5:3');
+    await tester.tap(find.text('Choose'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(chosen, const VerseKey(5, 3));
+
+    // What can't be read keeps the picker open and says so.
+    await open(tester);
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.tap(find.text('Choose'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   for (final byJuz in [false, true]) {

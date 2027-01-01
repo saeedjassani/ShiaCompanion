@@ -189,7 +189,11 @@ class PlaylistAudioService extends ChangeNotifier {
   List<PlaylistQueueEntry> get queue => _queue;
   bool get isActive => _player != null;
   bool get isStarting => _isStarting;
-  bool get isPlaying => _player?.playing ?? false;
+
+  /// A player that has reached the end still reports `playing`.
+  bool get isPlaying =>
+      (_player?.playing ?? false) &&
+      _player?.processingState != ProcessingState.completed;
   bool get isRepeating => _player?.loopMode == LoopMode.all;
 
   /// Whether the queue can be set to repeat. Not with a day's Quran in it:
@@ -832,7 +836,7 @@ class PlaylistAudioService extends ChangeNotifier {
   Future<void> togglePlay() async {
     final player = _player;
     if (player == null) return;
-    if (player.playing) {
+    if (isPlaying) {
       await player.pause();
       return;
     }

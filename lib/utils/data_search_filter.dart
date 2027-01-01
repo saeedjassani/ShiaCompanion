@@ -232,6 +232,31 @@ const Map<int, int> _searchFolds = {
   0x200C: 0x0020, // zero-width non-joiner
 };
 
+/// How well the best of a section's entries, [title], matches [query], to
+/// order the sections by. Also by the title without its hyphens, as the
+/// entries themselves are ranked: "yasin" starts "36: Ya-Sin"; and by
+/// [translatedTitle], the name it is shown under.
+///
+/// A book ([isLibrary]) goes after any other entry with a word that starts
+/// with the query: "kumayl" starts "Kumayl's Supplication", but whoever types
+/// it wants Dua Kumayl.
+int sectionMatchRank(
+  String title,
+  String query, {
+  String? translatedTitle,
+  bool isLibrary = false,
+}) {
+  final folded = foldSearchText(query);
+  final joined = _joinHyphenated(folded);
+  final rank = [
+    searchMatchRank(title, folded),
+    if (joined.isNotEmpty) searchMatchRank(_joinHyphenated(title), joined),
+    if (translatedTitle != null)
+      searchMatchRank(foldSearchText(translatedTitle), folded),
+  ].reduce(min);
+  return (isLibrary ? const [2, 2, 4, 6] : const [0, 1, 3, 5])[rank];
+}
+
 /// Leading surah number and Arabic article: the "1: Al-" of "1: Al-Fatihah".
 final RegExp _titleLeadPattern = RegExp(r'^(\d+:\s*)?(a[a-z]{1,2}-)?');
 final RegExp _wordStartPattern = RegExp(r'[^a-z0-9]');

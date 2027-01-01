@@ -613,6 +613,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     // out - [dispose] calls this too.
     if (_completedTabs.length > completedBefore && !_isDisposing) {
       _markNeedsRebuild();
+      _maybeMarkQuranEndReached();
     }
     if (_recitedTabs.length == recitedBefore) return;
 
@@ -766,7 +767,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// they count only as fast as they could have been read.
   void _maybeMarkQuranEndReached() {
     if (_hasMarkedQuranEnd || !_isQuran || !mounted) return;
-    if (_readingProgress.value < _quranEndProgress) {
+    // A page the reader has seen all of is at its end wherever it is scrolled
+    // to: a short surah all but fits, and is called Completed unscrolled.
+    if (_readingProgress.value < _quranEndProgress &&
+        !_completedTabs.contains(_dwellTab)) {
       _quranEndTimer?.cancel();
       _quranEndTimer = null;
       return;

@@ -62,7 +62,16 @@ import '../widgets/app_toast.dart';
 /// date; signed out, "Maybe later" shrinks it to one row for good), then Appearance, Prayer times, Notifications, Reading, Offline
 /// audio and Support as card lists of rows, each showing its current value.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, this.profile, this.checkBackup});
+  const SettingsPage({
+    super.key,
+    this.profile,
+    this.checkBackup,
+    this.toSignIn = false,
+  });
+
+  /// Opened by a Sign in button: the sign-in card shows even if the reader
+  /// once chose "Maybe later".
+  final bool toSignIn;
 
   /// Who is signed in; read from the signed-in Firebase user when null.
   final AccountProfile? profile;
@@ -84,7 +93,7 @@ class _SettingsPageState extends State<SettingsPage> {
   SignInProvider? _signingIn;
 
   /// The sign-in card was opened again from its collapsed row this visit.
-  bool _signInExpanded = false;
+  late bool _signInExpanded = widget.toSignIn;
 
   bool get _signInCollapsed =>
       !_signInExpanded &&

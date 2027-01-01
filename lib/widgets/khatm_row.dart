@@ -1,3 +1,5 @@
+import '../utils/quran_percent.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -91,7 +93,7 @@ class _KhatmRowState extends State<KhatmRow> {
       ),
       if (percent > 0)
         l10n.quranPercentRead(
-          localizeDigits(percent.toStringAsFixed(percent < 10 ? 1 : 0), l10n),
+          localizeDigits(quranPercentDigits(percent), l10n),
         ),
     ].join(' · ');
   }

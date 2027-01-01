@@ -154,35 +154,43 @@ class _VersePositionPickerState extends State<_VersePositionPicker> {
 
   /// `33:33` lands on that verse, a bare `33` on the surah, `juz 22` on the
   /// juz - each opened in whichever browse mode fits what was typed.
-  void _submitQuery(String raw) {
+  ///
+  /// Returns whether it was understood; nothing typed is.
+  bool _submitQuery(String raw) {
     final query = asciiDigits(raw.trim());
-    if (query.isEmpty) return;
+    if (query.isEmpty) return true;
 
     final juzMatch = _juzQueryPattern.firstMatch(query);
     if (juzMatch != null) {
       final juz = int.parse(juzMatch.group(1)!);
       if (juz < 1 || juz > _juzList.length) {
         setState(() => _queryError = context.l10n.pickerThirtyJuz);
-        return;
+        return false;
       }
       _browseByJuz = true;
       _finishQuery(_OpenUnit(isJuz: true, number: juz));
-      return;
+      return true;
     }
 
     final verse = VerseKey.tryParse(query);
     if (verse == null) {
       setState(() => _queryError = context.l10n.pickerTryVerse);
-      return;
+      return false;
     }
     final ayah = verse.ayah;
     if (ayah == null) {
       _browseByJuz = false;
       _finishQuery(_OpenUnit(isJuz: false, number: verse.surah));
-      return;
+      return true;
     }
     final exact = VerseKey(verse.surah, ayah);
     _finishQuery(_unitContaining(exact), select: exact);
+    return true;
+  }
+
+  /// Chooses [_selected], or what is typed and not yet gone to.
+  void _choose() {
+    if (_submitQuery(_queryController.text)) Navigator.pop(context, _selected);
   }
 
   void _finishQuery(_OpenUnit unit, {VerseKey? select}) {
@@ -371,7 +379,7 @@ class _VersePositionPickerState extends State<_VersePositionPicker> {
               ),
               const SizedBox(width: 12),
               FilledButton(
-                onPressed: () => Navigator.pop(context, _selected),
+                onPressed: _choose,
                 child: Text(context.l10n.pickerChoose),
               ),
             ],

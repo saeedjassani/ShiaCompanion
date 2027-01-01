@@ -199,20 +199,26 @@ _AppLaunchDestination _resolveLaunchDestination(Uri uri) {
 }
 
 // Built once each: MyApp rebuilds on every frame of a text size slider drag.
-final Map<(Brightness, AppPalette, bool), ThemeData> _themes = {};
+final Map<(Brightness, AppPalette, bool, bool), ThemeData> _themes = {};
 
 /// The theme for [brightness] in [palette], in the Urdu font while the app
 /// shows Urdu ([LanguageProvider.usesUrduFont]).
-ThemeData _themeFor(Brightness brightness, AppPalette palette, bool urdu) {
+ThemeData _themeFor(
+  Brightness brightness,
+  AppPalette palette, {
+  required bool urdu,
+  required bool urduMenus,
+}) {
   // A custom color's sliders make a new palette every frame of a drag: keep
   // the themes of the latest only.
   if (palette.isCustom) {
     _themes.removeWhere((key, _) => key.$2.isCustom && key.$2 != palette);
   }
-  return _themes[(brightness, palette, urdu)] ??= buildAppTheme(
+  return _themes[(brightness, palette, urdu, urduMenus)] ??= buildAppTheme(
     brightness,
     palette: palette,
     fontFamily: urdu ? UrduFont.family : null,
+    systemFontFirst: !urduMenus,
   );
 }
 
@@ -252,7 +258,12 @@ class MyApp extends StatelessWidget {
                   _,
                 ) {
                   final palette = paletteProvider.palette;
-                  final urdu = languageProvider.usesUrduFont;
+                  ThemeData themeFor(Brightness brightness) => _themeFor(
+                    brightness,
+                    palette,
+                    urdu: languageProvider.usesUrduFont,
+                    urduMenus: languageProvider.appLanguage.code == 'ur',
+                  );
                   return MaterialApp(
                     navigatorKey: appNavigatorKey,
                     title: appName,
@@ -288,8 +299,8 @@ class MyApp extends StatelessWidget {
                         ),
                       ),
                     ),
-                    theme: _themeFor(Brightness.light, palette, urdu),
-                    darkTheme: _themeFor(Brightness.dark, palette, urdu),
+                    theme: themeFor(Brightness.light),
+                    darkTheme: themeFor(Brightness.dark),
                     themeMode: themeModeProvider.themeMode,
                     home: switch (_resolveLaunchDestination(Uri.base)) {
                       _AppLaunchDestination.deleteAccount =>

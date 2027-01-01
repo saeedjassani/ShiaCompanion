@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
@@ -820,14 +822,12 @@ class _ChapterPageState extends State<ChapterPage>
     final (backKey, forwardKey) = _isRtl
         ? (LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowLeft)
         : (LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight);
-    if (key == backKey ||
-        key == LogicalKeyboardKey.pageUp) {
+    if (key == backKey || key == LogicalKeyboardKey.pageUp) {
       if (!_canGoBack) return KeyEventResult.ignored;
       _goToPreviousPage();
       return KeyEventResult.handled;
     }
-    if (key == forwardKey ||
-        key == LogicalKeyboardKey.pageDown) {
+    if (key == forwardKey || key == LogicalKeyboardKey.pageDown) {
       if (!_canGoForward) return KeyEventResult.ignored;
       _goToNextPage();
       return KeyEventResult.handled;
@@ -979,21 +979,26 @@ class _ChapterPageState extends State<ChapterPage>
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                RoundIconButton(
-                  label: _isSaved
-                      ? l10n.libraryRemoveOffline
-                      : l10n.librarySaveOffline,
-                  icon: _isSaving
-                      ? spinner()
-                      : OutlineIcon(
-                          _isSaved ? OutlineGlyph.check : OutlineGlyph.download,
-                          size: 20,
-                          color: colors.accent,
-                          strokeWidth: 2,
-                        ),
-                  onPressed: _toggleSave,
-                ),
-                const SizedBox(width: 6),
+                // The website has nowhere to keep a book.
+                if (!kIsWeb) ...[
+                  RoundIconButton(
+                    label: _isSaved
+                        ? l10n.libraryRemoveOffline
+                        : l10n.librarySaveOffline,
+                    icon: _isSaving
+                        ? spinner()
+                        : OutlineIcon(
+                            _isSaved
+                                ? OutlineGlyph.check
+                                : OutlineGlyph.download,
+                            size: 20,
+                            color: colors.accent,
+                            strokeWidth: 2,
+                          ),
+                    onPressed: _toggleSave,
+                  ),
+                  const SizedBox(width: 6),
+                ],
                 RoundIconButton(
                   label: l10n.libraryShareChapter,
                   icon: _isSharing

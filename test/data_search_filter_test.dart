@@ -150,6 +150,30 @@ void main() {
       expect(searchMatchRank('1: Al-Fatihah الفاتحة', 'faa'), 3);
     });
 
+    test('orders sections by what the reader is after, books last', () {
+      int duas(String title, String query) => sectionMatchRank(title, query);
+      int books(String title, String query) =>
+          sectionMatchRank(title, query, isLibrary: true);
+
+      expect(
+        duas('36: Ya-Sin يس', 'yasin'),
+        lessThan(duas('Ziyarat Aal-e-Yasin', 'yasin')),
+      );
+      expect(
+        duas('Dua Kumayl', 'kumayl'),
+        lessThan(books('Kumayl\'s Supplication', 'kumayl')),
+      );
+      // A book's own word still beats the middle of another.
+      expect(
+        books('Fatima the Gracious', 'fat'),
+        lessThan(duas('Dua Istifaat', 'fat')),
+      );
+      expect(
+        sectionMatchRank('Dua Kumayl', 'دعائے', translatedTitle: 'دعائے کمیل'),
+        0,
+      );
+    });
+
     test('puts better matches first and keeps ties in entry order', () {
       final entries = [
         UidTitleData('A12', '8: Al-Anfal الأنفال'),

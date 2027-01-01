@@ -48,7 +48,7 @@ Future<VerseKey?> _pickVerse(BuildContext context, QuranCirclePlace from) =>
       initial: from.verse,
       browseByJuz: from.byJuz,
       describe: (verse) => describeRecitationPosition(verse, byJuz: from.byJuz),
-      confirmVerb: context.l10n.trackContinueFrom,
+      confirmVerb: context.l10n.trackStartAt,
     );
 
 /// Asks the reciter where to go on from, and takes the circle there.

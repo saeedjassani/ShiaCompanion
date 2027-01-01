@@ -213,11 +213,16 @@ class _ZikrAudioPlayerState extends State<ZikrAudioPlayer> {
     }
   }
 
+  /// A player that has reached the end still reports `playing`.
+  static bool _isPlaying(PlayerState? state) =>
+      (state?.playing ?? false) &&
+      state?.processingState != ProcessingState.completed;
+
   Future<void> _togglePlay() async {
     final player = _player;
     if (player == null) return;
 
-    if (player.playing) {
+    if (_isPlaying(player.playerState)) {
       await player.pause();
       return;
     }
@@ -249,7 +254,7 @@ class _ZikrAudioPlayerState extends State<ZikrAudioPlayer> {
 
   Future<void> _selectTrack(int index) async {
     if (index == _trackIndex) return;
-    final wasPlaying = _player?.playing ?? false;
+    final wasPlaying = _isPlaying(_player?.playerState);
     setState(() {
       _trackIndex = index;
       _dragValue = null;
@@ -399,7 +404,7 @@ class _ZikrAudioPlayerState extends State<ZikrAudioPlayer> {
         final waiting =
             state?.processingState == ProcessingState.loading ||
             state?.processingState == ProcessingState.buffering;
-        final playing = state?.playing ?? false;
+        final playing = _isPlaying(state);
         final label = playing
             ? context.l10n.audioPauseRecitation
             : context.l10n.audioPlayRecitation;

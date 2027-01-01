@@ -133,22 +133,11 @@ void main() {
         "list below don't count towards it.";
     const viewsKey = 'quran_tracking_hint_views';
 
-    testWidgets('shows on the first open and counts it', (tester) async {
+    testWidgets('waits for a Khatm to point at', (tester) async {
       await pump(tester);
-
-      expect(find.text(hint), findsOneWidget);
-      expect(SP.prefs.getInt(viewsKey), 1);
-    });
-
-    testWidgets('closing it keeps it closed', (tester) async {
-      await pump(tester);
-      await tester.tap(findTooltip('Close'));
-      await tester.pumpAndSettle();
 
       expect(find.text(hint), findsNothing);
-      await tester.pumpWidget(const SizedBox());
-      await pump(tester);
-      expect(find.text(hint), findsNothing);
+      expect(SP.prefs.getInt(viewsKey), isNull);
     });
 
     testWidgets('stops after the first few opens', (tester) async {
@@ -762,6 +751,42 @@ void main() {
       tester.getRect(find.widgetWithText(ChoicePill, 'Saved')).right,
       lessThanOrEqualTo(screenWidth),
     );
+  });
+
+  // Last: the Khatm stays for whatever runs after.
+  group('the tracking hint, with a Khatm', () {
+    const hint =
+        'No need for a bookmark: a Khatm remembers where you '
+        'stopped. Tap its card above to carry on. Surahs opened from the '
+        "list below don't count towards it.";
+    const viewsKey = 'quran_tracking_hint_views';
+
+    // Not awaited: its writes queue behind those of the tests before, whose
+    // clocks have stopped.
+    Future<void> startKhatm(WidgetTester tester) async {
+      unawaited(RecitationTrackerManager.instance.addLabel('Mine'));
+      await tester.pump();
+    }
+
+    testWidgets('shows on the first open and counts it', (tester) async {
+      await startKhatm(tester);
+      await pump(tester);
+
+      expect(find.text(hint), findsOneWidget);
+      expect(SP.prefs.getInt(viewsKey), 1);
+    });
+
+    testWidgets('closing it keeps it closed', (tester) async {
+      await startKhatm(tester);
+      await pump(tester);
+      await tester.tap(findTooltip('Close'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(hint), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester);
+      expect(find.text(hint), findsNothing);
+    });
   });
 }
 

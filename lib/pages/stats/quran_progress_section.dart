@@ -1,3 +1,5 @@
+import '../../utils/quran_percent.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -11,9 +13,8 @@ NumberFormat get _count => NumberFormat.decimalPattern();
 String _surahName(int surah) =>
     surahInfoFor(surah)?.displayName ?? L10n.current.quranSurahNumber(surah);
 
-String _percentText(double percent) => localizeDigits(
-  '${percent.toStringAsFixed(percent > 0 && percent < 10 ? 1 : 0)}%',
-);
+String _percentText(double percent) =>
+    localizeDigits('${quranPercentDigits(percent)}%');
 
 /// Quran recitation as one card per Khatm - how much of the Quran it has
 /// covered, where it was left, and which juz are done - and, below them, the

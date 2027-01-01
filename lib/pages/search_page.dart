@@ -533,11 +533,20 @@ class _SearchPageState extends State<SearchPage> {
     }
     // The section with the better match goes first. Results arrive ranked,
     // so a section's first entry is its best; ties keep the order above.
-    final lowered = query.toLowerCase();
-    final bestRank = {
-      for (final source in open)
-        source: searchMatchRank(bySource[source]!.first.title, lowered),
-    };
+    int rankOf(SearchSource source) {
+      final best = bySource[source]!.first;
+      final isLibrary = source == SearchSource.library;
+      return sectionMatchRank(
+        best.title,
+        query,
+        translatedTitle: isLibrary
+            ? null
+            : ZikrTranslations.instance.titleFor(best.uid),
+        isLibrary: isLibrary,
+      );
+    }
+
+    final bestRank = {for (final source in open) source: rankOf(source)};
     open.sort(
       (a, b) => bestRank[a] != bestRank[b]
           ? bestRank[a]! - bestRank[b]!

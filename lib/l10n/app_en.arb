@@ -852,15 +852,15 @@
   "deleteAccountSignedIn": "Signed in successfully.",
   "deleteAccountSignedOut": "Signed out.",
   "deleteAccountConfirmTitle": "Delete account?",
-  "deleteAccountConfirmBody": "This permanently deletes your Shia Companion account and synced favorites.",
+  "deleteAccountConfirmBody": "This permanently deletes your Shia Companion account and everything backed up to it, such as your favorites, bookmarks, Quran progress and stats.",
   "deleteAccountDone": "Account deleted successfully.",
   "deleteAccountTitle": "Delete Account",
   "deleteAccountHeading": "Manage your Shia Companion account",
   "deleteAccountSignInPrompt": "Sign in to review and permanently delete the account tied to your synced favorites.",
   "deleteAccountWhatGetsDeleted": "What gets deleted",
   "deleteAccountItemSignIn": "Your Shia Companion account sign-in record.",
-  "deleteAccountItemFavorites": "Your synced favorites and qaza tracker stored for that account.",
-  "deleteAccountItemPreferences": "Your synced reading preferences — Hijri date adjustment and font choices.",
+  "deleteAccountItemFavorites": "Everything backed up to that account: favorites, bookmarks, Quran progress, saved verses, verse notes, stats, Aamaal Tracker and qaza tracker.",
+  "deleteAccountItemPreferences": "Your synced settings: Hijri date, fonts and text size, chosen reciters, prayer notifications and Home shortcuts.",
   "deleteAccountItemAnalytics": "Anonymous analytics or crash reports already collected may remain in aggregate form.",
   "deleteAccountCompleted": "Your account deletion request has completed.",
   "deleteAccountCompletedNote": "If you sign in again later, a brand new account will be created.",
@@ -1053,7 +1053,7 @@
   "trackStartFrom": "Start from",
   "trackStartAt": "Start at",
   "trackEditNote": "This Khatm moves on by itself as you read. Change this only to pick up somewhere else.",
-  "trackNewNote": "You can change these anytime from the Khatm's card.",
+  "trackNewNote": "You can change all but the name later, from the Khatm's card.",
   "trackMoreOptions": "More options",
   "@trackMoreOptions": {
     "description": "Link on the New Khatm sheet that shows its other options (read by surah or juz, count earlier verses)."
@@ -1256,8 +1256,8 @@
   "readerEnglishSize": "English size",
   "readerArabicSmaller": "Smaller Arabic",
   "readerArabicBigger": "Bigger Arabic",
-  "readerEnglishSmaller": "Smaller English",
-  "readerEnglishBigger": "Bigger English",
+  "readerEnglishSmaller": "Smaller translation",
+  "readerEnglishBigger": "Bigger translation",
   "readerTransliteration": "Transliteration",
   "readerTranslation": "Translation",
   "readerTranslationUnavailable": "Not yet available in {language}",
@@ -1654,8 +1654,8 @@
   "menuSurahs": "Surahs",
   "menuAamaal": "Aamaal",
   "menuLibrary": "Library",
-  "menuMunajaat": "Munajaat",
-  "menuBaaqeyaat": "Baaqeyaat As Saalehaat",
+  "menuMunajaat": "Munajat",
+  "menuBaaqeyaat": "Baqiyat as-Salihat",
   "menuQiblaFinder": "Qibla Finder",
   "menuTasbeehCounter": "Tasbeeh Counter",
   "menuQazaTracker": "Qaza Tracker",
@@ -2343,7 +2343,7 @@
   },
   "menuBaaqeyaatShort": "Baqiyat",
   "@menuBaaqeyaatShort": {
-    "description": "Short name of Baaqeyaat As Saalehaat, for a Home or All features tile."
+    "description": "Short name of Baqiyat as-Salihat, for a Home or All features tile."
   },
   "menuQazaShort": "Qaza",
   "@menuQazaShort": {
@@ -6720,6 +6720,14 @@
     "description": "Under quranCircleGoneTitle."
   },
   "quranCircleShareInvite": "Follow the recitation here, in the latest Shia Companion app or any browser:",
+  "readerTranslationSize": "Translation size",
+  "readerArabicParagraphHintTranslation": "Turn off Translation above to use this",
+  "@readerArabicParagraphHintTranslation": {
+    "description": "As readerArabicParagraphHint, where there is no Transliteration switch: only the Translation one (readerTranslation) is above."
+  },
+  "@readerTranslationSize": {
+    "description": "Row in the reader's text sheet that sets the size of the translation, shown in place of readerEnglishSize when the translation is not English."
+  },
   "@quranCircleShareInvite": {
     "description": "Last line of the message that invites people to a circle, just before its link."
   }

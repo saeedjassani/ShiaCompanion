@@ -28,19 +28,18 @@ void main() {
     });
 
     test('drops the header line when it is shown as a tab chip', () {
-      final stats = analyzeZikrReadingStats(
-        ['Part one\n${_arabicLine(45)}'],
-        hideHeaderLine: true,
-      );
+      final stats = analyzeZikrReadingStats([
+        'Part one\n${_arabicLine(45)}',
+      ], hideHeaderLine: true);
 
       expect(stats.tabs.single.latinWords, 0);
       expect(stats.tabs.single.arabicWords, 45);
     });
 
     test('counts markdown link labels but not their targets', () {
-      final stats = analyzeZikrReadingStats(
-        ['Read [the full source](https://example.com/a/very/long/path)'],
-      );
+      final stats = analyzeZikrReadingStats([
+        'Read [the full source](https://example.com/a/very/long/path)',
+      ]);
 
       expect(stats.tabs.single.latinWords, 4);
     });
@@ -59,10 +58,7 @@ void main() {
 
   group('zikrTabScrollFraction', () {
     test('treats content that fits on screen as fully read', () {
-      expect(
-        zikrTabScrollFraction(scrollOffset: 0, maxScrollExtent: 0),
-        1,
-      );
+      expect(zikrTabScrollFraction(scrollOffset: 0, maxScrollExtent: 0), 1);
     });
 
     test('reports the scrolled share and clamps overscroll', () {
@@ -70,14 +66,8 @@ void main() {
         zikrTabScrollFraction(scrollOffset: 50, maxScrollExtent: 200),
         0.25,
       );
-      expect(
-        zikrTabScrollFraction(scrollOffset: -30, maxScrollExtent: 200),
-        0,
-      );
-      expect(
-        zikrTabScrollFraction(scrollOffset: 260, maxScrollExtent: 200),
-        1,
-      );
+      expect(zikrTabScrollFraction(scrollOffset: -30, maxScrollExtent: 200), 0);
+      expect(zikrTabScrollFraction(scrollOffset: 260, maxScrollExtent: 200), 1);
     });
   });
 
@@ -117,6 +107,18 @@ void main() {
           previousDisplayedFraction: 0.4,
         ),
         0.5,
+      );
+    });
+
+    test('follows a jump back to the start', () {
+      expect(
+        zikrSmoothedTabFraction(
+          rawFraction: 0,
+          scrollOffset: 100,
+          previousScrollOffset: 100,
+          previousDisplayedFraction: 0.84,
+        ),
+        0,
       );
     });
 
@@ -195,12 +197,18 @@ void main() {
       ];
       expect(
         zikrContentFractionAbove(
-            itemWeights: weights, laidOut: laidOut, line: 50),
+          itemWeights: weights,
+          laidOut: laidOut,
+          line: 50,
+        ),
         0,
       );
       expect(
         zikrContentFractionAbove(
-            itemWeights: weights, laidOut: laidOut, line: 400),
+          itemWeights: weights,
+          laidOut: laidOut,
+          line: 400,
+        ),
         1,
       );
     });
@@ -216,7 +224,10 @@ void main() {
       );
       expect(
         zikrContentFractionAbove(
-            itemWeights: const [1], laidOut: const [], line: 5),
+          itemWeights: const [1],
+          laidOut: const [],
+          line: 5,
+        ),
         isNull,
       );
     });
@@ -226,17 +237,26 @@ void main() {
     test('starts at the top of the view and ends at the bottom', () {
       expect(
         zikrReadingLine(
-            scrollOffset: 0, maxScrollExtent: 2000, viewportDimension: 800),
+          scrollOffset: 0,
+          maxScrollExtent: 2000,
+          viewportDimension: 800,
+        ),
         0,
       );
       expect(
         zikrReadingLine(
-            scrollOffset: 1000, maxScrollExtent: 2000, viewportDimension: 800),
+          scrollOffset: 1000,
+          maxScrollExtent: 2000,
+          viewportDimension: 800,
+        ),
         1400,
       );
       expect(
         zikrReadingLine(
-            scrollOffset: 2000, maxScrollExtent: 2000, viewportDimension: 800),
+          scrollOffset: 2000,
+          maxScrollExtent: 2000,
+          viewportDimension: 800,
+        ),
         2800,
       );
     });
@@ -244,7 +264,10 @@ void main() {
     test('is the bottom of the view for a tab that fits on screen', () {
       expect(
         zikrReadingLine(
-            scrollOffset: 0, maxScrollExtent: 0, viewportDimension: 800),
+          scrollOffset: 0,
+          maxScrollExtent: 0,
+          viewportDimension: 800,
+        ),
         800,
       );
     });
@@ -260,10 +283,7 @@ void main() {
     });
 
     test('labels the reading time estimate', () {
-      expect(
-        zikrReadingTimeLabel(const Duration(minutes: 3)),
-        '3 min read',
-      );
+      expect(zikrReadingTimeLabel(const Duration(minutes: 3)), '3 min read');
     });
 
     test('rounds progress down', () {

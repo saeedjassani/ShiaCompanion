@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../l10n/app_language.dart';
+import '../utils/network_utils.dart';
 import '../utils/shared_preferences.dart';
 
 /// What a reader is asking to have added. Stored by [name], so renaming a
@@ -96,15 +97,19 @@ class ContentRequestService {
     required String title,
     String details = '',
   }) async {
-    if (!_isLive) return false;
+    // Offline, Firestore keeps the request to send later and the call waits
+    // as long: the reader is told at once instead, and can try again.
+    if (!_isLive || !NetworkUtils().isOnline) return false;
     try {
-      await _requests.add({
-        'type': type.name,
-        'title': title,
-        'details': details,
-        'status': 'open',
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      await _requests
+          .add({
+            'type': type.name,
+            'title': title,
+            'details': details,
+            'status': 'open',
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .timeout(const Duration(seconds: 15));
       return true;
     } catch (error) {
       debugPrint('Unable to submit content request: $error');
