@@ -149,7 +149,7 @@ void main() {
       expect(SP.prefs.getDouble('ara_font_size'), 34);
       expect(find.text('34'), findsOneWidget);
 
-      await t.tap(find.bySemanticsLabel('Smaller English'));
+      await t.tap(find.bySemanticsLabel('Smaller translation'));
       await t.pump();
       expect(englishFontSize, 15);
       expect(changes, 2);
