@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/shia_colors.dart';
@@ -58,6 +59,13 @@ class ZikrActionBar extends StatelessWidget {
   final VoidCallback onText;
   final VoidCallback onCounter;
 
+  /// Gives Auto-scroll a button here, enabled while this is true: over the
+  /// Quran, which has no Bookmark. False is a surah that fits the screen
+  /// whole. Null leaves the button out; Auto-scroll is then in the Text
+  /// sheet only.
+  final ValueListenable<bool>? canAutoScroll;
+  final VoidCallback? onAutoScroll;
+
   const ZikrActionBar({
     Key? key,
     this.player,
@@ -74,6 +82,8 @@ class ZikrActionBar extends StatelessWidget {
     this.onListenLongPress,
     required this.onText,
     required this.onCounter,
+    this.canAutoScroll,
+    this.onAutoScroll,
   }) : super(key: key);
 
   @override
@@ -165,6 +175,23 @@ class ZikrActionBar extends StatelessWidget {
             onTap: onText,
           ),
         ),
+        if (canAutoScroll case final canScroll?)
+          Expanded(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: canScroll,
+              builder: (context, enabled, _) => _ZikrAction(
+                icon: (color) => OutlineIcon(
+                  OutlineGlyph.autoScroll,
+                  size: 22,
+                  color: color,
+                  strokeWidth: 1.9,
+                ),
+                label: context.l10n.actionAutoScroll,
+                semanticsLabel: context.l10n.readerAutoScroll,
+                onTap: enabled ? onAutoScroll : null,
+              ),
+            ),
+          ),
         Expanded(
           child: _ZikrAction(
             icon: (color) =>
@@ -197,6 +224,9 @@ class ZikrActionBar extends StatelessWidget {
 class _ZikrAction extends StatefulWidget {
   final Widget Function(Color color) icon;
   final String label;
+
+  /// Read out instead of [label], where that is cut short to fit.
+  final String? semanticsLabel;
   final bool isActive;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -204,6 +234,7 @@ class _ZikrAction extends StatefulWidget {
   const _ZikrAction({
     required this.icon,
     required this.label,
+    this.semanticsLabel,
     this.isActive = false,
     required this.onTap,
     this.onLongPress,
@@ -288,6 +319,7 @@ class _ZikrActionState extends State<_ZikrAction>
                 const SizedBox(height: 2),
                 Text(
                   widget.label,
+                  semanticsLabel: widget.semanticsLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   // The capsule is a fixed 62 px; its labels stay at the

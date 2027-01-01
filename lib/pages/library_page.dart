@@ -241,6 +241,7 @@ class _LibraryPageState extends State<LibraryPage>
                       itemBuilder: (context, i) {
                         final book = shown[i];
                         return ZikrListRow(
+                          favoriteSource: FavoriteSource.library,
                           item: UniversalData(book.uid, book.title, 1),
                           // Several books share near-identical titles -
                           // translations of the same work, mostly - so the

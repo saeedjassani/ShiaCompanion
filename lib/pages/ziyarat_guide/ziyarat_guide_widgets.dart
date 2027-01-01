@@ -133,6 +133,7 @@ class GuideZiyaratList extends StatelessWidget {
         final ref = shown[i];
         final item = UniversalData(ref.uid, items[ref.uid].toString(), 0);
         return ZikrListRow(
+          favoriteSource: FavoriteSource.ziyaratGuide,
           item: item,
           title: ref.label,
           subtitle: ref.note,
@@ -162,6 +163,7 @@ class ZikrRefRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final item = UniversalData(ref.uid, items[ref.uid].toString(), 0);
     return ZikrListRow(
+      favoriteSource: FavoriteSource.ziyaratGuide,
       item: item,
       title: ref.label,
       subtitle: ref.note,

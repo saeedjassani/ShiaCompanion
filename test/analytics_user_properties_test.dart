@@ -9,6 +9,7 @@ import 'package:shia_companion/services/analytics_user_properties.dart';
 import 'package:shia_companion/services/event_notification_service.dart';
 import 'package:shia_companion/services/zikr_reminder_service.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
+import 'package:shia_companion/widgets/zikr_auto_scroll.dart';
 import 'package:shia_companion/widgets/zikr_reading_preferences.dart';
 
 import 'ui/firebase_test_doubles.dart';
@@ -189,6 +190,46 @@ void main() {
     expect(analytics.events.first['search_term'], 'dua xyz');
     expect(AnalyticsService.resultCountRange(5), '1-5');
     expect(AnalyticsService.resultCountRange(21), '21+');
+  });
+
+  test('the counter reports the zikr, and how far it was counted', () async {
+    await AnalyticsService.zikrCounterShown('E157|A4');
+    await AnalyticsService.zikrCounterUsed('E157|A4', count: 34);
+    expect(analytics.events, [
+      {'feature': 'zikr_counter_shown', 'zikr_uid': 'A4'},
+      {'feature': 'zikr_counter_used', 'zikr_uid': 'A4', 'counted': '33-99'},
+    ]);
+    expect(
+      [1, 2, 3, 9, 10, 32, 33, 99, 100].map(AnalyticsService.countedRange),
+      ['1-2', '1-2', '3-9', '3-9', '10-32', '10-32', '33-99', '33-99', '100+'],
+    );
+  });
+
+  test(
+    'auto-scroll reports the zikr and the control that started it',
+    () async {
+      final autoScroll = ZikrAutoScrollController();
+      addTearDown(autoScroll.dispose);
+      autoScroll.start(zikrUid: 'A40', source: 'tools');
+      await pumpEventQueue();
+      expect(analytics.events.single, {
+        'feature': 'zikr_auto_scroll_started',
+        'speed': '4',
+        'zikr_uid': 'A40',
+        'source': 'tools',
+      });
+    },
+  );
+
+  test('favorites are counted in ranges', () {
+    expect([0, 1, 5, 6, 20, 21].map(AnalyticsUserProperties.favoritesRange), [
+      '0',
+      '1-5',
+      '1-5',
+      '6-20',
+      '6-20',
+      '21+',
+    ]);
   });
 
   test('a tapped notification is told apart by what it was for', () {

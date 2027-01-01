@@ -246,7 +246,10 @@ class _FavoriteRow extends StatelessWidget {
       leading: editing
           ? RowRemoveButton(
               label: context.l10n.favoritesRemove(item.displayTitle),
-              onPressed: () => FavoritesManager.instance.toggleFavorite(item),
+              onPressed: () => FavoritesManager.instance.toggleFavorite(
+                item,
+                source: FavoriteSource.favorites,
+              ),
             )
           : OutlineIcon(
               OutlineGlyph.heart,

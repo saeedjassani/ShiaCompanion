@@ -24,6 +24,7 @@ import '../../widgets/page_chrome.dart';
 import 'go_to_verse_sheet.dart';
 import 'listen_and_follow_sheet.dart';
 import 'quran_collections_tab.dart';
+import 'quran_circles_page.dart';
 import 'quran_navigation.dart';
 import '../../data/quran_sajdah_verses.dart';
 import 'recent_recitations_page.dart';
@@ -183,7 +184,12 @@ class _QuranPageState extends State<QuranPage>
         const SliverToBoxAdapter(child: _MyReadingPortNotice()),
         SliverPadding(
           padding: gutter.copyWith(top: 10),
-          sliver: const SliverToBoxAdapter(child: SharedKhatmEntryCard()),
+          // What is read with others: one card, a row each.
+          sliver: const SliverToBoxAdapter(
+            child: CardList(
+              children: [SharedKhatmEntryRow(), QuranCircleEntryRow()],
+            ),
+          ),
         ),
         const SliverToBoxAdapter(child: _TrackingHint()),
         SliverPadding(
@@ -846,7 +852,10 @@ class _SurahList extends StatelessWidget {
                   ),
                   child: SurahArabicName(surah.arabicName),
                 ),
-              FavoriteHeartButton(favorite: itemData),
+              FavoriteHeartButton(
+                favorite: itemData,
+                source: FavoriteSource.quran,
+              ),
             ],
           ),
           onTap: () => onOpen(VerseKey(surah.number)),

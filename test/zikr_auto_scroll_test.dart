@@ -31,7 +31,7 @@ void main() {
       expect(c.active, isFalse);
       expect(c.running, isFalse);
 
-      c.start();
+      c.start(zikrUid: 'A40', source: 'tools');
       expect(c.running, isTrue);
       c.togglePause();
       expect(c.active, isTrue);
@@ -66,7 +66,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(controller.offset, 0);
 
-      autoScroll.start();
+      autoScroll.start(zikrUid: 'A40', source: 'tools');
       await _advance(tester, const Duration(seconds: 2));
       final moved = controller.offset;
       expect(moved, greaterThan(0));
@@ -79,7 +79,7 @@ void main() {
     testWidgets('holds while a finger is on the text', (tester) async {
       final autoScroll = ZikrAutoScrollController();
       await _pumpViewer(tester, autoScroll);
-      autoScroll.start();
+      autoScroll.start(zikrUid: 'A40', source: 'tools');
       final controller = _listController(tester);
       await _advance(tester, const Duration(seconds: 1));
 
@@ -97,7 +97,7 @@ void main() {
     testWidgets('pauses at the end of the text', (tester) async {
       final autoScroll = ZikrAutoScrollController();
       await _pumpViewer(tester, autoScroll);
-      autoScroll.start();
+      autoScroll.start(zikrUid: 'A40', source: 'tools');
       final controller = _listController(tester);
       controller.jumpTo(controller.position.maxScrollExtent - 5);
       await tester.pump();

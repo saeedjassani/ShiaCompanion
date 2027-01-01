@@ -52,6 +52,18 @@
   new entry; the stores' privacy forms; a try on two phones. After touching
   its rules or what it writes, run the tests in `scripts/firestore_rules`.
 
+- **Quran Circle: server live, app not released.** One person recites and everyone
+  else's page follows the verse, from a link; no sign-in; the host can pass the
+  turn; open to everyone (owner, 2026-12-31). Read `docs/QURAN_CIRCLE.md`
+  first. Its server is a Cloudflare Worker of its own (`cloudflare/circles/`),
+  not Firebase, so that it can never run up a bill (owner, 2026-12-31). It is
+  deployed at `circles.shiacompanion.app` (2026-12-31). Left, in this order: a
+  try on two phones and a browser; the web app with or before the store
+  releases (Ramazan is about 8 Feb 2027); a What's new entry; the stores'
+  privacy forms. Its name stays Halqa-e-Quran in Urdu and Roman Urdu
+  (owner, 2026-12-31; not Mehfil or Quran Khaani). After touching the server or
+  what the app sends it, run the tests in `cloudflare/circles`.
+
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
   in Firestore, edited in the admin *Centers Directory*). Following a center
@@ -188,6 +200,15 @@
     Y9:11-13 reads as one person where the Arabic speaks of the Imams;
   - the merits' place of revelation for Al-Hajj, Ar-Rahman (both say Makki)
     and An-Nas (Madani) differs from the usual print, but sources disagree.
+
+- **Reader controls: decide at the end of January 2027 (owner, 2026-12-31).**
+  Whether Auto-scroll should take Counter's place on zikrs too; few know it
+  exists. Over the Quran it has a button already, Bookmark not being there.
+  Run `python3 -I scripts/usage_report.py`, then again with the `--versions`
+  it names (docs/analytics.md, "Reading the numbers"): who counts rather than tries the counter, and on which zikrs.
+  `counted` (event) and `favorites_count` (user) are registered in GA4 since
+  2026-12-31. Turned down: a heart in the top bar (no room for
+  the title), a setting to choose the buttons, a bigger largest Arabic size.
 
 - **Synced-data managers: one read per launch left on the table, on
   purpose.** Bookmarks, saved verses and verse notes now replay their queue in

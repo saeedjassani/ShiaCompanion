@@ -12,6 +12,7 @@
 | `internal-testing.yml` | manual only | Builds any branch, commit or PR and uploads it to TestFlight and/or the Play internal testing track, or the Wear OS app to Play's Wear OS internal track. Never submits anything for review. |
 | `android-widgets.yml` | PRs and pushes touching the Android home-screen widgets, manual | Robolectric renders and places every widget on SDK 24-36, then an emulator per API level (24, 26 and 28-36) hosts each one in a real `AppWidgetHost`. See "Android home-screen widgets" below |
 | `wear.yml` | PRs and pushes touching the Wear OS app, manual | Tests, lint, screenshots and an unsigned release build of `android/wear`. Uploads nothing; see `docs/WEAR_OS.md` |
+| `circles.yml` | PRs and pushes touching `cloudflare/circles` | Tests the Quran Circle server as Cloudflare runs it. Deploys nothing; `web-release.yml` does |
 | `rules-deployed.yml` | push to `master`, PRs touching the rules, daily, manual | Fails when the live Firestore rules differ from `firestore.rules`. Read-only, never deploys. |
 
 `ci.yml` runs analysis and tests first, on Ubuntu, and only starts the slow

@@ -302,6 +302,7 @@ class PrayerGuideZikrRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final englishTitle = items[uid]?.toString() ?? uid;
     return ZikrListRow(
+      favoriteSource: FavoriteSource.prayerGuide,
       item: UniversalData(uid, englishTitle, 0),
       title: title,
       subtitle: subtitle,
