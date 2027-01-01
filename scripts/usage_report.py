@@ -5,7 +5,7 @@ Read-only. Needs scripts/serviceAccountKey.json (not in git) and the openssl
 command; nothing to install. What each event means is in docs/analytics.md.
 
 Usage: python3 -I scripts/usage_report.py [--days 30] [--end 2027-01-25]
-           [--versions 4.6.0,4.6.1] [--infer] [--key PATH]
+           [--versions 5.0.0,5.0.1] [--infer] [--key PATH]
 
 --end defaults to yesterday: GA4 is still adding to today. Android and iOS
 only, as CI and link checkers are among the web's users.

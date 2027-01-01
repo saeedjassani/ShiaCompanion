@@ -9,7 +9,10 @@ import 'shia_colors.dart';
 /// [ShiaColors].
 ///
 /// [fontFamily], when given, is the font for all text that doesn't name its
-/// own (Arabic does): the Urdu font while the app shows Urdu.
+/// own (Arabic does): the Urdu font while the app shows Urdu. With
+/// [systemFontFirst] it draws only the letters the system font lacks: under
+/// English menus its space, less than half as wide as theirs, would run the
+/// words together.
 ///
 /// The [ColorScheme] is spelled out role by role rather than generated with
 /// `ColorScheme.fromSeed`: a brown seed gives every surface a pink cast,
@@ -19,15 +22,20 @@ import 'shia_colors.dart';
 ThemeData buildAppTheme(
   Brightness brightness, {
   String? fontFamily,
+  bool systemFontFirst = false,
   AppPalette palette = AppPalette.brown,
 }) {
   final c = palette.colors(brightness);
   final scheme = _colorScheme(brightness, palette);
-  final fontFamilyFallback = kIsWeb
+  var fontFamilyFallback = kIsWeb
       ? const ['Roboto', 'Scheherazade']
       : fontFamily == null
       ? null
       : [_systemFontFamily];
+  if (fontFamily != null && systemFontFirst) {
+    fontFamilyFallback = [fontFamily, if (kIsWeb) 'Scheherazade'];
+    fontFamily = kIsWeb ? 'Roboto' : _systemFontFamily;
+  }
   // For the component styles below, which don't come from the text theme.
   TextStyle withFont(TextStyle style) => fontFamily == null
       ? style
@@ -103,6 +111,17 @@ ThemeData buildAppTheme(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       titleTextStyle: withFont(ShiaText.sectionTitle.copyWith(color: c.text)),
       contentTextStyle: withFont(ShiaText.body.copyWith(color: c.textMuted)),
+    ),
+    timePickerTheme: TimePickerThemeData(
+      dayPeriodColor: WidgetStateColor.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? c.accent
+            : Colors.transparent,
+      ),
+      dayPeriodTextColor: WidgetStateColor.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? c.onAccent : c.textMuted,
+      ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.surface,

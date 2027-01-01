@@ -205,11 +205,14 @@ class _AamaalActsCardState extends State<AamaalActsCard> {
               titleStyle: ShiaText.body.copyWith(fontWeight: FontWeight.w600),
               trailing: Padding(
                 padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
-                child: OutlineIcon(
-                  OutlineGlyph.chevronDown,
-                  size: 18,
-                  color: colors.accent,
-                  strokeWidth: 2.2,
+                child: RotatedBox(
+                  quarterTurns: _open ? 2 : 0,
+                  child: OutlineIcon(
+                    OutlineGlyph.chevronDown,
+                    size: 18,
+                    color: colors.accent,
+                    strokeWidth: 2.2,
+                  ),
                 ),
               ),
               onTap: () => setState(() => _open = !_open),

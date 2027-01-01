@@ -279,6 +279,7 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
       }
       return;
     }
+    if (zikrUid == null && PlaylistDetailPage.isShowing(id)) return;
     await navigator.push(
       MaterialPageRoute(
         builder: (_) => zikrUid == null
@@ -512,7 +513,10 @@ class _CapsuleBody extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(child: summary),
           IconButton(
-            icon: Icon(Icons.skip_next_rounded, color: colors.accent),
+            icon: Icon(
+              Icons.skip_next_rounded,
+              color: player.hasNext ? colors.accent : colors.chevron,
+            ),
             tooltip: l10n.commonNext,
             onPressed: player.hasNext ? audio.next : null,
           ),
@@ -557,7 +561,7 @@ class _CapsuleBody extends StatelessWidget {
                 tooltip: l10n.commonPrevious,
                 onPressed: audio.previous,
               ),
-              const _SpeedButton(),
+              const NowPlayingSpeedButton(),
               const Spacer(),
               TextButton.icon(
                 onPressed: onOpenPlaylist,
@@ -682,7 +686,10 @@ class _RingPlayButton extends StatelessWidget {
         final loading =
             state?.processingState == ProcessingState.loading ||
             state?.processingState == ProcessingState.buffering;
-        final playing = state?.playing ?? false;
+        // A player that has reached the end still reports `playing`.
+        final playing =
+            (state?.playing ?? false) &&
+            state?.processingState != ProcessingState.completed;
         return Tooltip(
           message: playing ? l10n.commonPause : l10n.commonPlay,
           excludeFromSemantics: true,
@@ -830,8 +837,16 @@ class _SeekBarState extends State<_SeekBar> {
 
 /// The playing speed ("1×"), which opens the speed picker. Shared with the
 /// zikr page's player ([AudioPlaybackSpeed]).
-class _SpeedButton extends StatelessWidget {
-  const _SpeedButton();
+@visibleForTesting
+class NowPlayingSpeedButton extends StatelessWidget {
+  const NowPlayingSpeedButton({super.key});
+
+  /// The capsule is mounted above the navigator, so the picker opens from
+  /// the navigator's own context: from this one it has nowhere to open.
+  static void _pick() {
+    final context = appNavigatorKey.currentState?.context;
+    if (context != null) unawaited(AudioPlaybackSpeed.pick(context));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -849,9 +864,9 @@ class _SpeedButton extends StatelessWidget {
             button: true,
             label: '${l10n.audioPlaybackSpeed}: $text',
             excludeSemantics: true,
-            onTap: () => AudioPlaybackSpeed.pick(context),
+            onTap: _pick,
             child: TextButton(
-              onPressed: () => AudioPlaybackSpeed.pick(context),
+              onPressed: _pick,
               style: TextButton.styleFrom(
                 minimumSize: const Size(48, 48),
                 padding: const EdgeInsets.symmetric(horizontal: 8),

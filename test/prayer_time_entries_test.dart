@@ -21,6 +21,20 @@ void main() {
     expect(dateTimeForTime24(date, '05:30:00'), isNull);
   });
 
+  test("Asr is when a shadow has grown by its object's length, not twice", () {
+    final asr = buildExtendedPrayerTimeEntries(
+      prayerTime: getPrayerTimeObject(),
+      date: meccaDate,
+      latitude: 21.4225,
+      longitude: 39.8262,
+      timeZone: 3,
+    ).singleWhere((entry) => entry.name == 'Asr');
+    // The sun is all but overhead at noon there in June, so a shadow is as
+    // long as its object with the sun near 45 degrees up: about 3:40 pm. By
+    // the Hanafi rule it is 5 pm.
+    expect(asr.time, matches(r'^03:(3|4)\d pm$'));
+  });
+
   test('formatPrayerDateTime12 formats noon, midnight, and afternoon times',
       () {
     expect(formatPrayerDateTime12(DateTime(2024, 1, 1, 0, 5)), '12:05 am');

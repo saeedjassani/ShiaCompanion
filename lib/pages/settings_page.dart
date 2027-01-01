@@ -62,7 +62,16 @@ import '../widgets/app_toast.dart';
 /// date; signed out, "Maybe later" shrinks it to one row for good), then Appearance, Prayer times, Notifications, Reading, Offline
 /// audio and Support as card lists of rows, each showing its current value.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, this.profile, this.checkBackup});
+  const SettingsPage({
+    super.key,
+    this.profile,
+    this.checkBackup,
+    this.toSignIn = false,
+  });
+
+  /// Opened by a Sign in button: the sign-in card shows even if the reader
+  /// once chose "Maybe later".
+  final bool toSignIn;
 
   /// Who is signed in; read from the signed-in Firebase user when null.
   final AccountProfile? profile;
@@ -84,7 +93,7 @@ class _SettingsPageState extends State<SettingsPage> {
   SignInProvider? _signingIn;
 
   /// The sign-in card was opened again from its collapsed row this visit.
-  bool _signInExpanded = false;
+  late bool _signInExpanded = widget.toSignIn;
 
   bool get _signInCollapsed =>
       !_signInExpanded &&
@@ -177,8 +186,9 @@ class _SettingsPageState extends State<SettingsPage> {
         (currentUser == null ? null : AccountProfile.of(currentUser, l10n));
     final gutter = pageGutter(context, maxWidth: widePageWidth);
 
-    // Account and the settings people come for first on the left, the
-    // rest on the right, once a desktop has room for both.
+    // Account and the settings people come for first on the left, each
+    // group after them under the shorter column, once a desktop has room
+    // for both.
     return LargeTitlePage(
       title: l10n.actionSettings,
       maxWidth: widePageWidth,
@@ -272,6 +282,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ],
                 ),
+              ],
+              floating: [
                 _SettingsGroup(
                   label: l10n.settingsSectionPrayerTimes,
                   rows: [
@@ -364,8 +376,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                   ],
                 ),
-              ],
-              end: [
                 if (!kIsWeb)
                   _SettingsGroup(
                     label: l10n.settingsSectionNotifications,

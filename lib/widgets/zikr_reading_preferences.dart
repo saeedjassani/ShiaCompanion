@@ -69,6 +69,21 @@ Future<void> migrateZikrFocusModePreference() async {
   await SP.prefs.remove(legacyShowZikrProgressKey);
 }
 
+/// Reads the saved reading settings into the globals the reader draws from.
+/// Called wherever the app can open: on Home, and on a page opened straight
+/// from a web link. [SP] must be initialized.
+Future<void> restoreReadingPreferences() async {
+  await migrateZikrFocusModePreference();
+  arabicFontSize = SP.prefs.getDouble('ara_font_size') ?? arabicFontSize;
+  englishFontSize = SP.prefs.getDouble('eng_font_size') ?? englishFontSize;
+  showTranslation = SP.prefs.getBool('showTranslation') ?? showTranslation;
+  showTransliteration =
+      SP.prefs.getBool('showTransliteration') ?? showTransliteration;
+  showArabicAsParagraph =
+      SP.prefs.getBool('showArabicAsParagraph') ?? showArabicAsParagraph;
+  arabicFont = await FontPreferences.getSelectedFont() ?? 'Qalam';
+}
+
 /// One of the reader's on/off settings: where it is stored, its default,
 /// the global the reader reads it through (if any), and the analytics event
 /// a change is counted as. Shared by the Text & reading sheet and Settings,

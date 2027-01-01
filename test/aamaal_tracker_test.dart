@@ -210,6 +210,34 @@ void main() {
       expect(key(at(date, 2)), key(at(eve, 21)));
     });
 
+    test("a month's last day is its 30th, or its 29th when it has no more", () {
+      final lasts = {
+        for (final plan in plans.occasions)
+          if (plan.when.length == 2 &&
+              plan.when.every((p) => p.endsWith('-29') || p.endsWith('-30')))
+            plan,
+      };
+      expect(lasts, hasLength(5));
+      for (final plan in lasts) {
+        final month = int.parse(
+          plan.when.first.replaceFirst('N', '').split('-').first,
+        );
+        var last = civil(month, 25);
+        for (var next = last; ;) {
+          next = DateTime(next.year, next.month, next.day + 1);
+          if (hijriForCivilDate(next).hMonth != month) break;
+          last = next;
+        }
+        // From the 25th, so that both the 29th and the 30th are ahead.
+        final now = at(civil(month, 25), 12);
+        final next = upcomingAamaalOccasions(
+          plans,
+          now,
+        ).firstWhere((o) => o.plan.id == plan.id);
+        expect(next.date, last, reason: plan.id);
+      }
+    });
+
     test('what is coming up leaves out what is on, and is in order', () {
       final now = at(civil(9, 18), 21);
       final upcoming = upcomingAamaalOccasions(plans, now);
@@ -288,6 +316,20 @@ void main() {
         'sixty-unit-prayer',
         'daily-surahs-and-litanies-night',
       ]);
+    });
+
+    test("Ramazan's Quran stays open through the night", () {
+      final ramazan = month('ramazan');
+      final first = civil(9, 1);
+      final eve = DateTime(first.year, first.month, first.day - 1);
+      final day = aamaalPeriodDay(ramazan, first)!;
+      expect(ids(day.actsAt(at(first, 12))), contains('quran'));
+      expect(ids(day.actsAt(at(first, 21))), contains('quran'));
+      // One tick for the day and the night after it, so not before the first.
+      expect(
+        ids(aamaalPeriodDay(ramazan, eve)!.actsAt(at(eve, 21))),
+        isNot(contains('quran')),
+      );
     });
 
     test('a fast can be ticked until midnight, and not at suhoor', () {

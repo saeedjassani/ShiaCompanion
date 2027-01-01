@@ -38,6 +38,7 @@ class AzanPlayingBanner extends StatefulWidget {
 
 class _AzanPlayingBannerState extends State<AzanPlayingBanner> {
   Timer? _poll;
+  late final AppLifecycleListener _lifecycle;
   bool _playing = false;
   bool _paused = false;
   String? _prayerName;
@@ -45,13 +46,39 @@ class _AzanPlayingBannerState extends State<AzanPlayingBanner> {
   @override
   void initState() {
     super.initState();
+    // Only while the app is on screen: its process lives on long after, or is
+    // started by an alarm or a reboot with no screen at all.
+    _lifecycle = AppLifecycleListener(
+      onResume: _startPolling,
+      onShow: _startPolling,
+      onHide: _stopPolling,
+      onDetach: _stopPolling,
+    );
+    switch (SchedulerBinding.instance.lifecycleState) {
+      case null || AppLifecycleState.resumed || AppLifecycleState.inactive:
+        _startPolling();
+      case AppLifecycleState.hidden ||
+          AppLifecycleState.paused ||
+          AppLifecycleState.detached:
+        break;
+    }
+  }
+
+  void _startPolling() {
+    if (_poll != null) return;
     unawaited(_check());
     _poll = Timer.periodic(const Duration(seconds: 2), (_) => _check());
   }
 
+  void _stopPolling() {
+    _poll?.cancel();
+    _poll = null;
+  }
+
   @override
   void dispose() {
-    _poll?.cancel();
+    _lifecycle.dispose();
+    _stopPolling();
     AzanPlayingBanner.top.value = 0;
     super.dispose();
   }

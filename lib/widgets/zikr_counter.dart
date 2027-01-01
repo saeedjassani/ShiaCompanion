@@ -193,7 +193,7 @@ class _ZikrCounterState extends State<ZikrCounter> {
                                   enabled: count > 0,
                                   onTap: count > 0 ? widget.onDecrement : null,
                                   child: PillButton(
-                                    label: '−1',
+                                    label: minusOneLabel,
                                     height: 44,
                                     onPressed: count > 0
                                         ? widget.onDecrement

@@ -852,15 +852,15 @@
   "deleteAccountSignedIn": "Signed in successfully.",
   "deleteAccountSignedOut": "Signed out.",
   "deleteAccountConfirmTitle": "Delete account?",
-  "deleteAccountConfirmBody": "This permanently deletes your Shia Companion account and synced favorites.",
+  "deleteAccountConfirmBody": "This permanently deletes your Shia Companion account and everything backed up to it, such as your favorites, bookmarks, Quran progress and stats.",
   "deleteAccountDone": "Account deleted successfully.",
   "deleteAccountTitle": "Delete Account",
   "deleteAccountHeading": "Manage your Shia Companion account",
   "deleteAccountSignInPrompt": "Sign in to review and permanently delete the account tied to your synced favorites.",
   "deleteAccountWhatGetsDeleted": "What gets deleted",
   "deleteAccountItemSignIn": "Your Shia Companion account sign-in record.",
-  "deleteAccountItemFavorites": "Your synced favorites and qaza tracker stored for that account.",
-  "deleteAccountItemPreferences": "Your synced reading preferences — Hijri date adjustment and font choices.",
+  "deleteAccountItemFavorites": "Everything backed up to that account: favorites, bookmarks, Quran progress, saved verses, verse notes, stats, Aamaal Tracker and qaza tracker.",
+  "deleteAccountItemPreferences": "Your synced settings: Hijri date, fonts and text size, chosen reciters, prayer notifications and Home shortcuts.",
   "deleteAccountItemAnalytics": "Anonymous analytics or crash reports already collected may remain in aggregate form.",
   "deleteAccountCompleted": "Your account deletion request has completed.",
   "deleteAccountCompletedNote": "If you sign in again later, a brand new account will be created.",
@@ -1053,7 +1053,7 @@
   "trackStartFrom": "Start from",
   "trackStartAt": "Start at",
   "trackEditNote": "This Khatm moves on by itself as you read. Change this only to pick up somewhere else.",
-  "trackNewNote": "You can change these anytime from the Khatm's card.",
+  "trackNewNote": "You can change all but the name later, from the Khatm's card.",
   "trackMoreOptions": "More options",
   "@trackMoreOptions": {
     "description": "Link on the New Khatm sheet that shows its other options (read by surah or juz, count earlier verses)."
@@ -1148,8 +1148,8 @@
   "hijriMonth5": "Jumada Al-Awwal",
   "hijriMonth6": "Jumada Al-Thani",
   "hijriMonth7": "Rajab",
-  "hijriMonth8": "Sha'aban",
-  "hijriMonth9": "Ramadan",
+  "hijriMonth8": "Shaban",
+  "hijriMonth9": "Ramazan",
   "hijriMonth10": "Shawwal",
   "hijriMonth11": "Dhu Al-Qi'dah",
   "hijriMonth12": "Dhu Al-Hijjah",
@@ -1256,8 +1256,8 @@
   "readerEnglishSize": "English size",
   "readerArabicSmaller": "Smaller Arabic",
   "readerArabicBigger": "Bigger Arabic",
-  "readerEnglishSmaller": "Smaller English",
-  "readerEnglishBigger": "Bigger English",
+  "readerEnglishSmaller": "Smaller translation",
+  "readerEnglishBigger": "Bigger translation",
   "readerTransliteration": "Transliteration",
   "readerTranslation": "Translation",
   "readerTranslationUnavailable": "Not yet available in {language}",
@@ -1647,15 +1647,15 @@
   "menuCalendarPrayerTimes": "Calendar & Prayer Times",
   "menuFavorites": "Favorites",
   "menuTodaysRecitations": "Today's Recitations",
-  "menuTaqeebat": "Taqeebat e Namaz",
+  "menuTaqeebat": "Taqibaat of Namaz",
   "menuNamaz": "Namaz",
   "menuDuas": "Duas",
   "menuZiyarats": "Ziyarats",
   "menuSurahs": "Surahs",
   "menuAamaal": "Aamaal",
   "menuLibrary": "Library",
-  "menuMunajaat": "Munajaat",
-  "menuBaaqeyaat": "Baaqeyaat As Saalehaat",
+  "menuMunajaat": "Munajat",
+  "menuBaaqeyaat": "Baqiyat as-Salihat",
   "menuQiblaFinder": "Qibla Finder",
   "menuTasbeehCounter": "Tasbeeh Counter",
   "menuQazaTracker": "Qaza Tracker",
@@ -2231,6 +2231,34 @@
   "@whatsNew149ZiyaratGuide": {
     "description": "Release note (build 149): the Ziyarat Guide (menuZiyaratGuide), found in All features (homeAllFeatures). Its shrine plans' tombs and gates show what to recite there when tapped."
   },
+  "whatsNew149QuranCircle": "Quran Circle: recite the Quran with others, each on their own phone. One person recites, and everyone's page follows the verse. Invite them with a link; nobody needs to sign in.",
+  "@whatsNew149QuranCircle": {
+    "description": "Release note (build 149): Quran Circle (quranCircleTitle), on the Quran screen and in All features."
+  },
+  "whatsNew149SharedKhatm": "Khatm Together: share a Khatm with family or friends by link. Each person takes a juz, and everyone sees what has been read. Find it in All features.",
+  "@whatsNew149SharedKhatm": {
+    "description": "Release note (build 149): Khatm Together (sharedKhatmTitle), found in All features (homeAllFeatures)."
+  },
+  "whatsNew149RomanUrdu": "Shia Companion is now in Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz in Urdu written in English letters. Choose it in Settings › App language.",
+  "@whatsNew149RomanUrdu": {
+    "description": "Release note (build 149): Roman Urdu as an app language, chosen in Settings › App language (settingsAppLanguage)."
+  },
+  "whatsNew149AutoScroll": "Auto-scroll is now a button on the page while you read a surah or juz.",
+  "@whatsNew149AutoScroll": {
+    "description": "Release note (build 149): the Auto-scroll button (readerAutoScroll) is now on surah and juz pages, no longer only in a menu."
+  },
+  "whatsNew149Asr": "Asr times are earlier than before, to match the Jafari method.",
+  "@whatsNew149Asr": {
+    "description": "Release note (build 149): the Asr prayer time was computed by the Hanafi rule (two shadow lengths) and now by the one-shadow rule Jafari timetables use, which is earlier."
+  },
+  "whatsNew149Recitations": "Recitations for 58 more duas, ziyarats and namaz, among them several of the fifteen Munajat.",
+  "@whatsNew149Recitations": {
+    "description": "Release note (build 149): audio recitations added. The fifteen Munajat are the fifteen whispered prayers of Imam Zayn al-Abidin."
+  },
+  "whatsNew149Content": "Nad-e-Ali Kabir added, the merits of many more duas and surahs in Arabic, and corrections to the Arabic text of many duas, among them the fifteen Munajat.",
+  "@whatsNew149Content": {
+    "description": "Release note (build 149): content added and corrected."
+  },
   "pickerChooseZikr": "Choose a zikr",
   "pickerSearchZikrHint": "Search zikr, dua, ziyarat...",
   "todaysNone": "No recitations configured.",
@@ -2319,7 +2347,7 @@
   },
   "menuBaaqeyaatShort": "Baqiyat",
   "@menuBaaqeyaatShort": {
-    "description": "Short name of Baaqeyaat As Saalehaat, for a Home or All features tile."
+    "description": "Short name of Baqiyat as-Salihat, for a Home or All features tile."
   },
   "menuQazaShort": "Qaza",
   "@menuQazaShort": {
@@ -5254,8 +5282,8 @@
     "description": "A burial's Hijri year of death, beside the name.",
     "placeholders": {
       "year": {
-        "type": "int",
-        "format": "decimalPattern"
+        "type": "String",
+        "example": "1281"
       }
     }
   },
@@ -6150,7 +6178,7 @@
   },
   "sharedKhatmTitle": "Khatm Together",
   "@sharedKhatmTitle": {
-    "description": "Name of the feature: a khatm (full reading of the Quran) several people read together, each taking a juz. Title of its page, its tile in All features and its row on the Quran screen."
+    "description": "Name of the feature: a khatm (full reading of the Quran) several people read together, each taking a juz. Title of its page and its tile in All features."
   },
   "sharedKhatmIntro": "Read the whole Quran with family or friends, each person taking a juz.",
   "@sharedKhatmIntro": {
@@ -6700,6 +6728,14 @@
     "description": "Under quranCircleGoneTitle."
   },
   "quranCircleShareInvite": "Follow the recitation here, in the latest Shia Companion app or any browser:",
+  "readerTranslationSize": "Translation size",
+  "readerArabicParagraphHintTranslation": "Turn off Translation above to use this",
+  "@readerArabicParagraphHintTranslation": {
+    "description": "As readerArabicParagraphHint, where there is no Transliteration switch: only the Translation one (readerTranslation) is above."
+  },
+  "@readerTranslationSize": {
+    "description": "Row in the reader's text sheet that sets the size of the translation, shown in place of readerEnglishSize when the translation is not English."
+  },
   "@quranCircleShareInvite": {
     "description": "Last line of the message that invites people to a circle, just before its link."
   }

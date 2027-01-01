@@ -250,24 +250,71 @@ class _PlanPainter extends CustomPainter {
 }
 
 /// The plan of [plan] for [site], loaded from its asset: [builder] once it
-/// is in, a quiet placeholder until then, nothing if it can't be read.
-class _PlanLoader extends StatelessWidget {
-  const _PlanLoader({required this.plan, required this.builder});
+/// is in, a quiet placeholder until then. If it can't be read: nothing, or
+/// with [isPage] the way back and a Retry.
+class _PlanLoader extends StatefulWidget {
+  const _PlanLoader({
+    required this.plan,
+    required this.builder,
+    this.isPage = false,
+  });
 
   final GuidePlan plan;
+  final bool isPage;
   final Widget Function(BuildContext, ShrinePlan) builder;
+
+  @override
+  State<_PlanLoader> createState() => _PlanLoaderState();
+}
+
+class _PlanLoaderState extends State<_PlanLoader> {
+  late Future<ShrinePlan?> _drawing = _load();
+
+  Future<ShrinePlan?> _load() => ZiyaratGuideRepository.loadPlan(widget.plan);
+
+  @override
+  void didUpdateWidget(_PlanLoader oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.plan.id != widget.plan.id) _drawing = _load();
+  }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<ShrinePlan?>(
-      future: ZiyaratGuideRepository.loadPlan(plan),
+      future: _drawing,
       builder: (context, snapshot) {
         final drawing = snapshot.data;
-        if (drawing != null) return builder(context, drawing);
-        if (snapshot.connectionState == ConnectionState.done) {
-          return const SizedBox.shrink();
+        if (drawing != null) return widget.builder(context, drawing);
+        final failed = snapshot.connectionState == ConnectionState.done;
+        if (!widget.isPage) {
+          return failed
+              ? const SizedBox.shrink()
+              : ColoredBox(color: ShiaColors.of(context).well);
         }
-        return ColoredBox(color: ShiaColors.of(context).well);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const PageBackButton(),
+                if (failed)
+                  Expanded(
+                    child: Center(
+                      child: EmptyStateCard(
+                        glyph: OutlineGlyph.cloud,
+                        title: context.l10n.commonNetworkError,
+                        actionLabel: context.l10n.commonRetry,
+                        onAction: () => setState(() {
+                          _drawing = _load();
+                        }),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
@@ -416,6 +463,7 @@ class _ShrinePlanPageState extends State<ShrinePlanPage> {
       if (_me != null) _view.currentState?.showPoint(_me!);
       return;
     }
+    if (_locating) return;
     setState(() => _locating = true);
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
@@ -431,6 +479,7 @@ class _ShrinePlanPageState extends State<ShrinePlanPage> {
         showToast(l10n.ziyaratGuideMapNoLocation);
         return;
       }
+      if (!mounted) return;
       AnalyticsService.feature(
         'ziyarat_guide_plan_locate',
         parameters: {'plan': widget.plan.id},
@@ -470,6 +519,9 @@ class _ShrinePlanPageState extends State<ShrinePlanPage> {
               }
             },
             onError: (Object error) {
+              // Let go of, so the button can try again.
+              unawaited(_positions?.cancel());
+              _positions = null;
               if (!mounted) return;
               setState(() => _locating = false);
               showToast(l10n.ziyaratGuideMapNoLocation);
@@ -505,6 +557,7 @@ class _ShrinePlanPageState extends State<ShrinePlanPage> {
       backgroundColor: colors.ground,
       body: _PlanLoader(
         plan: widget.plan,
+        isPage: true,
         builder: (context, drawing) => Stack(
           children: [
             Positioned.fill(
@@ -1461,7 +1514,7 @@ class _NorthAndQibla extends StatelessWidget {
     return Semantics(
       label: l10n.qiblaBearingFromNorth(
         l10n.qiblaPageTitle,
-        '${qibla.round()}°',
+        '${localizeDigits('${qibla.round()}')}°',
       ),
       excludeSemantics: true,
       child: Container(
@@ -1722,7 +1775,7 @@ class _FeatureCard extends StatelessWidget {
         decoration: _cardDecoration(colors),
         clipBehavior: Clip.antiAlias,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -1777,7 +1830,7 @@ class _FeatureCard extends StatelessWidget {
               ),
               if (note != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8, right: 8),
+                  padding: const EdgeInsetsDirectional.only(top: 8, end: 8),
                   child: Text(
                     note,
                     style: ShiaText.secondary.copyWith(color: colors.text),
@@ -1786,7 +1839,7 @@ class _FeatureCard extends StatelessWidget {
               if (refs.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: CardList(
                     children: [
                       for (var i = 0; i < refs.length; i++)

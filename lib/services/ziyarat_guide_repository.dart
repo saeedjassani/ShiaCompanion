@@ -10,7 +10,14 @@ import '../models/ziyarat_guide.dart';
 const String ziyaratGuideAssetPath = 'assets/ziyarat_guide.json';
 
 /// The languages `assets/ziyarat_guide_i18n/` translates the guide into.
-const Set<String> ziyaratGuideLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
+const Set<String> ziyaratGuideLanguages = {
+  'ar',
+  'ur',
+  'ur_Latn',
+  'fa',
+  'gu',
+  'fr',
+};
 
 String ziyaratGuideTranslationPath(String languageCode) =>
     'assets/ziyarat_guide_i18n/$languageCode.json';
@@ -27,7 +34,13 @@ class ZiyaratGuideRepository {
   /// The drawing of [plan], or null when its asset is missing or broken.
   static Future<ShrinePlan?> loadPlan(GuidePlan plan, {AssetBundle? bundle}) {
     if (bundle != null) return _loadPlan(plan.assetPath, bundle);
-    return _plans[plan.id] ??= _loadPlan(plan.assetPath, rootBundle);
+    return _plans[plan.id] ??= _loadPlan(plan.assetPath, rootBundle).then((
+      drawing,
+    ) {
+      // Not kept, so Retry reads it again.
+      if (drawing == null) _plans.remove(plan.id)?.ignore();
+      return drawing;
+    });
   }
 
   static Future<ShrinePlan?> _loadPlan(String path, AssetBundle bundle) async {

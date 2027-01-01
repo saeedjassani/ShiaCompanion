@@ -613,6 +613,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     // out - [dispose] calls this too.
     if (_completedTabs.length > completedBefore && !_isDisposing) {
       _markNeedsRebuild();
+      _maybeMarkQuranEndReached();
     }
     if (_recitedTabs.length == recitedBefore) return;
 
@@ -766,7 +767,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// they count only as fast as they could have been read.
   void _maybeMarkQuranEndReached() {
     if (_hasMarkedQuranEnd || !_isQuran || !mounted) return;
-    if (_readingProgress.value < _quranEndProgress) {
+    // A page the reader has seen all of is at its end wherever it is scrolled
+    // to: a short surah all but fits, and is called Completed unscrolled.
+    if (_readingProgress.value < _quranEndProgress &&
+        !_completedTabs.contains(_dwellTab)) {
       _quranEndTimer?.cancel();
       _quranEndTimer = null;
       return;
@@ -1027,6 +1031,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final previous = _playingVerse;
     if (previous != null && verse != null && verse != previous) {
       _countRecitedInCircle(previous, verse);
+      // A scroll from before the verse moved says nothing about where the
+      // reciter is now.
+      _circleScrollTimer?.cancel();
+      _circlePosition = null;
     }
     setState(() => _playingVerse = mine);
   }
@@ -1139,7 +1147,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// Listen. On a Quran page it recites the whole surah (or juz) verse by
   /// verse, unless the reader chose the surah's recording instead; tapped
   /// again while this page is being recited, it offers the choice of
-  /// reciter.
+  /// reciter, or pauses where there is only one.
   void _listen(List<ZikrAudioTrack> tracks) {
     if (!_isQuran) {
       _openAudioPlayer();
@@ -1148,7 +1156,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     if (_playingVerse != null || _showAudioPlayer) {
       if (tracks.isNotEmpty) {
         unawaited(_chooseQuranReciter(tracks));
-      } else if (!PlaylistAudioService.instance.isPlaying) {
+      } else {
+        // A juz has no other reciter to offer: Listen pauses and resumes.
         unawaited(PlaylistAudioService.instance.togglePlay());
       }
       return;
@@ -1501,6 +1510,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       routeObserver.unsubscribe(this);
     }
     _counterOffset.dispose();
+    _untranslated.dispose();
     _lifecycle.dispose();
     _sendCounted();
     _showCounter.dispose();
@@ -1697,6 +1707,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         parameters: {'zikr_uid': widget.item.getUId()},
       ),
     );
+    // The player takes the place of the auto-scroll controls, which would
+    // leave the page moving with nothing to stop it by.
+    _autoScroll.stop();
     setState(() => _showAudioPlayer = true);
     // Reading down the page hides the chrome; opening the player has to
     // bring it back or the reader taps Listen and sees nothing happen. Always
@@ -2181,10 +2194,16 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
 
   /// Vertical space the tools capsule reserves, when it exists at all - its
   /// own height and its offset from the bottom, plus a small gap so the
-  /// counter panel does not sit flush against it.
+  /// counter panel does not sit flush against it - and the now-playing
+  /// capsule's above it, while that is up.
   double _counterBottomInset(BuildContext context, bool showActionBar) {
     if (!showActionBar) return 0;
-    return floatingBottomOffset(context) + ZikrActionBar.barHeight + 8;
+    return floatingBottomOffset(context) +
+        ZikrActionBar.barHeight +
+        8 +
+        (PlaylistAudioService.instance.visible.value
+            ? NowPlayingCapsule.contentClearance
+            : 0);
   }
 
   Future<void> _initializePageData() async {
@@ -2217,7 +2236,12 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       _documentTranslation = translation;
       _translationCheckedIn = language;
     });
+    _untranslated.value = _untranslatedZikr;
   }
+
+  /// [_untranslatedZikr], for the Text & reading sheet to follow as the
+  /// language is changed in it.
+  final ValueNotifier<UntranslatedZikr?> _untranslated = ValueNotifier(null);
 
   /// This zikr, when none of its verses has been translated into the
   /// reader's translation language, for the Text & reading sheet to say so -
@@ -3293,6 +3317,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         parameters: {'zikr_uid': widget.item.uid.split('|').last.trim()},
       ),
     );
+    _untranslated.value = _untranslatedZikr;
     unawaited(
       showReaderTextSheet(
         context,
@@ -3302,7 +3327,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         onStartSlideshow: _canStartSlideshow && _circle == null
             ? () => unawaited(_startSlideshow())
             : null,
-        untranslated: _untranslatedZikr,
+        untranslated: _untranslated,
       ),
     );
   }
@@ -3593,68 +3618,68 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
                               bottom: bottomOffset,
                               child: ValueListenableBuilder<bool>(
                                 valueListenable: _showCounter,
-                                builder: (context, counterVisible, _) =>
-                                    ZikrActionBar(
-                                      // Every verse of the Quran has its
-                                      // recitation, so a juz has Listen too.
-                                      hasAudio:
-                                          audioTracks.isNotEmpty || _isQuran,
-                                      // Reading Quran there is no place to mark:
-                                      // a recitation track resumes on its own,
-                                      // and keeping a verse is the per-verse
-                                      // menu's job.
-                                      showBookmark: !_isQuran,
-                                      canBookmark: hasAnyContent,
-                                      isBookmarked: _savedBookmark != null,
-                                      canShare: !_isSharingZikr,
-                                      isCounterVisible: counterVisible,
-                                      onBookmark: () => _toggleBookmark(
-                                        pageTitle: pageTitle,
-                                        tabContents: tabContents,
-                                        selectedTabIndex: selectedTabIndex,
-                                      ),
-                                      onShare: _shareFromActionBar,
-                                      onListen: () => _listen(audioTracks),
-                                      onListenLongPress:
-                                          _isQuran && audioTracks.isNotEmpty
-                                          ? () => unawaited(
-                                              _chooseQuranReciter(audioTracks),
-                                            )
-                                          : null,
-                                      onText: _openTextSheet,
-                                      onCounter: _toggleCounterFromActionBar,
-                                      // In Bookmark's place.
-                                      canAutoScroll: _isQuran
-                                          ? _canScroll
-                                          : null,
-                                      onAutoScroll: () =>
-                                          _startAutoScroll(source: 'tools'),
-                                      controls: _autoScroll.active
-                                          ? ZikrAutoScrollControls(
-                                              controller: _autoScroll,
-                                            )
-                                          : widget.circle?.buildBar(
-                                              context,
-                                              onText: _openTextSheet,
-                                            ),
-                                      player:
-                                          _showAudioPlayer &&
-                                              audioTracks.isNotEmpty
-                                          ? ZikrAudioPlayer(
-                                              tracks: audioTracks,
-                                              zikrUid: widget.item.getUId(),
-                                              zikrTitle: pageTitle,
-                                              onClose: _closeAudioPlayer,
-                                              onChooseReciter: _isQuran
-                                                  ? () => unawaited(
-                                                      _chooseQuranReciter(
-                                                        audioTracks,
-                                                      ),
-                                                    )
-                                                  : null,
-                                            )
-                                          : null,
-                                    ),
+                                builder: (context, counterVisible, _) => ZikrActionBar(
+                                  // Every verse of the Quran has its
+                                  // recitation, so a juz has Listen too.
+                                  hasAudio: audioTracks.isNotEmpty || _isQuran,
+                                  // Reading Quran there is no place to mark:
+                                  // a recitation track resumes on its own,
+                                  // and keeping a verse is the per-verse
+                                  // menu's job.
+                                  showBookmark: !_isQuran,
+                                  canBookmark: hasAnyContent,
+                                  isBookmarked: _savedBookmark != null,
+                                  canShare: !_isSharingZikr,
+                                  isCounterVisible: counterVisible,
+                                  onBookmark: () => _toggleBookmark(
+                                    pageTitle: pageTitle,
+                                    tabContents: tabContents,
+                                    selectedTabIndex: selectedTabIndex,
+                                  ),
+                                  onShare: _shareFromActionBar,
+                                  onListen: () => _listen(audioTracks),
+                                  onListenLongPress:
+                                      _isQuran && audioTracks.isNotEmpty
+                                      ? () => unawaited(
+                                          _chooseQuranReciter(audioTracks),
+                                        )
+                                      : null,
+                                  onText: _openTextSheet,
+                                  onCounter: _toggleCounterFromActionBar,
+                                  // In Bookmark's place.
+                                  canAutoScroll: _isQuran ? _canScroll : null,
+                                  onAutoScroll: () =>
+                                      _startAutoScroll(source: 'tools'),
+                                  controls: _autoScroll.active
+                                      ? ZikrAutoScrollControls(
+                                          controller: _autoScroll,
+                                        )
+                                      : widget.circle?.buildBar(
+                                          context,
+                                          onText: _openTextSheet,
+                                        ),
+                                  player:
+                                      _showAudioPlayer && audioTracks.isNotEmpty
+                                      ? ZikrAudioPlayer(
+                                          tracks: audioTracks,
+                                          partTitle: hasTabs
+                                              ? ZikrContentParser.tabHeaderLine(
+                                                  tabContents[selectedTabIndex],
+                                                )
+                                              : null,
+                                          zikrUid: widget.item.getUId(),
+                                          zikrTitle: pageTitle,
+                                          onClose: _closeAudioPlayer,
+                                          onChooseReciter: _isQuran
+                                              ? () => unawaited(
+                                                  _chooseQuranReciter(
+                                                    audioTracks,
+                                                  ),
+                                                )
+                                              : null,
+                                        )
+                                      : null,
+                                ),
                               ),
                             ),
                           ],

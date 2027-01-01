@@ -58,7 +58,9 @@ class _PrayerGuidePageState extends State<PrayerGuidePage> {
                 padding: pageGutter(context, maxWidth: widePageWidth),
                 sliver: SliverToBoxAdapter(
                   child: PrayerGuideLoadError(
-                    onRetry: () => setState(() => _guide = _load()),
+                    onRetry: () => setState(() {
+                      _guide = _load();
+                    }),
                   ),
                 ),
               )

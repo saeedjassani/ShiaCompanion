@@ -758,7 +758,9 @@ class _UsageDashboardPageState extends State<UsageDashboardPage> {
   }
 
   void _reload() {
-    setState(() => _snapshot = _load());
+    setState(() {
+      _snapshot = _load();
+    });
   }
 
   Future<UsageSnapshot> _load() {

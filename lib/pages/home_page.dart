@@ -43,7 +43,6 @@ import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
 import 'package:shia_companion/services/islamic_center_service.dart';
 import 'package:shia_companion/utils/deep_links.dart';
-import 'package:shia_companion/utils/font_preferences.dart';
 import 'package:shia_companion/utils/hadith_loader.dart';
 import 'package:shia_companion/utils/localized_hadith.dart';
 import 'package:shia_companion/utils/islamic_day.dart';
@@ -668,9 +667,10 @@ class _MyHomePageState extends State<MyHomePage>
     final Widget content;
     if (wide) {
       // Tablet and up, two columns: the prayer card (and the color card
-      // under it), Today and Continue on the left, Shortcuts on the right; the hadith and (on the web)
-      // Get the app each go under whichever column is shorter, so the two
-      // end level rather than one leaving a gap.
+      // under it), Today and Continue on the left, Shortcuts on the right;
+      // the tracker's card, the hadith and (on the web) Get the app each go
+      // under whichever column is shorter, so the two end level rather than
+      // one leaving a gap.
       content = Padding(
         padding: EdgeInsets.symmetric(horizontal: gutter),
         child: Column(
@@ -687,11 +687,10 @@ class _MyHomePageState extends State<MyHomePage>
                 colorCard,
                 centerCard,
                 today(horizontalPadding: 0, grid: true),
-                aamaal,
                 ContinueSection(topSpacing: gap, horizontalPadding: 0),
               ],
               end: [shortcuts],
-              floating: [hadithCard, getApp],
+              floating: [aamaal, hadithCard, getApp],
             ),
           ],
         ),
@@ -897,19 +896,10 @@ class _MyHomePageState extends State<MyHomePage>
 
   setupPreferences() async {
     await SP.init();
-    await migrateZikrFocusModePreference();
-    arabicFontSize = SP.prefs.getDouble('ara_font_size') ?? arabicFontSize;
-    englishFontSize = SP.prefs.getDouble('eng_font_size') ?? englishFontSize;
-
-    showTranslation = SP.prefs.getBool('showTranslation') ?? showTranslation;
-    showTransliteration =
-        SP.prefs.getBool('showTransliteration') ?? showTransliteration;
-    showArabicAsParagraph =
-        SP.prefs.getBool('showArabicAsParagraph') ?? showArabicAsParagraph;
+    await restoreReadingPreferences();
 
     restoreDayPreferences();
     LocationService.instance.restore();
-    arabicFont = await FontPreferences.getSelectedFont() ?? "Qalam";
 
     // Azan stays off until the user says otherwise. A fresh install writes no
     // per-prayer preference at all, which is also how a later launch still

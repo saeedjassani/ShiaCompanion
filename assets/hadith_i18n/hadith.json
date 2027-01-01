@@ -3,6 +3,7 @@
   "prophet": {
    "ar": "قال رسول الله (ص)",
    "ur": "رسول خدا (ص) نے فرمایا",
+   "ur_Latn": "Rasool-e-Khuda (s.a.w.a.) ne farmaya",
    "fa": "پیامبر اکرم (ص) فرمود",
    "gu": "રસૂલે ખુદા (સ.અ.વ.)એ ફરમાવ્યું",
    "fr": "Le Messager de Dieu (que Dieu prie sur lui et sur sa famille) a dit"
@@ -10,6 +11,7 @@
   "ali": {
    "ar": "قال أمير المؤمنين (ع)",
    "ur": "امیر المومنین (ع) نے فرمایا",
+   "ur_Latn": "Amir al-Mu'minin (a.s.) ne farmaya",
    "fa": "امیرالمؤمنین (ع) فرمود",
    "gu": "અમીરુલ મોઅમેનીન (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Émir des croyants (que la paix soit sur lui) a dit"
@@ -17,6 +19,7 @@
   "fatimah": {
    "ar": "قالت السيدة فاطمة الزهراء (ع)",
    "ur": "جناب سیدہ فاطمہ زہرا (س) نے فرمایا",
+   "ur_Latn": "Janab-e-Sayyida Fatimah Zahra (s.a.) ne farmaya",
    "fa": "حضرت فاطمه زهرا (س) فرمود",
    "gu": "જનાબે ફાતિમા ઝહરા (સ.અ.)એ ફરમાવ્યું",
    "fr": "Sayyidah Fâtimah az-Zahrâ’ (que la paix soit sur elle) a dit"
@@ -24,6 +27,7 @@
   "hasan": {
    "ar": "قال الإمام الحسن (ع)",
    "ur": "امام حسن (ع) نے فرمایا",
+   "ur_Latn": "Imam Hasan (a.s.) ne farmaya",
    "fa": "امام حسن مجتبی (ع) فرمود",
    "gu": "ઇમામ હસન (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Hasan (que la paix soit sur lui) a dit"
@@ -31,6 +35,7 @@
   "husayn": {
    "ar": "قال الإمام الحسين (ع)",
    "ur": "امام حسین (ع) نے فرمایا",
+   "ur_Latn": "Imam Husayn (a.s.) ne farmaya",
    "fa": "امام حسین (ع) فرمود",
    "gu": "ઇમામ હુસૈન (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Husayn (que la paix soit sur lui) a dit"
@@ -38,6 +43,7 @@
   "sajjad": {
    "ar": "قال الإمام زين العابدين (ع)",
    "ur": "امام زین العابدین (ع) نے فرمایا",
+   "ur_Latn": "Imam Zayn al-Abidin (a.s.) ne farmaya",
    "fa": "امام سجاد (ع) فرمود",
    "gu": "ઇમામ ઝૈનુલ આબેદીન (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam Zayn al-‘Âbidîn (que la paix soit sur lui) a dit"
@@ -45,6 +51,7 @@
   "baqir": {
    "ar": "قال الإمام الباقر (ع)",
    "ur": "امام محمد باقر (ع) نے فرمایا",
+   "ur_Latn": "Imam Muhammad Baqir (a.s.) ne farmaya",
    "fa": "امام باقر (ع) فرمود",
    "gu": "ઇમામ બાકિર (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Bâqir (que la paix soit sur lui) a dit"
@@ -52,6 +59,7 @@
   "sadiq": {
    "ar": "قال الإمام الصادق (ع)",
    "ur": "امام جعفر صادق (ع) نے فرمایا",
+   "ur_Latn": "Imam Jafar Sadiq (a.s.) ne farmaya",
    "fa": "امام صادق (ع) فرمود",
    "gu": "ઇમામ સાદિક (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Sâdiq (que la paix soit sur lui) a dit"
@@ -59,6 +67,7 @@
   "kazim": {
    "ar": "قال الإمام الكاظم (ع)",
    "ur": "امام موسیٰ کاظم (ع) نے فرمایا",
+   "ur_Latn": "Imam Musa Kazim (a.s.) ne farmaya",
    "fa": "امام کاظم (ع) فرمود",
    "gu": "ઇમામ કાઝિમ (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Kâzim (que la paix soit sur lui) a dit"
@@ -66,6 +75,7 @@
   "rida": {
    "ar": "قال الإمام الرضا (ع)",
    "ur": "امام علی رضا (ع) نے فرمایا",
+   "ur_Latn": "Imam Ali Reza (a.s.) ne farmaya",
    "fa": "امام رضا (ع) فرمود",
    "gu": "ઇમામ રઝા (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Ridâ (que la paix soit sur lui) a dit"
@@ -73,6 +83,7 @@
   "jawad": {
    "ar": "قال الإمام الجواد (ع)",
    "ur": "امام محمد تقی (ع) نے فرمایا",
+   "ur_Latn": "Imam Muhammad Taqi (a.s.) ne farmaya",
    "fa": "امام جواد (ع) فرمود",
    "gu": "ઇમામ જવાદ (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Jawâd (que la paix soit sur lui) a dit"
@@ -80,6 +91,7 @@
   "hadi": {
    "ar": "قال الإمام الهادي (ع)",
    "ur": "امام علی نقی (ع) نے فرمایا",
+   "ur_Latn": "Imam Ali Naqi (a.s.) ne farmaya",
    "fa": "امام هادی (ع) فرمود",
    "gu": "ઇમામ હાદી (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Hâdî (que la paix soit sur lui) a dit"
@@ -87,6 +99,7 @@
   "askari": {
    "ar": "قال الإمام العسكري (ع)",
    "ur": "امام حسن عسکری (ع) نے فرمایا",
+   "ur_Latn": "Imam Hasan Askari (a.s.) ne farmaya",
    "fa": "امام حسن عسکری (ع) فرمود",
    "gu": "ઇમામ અસ્કરી (અ.સ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-‘Askarî (que la paix soit sur lui) a dit"
@@ -94,6 +107,7 @@
   "mahdi": {
    "ar": "قال الإمام المهدي (عج)",
    "ur": "امام مہدی (عج) نے فرمایا",
+   "ur_Latn": "Imam Mahdi (a.t.f.s.) ne farmaya",
    "fa": "امام مهدی (عج) فرمود",
    "gu": "ઇમામ મહદી (અ.ત.ફ.શ.)એ ફરમાવ્યું",
    "fr": "L’Imam al-Mahdî (que Dieu hâte sa réapparition) a dit"
@@ -105,12 +119,14 @@
    "speaker": "ali",
    "ar": "الْعَجْزُ آفَةٌ وَالصَّبْرُ شَجَاعَةٌ وَالزُّهْدُ ثَرْوَةٌ وَالْوَرَعُ جُنَّةٌ وَنِعْمَ الْقَرِينُ الرِّضَى.",
    "ur": "عجز و درماندگی مصیبت ہے اور صبر شکیبائی شجاعت ہے اور دنیا سے بے تعلقی بڑی دولت ہے اور پرہیز گاری ایک بڑی سپر ہے اور تسلیم و رضا بہترین مصاحب۔",
+   "ur_Latn": "Ajz-o-darmandagi museebat hai aur sabr shakebai shujaat hai aur dunya se be-taalluqi bari daulat hai aur parhezgari ek bari sipar hai aur tasleem-o-raza behtareen musahib.",
    "fa": "ناتوانی، آفت و شکیبایی، شجاعت و زهد ثروت و پرهیزکاری سپر نگه‌دارنده است؛ و چه همنشین خوبی است راضی بودن و خرسندی.",
    "gu": "લાચારી આફત છે અને સબ્ર બહાદુરી છે, ઝોહદ (વિરક્તિ) સંપતિ છે અને પરહેઝગારી (સંયમ) ઢાલ છે, ઇન્સાનનો શ્રેષ્ઠ સાથી ખુદાની રઝા પર રાઝી રહેવું છે.",
    "fr": "L’impuissance est un fléau, la patience est courage, l’ascétisme est richesse, la piété scrupuleuse est un bouclier, et quel excellent compagnon que le contentement.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 4",
     "ur": "نہج البلاغہ، حکمت 4",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 4",
     "fa": "نهج‌البلاغه، حکمت ۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 4",
     "fr": "Nahj al-Balâghah, sagesse 4"
@@ -121,12 +137,14 @@
    "speaker": "ali",
    "ar": "الْعِلْمُ وِرَاثَةٌ كَرِيمَةٌ وَالْآدَابُ حُلَلٌ مُجَدَّدَةٌ وَالْفِكْرُ مِرْآةٌ صَافِيَةٌ.",
    "ur": "علم شریف ترین میراث ہے اور علمی و عملی اوصاف خلعت ہیں اور فکر صاف شفاف آئینہ ہے۔",
+   "ur_Latn": "Ilm shareef-tareen meeras hai aur ilmi-o-amali ausaf khilat hain aur fikr saaf shaffaf aaina hai.",
    "fa": "دانش، میراثی گرانبها، و آداب، زیورهای همیشه تازه، و اندیشه، آیینه‌ای شفّاف است.",
    "gu": "ઇલ્મ શ્રેષ્ઠ વારસો છે. સંસ્કાર નવા નવા વસ્ત્રો છે અને ચિંતન શ્રેષ્ઠ સ્વચ્છ અરીસો છે.",
    "fr": "La science est un noble héritage, les bonnes mœurs sont des parures sans cesse renouvelées, et la réflexion est un miroir limpide.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 5",
     "ur": "نہج البلاغہ، حکمت 5",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 5",
     "fa": "نهج‌البلاغه، حکمت ۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 5",
     "fr": "Nahj al-Balâghah, sagesse 5"
@@ -137,12 +155,14 @@
    "speaker": "ali",
    "ar": "خَالِطُوا النَّاسَ مُخَالَطَةً إِنْ مِتُّمْ مَعَهَا بَكَوْا عَلَيْكُمْ وَإِنْ عِشْتُمْ حَنُّوا إِلَيْكُمْ.",
    "ur": "لوگوں سے اس طریقہ سے ملو کہ اگر مر جاؤ تو تم پر روئیں، اور زندہ رہو تو تمہارے مشتاق ہوں۔",
+   "ur_Latn": "Logon se is tareeqe se milo ke agar mar jao to tum par roein, aur zinda raho to tumhare mushtaq hon.",
    "fa": "با مردم آنگونه معاشرت کنید، که اگر مردید بر شما اشک ریزند، و اگر زنده ماندید، با اشتیاق سوی شما آیند.",
    "gu": "લોકો સાથે એવો મેળમિલાપ રાખો કે અગર મરી જાઓ તો લોકો રડે અને જો જીવતા રહો તો તમારા આસકત (ચાહનાર) રહે.",
    "fr": "Fréquentez les gens de telle manière que, si vous mourez, ils pleurent sur vous, et si vous vivez, ils recherchent votre compagnie.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 10",
     "ur": "نہج البلاغہ، حکمت 10",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 10",
     "fa": "نهج‌البلاغه، حکمت ۱۰",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 10",
     "fr": "Nahj al-Balâghah, sagesse 10"
@@ -153,12 +173,14 @@
    "speaker": "ali",
    "ar": "إِذَا قَدَرْتَ عَلَى عَدُوِّكَ فَاجْعَلِ الْعَفْوَ عَنْهُ شُكْراً لِلْقُدْرَةِ عَلَيْهِ.",
    "ur": "دشمن پر قابو پاؤ تو اس قابو پانے کا شکرانہ اس کو معاف کر دینا قرار دو۔",
+   "ur_Latn": "Dushman par qaboo pao to is qaboo pane ka shukrana us ko maaf kar dena qarar do.",
    "fa": "اگر بر دشمنت دست یافتی، بخشیدن او را شکرانه پیروزی قرار ده.",
    "gu": "જયારે તમને તમારા દુશ્મન પર કાબુ મળી જાય, તો તેને માફ કરી દેવાને જ એ શક્તિનો શુક્રીયા ગણો.",
    "fr": "Lorsque tu prends l’ascendant sur ton ennemi, fais du pardon que tu lui accordes un remerciement pour le pouvoir que tu as sur lui.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 11",
     "ur": "نہج البلاغہ، حکمت 11",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 11",
     "fa": "نهج‌البلاغه، حکمت ۱۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 11",
     "fr": "Nahj al-Balâghah, sagesse 11"
@@ -169,12 +191,14 @@
    "speaker": "ali",
    "ar": "قُرِنَتِ الْهَيْبَةُ بِالْخَيْبَةِ وَالْحَيَاءُ بِالْحِرْمَانِ وَالْفُرْصَةُ تَمُرُّ مَرَّ السَّحَابِ، فَانْتَهِزُوا فُرَصَ الْخَيْرِ.",
    "ur": "خوف کا نتیجہ ناکامی اور شرم کا نتیجہ محرومی ہے اور فرصت کی گھڑیاں (تیز رو) ابر کی طرح گزر جاتی ہیں۔ لہٰذا بھلائی کے ملے ہوئے موقعوں کو غنیمت جانو۔",
+   "ur_Latn": "Khauf ka nateeja nakami aur sharm ka nateeja mehroomi hai aur fursat ki ghariyan (tez rau) abr ki tarah guzar jati hain. Lihaza bhalai ke mile hue mauqon ko ghanimat jaano.",
    "fa": "ترس با ناامیدی، و شرم با محرومیّت همراه است، و فرصت‌ها چون ابرها می‌گذرند، پس فرصت‌های نیک را غنیمت شمارید.",
    "gu": "નિષ્ફળતા, ભય અને ડરપોકપણાનું પરિણામ છે અને નિરાશા ખોટી શરમનું પરિણામ. ફુરસદના દિવસો વાદળોની જેમ વહી જાય છે. એટલે નેકી કરવાની તક ઝડપી લ્યો.",
    "fr": "La crainte est liée à l’échec, et la timidité à la privation. L’occasion passe comme passent les nuages ; saisissez donc les occasions du bien.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 21",
     "ur": "نہج البلاغہ، حکمت 21",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 21",
     "fa": "نهج‌البلاغه، حکمت ۲۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 21",
     "fr": "Nahj al-Balâghah, sagesse 21"
@@ -185,12 +209,14 @@
    "speaker": "ali",
    "ar": "مِنْ كَفَّارَاتِ الذُّنُوبِ الْعِظَامِ إِغَاثَةُ الْمَلْهُوفِ، وَالتَّنْفِيسُ عَنِ الْمَكْرُوبِ.",
    "ur": "کسی مضطرب کی داد فریاد سننا، اور مصیبت زدہ کو مصیبت سے چھٹکارا دلانا بڑے بڑے گناہوں کا کفارہ ہے۔",
+   "ur_Latn": "Kisi muztarib ki daad faryad sunna, aur museebat zada ko museebat se chhutkara dilana bare bare gunahon ka kaffara hai.",
    "fa": "از کفّاره گناهان بزرگ، به فریاد مردم رسیدن، و آرام کردن مصیبت‌دیدگان است.",
    "gu": "મોટા મોટા ગુનાહોના કફફારામાંથી એ છે કે ઇન્સાન પીડિતોની મદદ કરે અને ગમગીન ઇન્સાનનો ગમ દૂર કરી દે.",
    "fr": "Parmi les expiations des grands péchés figurent le fait de secourir l’affligé en détresse et de soulager celui qui est dans l’angoisse.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 24",
     "ur": "نہج البلاغہ، حکمت 24",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 24",
     "fa": "نهج‌البلاغه، حکمت ۲۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 24",
     "fr": "Nahj al-Balâghah, sagesse 24"
@@ -201,12 +227,14 @@
    "speaker": "ali",
    "ar": "يَابْنَ آدَمَ، إِذَا رَأَيْتَ رَبَّكَ سُبْحَانَهُ يُتَابِعُ عَلَيْكَ نِعَمَهُ وَأَنْتَ تَعْصِيهِ فَاحْذَرْهُ.",
    "ur": "اے آدم (ع) کے بیٹے! جب تو دیکھے کہ اللہ سبحانہ تجھے پے درپے نعمتیں دے رہا ہے اور تو اُس کی نافرمانی کر رہا ہے تو اس سے ڈرتے رہنا۔",
+   "ur_Latn": "Ae Adam (a.s.) ke bete! Jab tu dekhe ke Allah Subhanahu tujhe pai dar pai nematein de raha hai aur tu us ki nafarmani kar raha hai to us se darte rehna.",
    "fa": "ای فرزند آدم زمانی که خدا را می‌بینی که انواع نعمت‌ها را به تو می‌رساند تو در حالی که معصیت‌کاری، بترس.",
    "gu": "અય આદમના પુત્ર! જયારે ગુનાહો કરવા છતાં તારા પરવરદિગારની નેઅમતો તને નિરંતર મળતી રહે તો સચેત થઈ જવું.",
    "fr": "Ô fils d’Adam ! Lorsque tu vois ton Seigneur, Gloire à Lui, faire se succéder Ses bienfaits sur toi alors que tu Lui désobéis, prends garde à Lui.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 25",
     "ur": "نہج البلاغہ، حکمت 25",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 25",
     "fa": "نهج‌البلاغه، حکمت ۲۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 25",
     "fr": "Nahj al-Balâghah, sagesse 25"
@@ -217,12 +245,14 @@
    "speaker": "ali",
    "ar": "أَفْضَلُ الزُّهْدِ إِخْفَاءُ الزُّهْدِ.",
    "ur": "بہترین زہد، زہد کا مخفی رکھنا ہے۔",
+   "ur_Latn": "Behtareen zuhd, zuhd ka makhfi rakhna hai.",
    "fa": "برترین زهد، پنهان داشتن زهد است.",
    "gu": "ઝોહદને છુપાવવો શ્રેષ્ઠ ઝોહદ છે.",
    "fr": "Le meilleur ascétisme consiste à dissimuler son ascétisme.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 28",
     "ur": "نہج البلاغہ، حکمت 28",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 28",
     "fa": "نهج‌البلاغه، حکمت ۲۸",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 28",
     "fr": "Nahj al-Balâghah, sagesse 28"
@@ -233,12 +263,14 @@
    "speaker": "ali",
    "ar": "مَنْ أَطَالَ الْأَمَلَ أَسَاءَ الْعَمَلَ.",
    "ur": "جس نے طول طویل امیدیں باندھیں، اُس نے اپنے اعمال بگاڑ لئے۔",
+   "ur_Latn": "Jis ne tool taweel umeedein baandhin, us ne apne aamaal bigaar liye.",
    "fa": "کسی که آرزوهایش طولانی است کردارش نیز ناپسند است.",
    "gu": "જેણે આકાંક્ષાઓ લંબાવી તેણે અમલને બરબાદ કર્યો.",
    "fr": "Quiconque nourrit de longs espoirs gâte ses œuvres.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 36",
     "ur": "نہج البلاغہ، حکمت 36",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 36",
     "fa": "نهج‌البلاغه، حکمت ۳۶",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 36",
     "fr": "Nahj al-Balâghah, sagesse 36"
@@ -249,12 +281,14 @@
    "speaker": "ali",
    "ar": "لَا قُرْبَةَ بِالنَّوَافِلِ إِذَا أَضَرَّتْ بِالْفَرَائِضِ.",
    "ur": "مستحبات سے قرب الٰہی نہیں حاصل ہو سکتا جبکہ وہ واجبات میں سد راہ ہوں۔",
+   "ur_Latn": "Mustahabbaat se qurb-e-Ilahi nahin hasil ho sakta jabke woh wajibaat mein sadd-e-raah hon.",
    "fa": "عمل مستحب انسان را به خدا نزدیک نمی‌گرداند، اگر به واجب زیان رساند.",
    "gu": "મુસ્તહબ અમલમાં અલ્લાહની કુરબત નથી જો તેનાથી વાજીબ અમલને નુકસાન પહોંચે.",
    "fr": "Point de rapprochement par les œuvres surérogatoires lorsqu’elles nuisent aux obligations.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 39",
     "ur": "نہج البلاغہ، حکمت 39",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 39",
     "fa": "نهج‌البلاغه، حکمت ۳۹",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 39",
     "fr": "Nahj al-Balâghah, sagesse 39"
@@ -264,13 +298,15 @@
    "id": "nb-h-40",
    "speaker": "ali",
    "ar": "لِسَانُ الْعَاقِلِ وَرَاءَ قَلْبِهِ، وَقَلْبُ الْأَحْمَقِ وَرَاءَ لِسَانِهِ.",
-   "ur": "عقلمندوں کی زبان اُس کے دل کے پیچھے ہے اور بیوقوف کا دل اُس کی زبان کے پیچھے ہے۔",
+   "ur": "عقلمند کی زبان اُس کے دل کے پیچھے ہے اور بیوقوف کا دل اُس کی زبان کے پیچھے ہے۔",
+   "ur_Latn": "Aqalmand ki zuban us ke dil ke peechhe hai aur bewaqoof ka dil us ki zuban ke peechhe hai.",
    "fa": "زبان عاقل در پشت قلب اوست، و قلب احمق در پشت زبانش قرار دارد.",
    "gu": "અકલમંદની જીભ તેના દિલની પાછળ હોય છે અને મૂર્ખનું દિલ તેની જીભની પાછળ હોય છે.",
    "fr": "La langue du sage se tient derrière son cœur, et le cœur de l’insensé se tient derrière sa langue.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 40",
     "ur": "نہج البلاغہ، حکمت 40",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 40",
     "fa": "نهج‌البلاغه، حکمت ۴۰",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 40",
     "fr": "Nahj al-Balâghah, sagesse 40"
@@ -281,12 +317,14 @@
    "speaker": "ali",
    "ar": "طُوبَى لِمَنْ ذَكَرَ الْمَعَادَ، وَعَمِلَ لِلْحِسَابِ، وَقَنِعَ بِالْكَفَافِ، وَرَضِيَ عَنِ اللهِ.",
    "ur": "خوشا نصیب اُس کے جس نے آخرت کو یاد رکھا، حساب و کتاب کے لئے عمل کیا، ضرورت بھر پر قناعت کی اور اللہ سے راضی و خوشنود رہا۔",
+   "ur_Latn": "Khusha naseeb us ke jis ne aakhirat ko yaad rakha, hisab-o-kitab ke liye amal kiya, zaroorat bhar par qanaat ki aur Allah se razi-o-khushnood raha.",
    "fa": "خوشا به حال کسی که به یاد معاد باشد، برای حسابرسی قیامت کار کند، با قناعت زندگی کند، و از خدا راضی باشد.",
    "gu": "એ શખ્સ સદભાગી છે જેણે આખેરતને યાદ રાખી, હિસાબ માટે અમલ કર્યો, જરૂરત જેટલા પર સંતોષી રહ્યો. અને અલ્લાહથી રાજી રહ્યો.",
    "fr": "Bienheureux celui qui se souvient de la Résurrection, œuvre pour le Jour des comptes, se contente du nécessaire et est satisfait de Dieu.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 44",
     "ur": "نہج البلاغہ، حکمت 44",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 44",
     "fa": "نهج‌البلاغه، حکمت ۴۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 44",
     "fr": "Nahj al-Balâghah, sagesse 44"
@@ -297,12 +335,14 @@
    "speaker": "ali",
    "ar": "سَيِّئَةٌ تَسُوءُكَ خَيْرٌ عِنْدَ اللَّهِ مِنْ حَسَنَةٍ تُعْجِبُكَ.",
    "ur": "وہ گناہ جس کا تمہیں رنج ہو اللہ کے نزدیک اُس نیکی سے کہیں اچھا ہے جو تمہیں خود پسند بنا دے۔",
+   "ur_Latn": "Woh gunah jis ka tumhein ranj ho Allah ke nazdeek us neki se kahin achchha hai jo tumhein khud pasand bana de.",
    "fa": "گناهی که تو را پشیمان کند بهتر از کار نیکی است که تو را به خودپسندی وادارد.",
    "gu": "એ ગુનાહ જેનાથી તમને દુઃખ થાય - અલ્લાહની સમક્ષ એ નેકીથી વધારે સારો છે જેનાથી તમારામાં અભિમાન પેદા થાય.",
    "fr": "Une mauvaise action qui t’attriste vaut mieux auprès de Dieu qu’une bonne action qui te remplit de vanité.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 46",
     "ur": "نہج البلاغہ، حکمت 46",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 46",
     "fa": "نهج‌البلاغه، حکمت ۴۶",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 46",
     "fr": "Nahj al-Balâghah, sagesse 46"
@@ -313,12 +353,14 @@
    "speaker": "ali",
    "ar": "أَوْلَى النَّاسِ بِالْعَفْوِ أَقْدَرُهُمْ عَلَى الْعُقُوبَةِ.",
    "ur": "معاف کرنا سب سے زیادہ اُسے زیب دیتا ہے جو سزا دینے پر قادر ہو۔",
+   "ur_Latn": "Maaf karna sab se zyada use zeb deta hai jo saza dene par qadir ho.",
    "fa": "سزاوارترین مردم به عفو کردن، تواناترینشان به هنگام کیفر دادن است.",
    "gu": "સૌથી વધારે માફી આપવાનો હકદાર એ છે જે સૌથી વધારે સજા દેવાની શક્તિ ધરાવનાર હોય.",
    "fr": "Les plus dignes de pardonner sont ceux qui ont le plus de pouvoir pour punir.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 52",
     "ur": "نہج البلاغہ، حکمت 52",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 52",
     "fa": "نهج‌البلاغه، حکمت ۵۲",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 52",
     "fr": "Nahj al-Balâghah, sagesse 52"
@@ -329,12 +371,14 @@
    "speaker": "ali",
    "ar": "لَا غِنَى كَالْعَقْلِ، وَلَا فَقْرَ كَالْجَهْلِ، وَلَا مِيرَاثَ كَالْأَدَبِ، وَلَا ظَهِيرَ كَالْمُشَاوَرَةِ.",
    "ur": "عقل سے بڑھ کر کوئی ثروت نہیں اور جہالت سے بڑھ کر کوئی بے مائیگی نہیں۔ ادب سے بڑھ کر کوئی میراث نہیں اور مشورہ سے زیادہ کوئی چیز معین و مددگار نہیں۔",
+   "ur_Latn": "Aql se barh kar koi sarwat nahin aur jahalat se barh kar koi be-maigi nahin. Adab se barh kar koi meeras nahin aur mashware se zyada koi cheez mueen-o-madadgar nahin.",
    "fa": "هیچ ثروتی چون عقل، و هیچ فقری چون نادانی نیست. هیچ ارثی چون ادب، و هیچ پشتیبانی چون مشورت نیست.",
    "gu": "બુધ્ધિ જેવું કોઈ ધન નથી, અને અજ્ઞાનતા જેવી કોઈ ગરીબી નથી. સંસ્કાર જેવો કોઈ વારસો નથી અને મશ્વોરા જેવો કોઈ મદદગાર નથી.",
    "fr": "Point de richesse comparable à la raison, point de pauvreté comparable à l’ignorance, point d’héritage comparable à la bonne éducation et point de soutien comparable à la consultation.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 54",
     "ur": "نہج البلاغہ، حکمت 54",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 54",
     "fa": "نهج‌البلاغه، حکمت ۵۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 54",
     "fr": "Nahj al-Balâghah, sagesse 54"
@@ -345,12 +389,14 @@
    "speaker": "ali",
    "ar": "الصَّبْرُ صَبْرَانِ: صَبْرٌ عَلَى مَا تَكْرَهُ، وَصَبْرٌ عَمَّا تُحِبُّ.",
    "ur": "صبر دو طرح کا ہوتا ہے: ایک ناگوار باتوں پر صبر اور دوسرے پسندیدہ چیزوں سے صبر۔",
+   "ur_Latn": "Sabr do tarah ka hota hai: ek nagawar baaton par sabr aur doosre pasandeeda cheezon se sabr.",
    "fa": "شکیبایی دو گونه است: شکیبایی بر آنچه خوش نمی‌داری و شکیبایی در آنچه دوست می‌داری.",
    "gu": "સબ્રના બે પ્રકાર છે: એક અણગમતા સંજોગો પર સબ્ર કરવી અને એક પ્રિય અને મનગમતી વસ્તુઓ સામે સબ્ર કરવી.",
    "fr": "La patience est de deux sortes : la patience face à ce que tu détestes et la patience à t’abstenir de ce que tu aimes.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 55",
     "ur": "نہج البلاغہ، حکمت 55",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 55",
     "fa": "نهج‌البلاغه، حکمت ۵۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 55",
     "fr": "Nahj al-Balâghah, sagesse 55"
@@ -361,12 +407,14 @@
    "speaker": "ali",
    "ar": "الْقَنَاعَةُ مَالٌ لَا يَنْفَدُ.",
    "ur": "قناعت وہ سرمایہ ہے جو ختم نہیں ہو سکتا۔",
+   "ur_Latn": "Qanaat woh sarmaya hai jo khatm nahin ho sakta.",
    "fa": "قناعت، ثروتی است پایان‌ناپذیر.",
    "gu": "સંતોષ એ મૂડી છે જે કદી ખૂટવાંવાળી (ઓછી થનાર) નથી.",
    "fr": "Le contentement est un bien inépuisable.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 57",
     "ur": "نہج البلاغہ، حکمت 57",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 57",
     "fa": "نهج‌البلاغه، حکمت ۵۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 57",
     "fr": "Nahj al-Balâghah, sagesse 57"
@@ -377,12 +425,14 @@
    "speaker": "ali",
    "ar": "لَا تَسْتَحِ مِنْ إِعْطَاءِ الْقَلِيلِ، فَإِنَّ الْحِرْمَانَ أَقَلُّ مِنْهُ.",
    "ur": "تھوڑا دینے سے شرماؤ نہیں، کیونکہ خالی ہاتھ پھیرنا تو اس سے بھی گری ہوئی بات ہے۔",
+   "ur_Latn": "Thora dene se sharmao nahin, kyunke khali haath pherna to is se bhi giri hui baat hai.",
    "fa": "از بخشش اندک شرم مدار که محروم کردن، از آن کمتر است.",
    "gu": "થોડું આપવામાં શરમ ન કરો કેમકે કંઈ ન આપવું એ તેનાથી પણ વધું કમતર (ઓછા) દરજાનું કામ છે.",
    "fr": "N’aie pas honte de donner peu, car le refus de donner est moindre encore.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 67",
     "ur": "نہج البلاغہ، حکمت 67",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 67",
     "fa": "نهج‌البلاغه، حکمت ۶۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 67",
     "fr": "Nahj al-Balâghah, sagesse 67"
@@ -393,12 +443,14 @@
    "speaker": "ali",
    "ar": "إِذَا تَمَّ الْعَقْلُ نَقَصَ الْكَلاَمُ.",
    "ur": "جب عقل بڑھتی ہے تو باتیں کم ہو جاتی ہیں۔",
+   "ur_Latn": "Jab aql barhti hai to baatein kam ho jati hain.",
    "fa": "چون عقل کامل گردد، سخن اندک شود.",
    "gu": "જયારે અકલ સંપૂર્ણ થઈ જાય છે તો વાતો ઓછી થઈ જાય છે.",
    "fr": "Lorsque la raison atteint sa plénitude, la parole diminue.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 71",
     "ur": "نہج البلاغہ، حکمت 71",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 71",
     "fa": "نهج‌البلاغه، حکمت ۷۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 71",
     "fr": "Nahj al-Balâghah, sagesse 71"
@@ -409,12 +461,14 @@
    "speaker": "ali",
    "ar": "قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ.",
    "ur": "ہر شخص کی قیمت وہ ہنر ہے جو اس شخص میں ہے۔",
+   "ur_Latn": "Har shakhs ki qeemat woh hunar hai jo us shakhs mein hai.",
    "fa": "ارزش هر کس به مقدار دانایی و تخصّص اوست.",
    "gu": "દરેક ઇન્સાનનું મુલ્ય અને કિંમત એ જ નેકીઓ છે જે તેનામાં મળી આવે છે.",
    "fr": "La valeur de chaque être humain réside dans ce qu’il maîtrise bien.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 81",
     "ur": "نہج البلاغہ، حکمت 81",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 81",
     "fa": "نهج‌البلاغه، حکمت ۸۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 81",
     "fr": "Nahj al-Balâghah, sagesse 81"
@@ -425,12 +479,14 @@
    "speaker": "ali",
    "ar": "مَنْ تَرَكَ قَوْلَ لَا أَدْرِي أُصِيبَتْ مَقَاتِلُهُ.",
    "ur": "جس کی زبان پر کبھی یہ جملہ نہ آئے کہ: ”میں نہیں جانتا“ تو وہ چوٹ کھانے کی جگہوں پر چوٹ کھا کر رہتا ہے۔",
+   "ur_Latn": "Jis ki zuban par kabhi yeh jumla na aaye ke: \"Main nahin jaanta\" to woh chot khane ki jagahon par chot kha kar rehta hai.",
    "fa": "کسی که از گفتن «نمی‌دانم» روی گردان است، به هلاکت و نابودی می‌رسد.",
    "gu": "જેણે અજાણપણાનો સ્વિકાર છોડી દીધો તે ક્યાંયને ક્યાંય માર ખાઈ જશે.",
    "fr": "Quiconque cesse de dire « Je ne sais pas » est frappé dans ses points vitaux.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 85",
     "ur": "نہج البلاغہ، حکمت 85",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 85",
     "fa": "نهج‌البلاغه، حکمت ۸۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 85",
     "fr": "Nahj al-Balâghah, sagesse 85"
@@ -441,12 +497,14 @@
    "speaker": "ali",
    "ar": "عَجِبْتُ لِمَنْ يَقْنَطُ وَمَعَهُ الِاسْتِغْفَارُ.",
    "ur": "اس شخص پر تعجب ہوتا ہے کہ جو توبہ کی گنجائش کے ہوتے ہوئے مایوس ہوجائے۔",
+   "ur_Latn": "Us shakhs par taajjub hota hai ke jo tauba ki gunjaish ke hote hue mayoos ho jaye.",
    "fa": "در شگفتم از کسی که می‌تواند استغفار کند و ناامید است.",
    "gu": "મને એ શખ્સની સ્થિતિ પર આશ્ચર્ય થાય છે જે તૌબા (ઇસ્તગ્ફાર)ની શક્તિ તો રાખે છે છતાં ખુદાથી નિરાશ થઈ જાય છે.",
    "fr": "Je m’étonne de celui qui désespère alors qu’il dispose de la demande de pardon.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 87",
     "ur": "نہج البلاغہ، حکمت 87",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 87",
     "fa": "نهج‌البلاغه، حکمت ۸۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 87",
     "fr": "Nahj al-Balâghah, sagesse 87"
@@ -457,12 +515,14 @@
    "speaker": "ali",
    "ar": "لَا يَقِلُّ عَمَلٌ مَعَ التَّقْوَى وَكَيْفَ يَقِلُّ مَا يُتَقَبَّلُ.",
    "ur": "جو عمل تقویٰ کے ساتھ انجام دیا جائے وہ تھوڑا نہیں سمجھا جا سکتا، اور مقبول ہونے والا عمل تھوڑا کیونکر ہو سکتا ہے؟",
+   "ur_Latn": "Jo amal taqwa ke saath anjaam diya jaye woh thora nahin samjha ja sakta, aur maqbool hone wala amal thora kyunkar ho sakta hai?",
    "fa": "هیچ کاری با تقوا اندک نیست، و چگونه اندک است آنچه که پذیرفته شود.",
    "gu": "તકવા સાથે કોઈ અમલને અલ્પ નથી કહી શકાતો - કેમકે જે પણ અમલ કબૂલ થઈ જાય તેને અલ્પ કેમ કહી શકાય?",
    "fr": "Aucune œuvre accompagnée de piété n’est petite ; et comment serait petit ce qui est agréé ?",
    "source": {
     "ar": "نهج البلاغة، الحكمة 95",
     "ur": "نہج البلاغہ، حکمت 95",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 95",
     "fa": "نهج‌البلاغه، حکمت ۹۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 95",
     "fr": "Nahj al-Balâghah, sagesse 95"
@@ -473,12 +533,14 @@
    "speaker": "ali",
    "ar": "شَتَّانَ مَا بَيْنَ عَمَلَيْنِ: عَمَلٍ تَذْهَبُ لَذَّتُهُ وَتَبْقَى تَبِعَتُهُ، وَعَمَلٍ تَذْهَبُ مَؤُونَتُهُ وَيَبْقَى أَجْرُهُ.",
    "ur": "ان دونوں قسم کے عملوں میں کتنا فرق ہے: ایک وہ عمل جس کی لذت مٹ جائے لیکن اس کا وبال رہ جائے، اور ایک وہ جس کی سختی ختم ہو جائے لیکن اس کا اجر و ثواب باقی رہے۔",
+   "ur_Latn": "In donon qism ke amalon mein kitna farq hai: ek woh amal jis ki lazzat mit jaye lekin us ka wabal reh jaye, aur ek woh jis ki sakhti khatm ho jaye lekin us ka ajr-o-sawab baqi rahe.",
    "fa": "چقدر فاصله بین دو عمل دور است: عملی که لذّتش می‌رود و کیفر آن می‌ماند، و عملی که رنج آن می‌گذرد و پاداش آن ماندگار است.",
    "gu": "એ બે પ્રકારના અમલોમાં કેટલું અંતર જોવામાં આવે છે? એ અમલ જેની મજા ખતમ થઈ જાય અને તેની વિપત (વબાલ) બાકી રહી જાય. અને એ અમલ જેની મહેનત (ઝહેમત) ખતમ થઈ જાય અને અજ્ર બાકી રહી જાય.",
    "fr": "Quelle distance sépare deux actes : un acte dont le plaisir s’en va et dont la conséquence demeure, et un acte dont la peine s’en va et dont la récompense demeure !",
    "source": {
     "ar": "نهج البلاغة، الحكمة 121",
     "ur": "نہج البلاغہ، حکمت 121",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 121",
     "fa": "نهج‌البلاغه، حکمت ۱۲۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 121",
     "fr": "Nahj al-Balâghah, sagesse 121"
@@ -489,12 +551,14 @@
    "speaker": "ali",
    "ar": "عِظَمُ الْخَالِقِ عِنْدَكَ يُصَغِّرُ الْمَخْلُوقَ فِي عَيْنِكَ.",
    "ur": "اللہ کی عظمت کا احساس تمہاری نظروں میں کائنات کو حقیر و پست کر دے۔",
+   "ur_Latn": "Allah ki azmat ka ehsas tumhari nazron mein kainaat ko haqeer-o-past kar de.",
    "fa": "بزرگی پروردگار در جانت، پدیده‌ها را در چشمت کوچک می‌نمایاند.",
    "gu": "જો અલ્લાહની મહાનતાનું ભાન થઈ જાય તો મખ્લૂક આપો આપ (પોતાની) નજરથી પડી જશે.",
    "fr": "La grandeur du Créateur en ton esprit rapetisse la créature à tes yeux.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 129",
     "ur": "نہج البلاغہ، حکمت 129",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 129",
     "fa": "نهج‌البلاغه، حکمت ۱۲۹",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 129",
     "fr": "Nahj al-Balâghah, sagesse 129"
@@ -505,12 +569,14 @@
    "speaker": "ali",
    "ar": "لَا يَكُونُ الصَّدِيقُ صَدِيقاً حَتَّى يَحْفَظَ أَخَاهُ فِي ثَلَاثٍ فِي نَكْبَتِهِ وَغَيْبَتِهِ وَوَفَاتِهِ.",
    "ur": "دوست اُس وقت تک دوست نہیں سمجھا جاسکتا جب تک کہ وہ اپنے بھائی کی تین موقعوں پر نگہداشت نہ کرے: مصیبت کے موقع پر، اُس کے پس پشت اور اُس کے مرنے کے بعد۔",
+   "ur_Latn": "Dost us waqt tak dost nahin samjha ja sakta jab tak ke woh apne bhai ki teen mauqon par nigehdasht na kare: museebat ke mauqe par, us ke pas-e-pusht aur us ke marne ke baad.",
    "fa": "دوست، دوست نیست مگر آن‌که حقوق برادرش را در سه جایگاه نگهبان باشد: در روزگار گرفتاری، آن هنگام که حضور ندارد، و پس از مرگ.",
    "gu": "દોસ્ત ત્યાં સુધી ખરો દોસ્ત નથી બની શકતો જ્યાં સુધી પોતાના દોસ્તોને ત્રણ પ્રસંગોએ કામ ન આવે. (૧) સંકટ સમયે, (૨) તેની ગેરહાજરીમાં (૩) મરવા પછી.",
    "fr": "L’ami n’est pas un véritable ami tant qu’il ne veille pas sur son frère en trois situations : dans son malheur, en son absence et après sa mort.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 134",
     "ur": "نہج البلاغہ، حکمت 134",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 134",
     "fa": "نهج‌البلاغه، حکمت ۱۳۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 134",
     "fr": "Nahj al-Balâghah, sagesse 134"
@@ -521,12 +587,14 @@
    "speaker": "ali",
    "ar": "اسْتَنْزِلُوا الرِّزْقَ بِالصَّدَقَةِ.",
    "ur": "صدقہ کے ذریعہ روزی طلب کرو۔",
+   "ur_Latn": "Sadqe ke zariye rozi talab karo.",
    "fa": "روزی را با صدقه دادن فرود آورید.",
    "gu": "રોઝી મેળવવાની વ્યવસ્થા સદકા મારફત કરો.",
    "fr": "Faites descendre la subsistance par l’aumône.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 137",
     "ur": "نہج البلاغہ، حکمت 137",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 137",
     "fa": "نهج‌البلاغه، حکمت ۱۳۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 136",
     "fr": "Nahj al-Balâghah, sagesse 137"
@@ -537,12 +605,14 @@
    "speaker": "ali",
    "ar": "التَّوَدُّدُ نِصْفُ الْعَقْلِ.",
    "ur": "میل محبت پیدا کرنا عقل کا نصف حصہ ہے۔",
+   "ur_Latn": "Mel mohabbat paida karna aql ka nisf hissa hai.",
    "fa": "دوستی کردن نیمی از خردمندی است.",
    "gu": "મેળ મોહબ્બત પૈદા કરવી અકલનો અર્ધો ભાગ છે.",
    "fr": "Se montrer affable et affectueux est la moitié de l’intelligence.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 142",
     "ur": "نہج البلاغہ، حکمت 142",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 142",
     "fa": "نهج‌البلاغه، حکمت ۱۴۲",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 142",
     "fr": "Nahj al-Balâghah, sagesse 142"
@@ -553,12 +623,14 @@
    "speaker": "ali",
    "ar": "الْمَرْءُ مَخْبُوءٌ تَحْتَ لِسَانِهِ.",
    "ur": "انسان اپنی زبان کے نیچے چھپا ہوا ہے۔",
+   "ur_Latn": "Insan apni zuban ke neeche chhupa hua hai.",
    "fa": "انسان زیر زبان خود پنهان است.",
    "gu": "ઇન્સાન પોતાની જીભ નીચે છુપાએલો રહે છે.",
    "fr": "L’homme est caché sous sa langue.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 148",
     "ur": "نہج البلاغہ، حکمت 148",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 148",
     "fa": "نهج‌البلاغه، حکمت ۱۴۸",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 148",
     "fr": "Nahj al-Balâghah, sagesse 148"
@@ -569,12 +641,14 @@
    "speaker": "ali",
    "ar": "لَا يَعْدَمُ الصَّبُورُ الظَّفَرَ وَإِنْ طَالَ بِهِ الزَّمَانُ.",
    "ur": "صبر کرنے والا ظفر و کامرانی سے محروم نہیں ہوتا، چاہے اس میں طویل زمانہ لگ جائے۔",
+   "ur_Latn": "Sabr karne wala zafar-o-kamrani se mehroom nahin hota, chahe is mein taweel zamana lag jaye.",
    "fa": "انسان شکیبا، پیروزی را از دست نمی‌دهد، هر چند زمان آن طولانی شود.",
    "gu": "ધીરજ ધરનાર સફળતાથી વંચિત નથી રહી શકતો, ભલે ઘણોય સમય કેમ ન લાગી જાય.",
    "fr": "L’homme patient ne manque jamais la victoire, même si cela doit prendre longtemps.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 153",
     "ur": "نہج البلاغہ، حکمت 153",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 153",
     "fa": "نهج‌البلاغه، حکمت ۱۵۳",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 153",
     "fr": "Nahj al-Balâghah, sagesse 153"
@@ -585,12 +659,14 @@
    "speaker": "ali",
    "ar": "عَاتِبْ أَخَاكَ بِالْإِحْسَانِ إِلَيْهِ، وَارْدُدْ شَرَّهُ بِالْإِنْعَامِ عَلَيْهِ.",
    "ur": "اپنے بھائی کو شرمندہ احسان بنا کر سر زنش کرو اور لطف و کرم کے ذریعہ سے اس کے شر کو دور کرو۔",
+   "ur_Latn": "Apne bhai ko sharminda-e-ehsan bana kar sarzanish karo aur lutf-o-karam ke zariye se us ke shar ko door karo.",
    "fa": "برادرت را با احسانی که در حق او می‌کنی سرزنش کن، و شر او را با بخشش بازگردان.",
    "gu": "પોતાના ભાઈને નસીહત કરો તો ઉપકાર કર્યા પછી. અને તેની બુરાઈનો જવાબ આપો પ્યાર મોહબ્બતથી.",
    "fr": "Adresse des reproches à ton frère par la bienfaisance envers lui, et repousse son mal en le comblant de bienfaits.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 158",
     "ur": "نہج البلاغہ، حکمت 158",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 158",
     "fa": "نهج‌البلاغه، حکمت ۱۵۸",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 158",
     "fr": "Nahj al-Balâghah, sagesse 158"
@@ -601,12 +677,14 @@
    "speaker": "ali",
    "ar": "مَنِ اسْتَبَدَّ بِرَأْيِهِ هَلَكَ، وَمَنْ شَاوَرَ الرِّجَالَ شَارَكَهَا فِي عُقُولِهَا.",
    "ur": "جو خود رائی سے کام لے گا وہ تباہ و برباد ہو گا، اور جو دوسروں سے مشورہ لے گا وہ اُن کی عقلوں میں شریک ہوجائے گا۔",
+   "ur_Latn": "Jo khud rai se kaam lega woh tabah-o-barbad hoga, aur jo doosron se mashwara lega woh un ki aqlon mein shareek ho jayega.",
    "fa": "هر کس خودرأی شد به هلاکت رسید، و هر کس با دیگران مشورت کرد، در عقل‌های آنان شریک شد.",
    "gu": "જે આપમતિથી કામ લેશે તે નાશ પામશે. અને જે લોકોના મશ્વોરાથી (કામ) કરશે તે તેઓની બુધ્ધિમાં ભળી જશે.",
    "fr": "Quiconque s’obstine dans son seul avis périt, et quiconque consulte les hommes partage leur intelligence.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 161",
     "ur": "نہج البلاغہ، حکمت 161",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 161",
     "fa": "نهج‌البلاغه، حکمت ۱۶۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 161",
     "fr": "Nahj al-Balâghah, sagesse 161"
@@ -617,12 +695,14 @@
    "speaker": "ali",
    "ar": "لَا طَاعَةَ لِمَخْلُوقٍ فِي مَعْصِيَةِ الْخَالِقِ.",
    "ur": "خالق کی معصیت میں کسی مخلوق کی اطاعت نہیں ہے۔",
+   "ur_Latn": "Khaliq ki masiyat mein kisi makhlooq ki itaat nahin hai.",
    "fa": "هیچ اطاعتی از مخلوق، در نافرمانی پروردگار روا نیست.",
    "gu": "ખાલિકના ગુનાહ કરીને મખ્લૂકની ફરમાંબરદારી નથી કરી શકાતી.",
    "fr": "Point d’obéissance à une créature dans la désobéissance au Créateur.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 165",
     "ur": "نہج البلاغہ، حکمت 165",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 165",
     "fa": "نهج‌البلاغه، حکمت ۱۶۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 165",
     "fr": "Nahj al-Balâghah, sagesse 165"
@@ -633,12 +713,14 @@
    "speaker": "ali",
    "ar": "النَّاسُ أَعْدَاءُ مَا جَهِلُوا.",
    "ur": "لوگ اُس چیز کے دشمن ہوتے ہیں جسے نہیں جانتے۔",
+   "ur_Latn": "Log us cheez ke dushman hote hain jise nahin jaante.",
    "fa": "مردم دشمن چیزهایی هستند که نمی‌دانند.",
    "gu": "લોકો એ વસ્તુઓના દુશ્મન હોય છે જેનાથી અજાણ હોય છે.",
    "fr": "Les gens sont les ennemis de ce qu’ils ignorent.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 172",
     "ur": "نہج البلاغہ، حکمت 172",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 172",
     "fa": "نهج‌البلاغه، حکمت ۱۷۲",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 172",
     "fr": "Nahj al-Balâghah, sagesse 172"
@@ -649,12 +731,14 @@
    "speaker": "ali",
    "ar": "كُلُّ وِعَاءٍ يَضِيقُ بِمَا جُعِلَ فِيهِ إِلَّا وِعَاءَ الْعِلْمِ، فَإِنَّهُ يَتَّسِعُ بِهِ.",
    "ur": "ہر ظرف اس سے کہ جو اس میں رکھا جائے تنگ ہوتا جاتا ہے، مگر علم کا ظرف وسیع ہوتا جاتا ہے۔",
+   "ur_Latn": "Har zarf us se ke jo us mein rakha jaye tang hota jata hai, magar ilm ka zarf wasee hota jata hai.",
    "fa": "هر ظرفی با ریختن چیزی در آن پر می‌شود جز ظرف دانش که هر چه در آن جای دهی، وسعتش بیشتر می‌شود.",
    "gu": "દરેક વાસણ તેના સામાન માટે અધુરૂં હોય શકે છે પણ ઇલ્મનું વાસણ ઇલ્મના પ્રમાણમાં વિશાળ બનતું જાય છે.",
    "fr": "Tout récipient devient plus étroit avec ce qu’on y dépose, sauf le récipient de la science, car il s’élargit par elle.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 205",
     "ur": "نہج البلاغہ، حکمت 205",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 205",
     "fa": "نهج‌البلاغه، حکمت ۲۰۵",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 205",
     "fr": "Nahj al-Balâghah, sagesse 205"
@@ -665,12 +749,14 @@
    "speaker": "ali",
    "ar": "مَنْ كَسَاهُ الْحَيَاءُ ثَوْبَهُ لَمْ يَرَ النَّاسُ عَيْبَهُ.",
    "ur": "جس پر حیا نے اپنا لباس پہنا دیا ہے اُس کے عیب لوگوں کی نظروں کے سامنے نہیں آ سکتے۔",
+   "ur_Latn": "Jis par haya ne apna libas pehna diya hai us ke aib logon ki nazron ke saamne nahin aa sakte.",
    "fa": "آن کس که لباس حیا بپوشد، کسی عیب او را نبیند.",
    "gu": "જેને લજજાએ પોતાના વસ્ત્રો ઓઢાડી દીધા તેના એબ કોઈ નથી જોઈ શકતું.",
    "fr": "Celui que la pudeur revêt de son habit, les gens ne voient pas son défaut.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 223",
     "ur": "نہج البلاغہ، حکمت 223",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 223",
     "fa": "نهج‌البلاغه، حکمت ۲۲۳",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 223",
     "fr": "Nahj al-Balâghah, sagesse 223"
@@ -681,12 +767,14 @@
    "speaker": "ali",
    "ar": "يَوْمُ الْمَظْلُومِ عَلَى الظَّالِمِ أَشَدُّ مِنْ يَوْمِ الظَّالِمِ عَلَى الْمَظْلُومِ.",
    "ur": "مظلوم کے ظالم پر قابو پانے کا دن اس دن سے کہیں زیادہ سخت ہو گا جس میں ظالم مظلوم کے خلاف اپنی طاقت دکھاتا ہے۔",
+   "ur_Latn": "Mazloom ke zalim par qaboo pane ka din us din se kahin zyada sakht hoga jis mein zalim mazloom ke khilaf apni taqat dikhata hai.",
    "fa": "روزی که ستمدیده از ستمکار انتقام کشد، سخت‌تر از روزی است که ستمکار بر او ستم روا می‌داشت.",
    "gu": "મઝલુમનો દિવસ (કયામત) ઝાલિમ માટે એ દિવસથી વધારે ભારે હોય છે જે ઝાલિમનો મઝલુમ માટે હોય છે.",
    "fr": "Le jour de l’opprimé contre l’oppresseur est plus terrible que le jour de l’oppresseur contre l’opprimé.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 241",
     "ur": "نہج البلاغہ، حکمت 241",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 241",
     "fa": "نهج‌البلاغه، حکمت ۲۴۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 241",
     "fr": "Nahj al-Balâghah, sagesse 241"
@@ -697,12 +785,14 @@
    "speaker": "ali",
    "ar": "مَرَارَةُ الدُّنْيَا حَلاَوَةُ الْآخِرَةِ، وَحَلاَوَةُ الدُّنْيَا مَرَارَةُ الْآخِرَةِ.",
    "ur": "دنیا کی تلخی آخرت کی خوشگواری ہے اور دنیا کی خوشگواری آخرت کی تلخی ہے۔",
+   "ur_Latn": "Dunya ki talkhi aakhirat ki khushgawari hai aur dunya ki khushgawari aakhirat ki talkhi hai.",
    "fa": "تلخکامی دنیا، شیرینی آخرت، و شیرینی دنیای حرام، تلخی آخرت است.",
    "gu": "દુનિયાની કડવાશ આખેરતની મિઠાશ છે અને દુનિયાની મીઠાશ આખેરતની કડવાશ છે.",
    "fr": "L’amertume de ce monde est la douceur de l’au-delà, et la douceur de ce monde est l’amertume de l’au-delà.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 251",
     "ur": "نہج البلاغہ، حکمت 251",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 251",
     "fa": "نهج‌البلاغه، حکمت ۲۵۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 251",
     "fr": "Nahj al-Balâghah, sagesse 251"
@@ -713,12 +803,14 @@
    "speaker": "ali",
    "ar": "يَا ابْنَ آدَمَ كُنْ وَصِيَّ نَفْسِكَ فِي مَالِكَ وَاعْمَلْ فِيهِ مَا تُؤْثِرُ أَنْ يُعْمَلَ فِيهِ مِنْ بَعْدِكَ.",
    "ur": "اے فرزند آدم! اپنے مال میں اپنا وصی خود بن اور جو تو چاہتا ہے کہ تیرے بعد تیرے مال میں سے خیر خیرات کی جائے وہ خود انجام دے دے۔",
+   "ur_Latn": "Ae farzand-e-Adam! Apne maal mein apna wasi khud ban aur jo tu chahta hai ke tere baad tere maal mein se khair khairaat ki jaye woh khud anjaam de de.",
    "fa": "ای فرزند آدم خودت وصیّ مال خویش باش، امروز به گونه‌ای عمل کن که دوست داری پس از مرگت عمل کنند.",
    "gu": "અય આદમ પુત્ર! પોતાના માલમાં પોતાનો વસી પોતે બની જા અને એ કામ જાતે બજાવી લાવ, જેના માટે આશા રાખે છે કે લોકો તારા પછી બજાવી લાવશે.",
    "fr": "Ô fils d’Adam ! Sois ton propre exécuteur testamentaire dans tes biens, et fais-en dès maintenant ce que tu souhaites qu’on en fasse après toi.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 254",
     "ur": "نہج البلاغہ، حکمت 254",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 254",
     "fa": "نهج‌البلاغه، حکمت ۲۵۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 254",
     "fr": "Nahj al-Balâghah, sagesse 254"
@@ -729,12 +821,14 @@
    "speaker": "ali",
    "ar": "صِحَّةُ الْجَسَدِ مِنْ قِلَّةِ الْحَسَدِ.",
    "ur": "حسد کی کمی بدن کی تندرستی کا سبب ہے۔",
+   "ur_Latn": "Hasad ki kami badan ki tandurusti ka sabab hai.",
    "fa": "سلامت تن در دوری از حسادت است.",
    "gu": "શરીરની તંદુરસ્તીનો એક આધાર ઇર્ષાની અછત છે.",
    "fr": "La santé du corps tient au peu d’envie.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 256",
     "ur": "نہج البلاغہ، حکمت 256",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 256",
     "fa": "نهج‌البلاغه، حکمت ۲۵۶",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 256",
     "fr": "Nahj al-Balâghah, sagesse 256"
@@ -745,12 +839,14 @@
    "speaker": "ali",
    "ar": "مَا أَكْثَرَ الْعِبَرَ وَأَقَلَّ الِاعْتِبَارَ.",
    "ur": "نصیحتیں کتنی زیادہ ہیں اور ان سے اثر لینا کتنا کم ہے۔",
+   "ur_Latn": "Naseehatein kitni zyada hain aur un se asar lena kitna kam hai.",
    "fa": "عبرت‌ها چقدر فراوانند و عبرت‌پذیران چه اندک.",
    "gu": "બોધના પ્રસંગો કેટલા બધા છે અને તેને ગ્રહણ કરનારા કેટલા ઓછા છે!",
    "fr": "Que les leçons sont nombreuses et qu’il est rare qu’on en tire enseignement !",
    "source": {
     "ar": "نهج البلاغة، الحكمة 297",
     "ur": "نہج البلاغہ، حکمت 297",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 297",
     "fa": "نهج‌البلاغه، حکمت ۲۹۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 297",
     "fr": "Nahj al-Balâghah, sagesse 297"
@@ -761,12 +857,14 @@
    "speaker": "ali",
    "ar": "اتَّقُوا مَعَاصِيَ اللهِ فِي الْخَلَوَاتِ، فَإِنَّ الشَّاهِدَ هُوَ الْحَاكِمُ.",
    "ur": "تنہائیوں میں اللہ تعالیٰ کی مخالفت کرنے سے ڈرو، کیونکہ جو گواہ ہے وہی حاکم ہے۔",
+   "ur_Latn": "Tanhaiyon mein Allah Taala ki mukhalifat karne se daro, kyunke jo gawah hai wohi hakim hai.",
    "fa": "از نافرمانی خدا در خلوت‌ها بپرهیزید، زیرا همان که گواه است، داوری کند.",
    "gu": "એકાંતમાં પણ ખુદાની અવગણનાથી બચો કેમકે જે જોવાવાળો છે એ જ ફેંસલો કરનારો છે.",
    "fr": "Craignez de désobéir à Dieu dans la solitude, car le Témoin est Lui-même le Juge.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 324",
     "ur": "نہج البلاغہ، حکمت 324",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 324",
     "fa": "نهج‌البلاغه، حکمت ۳۲۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 324",
     "fr": "Nahj al-Balâghah, sagesse 324"
@@ -777,12 +875,14 @@
    "speaker": "ali",
    "ar": "الْغِنَى الْأَكْبَرُ الْيَأْسُ عَمَّا فِي أَيْدِي النَّاسِ.",
    "ur": "سب سے بڑی دولتمندی یہ ہے کہ دوسروں کے ہاتھ میں جو ہے اس کی آس نہ رکھی جائے۔",
+   "ur_Latn": "Sab se bari daulatmandi yeh hai ke doosron ke haath mein jo hai us ki aas na rakhi jaye.",
    "fa": "برترین بی‌نیازی و دارایی، نومیدی است از آنچه در دست مردم است.",
    "gu": "લોકોના હાથની દૌલતથી નિરાશ થઈ જવું એજ શ્રેષ્ઠ શ્રીમંતાઈ છે.",
    "fr": "La plus grande richesse consiste à renoncer à espérer ce qui est entre les mains des gens.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 342",
     "ur": "نہج البلاغہ، حکمت 342",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 342",
     "fa": "نهج‌البلاغه، حکمت ۳۴۲",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 342",
     "fr": "Nahj al-Balâghah, sagesse 342"
@@ -793,12 +893,14 @@
    "speaker": "ali",
    "ar": "أَشَدُّ الذُّنُوبِ مَا اسْتَهَانَ بِهِ صَاحِبُهُ.",
    "ur": "سب سے بھاری گناہ وہ ہے کہ جس کا ارتکاب کرنے والا اسے سبک سمجھے۔",
+   "ur_Latn": "Sab se bhari gunah woh hai ke jis ka irtikab karne wala use subuk samjhe.",
    "fa": "سخت‌ترین گناه، آن که گناهکار آن را کوچک بشمارد.",
    "gu": "સૌથી સખ્ત ગુનાહ એ છે જેને ગુનેહગાર હલકો ગણે છે.",
    "fr": "Le plus grave des péchés est celui que son auteur tient pour insignifiant.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 348",
     "ur": "نہج البلاغہ، حکمت 348",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 348",
     "fa": "نهج‌البلاغه، حکمت ۳۴۸",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 348",
     "fr": "Nahj al-Balâghah, sagesse 348"
@@ -809,12 +911,14 @@
    "speaker": "ali",
    "ar": "لَا تَظُنَّنَّ بِكَلِمَةٍ خَرَجَتْ مِنْ أَحَدٍ سُوءاً، وَأَنْتَ تَجِدُ لَهَا فِي الْخَيْرِ مُحْتَمَلاً.",
    "ur": "کسی کے منہ سے نکلنے والی بات میں اگر اچھائی کا پہلو نکل سکتا ہو تو اس کے بارے میں بدگمانی نہ کرو۔",
+   "ur_Latn": "Kisi ke munh se nikalne wali baat mein agar achchhai ka pehlu nikal sakta ho to us ke bare mein badgumani na karo.",
    "fa": "شایسته نیست به سخنی که از دهان کسی خارج شد، گمان بد ببری، چرا که برای آن برداشت نیکویی می‌توان داشت.",
    "gu": "કોઈની વાતનો ઉલટો અર્થ ન લ્યો, જ્યાં સુધી તેમાં ખરો અર્થ લેવાની શક્યતા હોય.",
    "fr": "Ne porte jamais un mauvais jugement sur une parole prononcée par quelqu’un tant que tu peux lui trouver une interprétation favorable.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 360",
     "ur": "نہج البلاغہ، حکمت 360",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 360",
     "fa": "نهج‌البلاغه، حکمت ۳۶۰",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 360",
     "fr": "Nahj al-Balâghah, sagesse 360"
@@ -825,12 +929,14 @@
    "speaker": "ali",
    "ar": "ضَعْ فَخْرَكَ، وَاحْطُطْ كِبْرَكَ، وَاذْكُرْ قَبْرَكَ.",
    "ur": "فخر و سر بلندی کو چھوڑو، تکبر و غرور کو مٹاؤ اور قبر کو یاد رکھو۔",
+   "ur_Latn": "Fakhr-o-sar bulandi ko chhoro, takabbur-o-ghuroor ko mitao aur qabr ko yaad rakho.",
    "fa": "فخرفروشی را کنار بگذار، تکبّر و خودبزرگ‌بینی را رها کن، به یاد مرگ باش.",
    "gu": "ગર્વ અને ઊંચા હોવાને છોડી દયો, અને ઘમંડ તથા અભિમાનનો નાશ કરો અને પછી પોતાની કબ્રને યાદ કરો.",
    "fr": "Abandonne ton orgueil, abaisse ton arrogance et souviens-toi de ta tombe.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 398",
     "ur": "نہج البلاغہ، حکمت 398",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 398",
     "fa": "نهج‌البلاغه، حکمت ۳۹۸",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 398",
     "fr": "Nahj al-Balâghah, sagesse 398"
@@ -841,12 +947,14 @@
    "speaker": "ali",
    "ar": "كَفَاكَ أَدَباً لِنَفْسِكَ اجْتِنَابُ مَا تَكْرَهُهُ مِنْ غَيْرِكَ.",
    "ur": "تمہارے نفس کی آراستگی کیلئے یہی کافی ہے کہ جس چیز کو اوروں کیلئے ناپسند کرتے ہو اس سے خود بھی پرہیز کرو۔",
+   "ur_Latn": "Tumhare nafs ki aarastagi ke liye yehi kafi hai ke jis cheez ko auron ke liye napasand karte ho us se khud bhi parhez karo.",
    "fa": "در تربیت خویش تو را بس که از آنچه بر دیگران نمی‌پسندی دوری کنی.",
    "gu": "પોતાના આત્માની કેળવણી માટે આટલું જ પુરતું છે કે એ વસ્તુઓથી બચો જેને બીજાઓ માટે ખરાબ ગણો છો.",
    "fr": "Il te suffit comme discipline pour ton âme d’éviter ce que tu réprouves chez autrui.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 412",
     "ur": "نہج البلاغہ، حکمت 412",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 412",
     "fa": "نهج‌البلاغه، حکمت ۴۱۲",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 412",
     "fr": "Nahj al-Balâghah, sagesse 412"
@@ -857,12 +965,14 @@
    "speaker": "ali",
    "ar": "مَا لِابْنِ آدَمَ وَالْفَخْرِ: أَوَّلُهُ نُطْفَةٌ، وَآخِرُهُ جِيفَةٌ، وَلَا يَرْزُقُ نَفْسَهُ، وَلَا يَدْفَعُ حَتْفَهُ.",
    "ur": "فرزند آدم کو فخر و مباہات سے کیا ربط! جبکہ اس کی ابتدا نطفہ اور انتہا مردار ہے، وہ نہ اپنے لئے روزی کا سامان کر سکتا ہے، نہ موت کو اپنے سے ہٹا سکتا ہے۔",
+   "ur_Latn": "Farzand-e-Adam ko fakhr-o-mubahat se kya rabt! Jabke us ki ibtida nutfa aur inteha murdar hai, woh na apne liye rozi ka saaman kar sakta hai, na maut ko apne se hata sakta hai.",
    "fa": "فرزند آدم را با فخرفروشی چه کار؟ او که در آغاز نطفه‌ای گندیده، و در پایان مرداری بدبو است، نه می‌تواند روزی خویشتن را فراهم کند، و نه مرگ را از خود دور نماید.",
    "gu": "આખર આદમ પુત્રને ફખ્ર અને આપવડાઈથી શો સંબંધ છે? જયારે કે તેનો આરંભ એક વીર્ય બીંદુ છે. અને અંત મુડદાલ. તે ન તો પોતાની રોઝી પર અખત્યાર રાખે છે અને ન પોતાની મૌતને ટાળી શકે છે.",
    "fr": "Qu’a donc le fils d’Adam à s’enorgueillir ? Son début est une goutte de sperme et sa fin une charogne ; il ne se pourvoit pas lui-même en subsistance et ne peut repousser son trépas.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 454",
     "ur": "نہج البلاغہ، حکمت 454",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 454",
     "fa": "نهج‌البلاغه، حکمت ۴۵۴",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 454",
     "fr": "Nahj al-Balâghah, sagesse 454"
@@ -873,12 +983,14 @@
    "speaker": "ali",
    "ar": "مَنْهُومَانِ لَا يَشْبَعَانِ: طَالِبُ عِلْمٍ، وَطَالِبُ دُنْيَا.",
    "ur": "دو ایسے خواہشمند ہیں جو سیر نہیں ہوتے: طالبِ علم اور طلبگارِ دنیا۔",
+   "ur_Latn": "Do aise khwahishmand hain jo ser nahin hote: talib-e-ilm aur talabgar-e-dunya.",
    "fa": "دو گرسنه هرگز سیر نشوند: جوینده علم و جوینده مال.",
    "gu": "બે ભૂખ્યા એવા છે જે કદી ધરાતા નથી. એક ઇલ્મ (જ્ઞાન)નો તરસ્યો અને બીજો દુનિયાનો તાલિબ.",
    "fr": "Deux insatiables ne sont jamais rassasiés : celui qui cherche la science et celui qui cherche ce bas monde.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 457",
     "ur": "نہج البلاغہ، حکمت 457",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 457",
     "fa": "نهج‌البلاغه، حکمت ۴۵۷",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 457",
     "fr": "Nahj al-Balâghah, sagesse 457"
@@ -889,12 +1001,14 @@
    "speaker": "ali",
    "ar": "الْغِيبَةُ جُهْدُ الْعَاجِزِ.",
    "ur": "کمزور کا یہی زور چلتا ہے کہ وہ پیٹھ پیچھے برائی کرے۔",
+   "ur_Latn": "Kamzor ka yehi zor chalta hai ke woh peeth peechhe burai kare.",
    "fa": "غیبت کردن تلاش ناتوان است.",
    "gu": "ગીબત કરવી કમજોર આદમીની આખરી કોશિશ હોય છે.",
    "fr": "La médisance est l’effort de l’impuissant.",
    "source": {
     "ar": "نهج البلاغة، الحكمة 461",
     "ur": "نہج البلاغہ، حکمت 461",
+    "ur_Latn": "Nahj al-Balaghah, Hikmat 461",
     "fa": "نهج‌البلاغه، حکمت ۴۶۱",
     "gu": "નહજુલ બલાગાહ, ભાગ 3, નં. 461",
     "fr": "Nahj al-Balâghah, sagesse 461"
@@ -905,12 +1019,14 @@
    "speaker": "prophet",
    "ar": "مَنْ كَانَ يُؤْمِنُ بِالله وَالْيَوْمِ الآخِرِ فَلْيَفِ إِذَا وَعَدَ.",
    "ur": "جو شخص اللہ اور روزِ آخرت پر ایمان رکھتا ہے، اسے چاہیے کہ جب وعدہ کرے تو اسے پورا کرے۔",
+   "ur_Latn": "Jo shakhs Allah aur roz-e-aakhirat par iman rakhta hai, use chahiye ke jab wada kare to use poora kare.",
    "fa": "هر که به خدا و روز معاد ایمان دارد باید به وعده خود عمل کند.",
    "gu": "જે શખ્સ અલ્લાહ અને આખેરતના દિવસ પર ઈમાન રાખતો હોય, તેણે જ્યારે વાયદો કરે ત્યારે તેને પૂરો કરવો જોઈએ.",
    "fr": "Quiconque croit en Dieu et au Jour dernier doit tenir sa promesse lorsqu’il promet.",
    "source": {
     "ar": "الكافي، ج 2، ص 364، ح 2",
     "ur": "الکافی، ج 2، ص 364، ح 2",
+    "ur_Latn": "Al-Kafi, jild 2, safha 364, hadees 2",
     "fa": "الکافی، ج ۲، ص ۳۶۴، ح ۲",
     "gu": "અલ-કાફી, ભાગ 2, પા. 364, નં. 2",
     "fr": "al-Kâfî, vol. 2, p. 364, hadith 2"
@@ -921,12 +1037,14 @@
    "speaker": "prophet",
    "ar": "أَحِبُّوا الصِّبْيَانَ وَ ارْحَمُوهُمْ وَ إِذَا وَعَدْتُمُوهُمْ شَيْئاً فَفُوا لَهُمْ فَإِنَّهُمْ لَا يَدْرُونَ إِلَّا أَنَّكُمْ تَرْزُقُونَهُمْ.",
    "ur": "بچوں سے محبت کرو اور ان پر رحم کرو، اور جب ان سے کسی چیز کا وعدہ کرو تو اسے پورا کرو، کیونکہ وہ یہی سمجھتے ہیں کہ تم ہی انہیں روزی دیتے ہو۔",
+   "ur_Latn": "Bachchon se mohabbat karo aur un par reham karo, aur jab un se kisi cheez ka wada karo to use poora karo, kyunke woh yehi samajhte hain ke tum hi unhein rozi dete ho.",
    "fa": "به کودکان محبّت کنید و به آنها رحم کنید و هروقت به آنها وعده دادید به آن وفا کنید، چون آنها شما را روزی‌رسان خود می‌دانند.",
    "gu": "બાળકો સાથે મોહબ્બત કરો અને તેમના પર રહેમ કરો, અને જ્યારે તમે તેમને કોઈ ચીજનો વાયદો કરો ત્યારે તેને પૂરો કરો, કેમકે તેઓ તો એ જ સમજે છે કે તમે જ તેમને રોઝી આપો છો.",
    "fr": "Aimez les enfants et soyez miséricordieux envers eux. Lorsque vous leur promettez quelque chose, tenez votre promesse, car ils ne savent rien d’autre que c’est vous qui leur procurez leur subsistance.",
    "source": {
     "ar": "الكافي، ج 6، ص 49، ح 3",
     "ur": "الکافی، ج 6، ص 49، ح 3",
+    "ur_Latn": "Al-Kafi, jild 6, safha 49, hadees 3",
     "fa": "الکافی، ج ۶، ص ۴۹، ح ۳",
     "gu": "અલ-કાફી, ભાગ 6, પા. 49, નં. 3",
     "fr": "al-Kâfî, vol. 6, p. 49, hadith 3"
@@ -937,12 +1055,14 @@
    "speaker": "prophet",
    "ar": "مَنْ أَصْبَحَ لا يَهْتَمُّ بِأُمُورِ الْمُسْلِمِينَ فَلَيْسَ بِمُسْلِمٍ.",
    "ur": "جو شخص اس حال میں صبح کرے کہ اسے مسلمانوں کے معاملات کی کوئی فکر نہ ہو، وہ مسلمان نہیں ہے۔",
+   "ur_Latn": "Jo shakhs is haal mein subah kare ke use musalmanon ke maamlaat ki koi fikr na ho, woh musalman nahin hai.",
    "fa": "کسی که صبح کند و به مسائل مسلمانان همّت نگمارد، مسلمان نیست.",
    "gu": "જે શખ્સ એવી હાલતમાં સવાર કરે કે તેને મુસલમાનોના મામલાઓની કોઈ ચિંતા ન હોય, તે મુસલમાન નથી.",
    "fr": "Quiconque s’éveille le matin sans se soucier des affaires des musulmans n’est pas musulman.",
    "source": {
     "ar": "الكافي، ج 2، ص 163، ح 1",
     "ur": "الکافی، ج 2، ص 163، ح 1",
+    "ur_Latn": "Al-Kafi, jild 2, safha 163, hadees 1",
     "fa": "الکافی، ج ۲، ص ۱۶۳، ح ۱",
     "gu": "અલ-કાફી, ભાગ 2, પા. 163, નં. 1",
     "fr": "al-Kâfî, vol. 2, p. 163, hadith 1"
@@ -953,12 +1073,14 @@
    "speaker": "prophet",
    "ar": "نِعمَتانِ مَكفُورَتانِ: الأمنُ والعافِيَةُ",
    "ur": "دو نعمتیں ایسی ہیں جن کی ناشکری کی جاتی ہے: امن اور عافیت۔",
+   "ur_Latn": "Do nematein aisi hain jin ki nashukri ki jati hai: aman aur aafiyat.",
    "fa": "دو نعمت است که شکر آنها گزارده نمی‌شود: امنیّت و سلامتی.",
    "gu": "બે નેઅમતો એવી છે જેની નાશુક્રી કરવામાં આવે છે: અમન (શાંતિ) અને આફિયત (તંદુરસ્તી).",
    "fr": "Deux bienfaits sont méconnus par l’ingratitude : la sécurité et la santé.",
    "source": {
     "ar": "الخصال، ص 34",
     "ur": "الخصال، ص 34",
+    "ur_Latn": "Al-Khisal, safha 34",
     "fa": "الخصال، ص ۳۴",
     "gu": "અલ-ખિસાલ, પા. 34",
     "fr": "al-Khisâl, p. 34"
@@ -969,12 +1091,14 @@
    "speaker": "fatimah",
    "ar": "يا بُنَيَّ! الجارُ ثُمَّ الدّارُ.",
    "ur": "اے میرے بیٹے! پہلے پڑوسی، پھر گھر۔",
+   "ur_Latn": "Ae mere bete! Pehle parosi, phir ghar.",
    "fa": "پسرم، اول همسایه، سپس خانه.",
    "gu": "અય મારા ફરઝંદ! પહેલા પડોશી, પછી ઘર.",
    "fr": "Ô mon fils ! Le voisin d’abord, puis la maison.",
    "source": {
     "ar": "بحار الأنوار، ج 43، ص 82",
     "ur": "بحار الانوار، ج 43، ص 82",
+    "ur_Latn": "Bihar al-Anwar, jild 43, safha 82",
     "fa": "بحارالانوار، ج ۴۳، ص ۸۲",
     "gu": "બિહારુલ અનવાર, ભાગ 43, પા. 82",
     "fr": "Bihâr al-Anwâr, vol. 43, p. 82"
@@ -985,12 +1109,14 @@
    "speaker": "hasan",
    "ar": "ما تَشاوَرَ قَومٌ إلاّ هُدُوا إلى رُشدِهِم.",
    "ur": "کوئی قوم آپس میں مشورہ نہیں کرتی مگر یہ کہ اسے اپنی بھلائی کا راستہ مل جاتا ہے۔",
+   "ur_Latn": "Koi qaum aapas mein mashwara nahin karti magar yeh ke use apni bhalai ka raasta mil jata hai.",
    "fa": "هیچ مردمی با هم مشورت نکردند، مگر آن که راه درست (حلّ مشکلات) خود را پیدا کردند.",
    "gu": "કોઈ પણ કૌમ આપસમાં મશ્વરો નથી કરતી સિવાય કે તેને પોતાની ભલાઈ અને સીધા રસ્તાની હિદાયત મળી જાય છે.",
    "fr": "Aucun peuple ne se consulte mutuellement sans être guidé vers sa droiture.",
    "source": {
     "ar": "تحف العقول، ص 233",
     "ur": "تحف العقول، ص 233",
+    "ur_Latn": "Tuhaf al-Uqool, safha 233",
     "fa": "تحف‌العقول، ص ۲۳۳",
     "gu": "તોહફુલ ઉકૂલ, પા. 233",
     "fr": "Tuhaf al-‘Uqûl, p. 233"
@@ -1001,12 +1127,14 @@
    "speaker": "husayn",
    "ar": "مَن طَلَبَ رِضا اللّهِ بِسَخَطِ الناسِ كَفاهُ اللّهُ اُمُورَ الناسِ، ومَن طَلَبَ رِضا الناسِ بِسَخَطِ اللّهِ، وَكَلَهُ اللّهُ إلى النّاسِ.",
    "ur": "جو شخص لوگوں کی ناراضگی کے باوجود اللہ کی رضا چاہے، اللہ لوگوں کے معاملات میں اس کے لیے کافی ہو جاتا ہے؛ اور جو اللہ کو ناراض کر کے لوگوں کی رضا چاہے، اللہ اسے لوگوں ہی کے حوالے کر دیتا ہے۔",
+   "ur_Latn": "Jo shakhs logon ki narazgi ke bawajood Allah ki raza chahe, Allah logon ke maamlaat mein us ke liye kafi ho jata hai; aur jo Allah ko naraz kar ke logon ki raza chahe, Allah use logon hi ke hawale kar deta hai.",
    "fa": "هرکه خشنودی خدا را با ناخشنودی مردم بطلبد، خداوند او را از امور مردم بی‌نیاز کند و هرکه خشنودی مردم را با ناخشنود کردن خدا بجوید، خداوند او را به مردم واگذارد.",
    "gu": "જે શખ્સ લોકોની નારાજગી છતાં અલ્લાહની રઝા તલબ કરે, અલ્લાહ લોકોના મામલાઓમાં તેના માટે કાફી થઈ જાય છે; અને જે શખ્સ અલ્લાહને નારાજ કરીને લોકોની રઝા તલબ કરે, અલ્લાહ તેને લોકોના હવાલે કરી દે છે.",
    "fr": "Quiconque recherche la satisfaction de Dieu malgré le mécontentement des gens, Dieu lui suffit face aux affaires des gens ; et quiconque recherche la satisfaction des gens malgré le mécontentement de Dieu, Dieu l’abandonne aux gens.",
    "source": {
     "ar": "الأمالي للصدوق، ص 268، ح 293",
     "ur": "امالی صدوق، ص 268، ح 293",
+    "ur_Latn": "Amali Saduq, safha 268, hadees 293",
     "fa": "امالی صدوق، ص ۲۶۸، ح ۲۹۳",
     "gu": "અમાલીએ સદૂક, પા. 268, નં. 293",
     "fr": "al-Amâlî d’as-Sadûq, p. 268, hadith 293"
@@ -1017,12 +1145,14 @@
    "speaker": "husayn",
    "ar": "إيّاكَ وما تَعتَذِرُ مِنهُ؛ فإنَّ المُؤمِنَ لا يُسيءُ ولا يَعتَذِرُ، والمُنافِقَ كُلَّ يَومٍ يُسيءُ ويَعتَذِرُ.",
    "ur": "اس کام سے بچو جس پر تمہیں معذرت کرنی پڑے؛ کیونکہ مومن نہ برائی کرتا ہے نہ معذرت کرتا ہے، اور منافق ہر روز برائی کرتا ہے اور معذرت کرتا ہے۔",
+   "ur_Latn": "Us kaam se bacho jis par tumhein mazirat karni pare; kyunke momin na burai karta hai na mazirat karta hai, aur munafiq har roz burai karta hai aur mazirat karta hai.",
    "fa": "زنهار از کاری که از آن پوزش بخواهی؛ زیرا مؤمن نه بدی می‌کند و نه پوزش می‌خواهد و منافق هر روز بدی می‌کند و پوزش می‌طلبد.",
    "gu": "એ કામથી બચો જેના પર તમારે માફી માંગવી પડે; કેમકે મોઅમિન ન બુરાઈ કરે છે અને ન માફી માંગે છે, જ્યારે મુનાફિક દરરોજ બુરાઈ કરે છે અને માફી માંગે છે.",
    "fr": "Garde-toi de ce dont tu aurais à t’excuser, car le croyant ne commet pas de mal et n’a pas à s’excuser, tandis que l’hypocrite commet du mal chaque jour et s’excuse.",
    "source": {
     "ar": "تحف العقول، ص 248",
     "ur": "تحف العقول، ص 248",
+    "ur_Latn": "Tuhaf al-Uqool, safha 248",
     "fa": "تحف‌العقول، ص ۲۴۸",
     "gu": "તોહફુલ ઉકૂલ, પા. 248",
     "fr": "Tuhaf al-‘Uqûl, p. 248"
@@ -1033,12 +1163,14 @@
    "speaker": "sajjad",
    "ar": "لَوْ مَاتَ مَنْ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ لَمَا اسْتَوْحَشْتُ بَعْدَ أَنْ يَكُونَ الْقُرْآنُ مَعِي.",
    "ur": "اگر مشرق و مغرب کے درمیان کے سب لوگ مر جائیں تو بھی، جب قرآن میرے ساتھ ہو، مجھے تنہائی کی وحشت محسوس نہ ہوگی۔",
+   "ur_Latn": "Agar mashriq-o-maghrib ke darmiyan ke sab log mar jayein to bhi, jab Quran mere saath ho, mujhe tanhai ki wehshat mehsoos na hogi.",
    "fa": "اگر همه مردم از شرق تا غرب عالم بمیرند، با وجود قرآن در کنار من، هرگز احساس وحشت و تنهایی نکنم.",
    "gu": "જો પૂર્વ અને પશ્ચિમ વચ્ચેના તમામ લોકો મૃત્યુ પામે, તો પણ જ્યાં સુધી કુરઆન મારી સાથે હોય ત્યાં સુધી મને એકલતાનો ડર (વહશત) નહીં લાગે.",
    "fr": "Si tous ceux qui se trouvent entre l’Orient et l’Occident venaient à mourir, je ne ressentirais aucune solitude tant que le Coran est avec moi.",
    "source": {
     "ar": "الكافي، ج 2، ص 602، ح 13",
     "ur": "الکافی، ج 2، ص 602، ح 13",
+    "ur_Latn": "Al-Kafi, jild 2, safha 602, hadees 13",
     "fa": "الکافی، ج ۲، ص ۶۰۲، ح ۱۳",
     "gu": "અલ-કાફી, ભાગ 2, પા. 602, નં. 13",
     "fr": "al-Kâfî, vol. 2, p. 602, hadith 13"
@@ -1049,12 +1181,14 @@
    "speaker": "sajjad",
    "ar": "مَنْ عَمِلَ بِمَا افْتَرَضَ الله عَلَيْهِ فَهُوَ مِنْ خَيْرِ النَّاسِ.",
    "ur": "جو شخص ان (احکام) پر عمل کرے جو اللہ نے اس پر فرض کیے ہیں، وہ بہترین لوگوں میں سے ہے۔",
+   "ur_Latn": "Jo shakhs un (ahkaam) par amal kare jo Allah ne us par farz kiye hain, woh behtareen logon mein se hai.",
    "fa": "هر کس به آنچه خداوند بر او فرض کرده است عمل کند، او از بهترین مردمان است.",
    "gu": "જે શખ્સ અલ્લાહે તેના પર ફરઝ કરેલા કાર્યો પર અમલ કરે છે, તે શ્રેષ્ઠ લોકોમાંથી છે.",
    "fr": "Quiconque accomplit ce que Dieu lui a prescrit fait partie des meilleurs des hommes.",
    "source": {
     "ar": "الكافي، ج 2، ص 81، ح 1",
     "ur": "الکافی، ج 2، ص 81، ح 1",
+    "ur_Latn": "Al-Kafi, jild 2, safha 81, hadees 1",
     "fa": "الکافی، ج ۲، ص ۸۱، ح ۱",
     "gu": "અલ-કાફી, ભાગ 2, પા. 81, નં. 1",
     "fr": "al-Kâfî, vol. 2, p. 81, hadith 1"
@@ -1065,12 +1199,14 @@
    "speaker": "baqir",
    "ar": "صِلَةُ الأرْحَامِ تُزَكِّي الأعْمَالَ وَتُنْمِي الأمْوَالَ وَتَدْفَعُ الْبَلْوَى وَتُيَسِّرُ الْحِسَابَ وَتُنْسِئُ فِي الأجَلِ.",
    "ur": "صلۂ رحمی اعمال کو پاکیزہ کرتی ہے، مال کو بڑھاتی ہے، بلا کو دور کرتی ہے، حساب کو آسان کرتی ہے اور موت کو مؤخر کرتی ہے۔",
+   "ur_Latn": "Sila-e-rehmi aamaal ko pakeeza karti hai, maal ko barhati hai, bala ko door karti hai, hisab ko aasan karti hai aur maut ko muakhkhar karti hai.",
    "fa": "صله رحم، اعمال را پاک می‌کند، دارایی‌ها را فزونی می‌بخشد، بلا را می‌گرداند، کار حسابرسی [در قیامت] را آسان می‌کند، و مرگ را به تأخیر می‌اندازد.",
    "gu": "સિલએ રહમ (સગાસંબંધીઓ સાથે સારો સંબંધ રાખવો) અમલોને પાક કરે છે, માલમાં વધારો કરે છે, બલાઓને દૂર કરે છે, હિસાબને સરળ કરે છે અને મૌતને પાછળ ધકેલે છે (આયુષ્ય વધારે છે).",
    "fr": "Le maintien des liens de parenté purifie les actes, accroît les biens, repousse le malheur, facilite le Jugement et prolonge la durée de vie.",
    "source": {
     "ar": "الكافي، ج 2، ص 150، ح 4",
     "ur": "الکافی، ج 2، ص 150، ح 4",
+    "ur_Latn": "Al-Kafi, jild 2, safha 150, hadees 4",
     "fa": "الکافی، ج ۲، ص ۱۵۰، ح ۴",
     "gu": "અલ-કાફી, ભાગ 2, પા. 150, નં. 4",
     "fr": "al-Kâfî, vol. 2, p. 150, hadith 4"
@@ -1081,12 +1217,14 @@
    "speaker": "baqir",
    "ar": "مَا عُبِدَ الله بِشَيْءٍ أَفْضَلَ مِنْ عِفَّةِ بَطْنٍ وَفَرْجٍ.",
    "ur": "اللہ کی عبادت کسی ایسی چیز سے نہیں کی گئی جو پیٹ اور شرمگاہ کی پاکدامنی سے بہتر ہو۔",
+   "ur_Latn": "Allah ki ibadat kisi aisi cheez se nahin ki gayi jo pet aur sharmgah ki paakdamani se behtar ho.",
    "fa": "خداوند به چیزی برتر از عفّت بطن و فرج، عبادت نشده است.",
    "gu": "પેટ અને શર્મગાહની પાકદામની (ઈફ્ફત)થી શ્રેષ્ઠ કોઈ ચીજ દ્વારા અલ્લાહની ઇબાદત કરવામાં આવી નથી.",
    "fr": "Dieu n’a jamais été adoré par rien de meilleur que la chasteté du ventre et des parties intimes.",
    "source": {
     "ar": "الكافي، ج 2، ص 79، ح 1",
     "ur": "الکافی، ج 2، ص 79، ح 1",
+    "ur_Latn": "Al-Kafi, jild 2, safha 79, hadees 1",
     "fa": "الکافی، ج ۲، ص ۷۹، ح ۱",
     "gu": "અલ-કાફી, ભાગ 2, પા. 79, નં. 1",
     "fr": "al-Kâfî, vol. 2, p. 79, hadith 1"
@@ -1097,12 +1235,14 @@
    "speaker": "baqir",
    "ar": "أَوْشَكُ دَعْوَةٍ وَأَسْرَعُ إِجَابَةٍ دُعَاءُ الْمَرْءِ لأخِيهِ بِظَهْرِ الْغَيْبِ.",
    "ur": "قبولیت سے سب سے قریب اور سب سے جلد مستجاب ہونے والی دعا وہ ہے جو انسان اپنے (دینی) بھائی کے لیے اس کی غیر موجودگی میں کرے۔",
+   "ur_Latn": "Qabooliyat se sab se qareeb aur sab se jald mustajab hone wali dua woh hai jo insan apne (deeni) bhai ke liye us ki ghair maujoodgi mein kare.",
    "fa": "نزدیک‌ترین و سریع‌ترین دعا به اجابت، دعایی است که انسان در غیاب برادر [دینی] خود برای او می‌کند.",
    "gu": "સૌથી જલ્દી કબૂલ થતી અને સૌથી ઝડપથી ઇજાબત પામતી દુઆ એ છે જે માણસ પોતાના ભાઈ માટે તેની ગેરહાજરીમાં કરે.",
    "fr": "L’invocation la plus prompte et la plus rapidement exaucée est celle qu’un homme adresse pour son frère en son absence.",
    "source": {
     "ar": "الكافي، ج 2، ص 507، ح 1",
     "ur": "الکافی، ج 2، ص 507، ح 1",
+    "ur_Latn": "Al-Kafi, jild 2, safha 507, hadees 1",
     "fa": "الکافی، ج ۲، ص ۵۰۷، ح ۱",
     "gu": "અલ-કાફી, ભાગ 2, પા. 507, નં. 1",
     "fr": "al-Kâfî, vol. 2, p. 507, hadith 1"
@@ -1113,12 +1253,14 @@
    "speaker": "sadiq",
    "ar": "كُونُوا دُعَاةً لِلنَّاسِ بِغَيْرِ أَلْسِنَتِكُمْ لِيَرَوْا مِنْكُمُ الْوَرَعَ وَالإجْتِهَادَ وَالصَّلاةَ وَالْخَيْرَ فَإِنَّ ذَلِكَ دَاعِيَةٌ.",
    "ur": "لوگوں کو اپنی زبانوں کے بغیر (اپنے عمل سے) دعوت دینے والے بنو، تاکہ وہ تم میں پرہیزگاری، (عبادت میں) کوشش، نماز اور نیکی دیکھیں؛ کیونکہ یہی چیز دعوت دینے والی ہے۔",
+   "ur_Latn": "Logon ko apni zubanon ke baghair (apne amal se) dawat dene wale bano, taake woh tum mein parhezgari, (ibadat mein) koshish, namaz aur neki dekhein; kyunke yehi cheez dawat dene wali hai.",
    "fa": "مردم را به غیر از زبان خود، دعوت کنید، تا پرهیزکاری و کوشش در عبادت و نماز و خوبی را از شما ببینند، زیرا اینها خود دعوت‌کننده است.",
    "gu": "લોકોને તમારી જીભ વિના (તમારા અમલથી) દાવત આપનારા બનો, જેથી તેઓ તમારામાં પરહેઝગારી, મહેનત (ઇજતેહાદ), નમાઝ અને નેકી જુએ; કેમકે આ જ ખરી દાવત છે.",
    "fr": "Soyez des prédicateurs auprès des gens autrement que par vos langues, afin qu’ils voient en vous la piété scrupuleuse, l’effort spirituel, la prière et le bien, car cela constitue un véritable appel.",
    "source": {
     "ar": "الكافي، ج 2، ص 78، ح 14",
     "ur": "الکافی، ج 2، ص 78، ح 14",
+    "ur_Latn": "Al-Kafi, jild 2, safha 78, hadees 14",
     "fa": "الکافی، ج ۲، ص ۷۸، ح ۱۴",
     "gu": "અલ-કાફી, ભાગ 2, પા. 78, નં. 14",
     "fr": "al-Kâfî, vol. 2, p. 78, hadith 14"
@@ -1129,12 +1271,14 @@
    "speaker": "sadiq",
    "ar": "أَحَبُّ إِخْوَانِي إِلَيَّ مَنْ أَهْدَى إِلَيَّ عُيُوبِي.",
    "ur": "میرے بھائیوں میں مجھے سب سے زیادہ محبوب وہ ہے جو میرے عیب مجھے ہدیہ کرے (یعنی مجھے میرے عیبوں سے آگاہ کرے)۔",
+   "ur_Latn": "Mere bhaiyon mein mujhe sab se zyada mehboob woh hai jo mere aib mujhe hadiya kare (yani mujhe mere aibon se aagah kare).",
    "fa": "محبوب‌ترین برادرم کسی است که عیب‌هایم را به من هدیه کند.",
    "gu": "મારા ભાઈઓમાં મને સૌથી વધારે પ્રિય એ છે જે મને મારા એબ (ખામીઓ) ભેટમાં આપે.",
    "fr": "Le plus aimé de mes frères est celui qui m’offre mes défauts en cadeau.",
    "source": {
     "ar": "الكافي، ج 2، ص 639، ح 5",
     "ur": "الکافی، ج 2، ص 639، ح 5",
+    "ur_Latn": "Al-Kafi, jild 2, safha 639, hadees 5",
     "fa": "الکافی، ج ۲، ص ۶۳۹، ح ۵",
     "gu": "અલ-કાફી, ભાગ 2, પા. 639, નં. 5",
     "fr": "al-Kâfî, vol. 2, p. 639, hadith 5"
@@ -1145,12 +1289,14 @@
    "speaker": "sadiq",
    "ar": "إن شفاعتنا لا تنال مستخفا بالصلاة.",
    "ur": "ہماری شفاعت اس شخص کو نہیں پہنچے گی جو نماز کو ہلکا (معمولی) سمجھے۔",
+   "ur_Latn": "Hamari shafaat us shakhs ko nahin pohanchegi jo namaz ko halka (mamooli) samjhe.",
    "fa": "شفاعت ما به کسی که نمازش را سبک بشمارد نمی‌رسد.",
    "gu": "બેશક અમારી શફાઅત એ શખ્સને નહીં પહોંચે જે નમાઝને હલકી (સામાન્ય) ગણે છે.",
    "fr": "En vérité, notre intercession n’atteint pas celui qui prend la prière à la légère.",
    "source": {
     "ar": "الأمالي للصدوق، المجلس 73، ح 10",
     "ur": "امالی صدوق، المجلس 73، ح 10",
+    "ur_Latn": "Amali Saduq, majlis 73, hadees 10",
     "fa": "امالی صدوق، المجلس ۷۳، ح ۱۰",
     "gu": "અમાલીએ સદૂક, મજલિસ 73, નં. 10",
     "fr": "al-Amâlî d’as-Sadûq, séance 73, hadith 10"
@@ -1161,12 +1307,14 @@
    "speaker": "kazim",
    "ar": "لَيْسَ مِنَّا مَنْ لَمْ يُحَاسِبْ نَفْسَهُ فِي كُلِّ يَوْمٍ فَإِنْ عَمِلَ حَسَناً اسْتَزَادَ الله وَإِنْ عَمِلَ سَيِّئاً اسْتَغْفَرَ الله مِنْهُ وَتَابَ إِلَيْهِ.",
    "ur": "وہ ہم میں سے نہیں جو ہر روز اپنے نفس کا محاسبہ نہ کرے؛ پس اگر اس نے نیکی کی ہو تو اللہ سے مزید (توفیق) طلب کرے، اور اگر برائی کی ہو تو اللہ سے اس پر استغفار کرے اور اس کی بارگاہ میں توبہ کرے۔",
+   "ur_Latn": "Woh hum mein se nahin jo har roz apne nafs ka muhasaba na kare; pas agar us ne neki ki ho to Allah se mazeed (taufeeq) talab kare, aur agar burai ki ho to Allah se us par istighfar kare aur us ki bargah mein tauba kare.",
    "fa": "از ما نیست کسی که هر روز به حساب نفس خود رسیدگی نکند. اگر کار خوبی کرده باشد از خداوند فزون‌تر بخواهد و اگر کار بدی کرده باشد از خداوند آمرزش بخواهد و به درگاه او توبه کند.",
    "gu": "જે દરરોજ પોતાના નફ્સનો હિસાબ ન લે તે અમારામાંથી નથી; પછી જો તેણે નેકી કરી હોય તો અલ્લાહ પાસે વધુ માંગે, અને જો બુરાઈ કરી હોય તો અલ્લાહ પાસે તેનાથી ઇસ્તગ્ફાર કરે અને તેની તરફ તૌબા કરે.",
    "fr": "N’est pas des nôtres celui qui ne demande pas compte à son âme chaque jour : s’il a accompli une bonne action, qu’il demande à Dieu davantage ; et s’il a commis une mauvaise action, qu’il implore le pardon de Dieu et se repente auprès de Lui.",
    "source": {
     "ar": "الكافي، ج 2، ص 453، ح 2",
     "ur": "الکافی، ج 2، ص 453، ح 2",
+    "ur_Latn": "Al-Kafi, jild 2, safha 453, hadees 2",
     "fa": "الکافی، ج ۲، ص ۴۵۳، ح ۲",
     "gu": "અલ-કાફી, ભાગ 2, પા. 453, નં. 2",
     "fr": "al-Kâfî, vol. 2, p. 453, hadith 2"
@@ -1177,12 +1325,14 @@
    "speaker": "kazim",
    "ar": "الرِّفْقُ نِصْفُ الْعَيْشِ.",
    "ur": "نرمی آدھی زندگی ہے۔",
+   "ur_Latn": "Narmi aadhi zindagi hai.",
    "fa": "ملایمت و مهربانی، نیمی از زندگی است.",
    "gu": "નરમાઈ (રિફ્ક) અડધી જિંદગી છે.",
    "fr": "La douceur est la moitié de la vie.",
    "source": {
     "ar": "الكافي، ج 2، ص 120، ح 11",
     "ur": "الکافی، ج 2، ص 120، ح 11",
+    "ur_Latn": "Al-Kafi, jild 2, safha 120, hadees 11",
     "fa": "الکافی، ج ۲، ص ۱۲۰، ح ۱۱",
     "gu": "અલ-કાફી, ભાગ 2, પા. 120, નં. 11",
     "fr": "al-Kâfî, vol. 2, p. 120, hadith 11"
@@ -1193,12 +1343,14 @@
    "speaker": "rida",
    "ar": "صَدِيقُ كُلِّ امْرِئٍ عَقْلُهُ وَعَدُوُّهُ جَهْلُهُ.",
    "ur": "ہر شخص کا دوست اس کی عقل ہے اور اس کا دشمن اس کی نادانی۔",
+   "ur_Latn": "Har shakhs ka dost us ki aql hai aur us ka dushman us ki nadani.",
    "fa": "دوست هر آدمی، خرد اوست و دشمن او بی‌خردی‌اش.",
    "gu": "દરેક ઇન્સાનનો દોસ્ત તેની અકલ છે અને તેનો દુશ્મન તેની અજ્ઞાનતા (જહલ) છે.",
    "fr": "L’ami de chaque être humain est sa raison, et son ennemi est son ignorance.",
    "source": {
     "ar": "الكافي، ج 1، ص 11، ح 4",
     "ur": "الکافی، ج 1، ص 11، ح 4",
+    "ur_Latn": "Al-Kafi, jild 1, safha 11, hadees 4",
     "fa": "الکافی، ج ۱، ص ۱۱، ح ۴",
     "gu": "અલ-કાફી, ભાગ 1, પા. 11, નં. 4",
     "fr": "al-Kâfî, vol. 1, p. 11, hadith 4"
@@ -1209,12 +1361,14 @@
    "speaker": "rida",
    "ar": "مَن لَم يَشكُرِ المُنعِمَ مِنَ المَخلوقينَ لَم يَشكُرِ اللّهَ عَزَّوجلَّ.",
    "ur": "جو شخص مخلوق میں سے (اپنے) محسن کا شکر ادا نہ کرے، اس نے اللہ عزوجل کا شکر ادا نہیں کیا۔",
+   "ur_Latn": "Jo shakhs makhlooq mein se (apne) mohsin ka shukr ada na kare, us ne Allah Azzawajal ka shukr ada nahin kiya.",
    "fa": "هرکه در قبال خوبی مردم تشکر نکند، از خداوند عز و جل هم تشکّر نکرده است.",
    "gu": "જે શખ્સ મખ્લૂકમાંથી પોતાના ઉપર એહસાન કરનારનો શુક્ર ન માને, તેણે અલ્લાહ અઝ્ઝ વ જલ્લનો શુક્ર નથી માન્યો.",
    "fr": "Quiconque ne remercie pas le bienfaiteur parmi les créatures n’a pas remercié Dieu, Puissant et Majestueux.",
    "source": {
     "ar": "عيون أخبار الرضا، ج 2، ص 24، ح 2",
     "ur": "عیون اخبار الرضا، ج 2، ص 24، ح 2",
+    "ur_Latn": "Uyun Akhbar al-Reza, jild 2, safha 24, hadees 2",
     "fa": "عیون اخبار الرضا، ج ۲، ص ۲۴، ح ۲",
     "gu": "ઉયૂને અખબારે રઝા, ભાગ 2, પા. 24, નં. 2",
     "fr": "‘Uyûn Akhbâr ar-Ridâ, vol. 2, p. 24, hadith 2"
@@ -1225,12 +1379,14 @@
    "speaker": "jawad",
    "ar": "المؤمنُ يَحتاجُ إلى تَوفيقٍ مِن اللّهِ، و واعِظٍ مِن نَفسِهِ، و قَبولٍ مِمَّن يَنصَحُهُ.",
    "ur": "مومن کو اللہ کی طرف سے توفیق، اپنے اندر سے ایک نصیحت کرنے والے، اور نصیحت کرنے والے کی بات قبول کرنے کی ضرورت ہوتی ہے۔",
+   "ur_Latn": "Momin ko Allah ki taraf se taufeeq, apne andar se ek naseehat karne wale, aur naseehat karne wale ki baat qabool karne ki zaroorat hoti hai.",
    "fa": "مؤمن به توفیق خدا و داشتن پندگویی درونی و خوی نصیحت‌پذیری از کسی که او را نصیحت می‌کند، نیاز دارد.",
    "gu": "મોઅમિનને અલ્લાહ તરફથી તૌફીક, પોતાના અંદરથી એક નસીહત કરનાર, અને નસીહત કરનારની વાત કબૂલ કરવાની જરૂર રહે છે.",
    "fr": "Le croyant a besoin d’une assistance venant de Dieu, d’un prédicateur en lui-même et d’accepter celui qui le conseille.",
    "source": {
     "ar": "تحف العقول، ص 457",
     "ur": "تحف العقول، ص 457",
+    "ur_Latn": "Tuhaf al-Uqool, safha 457",
     "fa": "تحف‌العقول، ص ۴۵۷",
     "gu": "તોહફુલ ઉકૂલ, પા. 457",
     "fr": "Tuhaf al-‘Uqûl, p. 457"
@@ -1241,12 +1397,14 @@
    "speaker": "hadi",
    "ar": "الدُّنيا سوقٌ، رَبِحَ فيها قَومٌ وخَسِرَ آخَرونَ.",
    "ur": "دنیا ایک بازار ہے جس میں کچھ لوگوں نے نفع کمایا اور کچھ دوسروں نے نقصان اٹھایا۔",
+   "ur_Latn": "Dunya ek bazaar hai jis mein kuch logon ne nafa kamaya aur kuch doosron ne nuqsan uthaya.",
    "fa": "دنیا، بازاری است که قومی در آن سود بُردند و شماری دیگر، زیان کردند.",
    "gu": "દુનિયા એક બજાર છે, જેમાં એક કૌમે નફો કમાયો અને બીજાઓએ નુકસાન ઉઠાવ્યું.",
    "fr": "Ce bas monde est un marché dans lequel certains tirent profit et d’autres essuient des pertes.",
    "source": {
     "ar": "تحف العقول، ص 483",
     "ur": "تحف العقول، ص 483",
+    "ur_Latn": "Tuhaf al-Uqool, safha 483",
     "fa": "تحف‌العقول، ص ۴۸۳",
     "gu": "તોહફુલ ઉકૂલ, પા. 483",
     "fr": "Tuhaf al-‘Uqûl, p. 483"
@@ -1257,12 +1415,14 @@
    "speaker": "askari",
    "ar": "مَن وَعَظَ أخاهُ سِرّا فَقَد زانَهُ، و مَن وَعَظَهُ عَلانِيَةً فَقَد شانَهُ.",
    "ur": "جو اپنے بھائی کو تنہائی میں نصیحت کرے اس نے اسے سنوارا، اور جو اسے سب کے سامنے نصیحت کرے اس نے اسے رسوا کیا۔",
+   "ur_Latn": "Jo apne bhai ko tanhai mein naseehat kare us ne use sanwara, aur jo use sab ke saamne naseehat kare us ne use ruswa kiya.",
    "fa": "هر که برادر خود را پنهانی اندرز دهد، او را آراسته است و هر که در برابر دیگران موعظه‌اش کند، او را لکّه‌دار کرده است.",
    "gu": "જેણે પોતાના ભાઈને ખાનગીમાં (એકાંતમાં) નસીહત કરી તેણે તેને શણગાર્યો, અને જેણે તેને જાહેરમાં નસીહત કરી તેણે તેને બદનામ કર્યો.",
    "fr": "Quiconque conseille son frère en secret l’a embelli, et quiconque le conseille en public l’a déshonoré.",
    "source": {
     "ar": "تحف العقول، ص 489",
     "ur": "تحف العقول، ص 489",
+    "ur_Latn": "Tuhaf al-Uqool, safha 489",
     "fa": "تحف‌العقول، ص ۴۸۹",
     "gu": "તોહફુલ ઉકૂલ, પા. 489",
     "fr": "Tuhaf al-‘Uqûl, p. 489"
@@ -1273,12 +1433,14 @@
    "speaker": "mahdi",
    "ar": "أكثِروا الدُّعاءَ بِتَعجيلِ الفَرَجِ فَإنَّ ذلِكَ فَرَجُكُم",
    "ur": "فرج میں تعجیل کے لیے کثرت سے دعا کرو، کیونکہ یہی تمہاری کشائش ہے۔",
+   "ur_Latn": "Faraj mein tajeel ke liye kasrat se dua karo, kyunke yehi tumhari kushaish hai.",
    "fa": "برای تعجیل فرج زیاد دعا کنید، چون همین دعا موجب فرج شماست.",
    "gu": "ફરજ (ઝહૂર)માં જલ્દી થાય તે માટે વધારે દુઆ કરો, કેમકે તે જ તમારી રાહત (કુશાઇશ) છે.",
    "fr": "Multipliez les invocations pour que la délivrance soit hâtée, car cela même constitue votre délivrance.",
    "source": {
     "ar": "كمال الدين، ص 485",
     "ur": "کمال الدین، ص 485",
+    "ur_Latn": "Kamal al-Deen, safha 485",
     "fa": "کمال‌الدین، ص ۴۸۵",
     "gu": "કમાલુદ્દીન, પા. 485",
     "fr": "Kamâl ad-Dîn, p. 485"

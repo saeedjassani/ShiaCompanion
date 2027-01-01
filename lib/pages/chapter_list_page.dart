@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -321,17 +323,20 @@ class _ChapterListPageState extends State<ChapterListPage> with RouteAware {
                             )
                           : _openChapter(chapters, 0),
                     ),
-                    const SizedBox(height: 8),
-                    PageButton(
-                      glyph: _isSaved
-                          ? OutlineGlyph.trash
-                          : OutlineGlyph.download,
-                      label: _isSaved
-                          ? l10n.libraryRemoveOffline
-                          : l10n.librarySaveForOffline,
-                      busy: _isSaving,
-                      onPressed: _toggleSave,
-                    ),
+                    // The website has nowhere to keep a book.
+                    if (!kIsWeb) ...[
+                      const SizedBox(height: 8),
+                      PageButton(
+                        glyph: _isSaved
+                            ? OutlineGlyph.trash
+                            : OutlineGlyph.download,
+                        label: _isSaved
+                            ? l10n.libraryRemoveOffline
+                            : l10n.librarySaveForOffline,
+                        busy: _isSaving,
+                        onPressed: _toggleSave,
+                      ),
+                    ],
                   ],
                 ),
               ),

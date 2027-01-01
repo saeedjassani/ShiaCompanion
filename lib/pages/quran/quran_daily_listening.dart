@@ -1,3 +1,5 @@
+import '../../utils/quran_percent.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -127,10 +129,7 @@ class _QuranDailySheet extends StatelessWidget {
         final minutesProgress = state.minutesProgress(store.now());
         final stats = [
           l10n.quranPercentRead(
-            localizeDigits(
-              percent.toStringAsFixed(percent > 0 && percent < 10 ? 1 : 0),
-              l10n,
-            ),
+            localizeDigits(quranPercentDigits(percent), l10n),
           ),
           if (state.daysListened > 0)
             l10n.quranDailyDaysListened(state.daysListened),

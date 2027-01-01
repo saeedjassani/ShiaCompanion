@@ -37,6 +37,12 @@ String localizeDigits(String text, [AppLocalizations? l10n]) =>
     appLanguageFor((l10n ?? L10n.current).localeName)?.nativeDigits(text) ??
     text;
 
+/// A counter's "−1" in the app's digits, the sign first in Urdu too.
+String get minusOneLabel {
+  final one = localizeDigits('1');
+  return one == '1' ? '−1' : '\u2066−$one\u2069';
+}
+
 /// [text] with any Arabic-Indic, Persian/Urdu or Gujarati digits read as
 /// 0-9, for parsing what someone typed ("۳۳:۳۳") on a keyboard in their own
 /// script.

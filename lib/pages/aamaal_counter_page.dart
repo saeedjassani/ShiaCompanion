@@ -184,7 +184,7 @@ class _AamaalCounterPageState extends State<AamaalCounterPage> {
                                 enabled: today > 0,
                                 onTap: today > 0 ? () => _count(-1) : null,
                                 child: PillButton(
-                                  label: '−1',
+                                  label: minusOneLabel,
                                   onPressed: today > 0
                                       ? () => _count(-1)
                                       : null,

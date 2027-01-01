@@ -182,7 +182,7 @@ class _BurialRow extends StatelessWidget {
           : Padding(
               padding: const EdgeInsetsDirectional.only(start: 8, end: 4),
               child: Text(
-                l10n.ziyaratGuideDiedAh(died),
+                l10n.ziyaratGuideDiedAh(localizeDigits('$died', l10n)),
                 style: ShiaText.caption.copyWith(color: colors.textMuted),
               ),
             ),

@@ -148,7 +148,14 @@ class LocalizedHadithCollection {
 
 /// The languages [localizedHadithAsset] is written for. English has its own
 /// collection.
-const Set<String> localizedHadithLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
+const Set<String> localizedHadithLanguages = {
+  'ar',
+  'ur',
+  'ur_Latn',
+  'fa',
+  'gu',
+  'fr',
+};
 
 /// Today's hadith in [languageCode], or null outside
 /// [localizedHadithLanguages] or when the collection cannot be read.

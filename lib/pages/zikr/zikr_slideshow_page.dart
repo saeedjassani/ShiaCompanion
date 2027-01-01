@@ -551,11 +551,17 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
         context.watch<ThemePaletteProvider?>()?.palette ?? AppPalette.brown;
     if (_themeFor != (palette, dark)) {
       _themeFor = (palette, dark);
-      final family = ambient.textTheme.bodyLarge?.fontFamily;
+      final style = ambient.textTheme.bodyLarge;
+      final urduFirst = style?.fontFamily == UrduFont.family;
       _theme = buildAppTheme(
         dark ? Brightness.dark : Brightness.light,
         palette: palette,
-        fontFamily: family == UrduFont.family ? family : null,
+        fontFamily:
+            urduFirst ||
+                (style?.fontFamilyFallback?.contains(UrduFont.family) ?? false)
+            ? UrduFont.family
+            : null,
+        systemFontFirst: !urduFirst,
       );
     }
     return _theme;
@@ -607,8 +613,14 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
             child: Stack(
               children: [
                 if (_background case final photo?)
-                  Positioned.fill(child: SlidePhoto(photo)),
+                  Positioned.fill(
+                    key: const ValueKey('photo'),
+                    child: SlidePhoto(photo),
+                  ),
+                // Keyed, so that a photo coming or going behind the slides
+                // does not start them over from where the slideshow opened.
                 Positioned.fill(
+                  key: const ValueKey('slides'),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     excludeFromSemantics: true,

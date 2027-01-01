@@ -57,6 +57,16 @@ Future<void> main() async {
     store = await launch(fresh: true);
   });
 
+  test("starting the list keeps what is ticked of the special days", () async {
+    await store.setOccasionDone('1448/rajab-last-day', 'fast', true);
+    await store.start();
+    expect(store.state.isStarted, isTrue);
+    expect(
+      store.state.occasions['1448/rajab-last-day']?.isDone('fast'),
+      isTrue,
+    );
+  });
+
   const doc = 'users/a/stats/daily_aamaal';
 
   test('works signed out, and never touches the network', () async {

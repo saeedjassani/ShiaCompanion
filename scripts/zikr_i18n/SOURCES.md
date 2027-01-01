@@ -2371,6 +2371,11 @@ is that book's translation whole (Jawadi's copies repeat 5:116 there), 9:94
 regains "کرو ہم تصدیق" and 41:47 has شگوفوں for the meaningless تِوروں
 (owner, 2026-12-28: no need to keep to Jawadi where he is wrong).
 
+Added 2027-01-01 (5.0.0), respelled from the Urdu and each read beside it by
+an independent reviewer: the zikr titles and recording names (`index.json`),
+the Aamaal Tracker, Learn Namaz, the Ziyarat Guide, the calendar events and
+the hadith of the day. Surah titles stay in English.
+
 ## Persian
 
 ### erfan.ir — AH2, AL5 (2026-10-25)

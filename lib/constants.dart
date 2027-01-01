@@ -412,7 +412,9 @@ PrayerTime getPrayerTimeObject() {
 
   final created = PrayerTime();
   created.setCalcMethod(prayerCalculationMethod.value.idIn(created));
-  created.setAsrJuristic(created.getHanafi());
+  // One shadow's length, as Jafari timetables have it ("Shafii" is the
+  // library's name for it). It was the Hanafi two until 5.0.0.
+  created.setAsrJuristic(created.getShafii());
   created.setAdjustHighLats(created.getAngleBased());
   prayerTime = created;
   return created;

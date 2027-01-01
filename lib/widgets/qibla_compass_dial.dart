@@ -400,5 +400,10 @@ class _CompassDialPainter extends CustomPainter {
 /// `NNE · 34°` — the compass point and the number, which answer different
 /// questions: the letters say roughly where to turn, the number confirms it.
 String formatBearing(double bearing) =>
-    '${compassLabel(bearing)} · '
+    '${compassLabel(bearing)}$beforeNumberSeparator'
     '${localizeDigits('${normalizeBearing(bearing).round()}')}°';
+
+/// Between words and a number: a comma where the digits are Arabic or
+/// Persian, whose zero is a dot, so that " · ۲۴" does not read as ۲۴۰.
+String get beforeNumberSeparator =>
+    const {'٠', '۰'}.contains(localizeDigits('0')) ? '، ' : ' · ';

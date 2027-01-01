@@ -130,7 +130,7 @@ Rules:
 
 ## Translations: `assets/ziyarat_guide_i18n/<code>.json`
 
-Flat `{ "<key>": "<text>" }` per language (ur, fa, ar, gu), keyed by ids,
+Flat `{ "<key>": "<text>" }` per language (ur, ur_Latn, fa, ar, gu, fr), keyed by ids,
 never by English text (`python3 -I scripts/ziyarat_maps/guide_keys.py`
 prints every key with its English; `... check <code>` lists an overlay's
 missing and stale keys):

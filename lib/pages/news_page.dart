@@ -40,12 +40,39 @@ class NewsPage extends StatefulWidget {
     if (response.statusCode != 200) {
       throw http.ClientException('status ${response.statusCode}');
     }
-    return RssFeed.parse(response.body);
+    return RssFeed.parse(withIsoNewsDates(response.body));
   }
 
   @override
   State<NewsPage> createState() => _NewsPageState();
 }
+
+/// [feed] with its dates as ISO 8601: the RSS package reads no RFC 822 time
+/// whose hour ends in a zero (00:15, 20:40), leaving the story undated.
+@visibleForTesting
+String withIsoNewsDates(String feed) => feed.replaceAllMapped(
+  RegExp(r'<pubDate>\s*(.*?)\s*</pubDate>'),
+  (match) {
+    final parts = RegExp(
+      r'^(.*\d{2}:\d{2}:\d{2}) (?:GMT|UT|UTC|Z|([+-])(\d{2})(\d{2}))$',
+    ).firstMatch(match[1]!);
+    if (parts == null) return match[0]!;
+    try {
+      final local = DateFormat(
+        'EEE, d MMM yyyy HH:mm:ss',
+        'en_US',
+      ).parse(parts[1]!, true);
+      final offset = Duration(
+        hours: int.parse(parts[3] ?? '0'),
+        minutes: int.parse(parts[4] ?? '0'),
+      );
+      final date = parts[2] == '-' ? local.add(offset) : local.subtract(offset);
+      return '<pubDate>${date.toIso8601String()}</pubDate>';
+    } on FormatException {
+      return match[0]!;
+    }
+  },
+);
 
 class _NewsPageState extends State<NewsPage> {
   List<RssItem>? _items;

@@ -673,7 +673,7 @@ void main() {
       // Every feature on the page, so none is lost with the old grid.
       for (final item in allFeaturesMenuItems) {
         expect(
-          find.text(item.shortLabel),
+          find.text(homeMenuDisplayLabel(item.shortLabel)),
           findsOneWidget,
           reason: item.shortLabel,
         );

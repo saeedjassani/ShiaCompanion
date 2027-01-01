@@ -135,7 +135,16 @@ final List<WhatsNewEntry> whatsNewNotes = <WhatsNewEntry>[
   ),
   WhatsNewEntry(
     buildNumber: 149,
-    versionName: '4.6.0',
-    bullets: [(l10n) => l10n.whatsNew149ZiyaratGuide],
+    versionName: '5.0.0',
+    bullets: [
+      (l10n) => l10n.whatsNew149RomanUrdu,
+      (l10n) => l10n.whatsNew149ZiyaratGuide,
+      (l10n) => l10n.whatsNew149QuranCircle,
+      (l10n) => l10n.whatsNew149SharedKhatm,
+      (l10n) => l10n.whatsNew149AutoScroll,
+      (l10n) => l10n.whatsNew149Asr,
+      (l10n) => l10n.whatsNew149Recitations,
+      (l10n) => l10n.whatsNew149Content,
+    ],
   ),
 ];

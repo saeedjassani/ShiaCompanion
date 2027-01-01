@@ -13,11 +13,11 @@ import 'package:shia_companion/widgets/reader_text_sheet.dart';
 import 'package:shia_companion/widgets/reader_top_bar.dart';
 
 Widget _host(Widget child) => MaterialApp(
-      theme: buildAppTheme(Brightness.light),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: child),
-    );
+  theme: buildAppTheme(Brightness.light),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: Scaffold(body: child),
+);
 
 class _FakeBundle extends CachingAssetBundle {
   _FakeBundle(this.files);
@@ -47,25 +47,36 @@ final _translationBundle = _FakeBundle({
 
 void main() {
   test('a translation request names the language and the zikr', () {
-    const urdu =
-        AppLanguage(code: 'ur', englishName: 'Urdu', nativeName: 'اردو');
-    expect(translationRequestTitle('Dua Kumayl', urdu),
-        'Urdu translation: Dua Kumayl');
+    const urdu = AppLanguage(
+      code: 'ur',
+      englishName: 'Urdu',
+      nativeName: 'اردو',
+    );
+    expect(
+      translationRequestTitle('Dua Kumayl', urdu),
+      'Urdu translation: Dua Kumayl',
+    );
     expect(translationRequestTitle('x' * 300, urdu).length, 200);
   });
 
   group('ReaderTopBar', () {
-    testWidgets('shows the title without its trailing Arabic, and the sub-line',
-        (t) async {
-      await t.pumpWidget(_host(const ReaderTopBar(
-        title: '2: Al-Baqarah البقرة',
-        subtitle: Text('12% read'),
-      )));
+    testWidgets(
+      'shows the title without its trailing Arabic, and the sub-line',
+      (t) async {
+        await t.pumpWidget(
+          _host(
+            const ReaderTopBar(
+              title: '2: Al-Baqarah البقرة',
+              subtitle: Text('12% read'),
+            ),
+          ),
+        );
 
-      expect(find.text('2: Al-Baqarah'), findsOneWidget);
-      expect(find.text('12% read'), findsOneWidget);
-      expect(t.takeException(), isNull);
-    });
+        expect(find.text('2: Al-Baqarah'), findsOneWidget);
+        expect(find.text('12% read'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
+    );
 
     testWidgets('a title that is all Arabic is kept whole', (t) async {
       await t.pumpWidget(_host(const ReaderTopBar(title: 'البقرة')));
@@ -80,10 +91,13 @@ void main() {
       final progress = ValueNotifier<double>(0.12);
       addTearDown(progress.dispose);
       await t.pumpWidget(
-          _host(ReaderTopBar(title: 'Dua Kumayl', progress: progress)));
+        _host(ReaderTopBar(title: 'Dua Kumayl', progress: progress)),
+      );
       expect(find.byType(ReaderProgressLine), findsOneWidget);
       expect(
-          t.getSize(find.byType(ReaderTopBar)).height, ReaderTopBar.barHeight);
+        t.getSize(find.byType(ReaderTopBar)).height,
+        ReaderTopBar.barHeight,
+      );
     });
   });
 
@@ -111,10 +125,11 @@ void main() {
       expect(find.text('Auto-scroll'), findsNothing);
 
       var started = 0;
-      await t.pumpWidget(_host(ReaderTextSheet(
-        onChanged: () {},
-        onStartAutoScroll: () => started++,
-      )));
+      await t.pumpWidget(
+        _host(
+          ReaderTextSheet(onChanged: () {}, onStartAutoScroll: () => started++),
+        ),
+      );
       expect(find.text('Auto-scroll'), findsOneWidget);
 
       await t.tap(find.text('Start'));
@@ -134,78 +149,88 @@ void main() {
       expect(SP.prefs.getDouble('ara_font_size'), 34);
       expect(find.text('34'), findsOneWidget);
 
-      await t.tap(find.bySemanticsLabel('Smaller English'));
+      await t.tap(find.bySemanticsLabel('Smaller translation'));
       await t.pump();
       expect(englishFontSize, 15);
       expect(changes, 2);
     });
 
-    testWidgets('Arabic as one paragraph waits for both English aids to be off',
-        (t) async {
-      await pumpSheet(t);
+    testWidgets(
+      'Arabic as one paragraph waits for both English aids to be off',
+      (t) async {
+        await pumpSheet(t);
 
-      Switch paragraphSwitch() => t.widget<Switch>(find.descendant(
+        Switch paragraphSwitch() => t.widget<Switch>(
+          find.descendant(
             of: find.ancestor(
               of: find.text('Arabic as one paragraph'),
               matching: find.byType(InkWell),
             ),
             matching: find.byType(Switch),
-          ));
-      expect(paragraphSwitch().onChanged, isNull);
+          ),
+        );
+        expect(paragraphSwitch().onChanged, isNull);
 
-      await t.tap(find.text('Transliteration'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Translation'));
-      await t.pumpAndSettle();
+        await t.tap(find.text('Transliteration'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Translation'));
+        await t.pumpAndSettle();
 
-      expect(showTransliteration, isFalse);
-      expect(SP.prefs.getBool('showTranslation'), isFalse);
-      expect(paragraphSwitch().onChanged, isNotNull);
-    });
+        expect(showTransliteration, isFalse);
+        expect(SP.prefs.getBool('showTranslation'), isFalse);
+        expect(paragraphSwitch().onChanged, isNotNull);
+      },
+    );
 
     group('in another reading language', () {
       final translations = ZikrTranslations.instance;
       setUp(translations.debugReset);
       tearDown(translations.debugReset);
 
-      const zikr = UntranslatedZikr(uid: 'E31', englishTitle: 'Dua Kumayl');
+      final zikr = ValueNotifier<UntranslatedZikr?>(
+        const UntranslatedZikr(uid: 'E31', englishTitle: 'Dua Kumayl'),
+      );
 
-      testWidgets('Arabic has no Translation switch, and paragraphs are free',
-          (t) async {
-        await t
-            .runAsync(() => translations.setLanguage('ar', _translationBundle));
+      testWidgets('Arabic has no Translation switch, and paragraphs are free', (
+        t,
+      ) async {
+        await t.runAsync(
+          () => translations.setLanguage('ar', _translationBundle),
+        );
         await t.binding.setSurfaceSize(const Size(390, 1200));
         addTearDown(() => t.binding.setSurfaceSize(null));
-        await t.pumpWidget(_host(const ReaderTextSheet(
-          onChanged: _noop,
-          untranslated: zikr,
-        )));
+        await t.pumpWidget(
+          _host(ReaderTextSheet(onChanged: _noop, untranslated: zikr)),
+        );
 
         expect(find.text('Translation'), findsNothing);
         expect(find.text('Transliteration'), findsNothing);
         expect(find.text('Request'), findsNothing);
         expect(showTranslation, isTrue, reason: 'the setting is left alone');
         expect(translationShown, isFalse);
-        final paragraph = t.widget<Switch>(find.descendant(
-          of: find.ancestor(
-            of: find.text('Arabic as one paragraph'),
-            matching: find.byType(InkWell),
+        final paragraph = t.widget<Switch>(
+          find.descendant(
+            of: find.ancestor(
+              of: find.text('Arabic as one paragraph'),
+              matching: find.byType(InkWell),
+            ),
+            matching: find.byType(Switch),
           ),
-          matching: find.byType(Switch),
-        ));
+        );
         expect(paragraph.onChanged, isNotNull);
       });
 
-      testWidgets('an untranslated zikr offers a request, not a switch',
-          (t) async {
-        await t
-            .runAsync(() => translations.setLanguage('ur', _translationBundle));
+      testWidgets('an untranslated zikr offers a request, not a switch', (
+        t,
+      ) async {
+        await t.runAsync(
+          () => translations.setLanguage('ur', _translationBundle),
+        );
         await t.binding.setSurfaceSize(const Size(390, 1200));
         addTearDown(() => t.binding.setSurfaceSize(null));
-        await t.pumpWidget(_host(const ReaderTextSheet(
-          onChanged: _noop,
-          untranslated: zikr,
-        )));
+        await t.pumpWidget(
+          _host(ReaderTextSheet(onChanged: _noop, untranslated: zikr)),
+        );
 
         expect(find.text('Translation'), findsOneWidget);
         expect(find.text('Not yet available in اردو'), findsOneWidget);
@@ -220,28 +245,32 @@ void main() {
           ),
           findsNothing,
         );
-        expect(SP.prefs.getBool('showTranslation'), isNull,
-            reason: 'other zikrs keep the reader\'s own setting');
+        expect(
+          SP.prefs.getBool('showTranslation'),
+          isNull,
+          reason: 'other zikrs keep the reader\'s own setting',
+        );
       });
 
       testWidgets('a zikr already asked for reads Requested', (t) async {
         await SP.prefs.setBool('translation_requested_ur_E31', true);
-        await t
-            .runAsync(() => translations.setLanguage('ur', _translationBundle));
+        await t.runAsync(
+          () => translations.setLanguage('ur', _translationBundle),
+        );
         await t.binding.setSurfaceSize(const Size(390, 1200));
         addTearDown(() => t.binding.setSurfaceSize(null));
-        await t.pumpWidget(_host(const ReaderTextSheet(
-          onChanged: _noop,
-          untranslated: zikr,
-        )));
+        await t.pumpWidget(
+          _host(ReaderTextSheet(onChanged: _noop, untranslated: zikr)),
+        );
 
         expect(find.text('Requested'), findsOneWidget);
         expect(find.text('Request'), findsNothing);
       });
 
       testWidgets('a translated zikr keeps its switch', (t) async {
-        await t
-            .runAsync(() => translations.setLanguage('ur', _translationBundle));
+        await t.runAsync(
+          () => translations.setLanguage('ur', _translationBundle),
+        );
         await t.binding.setSurfaceSize(const Size(390, 1200));
         addTearDown(() => t.binding.setSurfaceSize(null));
         await t.pumpWidget(_host(const ReaderTextSheet(onChanged: _noop)));
@@ -253,10 +282,9 @@ void main() {
       testWidgets('English ignores the untranslated zikr', (t) async {
         await t.binding.setSurfaceSize(const Size(390, 1200));
         addTearDown(() => t.binding.setSurfaceSize(null));
-        await t.pumpWidget(_host(const ReaderTextSheet(
-          onChanged: _noop,
-          untranslated: zikr,
-        )));
+        await t.pumpWidget(
+          _host(ReaderTextSheet(onChanged: _noop, untranslated: zikr)),
+        );
 
         expect(find.text('Translation'), findsOneWidget);
         expect(find.text('Request'), findsNothing);

@@ -9,7 +9,14 @@ import '../models/aamaal_plan.dart';
 const String aamaalPlansAssetPath = 'assets/aamaal_tracker.json';
 
 /// The languages `assets/aamaal_tracker_i18n/` translates the names into.
-const Set<String> aamaalPlansLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
+const Set<String> aamaalPlansLanguages = {
+  'ar',
+  'ur',
+  'ur_Latn',
+  'fa',
+  'gu',
+  'fr',
+};
 
 String aamaalPlansTranslationPath(String languageCode) =>
     'assets/aamaal_tracker_i18n/$languageCode.json';

@@ -51,7 +51,9 @@ class _WuduPageState extends State<WuduPage> {
                 padding: pageGutter(context, maxWidth: widePageWidth),
                 sliver: SliverToBoxAdapter(
                   child: PrayerGuideLoadError(
-                    onRetry: () => setState(() => _guide = _load()),
+                    onRetry: () => setState(() {
+                      _guide = _load();
+                    }),
                   ),
                 ),
               )

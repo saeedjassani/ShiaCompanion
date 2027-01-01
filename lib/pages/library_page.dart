@@ -262,7 +262,7 @@ class _LibraryPageState extends State<LibraryPage>
         return LargeTitlePage(
           maxWidth: widePageWidth,
           title: l10n.libraryTitle,
-          subtitle: books.isEmpty ? null : l10n.libraryCount(books.length),
+          subtitle: books.isEmpty ? null : l10n.libraryCount(listed.length),
           bottom: books.isEmpty
               ? null
               : FindField(controller: _find, hint: l10n.libraryFindHint),

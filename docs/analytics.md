@@ -504,7 +504,7 @@ place matters.
 `python3 -I scripts/usage_report.py` prints how the reader's controls,
 favorites and search are used, from GA4 (read-only; it needs
 `scripts/serviceAccountKey.json`). `--days 30`, `--end 2027-01-25` and
-`--versions 4.6.0,4.6.1` choose what it covers. Without `--versions` it names
+`--versions 5.0.0,5.0.1` choose what it covers. Without `--versions` it names
 the releases that send the newer events: run it again with those, or the
 readers still on older ones make the newer controls look less used. `--infer` also works out which
 zikr the counter and auto-scroll were opened on for releases that didn't say

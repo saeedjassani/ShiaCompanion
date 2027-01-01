@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/models/quran_listening.dart';
+import 'package:shia_companion/models/zikr_audio_track.dart';
 import 'package:shia_companion/pages/playlists_page.dart';
 import 'package:shia_companion/services/exclusive_audio.dart';
 import 'package:shia_companion/services/playlist_audio_service.dart';
@@ -43,6 +44,38 @@ Future<void> _dragDown(
 }
 
 void main() {
+  group('an edit while the playlist plays', () {
+    PlaylistQueueEntry entry(String uid) => PlaylistQueueEntry(
+      zikrUid: uid,
+      zikrTitle: uid,
+      track: ZikrAudioTrack(url: 'https://example.com/$uid.mp3'),
+    );
+    (String, String) around(String old, int index, String edited) {
+      List<PlaylistQueueEntry> queue(String uids) => [
+        for (final uid in uids.split('')) entry(uid),
+      ];
+      final (before, after) = PlaylistAudioService.splitAround(
+        old: queue(old),
+        index: index,
+        edited: queue(edited),
+      );
+      String uids(List<PlaylistQueueEntry> entries) =>
+          entries.map((entry) => entry.zikrUid).join();
+      return (uids(before), uids(after));
+    }
+
+    test('keeps the recording that is on, in its new place', () {
+      expect(around('abcd', 1, 'dabc'), ('da', 'c'));
+      expect(around('abcd', 1, 'bd'), ('', 'd'));
+    });
+
+    test('goes on to what followed the recording that was removed', () {
+      expect(around('abcd', 1, 'acd'), ('a', 'cd'));
+      expect(around('abcd', 1, 'da'), ('', 'da'));
+      expect(around('abcd', 3, 'abc'), ('abc', ''));
+    });
+  });
+
   group('ZikrPlaylistStore', () {
     setUp(_freshStore);
 
@@ -620,7 +653,7 @@ void main() {
     });
 
     testWidgets('the picker names each recording\'s reciter, and its title '
-        'ticks them all', (tester) async {
+        'ticks the first of one text', (tester) async {
       items = {...items, 'E14': 'Hadith al-Kisa'};
       ZikrAudioIndex.instance.setForTest(
         ZikrAudioIndex.parse({
@@ -651,6 +684,12 @@ void main() {
             in store.byId(playlist.id)!.tracksFor('E14', available))
           track.file,
       ];
+      expect(chosen(), [
+        'kisa.mp3',
+      ], reason: 'the same text twice over is not wanted in a row');
+
+      await tester.tap(find.text('Muhammad Wasi'));
+      await tester.pump();
       expect(chosen(), ['kisa.mp3', 'kisa-wasi.mp3']);
 
       await tester.tap(find.text('Ali Fani'));

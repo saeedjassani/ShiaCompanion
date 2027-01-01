@@ -25,8 +25,10 @@ void main() {
     });
 
     test('the Urdu theme sets it everywhere, with the system font behind', () {
-      final theme =
-          buildAppTheme(Brightness.light, fontFamily: UrduFont.family);
+      final theme = buildAppTheme(
+        Brightness.light,
+        fontFamily: UrduFont.family,
+      );
       for (final style in [
         theme.textTheme.bodyMedium!,
         theme.textTheme.titleLarge!,
@@ -36,6 +38,21 @@ void main() {
       ]) {
         expect(style.fontFamily, UrduFont.family);
         expect(style.fontFamilyFallback, isNotEmpty);
+      }
+
+      // Under English menus the system font draws all it can, spaces too.
+      final behind = buildAppTheme(
+        Brightness.light,
+        fontFamily: UrduFont.family,
+        systemFontFirst: true,
+      );
+      for (final style in [
+        behind.textTheme.bodyMedium!,
+        behind.appBarTheme.titleTextStyle!,
+      ]) {
+        expect(style.fontFamily, isNot(UrduFont.family));
+        expect(style.fontFamily, isNotNull);
+        expect(style.fontFamilyFallback, contains(UrduFont.family));
       }
 
       final plain = buildAppTheme(Brightness.light);

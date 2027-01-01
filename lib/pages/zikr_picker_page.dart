@@ -34,9 +34,18 @@ class _ZikrPickerPageState extends State<ZikrPickerPage> {
           .map((entry) => UidTitleData(entry.key, entry.value))
           .where((entry) => !entry.uid.contains('|') && !isZikrGroup(entry))
           .toList(growable: false)
-        ..sort(
-          (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
-        );
+        ..sort(_byTitle);
+
+  /// By title, a surah's by its number: 2 before 10.
+  static int _byTitle(UidTitleData a, UidTitleData b) {
+    final x = _leadingNumber(a.title);
+    final y = _leadingNumber(b.title);
+    if (x != null && y != null && x != y) return x.compareTo(y);
+    return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+  }
+
+  static int? _leadingNumber(String title) =>
+      int.tryParse(RegExp(r'^\d+').stringMatch(title) ?? '');
 
   final TextEditingController _controller = TextEditingController();
 

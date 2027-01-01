@@ -511,7 +511,7 @@ class _CounterControls extends StatelessWidget {
             button: true,
             enabled: onMinusOne != null,
             onTap: onMinusOne,
-            child: PillButton(label: '−1', onPressed: onMinusOne),
+            child: PillButton(label: minusOneLabel, onPressed: onMinusOne),
           ),
         ),
         const SizedBox(width: 10),

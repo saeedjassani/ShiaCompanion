@@ -219,7 +219,10 @@ class _AamaalTrackerPageState extends State<AamaalTrackerPage> {
                         text: l10n.aamaalOnThisDevice,
                         action: l10n.aamaalBackUp,
                         onAction: () => unawaited(
-                          pushPageRoute(context, const SettingsPage()),
+                          pushPageRoute(
+                            context,
+                            const SettingsPage(toSignIn: true),
+                          ),
                         ),
                       ),
                   ],

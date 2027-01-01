@@ -252,7 +252,10 @@ class DailyAamaalStore extends ChangeNotifier {
         label: 'Daily Aamaal started',
       ),
     );
-    return _apply((state) => state.isStarted ? state : DailyAamaal.starter());
+    // Merged, not replaced: the special days' ticks are kept with the list.
+    return _apply(
+      (state) => state.isStarted ? state : DailyAamaal.starter().merge(state),
+    );
   }
 
   Future<void> setDone(String id, DateTime day, bool done) =>
