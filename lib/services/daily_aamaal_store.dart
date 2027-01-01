@@ -278,6 +278,17 @@ class DailyAamaalStore extends ChangeNotifier {
             state.markOccasion(key, other, done: false, now: _clock()),
       );
 
+  /// One more of [act], said after each prayer, or the last one taken back
+  /// once it is done.
+  Future<void> tapAfterPrayer(String key, AamaalAct act) {
+    final marks = state.occasion(key);
+    if (!marks.isDone(act.id)) return countOccasion(key, act, 1);
+    return marks.countOf(act.id) > 0
+        ? countOccasion(key, act, -1)
+        // Ticked before it was counted.
+        : setOccasionDone(key, act.id, false);
+  }
+
   /// Counts [act] of [key] [by] more times today, or fewer. Reaching its
   /// number ticks it, and falling back below it takes that back.
   Future<void> countOccasion(String key, AamaalAct act, int by) =>

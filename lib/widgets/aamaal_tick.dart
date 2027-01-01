@@ -7,12 +7,21 @@ import '../theme/shia_colors.dart';
 import 'outline_icon.dart';
 
 /// The circle of a checklist line: empty until it is done, then filled with
-/// a tick. Only the drawing: whoever shows it handles the tap and says what
+/// a tick. One done several times over ([goal]) fills round as it is counted,
+/// with the [count] inside. Only the drawing: whoever shows it handles the tap and says what
 /// it is.
 class AamaalTick extends StatelessWidget {
-  const AamaalTick({super.key, required this.done, this.size = 28});
+  const AamaalTick({
+    super.key,
+    required this.done,
+    this.count = 0,
+    this.goal = 1,
+    this.size = 28,
+  });
 
   final bool done;
+  final int count;
+  final int goal;
   final double size;
 
   @override
@@ -21,6 +30,30 @@ class AamaalTick extends StatelessWidget {
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 180);
+    if (!done && count > 0) {
+      return CustomPaint(
+        painter: _RingPainter(
+          progress: count / goal,
+          track: colors.chevron,
+          color: colors.accent,
+        ),
+        child: SizedBox.square(
+          dimension: size,
+          child: Padding(
+            padding: const EdgeInsets.all(5),
+            child: FittedBox(
+              child: Text(
+                localizeDigits('$count', context.l10n),
+                style: ShiaText.secondary.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colors.accent,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return AnimatedContainer(
       duration: duration,
       width: size,

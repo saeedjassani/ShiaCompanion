@@ -1174,6 +1174,7 @@
   "aamaalWholeMonth": "الشهر كله",
   "aamaalEachDay": "كل يوم",
   "aamaalEachNight": "كل ليلة",
+  "aamaalAfterEachPrayer": "بعد كل صلاة",
   "aamaalAnyTime": "في أي وقت من الشهر",
   "aamaalNotInMonth": "هذا اليوم ليس من هذا الشهر.",
   "aamaalFastsKept": "{count, plural, zero{لم تصم في هذا الشهر} one{صمت يومًا واحدًا في هذا الشهر} two{صمت يومين في هذا الشهر} few{صمت {count} أيام في هذا الشهر} many{صمت {count} يومًا في هذا الشهر} other{صمت {count} يوم في هذا الشهر}}",

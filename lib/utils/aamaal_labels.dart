@@ -77,7 +77,9 @@ String aamaalActTitle(AamaalAct act, AppLocalizations l10n) {
     AamaalActKind.sadaqah => l10n.aamaalItemSadaqah,
     AamaalActKind.custom => act.label ?? '',
   };
-  return times == null || act.kind == AamaalActKind.prayer
+  return times == null ||
+          act.kind == AamaalActKind.prayer ||
+          act.isAfterEachPrayer
       ? name
       : l10n.aamaalActTimes(name, times, count);
 }

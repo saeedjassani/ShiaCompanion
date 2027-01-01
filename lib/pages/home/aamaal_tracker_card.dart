@@ -22,6 +22,10 @@ import 'home_section.dart';
 /// Tonight's or today's aamaal on Home, when it is a special one; otherwise
 /// the month's, in Rajab, Shaban, Ramazan and the first ten days of Dhul
 /// Hijjah. Nothing at all the rest of the year.
+///
+/// At Maghrib a special day gives way to the month's night, unless it has a
+/// fast, which is ticked once it is over, or no month has anything for the
+/// night: then it stays until midnight.
 class AamaalTrackerCard extends StatefulWidget {
   const AamaalTrackerCard({
     super.key,
@@ -74,16 +78,25 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
     if (!store.showsTrackerOnHome || !zikrIndexReady.value) return null;
     final plans = AamaalPlansRepository.instance.plans;
     final now = store.now;
-    for (final occurrence in currentAamaalOccasions(plans, now)) {
-      if (store.isClosedOnHome(occurrence.key)) continue;
-      return (
-        name: occurrence.plan.name,
-        note: occurrence.plan.note,
-        isNight: occurrence.isNight,
-        acts: occurrence.plan.acts,
-        key: occurrence.key,
-        closeKey: occurrence.key,
+    final occasions = [
+      for (final occurrence in currentAamaalOccasions(plans, now))
+        if (!store.isClosedOnHome(occurrence.key)) occurrence,
+    ];
+    _Shown ofOccasion(AamaalOccurrence occurrence) => (
+      name: occurrence.plan.name,
+      note: occurrence.plan.note,
+      isNight: occurrence.isNight,
+      acts: occurrence.plan.acts,
+      key: occurrence.key,
+      closeKey: occurrence.key,
+    );
+    for (final occurrence in occasions) {
+      final hasFast = occurrence.plan.acts.any(
+        (act) => act.kind == AamaalActKind.fast,
       );
+      if (hasFast || !isAamaalDayOver(occurrence, now)) {
+        return ofOccasion(occurrence);
+      }
     }
     for (final day in currentAamaalPeriods(plans, now)) {
       final acts = day.actsAt(now);
@@ -97,7 +110,7 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
         closeKey: day.monthKey,
       );
     }
-    return null;
+    return occasions.isEmpty ? null : ofOccasion(occasions.first);
   }
 
   void _close(_Shown shown) {

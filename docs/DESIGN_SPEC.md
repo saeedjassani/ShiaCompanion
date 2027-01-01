@@ -237,7 +237,9 @@ Top to bottom, each section hidden when it has nothing to show:
    name (a night's under a **TONIGHT** tag), "2 of 6 done", up to four of its main
    acts to tick, and **See all** → Aamaal Tracker. In Rajab, Shaban, Ramazan and
    the first ten days of Dhul Hijjah, the month's acts for this part of the day
-   instead; nothing the rest of the year. Its close button hides that one
+   instead; nothing the rest of the year. At Maghrib a special day gives way
+   to the month's night, unless it has a fast to tick or no month has
+   anything for the night: then it stays until midnight. Its close button hides that one
    night, day or month (with Undo).
    Then **Daily Aamaal**, only for a reader who started a list: a header
    (title, "2 of 5 done" or a green "All done", chevron → its page) over 34 px
@@ -677,6 +679,12 @@ and nothing in red, here or in Daily Aamaal.
   Beep and vibration follow the Tasbeeh's settings. **Text and instructions**
   opens the zikr. What was begun shows its count under it in the list, and
   stays out of "more".
+- **After each prayer** (Ya Man Arjuhu in Rajab, Ramazan's duas after every
+  prayer): "After each prayer · 2 of 5" under the name. Each tap on the circle
+  counts one (toast with Undo) and fills its ring, the number inside; the fifth
+  ticks it, and a tap then takes the last one back. The row opens the dua.
+  These, and the evening's istighfar, stay listed after Maghrib until Fajr. The
+  month's first night counts two prayers, its last day three.
 - **One in place of another** (the tasbih for a day of Rajab not fasted) sits
   right under it, never behind "more". Ticking either unticks the other, and
   the two count as one.
@@ -689,7 +697,8 @@ and nothing in red, here or in Daily Aamaal.
   **Each day**, **Each night** and **Any time in the month**, and how many fasts
   were kept (a day counted once, whichever list it was ticked in).
 - **When:** a night runs from Maghrib on its eve to Fajr. A day runs from Fajr
-  and stays until midnight, as a fast is ticked once it is over. Months turn
+  and stays until midnight, as a fast is ticked once it is over; a month's fast
+  (and the tasbih instead of it) stays listed until midnight too. Months turn
   at Maghrib.
 - **Ticks** are kept by Hijri year and occasion ("1448/ramazan-19-night"), not
   by civil date, so two phones whose moon was sighted a day apart agree. They

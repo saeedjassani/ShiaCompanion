@@ -10,7 +10,7 @@ import '../services/daily_aamaal_store.dart';
 import '../pages/zikr/zikr_page.dart';
 import '../theme/shia_colors.dart';
 import '../utils/aamaal_labels.dart';
-import 'aamaal_plan_card.dart' show toggleAamaalAct;
+import 'aamaal_plan_card.dart' show countAfterPrayer, toggleAamaalAct;
 import 'aamaal_tick.dart';
 import 'outline_icon.dart';
 import 'page_chrome.dart';
@@ -31,7 +31,7 @@ VoidCallback? aamaalActOpener(BuildContext context, AamaalAct act) {
   );
 }
 
-/// One act: a circle that ticks it, and a row that opens how it is done, or
+/// One act: a circle that ticks it, or counts one said after each prayer, and a row that opens how it is done, or
 /// the counter of one said many times over. An act of a night still to come
 /// has no circle, and is only read.
 class AamaalActRow extends StatelessWidget {
@@ -62,16 +62,20 @@ class AamaalActRow extends StatelessWidget {
     final store = DailyAamaalStore.instance;
     final marks = store.state.occasion(storeKey);
     final done = marks.isDone(act.id);
-    final onToggle = canTick
-        ? () => toggleAamaalAct(storeKey, act, !done)
-        : null;
+    final afterPrayers = act.isAfterEachPrayer;
+    final onToggle = !canTick
+        ? null
+        : afterPrayers
+        ? () => countAfterPrayer(context, storeKey, act)
+        : () => toggleAamaalAct(storeKey, act, !done);
     final onOpen = act.isCounted && canTick
         ? () => pushPageRoute(
             context,
             AamaalCounterPage(act: act, storeKey: storeKey),
           )
         : aamaalActOpener(context, act);
-    final count = marks.countOf(act.id);
+    // One ticked before it was counted is done all the same.
+    final count = afterPrayers && done ? act.times! : marks.countOf(act.id);
     final label = act.kind == AamaalActKind.custom ? null : act.label;
     // A counter shows the words of anything longer than a line of dhikr.
     final arabic = label == null && act.kind != AamaalActKind.custom
@@ -82,13 +86,23 @@ class AamaalActRow extends StatelessWidget {
     if (onToggle != null) {
       circle = SizedBox.square(
         dimension: 48,
-        child: Center(child: AamaalTick(done: done)),
+        child: Center(
+          child: AamaalTick(
+            done: done,
+            count: afterPrayers ? count : 0,
+            goal: afterPrayers ? act.times! : 1,
+          ),
+        ),
       );
       if (onOpen != null) {
         circle = Semantics(
           container: true,
-          checked: done,
+          checked: afterPrayers ? null : done,
+          button: afterPrayers ? true : null,
           label: title,
+          value: afterPrayers
+              ? aamaalCountText(count, act.times!, 0, l10n)
+              : null,
           excludeSemantics: true,
           onTap: onToggle,
           child: InkResponse(onTap: onToggle, radius: 24, child: circle),
@@ -112,7 +126,7 @@ class AamaalActRow extends StatelessWidget {
       leading: circle,
       leadingGap: circle == null ? 12 : 0,
       title: Text(title),
-      subtitle: arabic == null && label == null && count == 0
+      subtitle: arabic == null && label == null && count == 0 && !afterPrayers
           ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +138,14 @@ class AamaalActRow extends StatelessWidget {
                     style: ShiaText.secondary,
                   ),
                 if (label != null) Text(label),
-                if (count > 0)
+                if (afterPrayers)
+                  Text(
+                    [
+                      l10n.aamaalAfterEachPrayer,
+                      if (canTick) aamaalCountText(count, act.times!, 0, l10n),
+                    ].join(' · '),
+                  )
+                else if (count > 0)
                   Text(
                     aamaalCountText(
                       count,

@@ -1174,6 +1174,7 @@
   "aamaalWholeMonth": "Poora mahina",
   "aamaalEachDay": "Har din",
   "aamaalEachNight": "Har raat",
+  "aamaalAfterEachPrayer": "Har namaz ke baad",
   "aamaalAnyTime": "Mahine mein kisi bhi waqt",
   "aamaalNotInMonth": "Yeh din is mahine mein nahin hai.",
   "aamaalFastsKept": "{count, plural, =1{Is mahine {count} roza rakha} other{Is mahine {count} roze rakhe}}",

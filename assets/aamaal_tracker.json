@@ -4878,7 +4878,7 @@
       "uid": "X5",
       "tab": 0
      },
-     "every": "day",
+     "every": "prayer",
      "from": {
       "uid": "X5",
       "tab": 0,
@@ -4914,7 +4914,7 @@
       "uid": "X5",
       "tab": 1
      },
-     "every": "day",
+     "every": "evening",
      "from": {
       "uid": "X5",
       "tab": 1,
@@ -5005,6 +5005,21 @@
       "tab": 5
      },
      "every": "day",
+     "from": {
+      "uid": "X5",
+      "tab": 5,
+      "line": "In Rajab, Sha’ban and Ramazan, every day and every night, recite each of these 3 times: [Surah al-Faatehah](A5), [Ayat al-Kursi](A4), [Surah al-Kafirun](A113), [Surah al-Tawheed](A116), [Surah al-Falaq](A117), [Surah al-Naas](A118), and this litany:"
+     }
+    },
+    {
+     "id": "daily-surahs-and-litanies-night",
+     "kind": "custom",
+     "label": "Daily surahs and litanies",
+     "open": {
+      "uid": "X5",
+      "tab": 5
+     },
+     "every": "night",
      "from": {
       "uid": "X5",
       "tab": 5,
@@ -5230,6 +5245,21 @@
       "tab": 5
      },
      "every": "day",
+     "from": {
+      "uid": "X5",
+      "tab": 5,
+      "line": "In Rajab, Sha’ban and Ramazan, every day and every night, recite each of these 3 times: [Surah al-Faatehah](A5), [Ayat al-Kursi](A4), [Surah al-Kafirun](A113), [Surah al-Tawheed](A116), [Surah al-Falaq](A117), [Surah al-Naas](A118), and this litany:"
+     }
+    },
+    {
+     "id": "daily-surahs-and-litanies-night",
+     "kind": "custom",
+     "label": "Daily surahs and litanies",
+     "open": {
+      "uid": "X5",
+      "tab": 5
+     },
+     "every": "night",
      "from": {
       "uid": "X5",
       "tab": 5,
@@ -5774,7 +5804,7 @@
      "kind": "read",
      "main": true,
      "uid": "AA5",
-     "every": "day",
+     "every": "prayer",
      "from": {
       "uid": "AA5",
       "tab": 0,
@@ -5902,6 +5932,21 @@
      }
     },
     {
+     "id": "daily-litanies-night",
+     "kind": "custom",
+     "label": "Daily surahs and litanies",
+     "open": {
+      "uid": "X5",
+      "tab": 5
+     },
+     "every": "night",
+     "from": {
+      "uid": "X5",
+      "tab": 5,
+      "line": "In Rajab, Sha’ban and Ramazan, every day and every night, recite each of these 3 times: [Surah al-Faatehah](A5), [Ayat al-Kursi](A4), [Surah al-Kafirun](A113), [Surah al-Tawheed](A116), [Surah al-Falaq](A117), [Surah al-Naas](A118), and this litany:"
+     }
+    },
+    {
      "id": "sadaqah",
      "kind": "sadaqah",
      "label": "At iftar, and feed others who fast",
@@ -5987,6 +6032,17 @@
      "from": {
       "uid": "AA13",
       "day": "N09-*"
+     }
+    },
+    {
+     "id": "dua-ya-mafzai",
+     "kind": "read",
+     "auto": true,
+     "uid": "AA14",
+     "every": "night",
+     "from": {
+      "uid": "AA14",
+      "line": "It is recommended to say this supplicatory prayer, considered the shortest supplicatory prayer to be said at the time of Sahar (pre-dawn). It is also mentioned in Iqbal al-A'mal."
      }
     },
     {

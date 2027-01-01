@@ -3858,6 +3858,10 @@
   "@aamaalEachNight": {
     "description": "Heading over the acts of the nights of a month."
   },
+  "aamaalAfterEachPrayer": "After each prayer",
+  "@aamaalAfterEachPrayer": {
+    "description": "Under the name of a dua recited after each of the five obligatory prayers, before how many it has been recited after: 'After each prayer · 2 of 5' (aamaalCountProgress)."
+  },
   "aamaalAnyTime": "Any time in the month",
   "@aamaalAnyTime": {
     "description": "Heading over acts to be done once, on any day of the month."
