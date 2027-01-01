@@ -2918,5 +2918,60 @@
       "label": "Iqamah",
       "reciter": "Almehdi Online Quran Academy"
     }
+  ],
+  "J6": [
+    {
+      "file": "j6_maqultu_duasorg_96k.mp3",
+      "label": "Dua before Speaking on Friday",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "j6_tamadtu_duasorg_96k.mp3",
+      "label": "Dua after Fajr Prayer on Friday",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "j6_salawat-ajjil_youtube-maythamkadhim_96k.mp3",
+      "label": "Salawat (x1)",
+      "reciter": "Maytham Kadhim"
+    },
+    {
+      "file": "j6_istighfar_youtube_96k.mp3",
+      "label": "Istighfar (x1)",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "J7": [
+    {
+      "file": "j7_ya-sabighan-niam_mohamad-al-ali-youtube_96k.mp3",
+      "label": "Dua at Midday on Friday (Ya Sabighan Ni'am)",
+      "reciter": "Unknown (Mohamad Al-Ali, YouTube)"
+    }
+  ],
+  "J8": [
+    {
+      "file": "j8_salawat-ajjil_nebras-yt_96k.mp3",
+      "label": "Salawat after Asr on Friday (x1)",
+      "reciter": "Maytham Kadhim"
+    },
+    {
+      "file": "j8_salawat-awsiya_erfan_96k.mp3",
+      "label": "Salawat of the Awsiya (1)",
+      "reciter": "Unknown (erfan.ir)"
+    }
+  ],
+  "F57": [
+    {
+      "file": "f57_hijab-kazim_youtube-mulla-saleh-alshaykh_96k.mp3",
+      "label": "Imam al-Kazim (a.s.)",
+      "reciter": "Mulla Saleh al-Shaykh"
+    }
+  ],
+  "E145": [
+    {
+      "file": "e145_madinat-al-hikma_youtube_96k.mp3",
+      "label": "Dua for Release from Prison",
+      "reciter": "Unknown (Madinat al-Hikma, YouTube)"
+    }
   ]
 }
