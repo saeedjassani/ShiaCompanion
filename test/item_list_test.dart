@@ -4,7 +4,6 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shia_companion/constants.dart';
 import 'package:shia_companion/pages/list_items.dart';
-import 'package:shia_companion/pages/ziyarat_guide/ziyarat_guide_page.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
 import 'package:shia_companion/widgets/zikr_list_row.dart';
 
@@ -116,20 +115,6 @@ void main() {
 
     expect(find.text('Etiquettes of Ziyarat'), findsOneWidget);
     expect(find.text('3 sections'), findsOneWidget);
-  });
-
-  testWidgets('the places pilgrims visit open the Ziyarat Guide', (
-    tester,
-  ) async {
-    items = {'G4': 'Ziyarat Ashura', 'G0~B': 'Ziyarat of Hijaz, Iran & Iraq'};
-    itemMetadata = {};
-    await pumpPushed(tester, ItemList('G', 'Ziyarats'));
-
-    expect(find.text('Ziyarat of Hijaz, Iran & Iraq'), findsOneWidget);
-    await tester.tap(find.text('Ziyarat Guide'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(ZiyaratGuidePage), findsOneWidget);
   });
 
   testWidgets('the find field narrows the list, and offers search when empty',

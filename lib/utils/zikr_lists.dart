@@ -37,13 +37,10 @@ List<UidTitleData> zikrListEntries(String item) {
 /// Whether [entry] opens a group of zikr rather than a zikr.
 bool isZikrGroup(UidTitleData entry) => entry.getUId().contains("~");
 
-/// The Ziyarats list's group of the places pilgrims visit, whose every entry
-/// the Ziyarat Guide links: it opens the guide (`zikrGroupPage`).
-bool isZiyaratPlacesGroup(UidTitleData entry) => entry.getUId() == "G0~B";
-
 /// Where each zikr sits in the lists, as search names it under a result:
 /// "Ziyarats", "Aamaal › Muharram". [roots] are the lists the menu opens,
-/// each with its name; a zikr in more than one is placed in the first.
+/// each with its name; a zikr in more than one is placed in the first. "B",
+/// the holy places, has no list of its own: the Ziyarat Guide links them all.
 ///
 /// Group rows are placed too, by the list they sit in. Aliases
 /// ("<uid>|<target>") are not: search never lists them.

@@ -177,6 +177,41 @@ void main() {
     expect(problems, isEmpty);
   });
 
+  test('links every ziyarat of the holy places', () {
+    // The `B` lists (Iran, Iraq, Karbala...) are opened by no menu: an entry
+    // added to them that the guide does not link is found by search alone.
+    final linked = <String>{};
+    void collect(Object? node) {
+      if (node is Map) {
+        if (node['uid'] case final String uid) linked.add(uid);
+        node.values.forEach(collect);
+      } else if (node is List) {
+        node.forEach(collect);
+      } else if (node is String) {
+        for (final link in _linkPattern.allMatches(node)) {
+          linked.add(link.group(2)!.split('?').first);
+        }
+      }
+    }
+
+    collect(guide);
+    String prefix(String uid) => uid.replaceAll(RegExp('[0-9].*'), '');
+    final unlinked = <String>[];
+    void visit(String list) {
+      for (final key in zikrKeys) {
+        if (prefix(key.split('~').first) != list) continue;
+        if (key.contains('~')) {
+          visit(prefix(key.split('~').last));
+        } else if (!linked.contains(key.split('|').last)) {
+          unlinked.add(key);
+        }
+      }
+    }
+
+    visit('B');
+    expect(unlinked, isEmpty);
+  });
+
   test('plans: their sites, features and drawings agree', () {
     final kinds = {for (final kind in PlanFeatureKind.values) kind.name};
     final osmRef = RegExp(r'^[nwr][1-9][0-9]*$');

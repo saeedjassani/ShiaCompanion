@@ -27,7 +27,8 @@
   places pilgrims visit (regions -> cities -> shrines), each shrine linking
   its ziyarats in the zikr corpus, with about, burials, tips, directions and
   tappable shrine plans; the guide's text is in all languages but Roman
-  Urdu, which reads it in English. The Ziyarats list's `G0~B` row opens it.
+  Urdu, which reads it in English. It replaced the Ziyarats list's "Ziyarat
+  of Hijaz, Iran & Iraq" row, removed as hardly used.
   Left, none of it blocking: the owner's device check, the review items in
   `docs/ZIYARAT_GUIDE_REVIEW.md` (two Arabic corrections first: AN1's poem,
   AE3 tab 4), and verses still without a published translation. The

@@ -53,7 +53,10 @@ class ContentRequestMatch extends ContentRequestResult {
     }
     final item = UniversalData(entry.uid, entry.title, isBook ? 1 : 0);
     if (!isBook && isZikrGroup(entry)) {
-      pushPageRoute(context, zikrGroupPage(entry));
+      pushPageRoute(
+        context,
+        ItemList(entry.getUId().split('~')[1], item.displayTitle),
+      );
     } else {
       unawaited(
         handleUniversalDataClick(context, item, source: ZikrOpenSource.search),

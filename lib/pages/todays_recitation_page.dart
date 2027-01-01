@@ -207,7 +207,10 @@ void openTodaysRecitation(
 }) {
   final itemData = UniversalData(entry.uid, entry.title, 0);
   if (isZikrGroup(entry)) {
-    pushPageRoute(context, zikrGroupPage(entry));
+    pushPageRoute(
+      context,
+      ItemList(entry.getUId().split("~")[1], itemData.displayTitle),
+    );
     return;
   }
   handleUniversalDataClick(context, itemData, source: source);

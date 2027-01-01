@@ -162,6 +162,7 @@ class _SearchPageState extends State<SearchPage> {
     _locations = zikrLocations([
       ('E', l10n.menuDuas),
       ('G', l10n.menuZiyarats),
+      ('B', l10n.menuZiyaratGuide),
       ('C', l10n.menuAamaal),
       ('D', l10n.menuTaqeebat),
       ('F', l10n.menuNamaz),
@@ -302,7 +303,10 @@ class _SearchPageState extends State<SearchPage> {
     final isBook = widget.libraryUids.contains(entry.uid);
     final item = UniversalData(entry.uid, entry.title, isBook ? 1 : 0);
     if (!isBook && isZikrGroup(entry)) {
-      pushPageRoute(context, zikrGroupPage(entry));
+      pushPageRoute(
+        context,
+        ItemList(entry.getUId().split("~")[1], item.displayTitle),
+      );
     } else {
       handleUniversalDataClick(context, item, source: ZikrOpenSource.search);
     }

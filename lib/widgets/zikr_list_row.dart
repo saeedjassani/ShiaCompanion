@@ -6,7 +6,6 @@ import '../l10n/l10n.dart';
 import '../theme/shia_colors.dart';
 import 'arabic_runs.dart';
 import 'favorite_icon.dart';
-import 'home_glyph.dart';
 import 'outline_icon.dart';
 import 'page_chrome.dart';
 
@@ -179,7 +178,7 @@ class TodayPill extends StatelessWidget {
   }
 }
 
-/// A row that opens a group of zikr ("Ziyarat of Hijaz, Iran & Iraq", an
+/// A row that opens a group of zikr ("Sahifa Sajjadiya", an
 /// Aamaal month): a folder tile, the title in bold, what is inside on a
 /// sub-line, and a chevron. No heart: a group is not something to keep.
 class ZikrGroupRow extends StatelessWidget {
@@ -188,16 +187,12 @@ class ZikrGroupRow extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.subtitle,
-    this.glyph,
     this.first = false,
     this.last = false,
   });
 
   final String title;
   final String? subtitle;
-
-  /// Drawn in place of the folder, for a row that opens a feature.
-  final HomeGlyphType? glyph;
   final VoidCallback onTap;
   final bool first;
   final bool last;
@@ -217,9 +212,7 @@ class ZikrGroupRow extends StatelessWidget {
           color: colors.well,
           borderRadius: BorderRadius.circular(10),
         ),
-        child: glyph == null
-            ? OutlineIcon(OutlineGlyph.folder, size: 20, color: colors.accent)
-            : HomeGlyph(type: glyph!, size: 22, color: colors.accent),
+        child: OutlineIcon(OutlineGlyph.folder, size: 20, color: colors.accent),
       ),
       title: Text(title),
       titleStyle: ShiaText.body.copyWith(fontWeight: FontWeight.w600),

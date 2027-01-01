@@ -503,6 +503,7 @@ class _ZikrReminderFormPageState extends State<ZikrReminderFormPage> {
     return (_locations ??= zikrLocations([
       ('E', l10n.menuDuas),
       ('G', l10n.menuZiyarats),
+      ('B', l10n.menuZiyaratGuide),
       ('C', l10n.menuAamaal),
       ('D', l10n.menuTaqeebat),
       ('F', l10n.menuNamaz),

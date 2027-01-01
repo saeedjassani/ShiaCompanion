@@ -381,7 +381,7 @@ final HomeMenuItem myStatsMenuItem = HomeMenuItem(
 );
 
 /// The Ziyarat Guide (docs/ZIYARAT_GUIDE.md): the places pilgrims visit, and
-/// what to recite at each. The Ziyarats list opens it too (zikrGroupPage).
+/// what to recite at each.
 final HomeMenuItem ziyaratGuideMenuItem = HomeMenuItem(
   label: 'Ziyarat Guide',
   analyticsId: 'ziyarat_guide',

@@ -200,6 +200,8 @@ const Map<String, List<String>> _moreFeatureKeywords = {
     'shrine map',
     'map of the shrine',
     'holy places',
+    'hijaz',
+    'ziyarat of hijaz',
     'pilgrimage',
     'pilgrim',
     'zawar',

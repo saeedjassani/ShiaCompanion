@@ -33,11 +33,13 @@ Home ▸ All features ▸ Ziyarat Guide
                            north/qibla dial, "show where I am", scale bar
 ```
 
-- The existing zikr groups (`G0~B` -> `B~AF8` Iraq -> `AF~AK1` Najaf ...)
-  stay in the data: favorites, links and search keep working. The Ziyarats
-  list's `G0~B` row opens the guide instead of them (2027-01-01). The guide is
-  a second, richer way in that links to the same entries; it never copies
-  zikr text.
+- The guide links to entries of the zikr corpus; it never copies zikr text.
+  Their old groups (`B~AF8` Iraq -> `AF~AK1` Najaf ...) stay in the data, so
+  favorites, links and search keep working, but no list opens them: the
+  Ziyarats list's row for them (`G0~B`, "Ziyarat of Hijaz, Iran & Iraq") was
+  removed on 2027-01-01. In December 2026, 61 people opened something only
+  it held, of 1,271 who opened a ziyarat from that list (GA4, Android and
+  iOS).
 - Directions open the platform maps app (`geo:` / Apple Maps / Google Maps
   URL) via `url_launcher`; no map SDK, no tiles, works offline-first. The
   shrine plans (below) are drawn by the app itself from bundled data, so
@@ -158,11 +160,9 @@ in all five `lib/l10n/app_<code>.arb`.
   `ziyarat_city_page.dart`, `ziyarat_site_page.dart`.
 - `lib/navigation/home_menu.dart` - `ziyaratGuideMenuItem`, after Ziyarats,
   for everyone since 2027-01-01. Its tile is `HomeGlyphType.ziyaratGuide`.
-- `zikrGroupPage` (`lib/pages/list_items.dart`) - opens the guide for the
-  Ziyarats list's `G0~B` group, from the list and from search. Every entry
-  of that group's old lists is linked in the guide (or its canonical entry
-  is): link any entry added to the `B`/`AF`-`AQ` lists there too, or only
-  search finds it.
+- Every entry of the `B` lists and the groups inside them is linked in the
+  guide (or its canonical entry is), which is the only way to browse to it;
+  `test/ziyarat_guide_test.dart` fails for one that is not.
 
 ## Phases
 
@@ -175,8 +175,7 @@ in all five `lib/l10n/app_<code>.arb`.
    skill and `source_check.py`), and link them in.
 4. Translations of the guide content (ur, fa, ar, gu) - judgement-heavy,
    opus/high agents, one language each.
-5. Point the Ziyarats list's `G0~B` row at the guide, ungate, What's New
-   note, ship.
+5. Remove the Ziyarats list's `G0~B` row, ungate, What's New note, ship.
 6. Optional: more regions (Egypt, Jordan - Ja'far al-Tayyar,
    Lebanon, Saudi Ghadir/Juhfa), shrine audio/live streams links
    (`lib/data/live_streaming_data.dart`).
@@ -1323,7 +1322,8 @@ mafatihuljinan.org's ziyarat pages (three batches).**
   paused (the owner's request), so work resumes only when asked.
 
 **2027-01-01: opened to everyone (phase 5).** The owner: "open the guide to
-all". The gate is gone, `G0~B` opens the guide, the tile has its own icon,
+all". The gate is gone, the Ziyarats list's `G0~B` row
+is removed (the owner's call, from its usage), the tile has its own icon,
 search finds it by the holy cities' names, AG19 (the one entry only the old
 list had) is linked at Hazrat Abbas's shrine, and What's New has a note
 under build 149. Fixed on the way: Retry after a failed load (the failure
