@@ -100,6 +100,15 @@ LunarDay _lunarDay(DateTime date) =>
 DateTime _addDays(DateTime date, int days) =>
     DateTime(date.year, date.month, date.day + days);
 
+/// Whether [plan] is for a month's last day or night - on the 29th and the
+/// 30th - and [day] is the 29th of a month that has a 30th.
+bool _isBeforeTheLast(AamaalPlan plan, LunarDay day) {
+  if (day.hijri.hDay != 29 || plan.when.length != 2) return false;
+  final days = {for (final pattern in plan.when) pattern.split('-').last};
+  return days.containsAll(const {'29', '30'}) &&
+      _lunarDay(_addDays(day.civilDate, 1)).hijri.hDay == 30;
+}
+
 /// The occasions of [night] when [night], else of [day] itself.
 List<AamaalOccurrence> _occurrencesOn(
   AamaalPlans plans,
@@ -110,7 +119,8 @@ List<AamaalOccurrence> _occurrencesOn(
   return [
     for (final plan in plans.occasions)
       if (plan.isNight == night &&
-          matchesAnyLunarPattern(plan.when, day: day, night: day))
+          matchesAnyLunarPattern(plan.when, day: day, night: day) &&
+          !_isBeforeTheLast(plan, day))
         AamaalOccurrence(plan, day.civilDate, day.hijri),
   ];
 }

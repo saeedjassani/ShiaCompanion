@@ -43,7 +43,6 @@ import 'package:shia_companion/services/synced_data.dart';
 import 'package:shia_companion/services/zikr_bookmarks_manager.dart';
 import 'package:shia_companion/services/islamic_center_service.dart';
 import 'package:shia_companion/utils/deep_links.dart';
-import 'package:shia_companion/utils/font_preferences.dart';
 import 'package:shia_companion/utils/hadith_loader.dart';
 import 'package:shia_companion/utils/localized_hadith.dart';
 import 'package:shia_companion/utils/islamic_day.dart';
@@ -897,19 +896,10 @@ class _MyHomePageState extends State<MyHomePage>
 
   setupPreferences() async {
     await SP.init();
-    await migrateZikrFocusModePreference();
-    arabicFontSize = SP.prefs.getDouble('ara_font_size') ?? arabicFontSize;
-    englishFontSize = SP.prefs.getDouble('eng_font_size') ?? englishFontSize;
-
-    showTranslation = SP.prefs.getBool('showTranslation') ?? showTranslation;
-    showTransliteration =
-        SP.prefs.getBool('showTransliteration') ?? showTransliteration;
-    showArabicAsParagraph =
-        SP.prefs.getBool('showArabicAsParagraph') ?? showArabicAsParagraph;
+    await restoreReadingPreferences();
 
     restoreDayPreferences();
     LocationService.instance.restore();
-    arabicFont = await FontPreferences.getSelectedFont() ?? "Qalam";
 
     // Azan stays off until the user says otherwise. A fresh install writes no
     // per-prayer preference at all, which is also how a later launch still

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../constants.dart';
@@ -30,15 +31,16 @@ import 'zikr_reading_preferences.dart';
 ///
 /// [onStartSlideshow] adds the Slideshow row, likewise.
 ///
-/// [untranslated] is the zikr open behind the sheet when nothing of it has
-/// been translated into the reader's translation language: the Translation
-/// switch then gives way to a row saying so, with a button to ask for it.
+/// [untranslated] holds the zikr open behind the sheet when nothing of it has
+/// been translated into the reader's translation language, which can change
+/// here: the Translation switch then gives way to a row saying so, with a
+/// button to ask for it.
 Future<void> showReaderTextSheet(
   BuildContext context, {
   required VoidCallback onChanged,
   VoidCallback? onStartAutoScroll,
   VoidCallback? onStartSlideshow,
-  UntranslatedZikr? untranslated,
+  ValueListenable<UntranslatedZikr?>? untranslated,
 }) {
   final colors = ShiaColors.of(context);
   final sheet = ReaderTextSheet(
@@ -152,13 +154,36 @@ class ReaderTextSheet extends StatefulWidget {
   final VoidCallback? onStartSlideshow;
 
   /// See [showReaderTextSheet].
-  final UntranslatedZikr? untranslated;
+  final ValueListenable<UntranslatedZikr?>? untranslated;
 
   @override
   State<ReaderTextSheet> createState() => _ReaderTextSheetState();
 }
 
 class _ReaderTextSheetState extends State<ReaderTextSheet> {
+  @override
+  void initState() {
+    super.initState();
+    widget.untranslated?.addListener(_rebuild);
+  }
+
+  @override
+  void didUpdateWidget(ReaderTextSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    oldWidget.untranslated?.removeListener(_rebuild);
+    widget.untranslated?.addListener(_rebuild);
+  }
+
+  @override
+  void dispose() {
+    widget.untranslated?.removeListener(_rebuild);
+    super.dispose();
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
   void _changed() {
     widget.onChanged();
     if (mounted) setState(() {});
@@ -217,7 +242,7 @@ class _ReaderTextSheetState extends State<ReaderTextSheet> {
     // Arabic has no translation to miss.
     final untranslated = translations.isEnglish || translations.isArabic
         ? null
-        : widget.untranslated;
+        : widget.untranslated?.value;
 
     final inPanel = SheetPresentation.inDialogOf(context);
 

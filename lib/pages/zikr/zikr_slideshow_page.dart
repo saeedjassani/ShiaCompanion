@@ -607,8 +607,14 @@ class _ZikrSlideshowPageState extends State<ZikrSlideshowPage> {
             child: Stack(
               children: [
                 if (_background case final photo?)
-                  Positioned.fill(child: SlidePhoto(photo)),
+                  Positioned.fill(
+                    key: const ValueKey('photo'),
+                    child: SlidePhoto(photo),
+                  ),
+                // Keyed, so that a photo coming or going behind the slides
+                // does not start them over from where the slideshow opened.
                 Positioned.fill(
+                  key: const ValueKey('slides'),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     excludeFromSemantics: true,

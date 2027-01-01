@@ -18,6 +18,7 @@ import 'audio_playback_speed.dart';
 import 'exclusive_audio.dart';
 import 'quran_listening_store.dart';
 import 'zikr_audio_index.dart';
+import 'zikr_playlist_store.dart';
 import 'zikr_translations.dart';
 
 /// One recording in a playing queue, with the zikr it belongs to.
@@ -64,6 +65,9 @@ class PlaylistQueueEntry {
     if (verse != null) {
       final surah = surahInfoFor(verse.surah)?.displayName ?? '';
       return localizeDigits('$surah $verse').trim();
+    }
+    if (ZikrAudioIndex.instance.tracksFor(zikrUid).length == 1) {
+      return zikrTitle;
     }
     return track.displayLabel ?? zikrTitle;
   }
@@ -357,6 +361,7 @@ class PlaylistAudioService extends ChangeNotifier {
     } finally {
       _isStarting = false;
       notifyListeners();
+      _followMissedEdit();
     }
   }
 
@@ -410,7 +415,123 @@ class PlaylistAudioService extends ChangeNotifier {
     } finally {
       _isStarting = false;
       notifyListeners();
+      _followMissedEdit();
     }
+  }
+
+  bool _requeueing = false;
+  bool _requeueAgain = false;
+
+  /// Follows an edit of the playlist that is playing: what comes before and
+  /// after the recording now on is queued afresh, and that recording plays
+  /// on - to its end, even if it is what was removed. A playlist deleted
+  /// while it plays plays on as it was.
+  Future<void> _followPlaylistEdit() async {
+    final id = _playlist?.id;
+    final player = _player;
+    if (id == null || player == null) return;
+    final edited = ZikrPlaylistStore.instance.byId(id);
+    if (edited == null || identical(edited, _playlist)) return;
+    if (_requeueing || _extending || _isStarting) {
+      _requeueAgain = true;
+      return;
+    }
+    _playlist = edited;
+
+    final audio = ZikrAudioIndex.instance;
+    final daily = [
+      for (final entry in _queue)
+        if (entry.daily) entry,
+    ];
+    var queue = buildQueue(
+      edited.zikrUids,
+      tracksFor: (uid) => edited.tracksFor(uid, audio.tracksFor(uid)),
+      titleFor: _indexTitle,
+      dailyQuran: () => daily.isNotEmpty
+          ? daily
+          : dailyVerses(QuranListeningStore.instance.state.next),
+    );
+    if (!NetworkUtils().isOnline) {
+      queue = downloadedOnly(
+        queue,
+        0,
+        isDownloaded: AudioDownloadStore.instance.isDownloaded,
+      ).$1;
+    }
+    final now = player.currentIndex;
+    final playing = current;
+    if (now == null || playing == null) return;
+    final (before, after) = splitAround(old: _queue, index: now, edited: queue);
+    if (listEquals(
+      [for (final entry in _queue) _identityOf(entry)],
+      [
+        for (final entry in [...before, playing, ...after]) _identityOf(entry),
+      ],
+    )) {
+      notifyListeners();
+      return;
+    }
+
+    _requeueing = true;
+    try {
+      if (now + 1 < _queue.length) {
+        await player.removeAudioSourceRange(now + 1, _queue.length);
+      }
+      if (now > 0) await player.removeAudioSourceRange(0, now);
+      if (after.isNotEmpty) {
+        await player.addAudioSources([
+          for (final entry in after) _sourceFor(entry, entry.track.file),
+        ]);
+      }
+      if (before.isNotEmpty) {
+        await player.insertAudioSources(0, [
+          for (final entry in before) _sourceFor(entry, entry.track.file),
+        ]);
+      }
+      if (!identical(_player, player)) return;
+      _queue = List.unmodifiable([...before, playing, ...after]);
+      _lastIndex = player.currentIndex;
+    } catch (error) {
+      debugPrint('Unable to follow the playlist edit: $error');
+      // The player may hold some of each queue: start it over on this one.
+      if (identical(_player, player)) {
+        await _load(edited, [...before, playing, ...after], before.length);
+      }
+    } finally {
+      _requeueing = false;
+      notifyListeners();
+      _followMissedEdit();
+    }
+  }
+
+  /// Follows an edit that came while the queue was busy.
+  void _followMissedEdit() {
+    if (!_requeueAgain) return;
+    _requeueAgain = false;
+    unawaited(_followPlaylistEdit());
+  }
+
+  static (String, String) _identityOf(PlaylistQueueEntry entry) =>
+      (entry.zikrUid, entry.track.file);
+
+  /// What an [edited] queue plays before and after the recording at [index]
+  /// of the [old] one, which is left out of both. If that is no longer in the
+  /// playlist, it sits just before what used to follow it.
+  @visibleForTesting
+  static (List<PlaylistQueueEntry>, List<PlaylistQueueEntry>) splitAround({
+    required List<PlaylistQueueEntry> old,
+    required int index,
+    required List<PlaylistQueueEntry> edited,
+  }) {
+    int find(PlaylistQueueEntry entry) =>
+        edited.indexWhere((other) => _identityOf(other) == _identityOf(entry));
+    final at = find(old[index]);
+    if (at >= 0) return (edited.sublist(0, at), edited.sublist(at + 1));
+    for (final entry in old.skip(index + 1)) {
+      final next = find(entry);
+      if (next >= 0) return (edited.sublist(0, next), edited.sublist(next));
+    }
+    return (edited, const []);
   }
 
   /// Hands the audio to a new player playing [queue] from [startIndex].
@@ -432,6 +553,7 @@ class PlaylistAudioService extends ChangeNotifier {
     _skips = 0;
     _dailyClock.reset();
     _stopFollowingSpeed = AudioPlaybackSpeed.follow(player);
+    ZikrPlaylistStore.instance.addListener(_followPlaylistEdit);
     _subscriptions
       ..add(
         player.playerStateStream.listen((state) {
@@ -443,6 +565,8 @@ class PlaylistAudioService extends ChangeNotifier {
       )
       ..add(
         player.currentIndexStream.listen((index) {
+          // The queue is changing around the recording that is on.
+          if (_requeueing) return;
           _countPlayingZikr();
           _handleIndexChange(index);
           notifyListeners();
@@ -643,6 +767,7 @@ class PlaylistAudioService extends ChangeNotifier {
       debugPrint('Unable to queue more of the Quran: $error');
     } finally {
       _extending = false;
+      _followMissedEdit();
     }
   }
 
@@ -782,6 +907,7 @@ class PlaylistAudioService extends ChangeNotifier {
   Future<void> _disposePlayer() async {
     _stopFollowingSpeed?.call();
     _stopFollowingSpeed = null;
+    ZikrPlaylistStore.instance.removeListener(_followPlaylistEdit);
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }

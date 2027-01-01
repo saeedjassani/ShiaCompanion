@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../services/zikr_translations.dart';
 
 /// Where every zikr recording is hosted: the app's own Cloudflare R2 bucket.
@@ -92,4 +94,29 @@ class ZikrAudioTrack {
   @override
   String toString() =>
       'ZikrAudioTrack(url: $url, label: $label, reciter: $reciter)';
+}
+
+/// Which of [tracks] is of the part of a zikr headed [partTitle] (the
+/// English heading), by their labels: "Farewell to the Four Imams" is the
+/// part "Farewell to the Four Imams (a.s.)". Null when none names it, or
+/// when they all do - several reciters of one text.
+int? trackIndexForPart(List<ZikrAudioTrack> tracks, String? partTitle) {
+  String plain(String text) => text
+      .toLowerCase()
+      .replaceAll(RegExp(r'\([^)]*\)'), '')
+      .replaceAll(RegExp('[^a-z0-9]'), '');
+  final part = plain(partTitle ?? '');
+  if (part.isEmpty) return null;
+  final matches = [
+    for (var i = 0; i < tracks.length; i++)
+      if (plain(tracks[i].label ?? '') case final label
+          when label.isNotEmpty &&
+              (label == part ||
+                  (math.min(label.length, part.length) >= 6 &&
+                      (part.contains(label) || label.contains(part)))))
+        i,
+  ];
+  return matches.isEmpty || matches.length == tracks.length
+      ? null
+      : matches.first;
 }

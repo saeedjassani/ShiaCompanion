@@ -837,23 +837,23 @@
   "AA5": [
     {
       "file": "aa5_ya-aliyo-ya-azeem_96k.mp3",
-      "label": "Ya Aliyo Ya Azeem - Ramadan, after every prayer"
+      "label": "Ya Aliyo Ya Azim - Ramazan, after every prayer"
     },
     {
       "file": "aa5_allahumma-adhkil_96k.mp3",
-      "label": "Allahumma Adkhil 'Ala - Ramadan, after every prayer"
+      "label": "Allahumma Adkhil 'Ala - Ramazan, after every prayer"
     },
     {
       "file": "aa5_allahumma-arzukni_96k.mp3",
-      "label": "Allahumma Arzukni - Ramadan, after every prayer"
+      "label": "Allahumma Arzukni - Ramazan, after every prayer"
     },
     {
       "file": "aa5_dua-hajj.mp3",
-      "label": "Dua Hajj - Ramadan, after every prayer"
+      "label": "Dua Hajj - Ramazan, after every prayer"
     },
     {
       "file": "aa5_ramadan-last10.mp3",
-      "label": "Last 10 days of Ramadan - after every prayer"
+      "label": "Last 10 days of Ramazan - after every prayer"
     }
   ],
   "AA9": [
@@ -872,7 +872,7 @@
   "AC11": [
     {
       "file": "ac10_ac11_arafat-tasbih-short.mp3",
-      "label": "Tasbeeh of the Holy Prophet (sawa) - Day of Arafah"
+      "label": "Tasbeeh of the Holy Prophet (s.a.w.a.) - Day of Arafah"
     },
     {
       "file": "ac11_four-tasbihat.mp3",
@@ -880,11 +880,11 @@
     },
     {
       "file": "ac11_dua-holy-prophet.mp3",
-      "label": "Dua of the Holy Prophet (sawa) - Day of Arafah"
+      "label": "Dua of the Holy Prophet (s.a.w.a.) - Day of Arafah"
     },
     {
       "file": "ac11_dua-imam-ridha.mp3",
-      "label": "Dua of Imam Ridha (as) - Day of Arafah"
+      "label": "Dua of Imam Reza (a.s.) - Day of Arafah"
     },
     {
       "file": "ac11_dua-last-hour-1.mp3",
@@ -902,25 +902,25 @@
   "AC12": [
     {
       "file": "dua_arafah_imam_husain_96k.mp3",
-      "label": "Dua Arafah of Imam Husain (as)"
+      "label": "Dua Arafah of Imam Husayn (a.s.)"
     }
   ],
   "AC5": [
     {
       "file": "ac5_zilhajj-salat-ayat.mp3",
-      "label": "Salaat between Maghrib and Isha - First 10 days of Zilhajj"
+      "label": "Salaat between Maghrib and Isha - First 10 days of Dhul Hijjah"
     },
     {
       "file": "ac5_zilhajj-dua-after-fajr.mp3",
-      "label": "Dua after Fajr and before Maghrib - First 10 days of Zilhajj"
+      "label": "Dua after Fajr and before Maghrib - First 10 days of Dhul Hijjah"
     },
     {
       "file": "ac5_zilhajj-five-tasbih.mp3",
-      "label": "Five Tasbih - First 10 days of Zilhajj"
+      "label": "Five Tasbih - First 10 days of Dhul Hijjah"
     },
     {
       "file": "ac5_zilhajj-tahlil.mp3",
-      "label": "Tahlilaat (hymns of God's unity) - First 10 days of Zilhajj"
+      "label": "Tahlilaat (hymns of God's unity) - First 10 days of Dhul Hijjah"
     }
   ],
   "AP21": [
@@ -994,7 +994,7 @@
   "E1": [
     {
       "file": "e1_isteghatha.mp3",
-      "label": "Isteghasa (seeking aid) - Imam Mahdi (atfs)"
+      "label": "Istighatha (seeking aid) - Imam al-Mahdi (a.t.f.s.)"
     }
   ],
   "E126": [
@@ -1019,12 +1019,12 @@
   "E14": [
     {
       "file": "hadees_e_kisa_96k.mp3",
-      "label": "Hadith Kisa",
+      "label": "Hadith al-Kisa",
       "reciter": "Ali Fani"
     },
     {
       "file": "hadees_e_kisa_muhammad-wasi_96k.mp3",
-      "label": "Hadith Kisa",
+      "label": "Hadith al-Kisa",
       "reciter": "Muhammad Wasi"
     }
   ],
@@ -1058,7 +1058,7 @@
   "E20": [
     {
       "file": "dua_faraj_azomal_bala_96k.mp3",
-      "label": "Dua Faraj - Azumal Bala - Imam Mahdi (ATFS) - (Alternate version)"
+      "label": "Dua Faraj - Azumal Bala - Imam al-Mahdi (a.t.f.s.) - (Alternate version)"
     }
   ],
   "E24": [
@@ -1070,7 +1070,7 @@
   "E26": [
     {
       "file": "e26_dua-simaat.mp3",
-      "label": "Dua Simaat"
+      "label": "Dua Simat"
     }
   ],
   "E28": [
@@ -1082,7 +1082,7 @@
   "E29": [
     {
       "file": "dua_jawshan_kabeer_96k.mp3",
-      "label": "Dua Jawshan Kabeer"
+      "label": "Dua Jawshan Kabir"
     }
   ],
   "E31": [
@@ -1140,11 +1140,11 @@
   "F11": [
     {
       "file": "f11_salate-jafar-last-sajda.mp3",
-      "label": "Salat Jafar e Tayyar"
+      "label": "Salat Jafar-e-Tayyar"
     },
     {
       "file": "f11_salate-jafar-after-salat.mp3",
-      "label": "Dua after Salat Jafar e Tayyar"
+      "label": "Dua after Salat Jafar-e-Tayyar"
     }
   ],
   "G1": [
@@ -1160,13 +1160,13 @@
   "G13": [
     {
       "file": "ziyarat_jamia_kabeerah_96k.mp3",
-      "label": "Ziyarat Jamia - Kabeera"
+      "label": "Ziyarat Jamia Kabira"
     }
   ],
   "G14": [
     {
       "file": "ziyarat_imam_husain_qadr_eid_96k.mp3",
-      "label": "Ziyarat Imam Husain (as) at Qadr Nights"
+      "label": "Ziyarat Imam Husayn (a.s.) at Qadr Nights"
     }
   ],
   "G2": [
@@ -1215,13 +1215,13 @@
   "G6": [
     {
       "file": "ziyarat_warith_96k.mp3",
-      "label": "Ziyarat Warith of Imam Husain (as)"
+      "label": "Ziyarat Warith of Imam Husayn (a.s.)"
     }
   ],
   "G75": [
     {
       "file": "g75_arafah-ziyarah-imam-husain.mp3",
-      "label": "Ziyarat of Imam Husain(as) on the Day of Arafah"
+      "label": "Ziyarat of Imam Husayn (a.s.) on the Day of Arafah"
     }
   ],
   "G81": [
@@ -1252,7 +1252,7 @@
   "J3": [
     {
       "file": "ziyarat_imam_mahdi_friday_96k.mp3",
-      "label": "Ziarat of Imam Mahdi (ajtfs)"
+      "label": "Ziyarat of Imam al-Mahdi (a.t.f.s.)"
     }
   ],
   "J4": [
@@ -1342,7 +1342,7 @@
   "R1": [
     {
       "file": "r1_muharram-dua-salaat.mp3",
-      "label": "Dua and Salaat by Imam Reza (as)"
+      "label": "Dua and Salaat by Imam Reza (a.s.)"
     }
   ],
   "S1": [
@@ -1741,11 +1741,11 @@
   "AG8": [
     {
       "file": "ziyarat_imam_husayn_first_karbala_96k.mp3",
-      "label": "First Ziyarah"
+      "label": "First Ziyarat"
     },
     {
       "file": "ziyarat_imam_husayn_second_karbala_96k.mp3",
-      "label": "Second Ziyarah (by Imam Ali al-Naqi)"
+      "label": "Second Ziyarat (by Imam Ali al-Naqi)"
     },
     {
       "file": "ziyarat_imam_husayn_fourth_karbala_96k.mp3",
@@ -2095,203 +2095,203 @@
   "Z2": [
     {
       "file": "z2_markaz-alishaa_96k.mp3",
-      "label": "Ramadan - 1st Day Dua",
+      "label": "Ramazan - 1st Day Dua",
       "reciter": "Unknown (Markaz al-Ishaa al-Islami)"
     }
   ],
   "Z4": [
     {
       "file": "z4_ahmed-alfatlawi_96k.mp3",
-      "label": "Ramadan - 3rd Day Dua",
+      "label": "Ramazan - 3rd Day Dua",
       "reciter": "Ahmed al-Fatlawi"
     }
   ],
   "Z5": [
     {
       "file": "z5_ataba-husseiniya_96k.mp3",
-      "label": "Ramadan - 4th Day Dua",
+      "label": "Ramazan - 4th Day Dua",
       "reciter": "Unknown (Ataba Husseiniya)"
     }
   ],
   "Z6": [
     {
       "file": "z6_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 5th Day Dua",
+      "label": "Ramazan - 5th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z7": [
     {
       "file": "z7_markaz-alishaa_96k.mp3",
-      "label": "Ramadan - 6th Day Dua",
+      "label": "Ramazan - 6th Day Dua",
       "reciter": "Unknown (Markaz al-Ishaa al-Islami)"
     }
   ],
   "Z8": [
     {
       "file": "z8_ahmed-alfatlawi_96k.mp3",
-      "label": "Ramadan - 7th Day Dua",
+      "label": "Ramazan - 7th Day Dua",
       "reciter": "Ahmed al-Fatlawi"
     }
   ],
   "Z9": [
     {
       "file": "z9_ataba-husseiniya_96k.mp3",
-      "label": "Ramadan - 8th Day Dua",
+      "label": "Ramazan - 8th Day Dua",
       "reciter": "Unknown (Ataba Husseiniya)"
     }
   ],
   "Z10": [
     {
       "file": "z10_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 9th Day Dua",
+      "label": "Ramazan - 9th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z11": [
     {
       "file": "z11_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 10th Day Dua",
+      "label": "Ramazan - 10th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z12": [
     {
       "file": "z12_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 11th Day Dua",
+      "label": "Ramazan - 11th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z13": [
     {
       "file": "z13_ataba-husseiniya_96k.mp3",
-      "label": "Ramadan - 12th Day Dua",
+      "label": "Ramazan - 12th Day Dua",
       "reciter": "Unknown (Ataba Husseiniya)"
     }
   ],
   "Z14": [
     {
       "file": "z14_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 13th Day Dua",
+      "label": "Ramazan - 13th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z15": [
     {
       "file": "z15_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 14th Day Dua",
+      "label": "Ramazan - 14th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z16": [
     {
       "file": "z16_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 15th Day Dua",
+      "label": "Ramazan - 15th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z17": [
     {
       "file": "z17_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 16th Day Dua",
+      "label": "Ramazan - 16th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z18": [
     {
       "file": "z18_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 17th Day Dua",
+      "label": "Ramazan - 17th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z19": [
     {
       "file": "z19_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 18th Day Dua",
+      "label": "Ramazan - 18th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z20": [
     {
       "file": "z20_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 19th Day Dua",
+      "label": "Ramazan - 19th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z21": [
     {
       "file": "z21_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 20th Day Dua",
+      "label": "Ramazan - 20th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z22": [
     {
       "file": "z22_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 21st Day Dua",
+      "label": "Ramazan - 21st Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z23": [
     {
       "file": "z23_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 22nd Day Dua",
+      "label": "Ramazan - 22nd Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z24": [
     {
       "file": "z24_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 23rd Day Dua",
+      "label": "Ramazan - 23rd Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z25": [
     {
       "file": "z25_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 24th Day Dua",
+      "label": "Ramazan - 24th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z26": [
     {
       "file": "z26_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 25th Day Dua",
+      "label": "Ramazan - 25th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z27": [
     {
       "file": "z27_abdulhai-qambar_96k.mp3",
-      "label": "Ramadan - 26th Day Dua",
+      "label": "Ramazan - 26th Day Dua",
       "reciter": "AbdulHai Qambar"
     }
   ],
   "Z28": [
     {
       "file": "z28_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 27th Day Dua",
+      "label": "Ramazan - 27th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z29": [
     {
       "file": "z29_mohammed-alhalwachi_96k.mp3",
-      "label": "Ramadan - 28th Day Dua",
+      "label": "Ramazan - 28th Day Dua",
       "reciter": "Mohammed Alhalwachi"
     }
   ],
   "Z30": [
     {
       "file": "z30_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 29th Day Dua",
+      "label": "Ramazan - 29th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
   "Z31": [
     {
       "file": "z31_abather-alhalwachi_96k.mp3",
-      "label": "Ramadan - 30th Day Dua",
+      "label": "Ramazan - 30th Day Dua",
       "reciter": "Abather Alhalwachi"
     }
   ],
@@ -2838,12 +2838,12 @@
   "AI3": [
     {
       "file": "ai3_gabriel_duas-org_96k.mp3",
-      "label": "Masjid al-Kufah — Station of Gabriel (as)",
+      "label": "Masjid al-Kufah — Station of Gabriel (a.s.)",
       "reciter": "Unknown (duas.org)"
     },
     {
       "file": "ai3_zayn-al-abidin_duas-org_96k.mp3",
-      "label": "Masjid al-Kufah — Station of Imam Zayn al-Abidin (as)",
+      "label": "Masjid al-Kufah — Station of Imam Zayn al-Abidin (a.s.)",
       "reciter": "Unknown (duas.org)"
     },
     {
@@ -2853,19 +2853,19 @@
     },
     {
       "file": "ai3_mihrab_duas-org_96k.mp3",
-      "label": "Masjid al-Kufah — Mihrab of Imam Ali (as)",
+      "label": "Masjid al-Kufah — Mihrab of Imam Ali (a.s.)",
       "reciter": "Unknown (duas.org)"
     }
   ],
   "AI15": [
     {
       "file": "ai15_idris_duasorg_96k.mp3",
-      "label": "Masjid al-Sahlah — Station of Prophet Idris (as)",
+      "label": "Masjid al-Sahlah — Station of Prophet Idris (a.s.)",
       "reciter": "Unknown (duas.org)"
     },
     {
       "file": "ai15_khizr_duasorg_96k.mp3",
-      "label": "Masjid al-Sahlah — Station of Prophet Khizr (as)",
+      "label": "Masjid al-Sahlah — Station of Prophet Khizr (a.s.)",
       "reciter": "Unknown (duas.org)"
     }
   ],

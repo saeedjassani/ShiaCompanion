@@ -210,6 +210,34 @@ void main() {
       expect(key(at(date, 2)), key(at(eve, 21)));
     });
 
+    test("a month's last day is its 30th, or its 29th when it has no more", () {
+      final lasts = {
+        for (final plan in plans.occasions)
+          if (plan.when.length == 2 &&
+              plan.when.every((p) => p.endsWith('-29') || p.endsWith('-30')))
+            plan,
+      };
+      expect(lasts, hasLength(5));
+      for (final plan in lasts) {
+        final month = int.parse(
+          plan.when.first.replaceFirst('N', '').split('-').first,
+        );
+        var last = civil(month, 25);
+        for (var next = last; ;) {
+          next = DateTime(next.year, next.month, next.day + 1);
+          if (hijriForCivilDate(next).hMonth != month) break;
+          last = next;
+        }
+        // From the 25th, so that both the 29th and the 30th are ahead.
+        final now = at(civil(month, 25), 12);
+        final next = upcomingAamaalOccasions(
+          plans,
+          now,
+        ).firstWhere((o) => o.plan.id == plan.id);
+        expect(next.date, last, reason: plan.id);
+      }
+    });
+
     test('what is coming up leaves out what is on, and is in order', () {
       final now = at(civil(9, 18), 21);
       final upcoming = upcomingAamaalOccasions(plans, now);

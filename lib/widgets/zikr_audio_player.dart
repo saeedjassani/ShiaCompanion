@@ -50,6 +50,10 @@ class ZikrAudioPlayer extends StatefulWidget {
   /// this widget stops playback, so closing is also how a reader stops.
   final VoidCallback onClose;
 
+  /// The English heading of the part of the zikr being read, to open on that
+  /// part's recording; null when it has no parts.
+  final String? partTitle;
+
   /// Opens the page's own choice of who recites instead of the choice
   /// between [tracks] - a Quran surah, whose other reciter recites verse by
   /// verse outside this player. The recording is then named by its reciter.
@@ -61,6 +65,7 @@ class ZikrAudioPlayer extends StatefulWidget {
     required this.zikrUid,
     required this.zikrTitle,
     required this.onClose,
+    this.partTitle,
     this.onChooseReciter,
   }) : super(key: key);
 
@@ -91,10 +96,14 @@ class _ZikrAudioPlayerState extends State<ZikrAudioPlayer> {
   /// synced to the reader's other devices by [PreferencesSyncService].
   String get _contentUid => UidTitleData(widget.zikrUid, '').getFirstUId();
 
-  /// The remembered recording's index, or the first when there is none or
-  /// it is no longer among [ZikrAudioPlayer.tracks].
+  /// The recording to open on: the one of the part being read, else the
+  /// remembered one, else - when there is none or it is no longer among
+  /// [ZikrAudioPlayer.tracks] - the first.
   int _savedTrackIndex() {
-    if (widget.tracks.length < 2 || !SP.isInitialized) return 0;
+    if (widget.tracks.length < 2) return 0;
+    final ofPart = trackIndexForPart(widget.tracks, widget.partTitle);
+    if (ofPart != null) return ofPart;
+    if (!SP.isInitialized) return 0;
     final file = SP.prefs.getString(
       PreferencesSyncService.audioTrackPrefKey(_contentUid),
     );

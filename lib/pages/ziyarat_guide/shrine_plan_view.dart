@@ -1514,7 +1514,7 @@ class _NorthAndQibla extends StatelessWidget {
     return Semantics(
       label: l10n.qiblaBearingFromNorth(
         l10n.qiblaPageTitle,
-        '${qibla.round()}°',
+        '${localizeDigits('${qibla.round()}')}°',
       ),
       excludeSemantics: true,
       child: Container(
@@ -1775,7 +1775,7 @@ class _FeatureCard extends StatelessWidget {
         decoration: _cardDecoration(colors),
         clipBehavior: Clip.antiAlias,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -1830,7 +1830,7 @@ class _FeatureCard extends StatelessWidget {
               ),
               if (note != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8, right: 8),
+                  padding: const EdgeInsetsDirectional.only(top: 8, end: 8),
                   child: Text(
                     note,
                     style: ShiaText.secondary.copyWith(color: colors.text),
@@ -1839,7 +1839,7 @@ class _FeatureCard extends StatelessWidget {
               if (refs.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: CardList(
                     children: [
                       for (var i = 0; i < refs.length; i++)

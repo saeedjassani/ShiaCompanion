@@ -781,14 +781,17 @@ class _LocationStrip extends StatelessWidget {
     final label = here == null
         ? context.l10n.qiblaLocationUnknown
         : [
-            placeName,
-            if (liveAccuracyMetres case final accuracy?)
-              context.l10n.qiblaLiveLocation(
-                formatDistanceKm(accuracy / 1000, exact: true),
-              )
-            else
-              formatCoordinates(here!),
-          ].whereType<String>().where((part) => part.isNotEmpty).join(' · ');
+                placeName,
+                if (liveAccuracyMetres case final accuracy?)
+                  context.l10n.qiblaLiveLocation(
+                    formatDistanceKm(accuracy / 1000, exact: true),
+                  )
+                else
+                  formatCoordinates(here!),
+              ]
+              .whereType<String>()
+              .where((part) => part.isNotEmpty)
+              .join(beforeNumberSeparator);
 
     return Row(
       children: [

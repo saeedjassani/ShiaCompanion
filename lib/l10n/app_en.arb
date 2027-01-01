@@ -1647,7 +1647,7 @@
   "menuCalendarPrayerTimes": "Calendar & Prayer Times",
   "menuFavorites": "Favorites",
   "menuTodaysRecitations": "Today's Recitations",
-  "menuTaqeebat": "Taqeebat e Namaz",
+  "menuTaqeebat": "Taqibaat of Namaz",
   "menuNamaz": "Namaz",
   "menuDuas": "Duas",
   "menuZiyarats": "Ziyarats",
@@ -5274,8 +5274,8 @@
     "description": "A burial's Hijri year of death, beside the name.",
     "placeholders": {
       "year": {
-        "type": "int",
-        "format": "decimalPattern"
+        "type": "String",
+        "example": "1281"
       }
     }
   },

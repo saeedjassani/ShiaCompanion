@@ -7,10 +7,13 @@ import '../services/deep_link_resolver.dart';
 import '../services/library_service.dart';
 import 'library_page.dart';
 import '../services/session_refresh_service.dart';
+import '../services/synced_data.dart';
 import '../utils/deep_links.dart';
 import '../utils/language_provider.dart';
 import '../utils/quran_index.dart';
 import '../utils/quran_portion.dart';
+import '../utils/shared_preferences.dart';
+import '../widgets/zikr_reading_preferences.dart';
 import '../constants.dart';
 import 'chapter_list_page.dart';
 import 'chapter_page.dart';
@@ -65,6 +68,7 @@ class _DeepLinkLaunchPageState extends State<DeepLinkLaunchPage> {
         );
       }
       await SessionRefreshService.refreshSessionState();
+      await _loadReaderData();
       destination =
           await _resolveDestination() ??
           DeepLinkNotFoundPage(target: widget.target.segments.join('/'));
@@ -79,6 +83,21 @@ class _DeepLinkLaunchPageState extends State<DeepLinkLaunchPage> {
 
     if (!mounted) return;
     setState(() => _destination = destination);
+  }
+
+  /// What the reader has set and saved, which Home loads when the app opens
+  /// there: without it a dua opened from a link shows nothing as saved, and
+  /// the first favorite or bookmark added on it would replace the lot.
+  ///
+  /// What this device has is in at once; an account's own copy can take
+  /// seconds, and a shared link does not wait for it.
+  Future<void> _loadReaderData() async {
+    await SP.init();
+    await restoreReadingPreferences();
+    await Future.any([
+      SyncedData.pullAll(),
+      Future<void>.delayed(const Duration(seconds: 1)),
+    ]);
   }
 
   Future<Widget?> _resolveDestination() async {

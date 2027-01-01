@@ -1628,6 +1628,9 @@ Widget _buildPickRow(
       ? const <String>{}
       : {for (final track in playlist.tracksFor(uid, available)) track.file};
   final allFiles = [for (final track in available) track.file];
+  // Several reciters of one text: ticking the zikr takes one of them, not
+  // the same dua once for each.
+  final sameText = {for (final track in available) track.label}.length == 1;
 
   Future<void> setChosen(Set<String> files) async {
     if (files.isEmpty) {
@@ -1650,16 +1653,20 @@ Widget _buildPickRow(
         leading: _Tick(
           chosen.isEmpty
               ? false
-              : chosen.length == available.length
+              : sameText || chosen.length == available.length
               ? true
               : null,
         ),
         title: textWithArabicRuns(_zikrTitle(uid)),
         subtitle: Text(L10n.current.audioRecordingsCount(available.length)),
         // Ticking a partly-chosen zikr fills in the rest; ticking a full
-        // one takes it out.
+        // one (or, of one text, any) takes it out.
         onTap: () => setChosen(
-          chosen.length == available.length ? {} : allFiles.toSet(),
+          sameText
+              ? (chosen.isEmpty ? {allFiles.first} : {})
+              : chosen.length == available.length
+              ? {}
+              : allFiles.toSet(),
         ),
       ),
       for (var i = 0; i < available.length; i++)

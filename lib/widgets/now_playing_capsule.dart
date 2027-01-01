@@ -513,7 +513,10 @@ class _CapsuleBody extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(child: summary),
           IconButton(
-            icon: Icon(Icons.skip_next_rounded, color: colors.accent),
+            icon: Icon(
+              Icons.skip_next_rounded,
+              color: player.hasNext ? colors.accent : colors.chevron,
+            ),
             tooltip: l10n.commonNext,
             onPressed: player.hasNext ? audio.next : null,
           ),

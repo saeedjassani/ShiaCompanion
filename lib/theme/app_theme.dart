@@ -104,6 +104,17 @@ ThemeData buildAppTheme(
       titleTextStyle: withFont(ShiaText.sectionTitle.copyWith(color: c.text)),
       contentTextStyle: withFont(ShiaText.body.copyWith(color: c.textMuted)),
     ),
+    timePickerTheme: TimePickerThemeData(
+      dayPeriodColor: WidgetStateColor.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? c.accent
+            : Colors.transparent,
+      ),
+      dayPeriodTextColor: WidgetStateColor.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? c.onAccent : c.textMuted,
+      ),
+    ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.surface,
       modalBackgroundColor: c.surface,
