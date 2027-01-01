@@ -109,6 +109,14 @@ void main() {
     expect(find('langue'), contains('app_language'));
   });
 
+  test('a holy city finds the Ziyarat Guide, for everyone', () {
+    isUserAdmin = false;
+    for (final query in ['ziyarat guide', 'karbala', 'najaf', 'shrine map',
+        'کربلا', 'كربلاء', 'કરબલા']) {
+      expect(find(query), contains('ziyarat_guide'), reason: query);
+    }
+  });
+
   test('searches for a zikr do not bring them up', () {
     for (final query in [
       '',

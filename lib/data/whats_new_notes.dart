@@ -133,4 +133,9 @@ final List<WhatsNewEntry> whatsNewNotes = <WhatsNewEntry>[
       (l10n) => l10n.whatsNew148Fixes,
     ],
   ),
+  WhatsNewEntry(
+    buildNumber: 149,
+    versionName: '4.6.0',
+    bullets: [(l10n) => l10n.whatsNew149ZiyaratGuide],
+  ),
 ];

@@ -7,6 +7,7 @@ import 'package:shia_companion/pages/quran/go_to_verse_sheet.dart'
     show SurahArabicName;
 import 'package:shia_companion/services/zikr_translations.dart';
 import 'package:shia_companion/pages/search_page.dart';
+import 'package:shia_companion/pages/ziyarat_guide/ziyarat_guide_page.dart';
 import 'package:shia_companion/utils/data_search_filter.dart';
 import 'package:shia_companion/utils/lunar_date_matcher.dart';
 import 'package:shia_companion/utils/quran_index.dart';
@@ -16,6 +17,7 @@ import 'package:shia_companion/utils/zikr_lists.dart';
 import 'package:shia_companion/utils/zikr_occasions.dart';
 import 'package:shia_companion/widgets/favorite_icon.dart';
 import 'package:shia_companion/widgets/find_field.dart';
+import 'package:shia_companion/widgets/home_glyph.dart';
 import 'package:shia_companion/widgets/outline_icon.dart';
 import 'package:shia_companion/widgets/page_chrome.dart';
 import 'package:shia_companion/widgets/zikr_list_row.dart';
@@ -24,6 +26,15 @@ import '../constants.dart';
 import '../l10n/l10n.dart';
 
 import 'package:shia_companion/services/analytics_service.dart';
+
+/// The page a group row opens, from a list, search or anywhere else: the
+/// group's own list, or the Ziyarat Guide for the places pilgrims visit.
+Widget zikrGroupPage(UidTitleData entry) => isZiyaratPlacesGroup(entry)
+    ? const ZiyaratGuidePage()
+    : ItemList(
+        entry.getUId().split("~")[1],
+        UniversalData(entry.uid, entry.title, 0).displayTitle,
+      );
 
 /// A zikr list - Duas, Ziyarats, Surahs and the rest, and the groups inside
 /// them (docs/DESIGN_SPEC.md, "Lists"; mockups `R3-List`, `R3-List-group`):
@@ -128,13 +139,7 @@ class _ItemListState extends State<ItemList> {
 
   Future<void> _open(UidTitleData entry) async {
     if (isZikrGroup(entry)) {
-      await pushPageRoute(
-        context,
-        ItemList(
-          entry.getUId().split("~")[1],
-          UniversalData(entry.uid, entry.title, 0).displayTitle,
-        ),
-      );
+      await pushPageRoute(context, zikrGroupPage(entry));
     } else {
       await handleUniversalDataClick(
         context,
@@ -201,6 +206,16 @@ class _ItemListState extends State<ItemList> {
         ? '${itemData.uid} ${itemData.displayTitle}'
         : itemData.displayTitle;
 
+    if (isZiyaratPlacesGroup(entry)) {
+      return ZikrGroupRow(
+        first: first,
+        last: last,
+        glyph: HomeGlyphType.ziyaratGuide,
+        title: context.l10n.menuZiyaratGuide,
+        subtitle: title,
+        onTap: () => _open(entry),
+      );
+    }
     if (isZikrGroup(entry)) {
       return ZikrGroupRow(
         first: first,

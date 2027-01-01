@@ -34,7 +34,8 @@ Home ▸ All features ▸ Ziyarat Guide
 ```
 
 - The existing zikr groups (`G0~B` -> `B~AF8` Iraq -> `AF~AK1` Najaf ...)
-  stay as they are: favorites, links and search keep working. The guide is
+  stay in the data: favorites, links and search keep working. The Ziyarats
+  list's `G0~B` row opens the guide instead of them (2027-01-01). The guide is
   a second, richer way in that links to the same entries; it never copies
   zikr text.
 - Directions open the platform maps app (`geo:` / Apple Maps / Google Maps
@@ -155,9 +156,13 @@ in all five `lib/l10n/app_<code>.arb`.
   app language's overlay once (rootBundle), cached.
 - `lib/pages/ziyarat_guide/` - `ziyarat_guide_page.dart` (front page),
   `ziyarat_city_page.dart`, `ziyarat_site_page.dart`.
-- `lib/navigation/home_menu.dart` - `ziyaratGuideMenuItem`, admin-gated in
-  `visibleHomeMenuItems` until content and translations are reviewed
-  (remove the gate to ship).
+- `lib/navigation/home_menu.dart` - `ziyaratGuideMenuItem`, after Ziyarats,
+  for everyone since 2027-01-01. Its tile is `HomeGlyphType.ziyaratGuide`.
+- `zikrGroupPage` (`lib/pages/list_items.dart`) - opens the guide for the
+  Ziyarats list's `G0~B` group, from the list and from search. Every entry
+  of that group's old lists is linked in the guide (or its canonical entry
+  is): link any entry added to the `B`/`AF`-`AQ` lists there too, or only
+  search finds it.
 
 ## Phases
 
@@ -1317,6 +1322,14 @@ mafatihuljinan.org's ziyarat pages (three batches).**
   "The owner's decisions (2026-12-25)". The autopilot's scheduled task is
   paused (the owner's request), so work resumes only when asked.
 
+**2027-01-01: opened to everyone (phase 5).** The owner: "open the guide to
+all". The gate is gone, `G0~B` opens the guide, the tile has its own icon,
+search finds it by the holy cities' names, AG19 (the one entry only the old
+list had) is linked at Hazrat Abbas's shrine, and What's New has a note
+under build 149. Fixed on the way: Retry after a failed load (the failure
+was cached) and "0 ziyarats" under Shiraz. It reaches readers with the next
+release. What follows is improvement, not a condition for shipping.
+
 **What's left (start here):**
 
 1. **The owner's device check** (as an admin): the three pages, the ten
@@ -1409,9 +1422,7 @@ mafatihuljinan.org's ziyarat pages (three batches).**
    baseline` after the merits and links are final, too: a new link can
    make an older accepted flag stop firing, which also fails
    `test/zikr_source_check_test.dart` (PR #444's first CI run).
-5. **Phase 5, ship:** point the Ziyarats list's `G0~B` row at the
-   guide, ungate `ziyaratGuideMenuItem` (move it into `homeMenuItems`
-   after Ziyarats, update `test/widget_test.dart`), What's New note.
+5. **Phase 5, ship: done** (2027-01-01, above).
 
 **Before a batch:** sessions 4, 6 and 9 ran out of usage mid-batch and
 lost what was not pushed (session 9's was recovered from its
