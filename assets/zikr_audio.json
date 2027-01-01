@@ -2775,5 +2775,43 @@
       "label": "Ziyarat of Qasim, Son of the Prophet (s.a.w.a.)",
       "reciter": "Abather Al-Halwachi"
     }
+  ],
+  "AB3": [
+    {
+      "file": "ab3_morning-prayer-ya-muqil-al-atharat_unknown-duas-org_96k.mp3",
+      "label": "Morning Prayer & Ya Muqil al-Atharat",
+      "reciter": "Unknown (duas.org)"
+    },
+    {
+      "file": "ab3_dua-dahiyal-kabah_unknown-alhawra_96k.mp3",
+      "label": "Dua Dahiyal Ka'bah",
+      "reciter": "Unknown (al-Hawra)"
+    }
+  ],
+  "AC6": [
+    {
+      "file": "ac6_wa-waadna_maher-al-muaiqly_96k.mp3",
+      "label": "Salat of Wa Wa'adna (Quran 7:142)",
+      "reciter": "Maher Al Muaiqly"
+    }
+  ],
+  "AC7": [
+    {
+      "file": "ac7_main_hassan-al-mansouri_96k.mp3",
+      "label": "1st Day of Dhul Hijjah",
+      "reciter": "Hassan al-Mansouri"
+    },
+    {
+      "file": "ac7_protection_hassan-al-mansouri_96k.mp3",
+      "label": "Protection from an Oppressor",
+      "reciter": "Hassan al-Mansouri"
+    }
+  ],
+  "AC14": [
+    {
+      "file": "ac14_ya-daim-al-fadl_unknown-shiadevotions_96k.mp3",
+      "label": "Night of Eid al-Adha — Ya Daim al-Fadl",
+      "reciter": "Unknown (Shia Devotions)"
+    }
   ]
 }
