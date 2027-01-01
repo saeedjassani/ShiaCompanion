@@ -646,5 +646,103 @@
         "until": 39.9
       }
     ]
+  },
+  "friday-ziyarat": {
+    "uid": "J3",
+    "audio": "ziyarat_imam_mahdi_friday_96k.mp3",
+    "kicker": "Friday Ziyarat",
+    "addressee": "To Imam al-Mahdi (a.t.f.s.)",
+    "hook": "Today I am<br><b>your guest</b>",
+    "intro": 1.5,
+    "audioFrom": 170.05,
+    "audioTo": 190.0,
+    "fadeOut": 0.45,
+    "linesEnd": 189.6,
+    "length": 24.8,
+    "photos": [
+      {
+        "file": "photos/jamkaran_courtyard.jpg",
+        "from": [0.5, 0.475, 0.83],
+        "to": [0.5, 0.498, 0.76]
+      }
+    ],
+    "lines": [
+      {
+        "ar": "وَاَنَا يَا مَوْلَایَ",
+        "en": [
+          ["And I,", 0],
+          ["O my master,", 1]
+        ],
+        "top": 280,
+        "size": 128,
+        "enTop": 495,
+        "words": [170.2, 170.72, 171.1],
+        "until": 175.3
+      },
+      {
+        "ar": "فِيْهِ ضَيْفُكَ وَجَارُكَ",
+        "en": [
+          ["on this day", 0],
+          ["am your guest", 1],
+          ["and under your protection.", 2]
+        ],
+        "top": 615,
+        "size": 128,
+        "enTop": 830,
+        "words": [172.1, 172.76, 173.66],
+        "until": 175.3
+      },
+      {
+        "ar": "وَاَنْتَ يَا مَوْلَایَ",
+        "en": [
+          ["And you,", 0],
+          ["O my master,", 1]
+        ],
+        "top": 280,
+        "size": 128,
+        "enTop": 495,
+        "words": [175.36, 176.06, 176.48],
+        "until": 182.15
+      },
+      {
+        "ar": "كَرِيْمٌ مِنْ اَوْلَادِ الْكِرَامِ",
+        "en": [
+          ["are generous,", 0],
+          ["from", 1],
+          ["the children of", 2],
+          ["the generous,", 3]
+        ],
+        "top": 615,
+        "size": 112,
+        "enTop": 812,
+        "words": [177.6, 179.1, 179.4, 180.34],
+        "until": 182.15
+      },
+      {
+        "ar": "وَمَاْمُوْرٌ بِالضِّيَافَةِ وَالْاِجَارَةِ",
+        "en": [
+          ["and commanded", 0],
+          ["to welcome guests", 1],
+          ["and give protection.", 2]
+        ],
+        "top": 280,
+        "size": 112,
+        "enTop": 480,
+        "words": [182.22, 183.46, 185.06],
+        "until": 189.6
+      },
+      {
+        "ar": "فَاَضِفْنِیْ وَاَجِرْنِیْ",
+        "en": [
+          ["So welcome me,", 0],
+          ["and protect me.", 1]
+        ],
+        "top": 615,
+        "size": 132,
+        "enTop": 838,
+        "words": [187.02, 188.2],
+        "until": 189.6
+      }
+    ]
   }
 }

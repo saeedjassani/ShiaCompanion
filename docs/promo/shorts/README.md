@@ -101,6 +101,7 @@ building that fills the frame.
 | `kadhimayn_courtyard.jpg` | Kadhimiya, Baghdad, Iraq - panoramio (19) | سید محمود جوادی | CC BY 3.0 |
 | `mashhad_courtyard.jpg` | ضامن آهو- از گوشه صحن آزادی - panoramio | سید محمود جوادی | CC BY 3.0 |
 | `jamkaran.jpg` | Jamkarān, Qom, Iran - panoramio (1) | meisam hassanzadeh | CC BY 3.0 |
+| `jamkaran_courtyard.jpg` | Jamkarān, Qom, Iran - panoramio | meisam hassanzadeh | CC BY 3.0 |
 
 `dua-kumayl` was first posted with the app's more formal English; the entry here
 has the plain wording.
