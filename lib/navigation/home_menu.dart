@@ -385,7 +385,7 @@ final HomeMenuItem myStatsMenuItem = HomeMenuItem(
 final HomeMenuItem ziyaratGuideMenuItem = HomeMenuItem(
   label: 'Ziyarat Guide',
   analyticsId: 'ziyarat_guide',
-  glyphType: HomeGlyphType.ziyaraat,
+  glyphType: HomeGlyphType.ziyaratGuide,
   icon: Icons.place_rounded,
   pageBuilder: () => const ZiyaratGuidePage(),
 );

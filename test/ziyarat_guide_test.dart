@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shia_companion/data/holy_sites.dart';
 import 'package:shia_companion/models/shrine_plan.dart';
 import 'package:shia_companion/models/ziyarat_guide.dart';
+import 'package:shia_companion/services/ziyarat_guide_repository.dart';
 import 'package:shia_companion/utils/geo_utils.dart';
 
 // The rules of docs/ZIYARAT_GUIDE.md that a script can check, over
@@ -441,5 +443,25 @@ void main() {
     final gu = ZiyaratGuide.fromJson(fixture, languageCode: 'gu');
     expect(gu.city('najaf')!.name, 'Najaf',
         reason: 'no Gujarati and no script to fall back on: the name stays');
+  });
+
+  test('a load that failed is tried again, not remembered', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    ZiyaratGuideRepository.clearCache();
+    addTearDown(() {
+      ZiyaratGuideRepository.clearCache();
+      messenger.setMockMessageHandler('flutter/assets', null);
+    });
+    messenger.setMockMessageHandler('flutter/assets', (_) async => null);
+    await expectLater(
+        ZiyaratGuideRepository.load(languageCode: 'en'), throwsA(anything));
+
+    final bytes = File(_guidePath).readAsBytesSync();
+    messenger.setMockMessageHandler(
+        'flutter/assets', (_) async => ByteData.sublistView(bytes));
+    final loaded = await ZiyaratGuideRepository.load(languageCode: 'en');
+    expect(loaded.sites, isNotEmpty);
   });
 }

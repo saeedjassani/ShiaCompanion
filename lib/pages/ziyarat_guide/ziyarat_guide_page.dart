@@ -126,8 +126,9 @@ class _CityRow extends StatelessWidget {
 }
 
 /// "3 places · 9 ziyarats" under a city, "9 ziyarats" alone when there is
-/// one place.
+/// one place and "2 places" alone where there is nothing to recite.
 String guideCountsLine(AppLocalizations l10n, int places, int ziyarats) {
+  if (ziyarats == 0) return l10n.ziyaratGuidePlaceCount(places);
   final ziyaratLine = l10n.listCountZiyarats(ziyarats);
   if (places <= 1) return ziyaratLine;
   return '${l10n.ziyaratGuidePlaceCount(places)} · $ziyaratLine';

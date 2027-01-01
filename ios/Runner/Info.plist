@@ -89,7 +89,7 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>Your calendar is used to add the prayer times to it, and to move or remove them when your city or settings change.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Your location is used to calculate accurate prayer times for your current area, and to point the qibla compass towards Makkah.</string>
+	<string>Your location is used to calculate accurate prayer times for your current area, to point the qibla compass towards Makkah, and to show where you are on the shrine maps.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The microphone is used to listen to a recitation so the Quran reader can jump to the verse being recited.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
