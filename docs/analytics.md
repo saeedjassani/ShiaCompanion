@@ -69,7 +69,12 @@ the terms are what readers want and the app doesn't have.
 The dashboard sorts every one of these into a [`FeatureGroup`](#features-used-grouped)
 before ranking them; the grouping below mirrors that.
 
-**Zikr & library reading** — `zikr_counter_shown`, `zikr_audio_opened` /
+**Zikr & library reading** — `zikr_counter_shown` (+`zikr_uid`),
+`zikr_counter_used` (+`zikr_uid`, `counted`: taps as `1-2`, `3-9`, `10-32`, `33-99` or `100+`; sent
+as the page closes or the app goes to the background, so a count broken off
+and resumed is two; GA4 only), `zikr_text_opened` (+`zikr_uid`: the Text & reading sheet),
+`zikr_auto_scroll_started` (+`zikr_uid`, `speed`, `source`: `tools` for the
+button over the Quran, `text_sheet`), `zikr_audio_opened` /
 `zikr_audio_play` (+`zikr_uid`), `zikr_bookmark_saved` (+`zikr_uid`) /
 `zikr_bookmark_removed` / `zikr_bookmark_moved`, `zikr_shared` (+`zikr_uid`), `zikr_keep_awake_toggled`,
 `zikr_focus_mode_toggled`, `zikr_share_as_image_toggled`,
@@ -127,7 +132,8 @@ matches the chosen city's.
 it still plays).
 
 **Account & tools** — `account_deleted`, `account_signed_in` (+`method`),
-`favorite_added` / `favorite_removed` (+`content_type`), `favorite_reordered`,
+`favorite_added` (+`content_type`, `source`: where the heart is, a
+`FavoriteSource`) / `favorite_removed` (+`content_type`), `favorite_reordered`,
 `theme_mode_changed` (+`theme_mode`: `light`, `dark` or `system`; replaced
 `dark_mode_toggled` along with the Dark mode switch),
 `home_shortcuts_changed` (+`count`, `shortcuts`: the chosen ids in order),
@@ -247,6 +253,7 @@ it on" are one report.
 | `hijri_dates` | `automatic` or `adjusted_<days>` |
 | `theme_mode` | `system`, `light`, `dark` |
 | `signed_in` | `yes`, `no` |
+| `favorites_count` | `0`, `1-5`, `6-20`, `21+`; Quran verses saved are not in it |
 | `notifications_allowed` | `yes`, `no`: what the OS allows (iOS says `no` before it has asked too) |
 | `exact_alarms_allowed` | `yes`, `no`; Android only |
 
@@ -462,6 +469,7 @@ Admin → Custom definitions → Create custom dimension, scope **Event**:
 | Chosen city country | `country` |
 | Search result count | `result_count` |
 | Notification kind | `kind` |
+| Counted on the tasbeeh | `counted` |
 
 And with scope **User**, one per property in
 [Settings: user properties](#settings-user-properties), the dimension named
@@ -474,6 +482,30 @@ rather than after.
 
 `screen_name` needs no registration: `logScreenView` fills the parameters GA4's
 built-in screen reports already read.
+
+The SDK's own screen reporting is off (`google_analytics_automatic_screen_reporting_enabled`
+in the Android manifest, `FirebaseAutomaticScreenReportingEnabled` in
+`Info.plist`): it logged the one activity behind every page as "(not set)",
+about 104,000 of December 2026's 470,000 `screen_view`s. Releases before it
+still do, so leave "(not set)" out of comparisons.
+
+An event's screen name is the last page **opened**, not the one on screen:
+nothing is logged on coming back to a page. A heart tapped in a list after
+reading a zikr says `Zikr Page`. Give an event a `source` of its own where the
+place matters.
+
+## Reading the numbers
+
+`python3 -I scripts/usage_report.py` prints how the reader's controls,
+favorites and search are used, from GA4 (read-only; it needs
+`scripts/serviceAccountKey.json`). `--days 30`, `--end 2027-01-25` and
+`--versions 4.6.0,4.6.1` choose what it covers. Without `--versions` it names
+the releases that send the newer events: run it again with those, or the
+readers still on older ones make the newer controls look less used. `--infer` also works out which
+zikr the counter and auto-scroll were opened on for releases that didn't say
+(before 2027-01), by the zikr opened last on the same phone model, version and
+country; it prints how often that guess is right where the answer is known
+(85-90 % in December 2026).
 
 ## What is deliberately not counted
 

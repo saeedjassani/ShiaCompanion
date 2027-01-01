@@ -350,6 +350,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   late final ValueNotifier<bool> _showCounter;
   late final ValueNotifier<int> _counterCount;
 
+  /// Taps on the counter not yet sent to analytics; see [_sendCounted].
+  int _countedThisVisit = 0;
+  late final AppLifecycleListener _lifecycle;
+
   /// Whether the reading chrome - the progress strip and the bottom action
   /// bar, which move as one - is on screen. Scroll direction is the primary
   /// signal - down hides it, up brings it back, and that alone is enough for
@@ -367,6 +371,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// The open tab's [zikrBottomFadeOpacity], for the fade above the action
   /// bar. In full until the tab has reported where it is.
   final ValueNotifier<double> _bottomFadeOpacity = ValueNotifier(1.0);
+
+  /// False once the open text turns out to fit the screen whole, which
+  /// leaves Auto-scroll nothing to do.
+  final ValueNotifier<bool> _canScroll = ValueNotifier(true);
 
   /// Whether the bar is showing the player instead of the action row. Set by
   /// Listen, cleared by the player's close button. The player is only built
@@ -446,6 +454,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(onPause: _sendCounted);
     _autoScroll.addListener(_handleAutoScrollChanged);
     PlaylistAudioService.instance.visible.addListener(_handlePlaylistShown);
     PlaylistAudioService.instance.playingVerse.addListener(_handlePlayingVerse);
@@ -1382,11 +1391,14 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       routeObserver.unsubscribe(this);
     }
     _counterOffset.dispose();
+    _lifecycle.dispose();
+    _sendCounted();
     _showCounter.dispose();
     _counterCount.dispose();
     _chromeIdleTimer?.cancel();
     _chromeVisible.dispose();
     _bottomFadeOpacity.dispose();
+    _canScroll.dispose();
     _selectionFocusNode.dispose();
     _isDisposing = true;
     _maybeRecordCompletion();
@@ -1563,12 +1575,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       _setCounterVisibility(false);
       return;
     }
-    unawaited(
-      AnalyticsService.feature(
-        'zikr_counter_shown',
-        label: 'Tasbeeh counter shown',
-      ),
-    );
+    unawaited(AnalyticsService.zikrCounterShown(widget.item.uid));
     _setCounterVisibility(true);
   }
 
@@ -1602,9 +1609,11 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     );
   }
 
-  void _startAutoScroll() {
+  /// [source] says which control started it - see
+  /// [ZikrAutoScrollController.start].
+  void _startAutoScroll({String source = 'text_sheet'}) {
     _clearTextSelection();
-    _autoScroll.start();
+    _autoScroll.start(zikrUid: widget.item.uid, source: source);
   }
 
   /// Swaps the capsule between the tools and the auto-scroll controls, and
@@ -1915,6 +1924,19 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _persistCounterSession(offset: offset);
   }
 
+  /// Sent as the page closes, and as the app goes to the background: an app
+  /// closed from there never disposes its page.
+  void _sendCounted() {
+    if (_countedThisVisit == 0) return;
+    unawaited(
+      AnalyticsService.zikrCounterUsed(
+        widget.item.uid,
+        count: _countedThisVisit,
+      ),
+    );
+    _countedThisVisit = 0;
+  }
+
   void _setCounterCount(int count) {
     _counterCount.value = count;
     _persistCounterSession(count: count);
@@ -1925,7 +1947,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       valueListenable: _counterCount,
       builder: (context, count, _) => ZikrCounter(
         count: count,
-        onIncrement: () => _setCounterCount(count + 1),
+        onIncrement: () {
+          _countedThisVisit++;
+          _setCounterCount(count + 1);
+        },
         onDecrement: count > 0 ? () => _setCounterCount(count - 1) : () {},
         onReset: () => _setCounterCount(0),
         onClose: () => _setCounterVisibility(false),
@@ -2598,6 +2623,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     _readingProgress.value = _computeReadingProgress();
     final offset = _currentTabScrollOffsets[_selectedZikrTabIndex];
     final maxExtent = _currentTabMaxScrollExtents[_selectedZikrTabIndex];
+    _canScroll.value = maxExtent == null || maxExtent > 0;
     _bottomFadeOpacity.value = offset == null || maxExtent == null
         ? 1.0
         : zikrBottomFadeOpacity(
@@ -3119,7 +3145,11 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       final favorite = _favoriteData;
       return favorite == null
           ? null
-          : FavoriteHeartButton(favorite: favorite, round: true);
+          : FavoriteHeartButton(
+              favorite: favorite,
+              source: FavoriteSource.reader,
+              round: true,
+            );
     }
     return RoundIconButton(
       label: context.l10n.readerSetReminder,
@@ -3134,6 +3164,13 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
 
   /// The Text & reading sheet.
   void _openTextSheet() {
+    unawaited(
+      AnalyticsService.feature(
+        'zikr_text_opened',
+        label: 'Text & reading sheet opened',
+        parameters: {'zikr_uid': widget.item.uid.split('|').last.trim()},
+      ),
+    );
     unawaited(
       showReaderTextSheet(
         context,
@@ -3461,6 +3498,12 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
                                           : null,
                                       onText: _openTextSheet,
                                       onCounter: _toggleCounterFromActionBar,
+                                      // In Bookmark's place.
+                                      canAutoScroll: _isQuran
+                                          ? _canScroll
+                                          : null,
+                                      onAutoScroll: () =>
+                                          _startAutoScroll(source: 'tools'),
                                       controls: _autoScroll.active
                                           ? ZikrAutoScrollControls(
                                               controller: _autoScroll,

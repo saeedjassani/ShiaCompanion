@@ -42,8 +42,8 @@ double autoScrollPixelsPerSecond(int speed, {double arabicFontSize = 32}) {
 /// [ZikrAutoScrollControls] while it is [active]; the content viewer listens
 /// and moves the open tab's list while it is [running].
 ///
-/// Off unless the reader starts it from the Text & reading sheet, so nobody
-/// who does not want it ever sees a control for it.
+/// Off unless the reader starts it: from the Text & reading sheet, or over
+/// the Quran from the capsule's own button.
 class ZikrAutoScrollController extends ChangeNotifier {
   bool _active = false;
   bool _paused = false;
@@ -69,7 +69,9 @@ class ZikrAutoScrollController extends ChangeNotifier {
   double get pixelsPerSecond =>
       autoScrollPixelsPerSecond(speed, arabicFontSize: arabicFontSize);
 
-  void start() {
+  /// [zikrUid] and [source] (`tools` for the capsule's button, `text_sheet`)
+  /// are for analytics.
+  void start({required String zikrUid, required String source}) {
     if (running) return;
     _active = true;
     _paused = false;
@@ -77,7 +79,11 @@ class ZikrAutoScrollController extends ChangeNotifier {
       AnalyticsService.feature(
         'zikr_auto_scroll_started',
         label: 'Auto-scroll started',
-        parameters: {'speed': '$speed'},
+        parameters: {
+          'speed': '$speed',
+          'zikr_uid': zikrUid.split('|').last.trim(),
+          'source': source,
+        },
       ),
     );
     notifyListeners();

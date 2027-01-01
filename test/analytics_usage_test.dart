@@ -468,6 +468,7 @@ void main() {
         'home_menu_qibla': FeatureGroup.findingContent,
         'home_menu_tasbeeh': FeatureGroup.findingContent,
         'search': FeatureGroup.findingContent,
+        'zikr_text_opened': FeatureGroup.readingContent,
         'search_opened': FeatureGroup.findingContent,
         'quran_listen_and_follow': FeatureGroup.findingContent,
         'quran_listen_and_follow_chosen': FeatureGroup.findingContent,

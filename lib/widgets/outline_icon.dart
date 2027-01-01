@@ -62,6 +62,7 @@ enum OutlineGlyph {
   eye,
   pencil,
   slideshow,
+  autoScroll,
   expand,
   collapse,
   checklist,
@@ -650,6 +651,15 @@ class _OutlinePainter extends CustomPainter {
           ..lineTo(10.3, 13.1)
           ..lineTo(14.6, 10.5)
           ..close();
+      case OutlineGlyph.autoScroll:
+        // Lines of text with an arrow running down beside them.
+        return _line(4, 5.5, 12, 5.5)
+          ..addPath(_line(4, 12, 12, 12), Offset.zero)
+          ..addPath(_line(4, 18.5, 12, 18.5), Offset.zero)
+          ..addPath(_line(18, 4.5, 18, 19), Offset.zero)
+          ..moveTo(14.8, 15.8)
+          ..lineTo(18, 19)
+          ..lineTo(21.2, 15.8);
       case OutlineGlyph.expand:
         return Path()
           ..moveTo(4.5, 9)

@@ -846,7 +846,10 @@ class _SurahList extends StatelessWidget {
                   ),
                   child: SurahArabicName(surah.arabicName),
                 ),
-              FavoriteHeartButton(favorite: itemData),
+              FavoriteHeartButton(
+                favorite: itemData,
+                source: FavoriteSource.quran,
+              ),
             ],
           ),
           onTap: () => onOpen(VerseKey(surah.number)),

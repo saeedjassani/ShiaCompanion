@@ -2248,6 +2248,10 @@
   "actionSettings": "Settings",
   "actionText": "Text",
   "actionCounter": "Tasbeeh",
+  "actionAutoScroll": "Scroll",
+  "@actionAutoScroll": {
+    "description": "Button under the Quran text that starts Auto-scroll (readerAutoScroll), which moves the page on by itself. One short word: it sits with Listen, Text and Share, in about 60 px."
+  },
   "prayerEnableLocationBody": "Enable location to display accurate prayer times for your area.",
   "qiblaDistance": "Distance",
   "qiblaDirection": "Direction",

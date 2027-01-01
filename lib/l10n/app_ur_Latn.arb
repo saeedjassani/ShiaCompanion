@@ -867,6 +867,7 @@
   "actionSettings": "Settings",
   "actionText": "Text",
   "actionCounter": "Tasbeeh",
+  "actionAutoScroll": "Scroll",
   "prayerEnableLocationBody": "Apne ilaqe ke durust namaz ke auqaat dikhane ke liye location ki ijazat dein.",
   "qiblaDistance": "Fasla",
   "qiblaDirection": "Simt",

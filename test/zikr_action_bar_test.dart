@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shia_companion/widgets/outline_icon.dart';
@@ -32,6 +33,8 @@ ZikrActionBar _bar({
   VoidCallback? onListen,
   VoidCallback? onListenLongPress,
   VoidCallback? onText,
+  ValueListenable<bool>? canAutoScroll,
+  VoidCallback? onAutoScroll,
 }) {
   return ZikrActionBar(
     player: player,
@@ -47,6 +50,8 @@ ZikrActionBar _bar({
     onListenLongPress: onListenLongPress,
     onText: onText ?? () {},
     onCounter: () {},
+    canAutoScroll: canAutoScroll,
+    onAutoScroll: onAutoScroll,
   );
 }
 
@@ -97,6 +102,42 @@ void main() {
       // A RenderFlex overflow is reported as a thrown exception, so this is
       // what catches the bar being too cramped for icon-plus-label.
       expect(t.takeException(), isNull);
+    });
+
+    testWidgets('over the Quran, Auto-scroll has the place Bookmark leaves', (
+      t,
+    ) async {
+      await t.binding.setSurfaceSize(_smallPhone);
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final canScroll = ValueNotifier(true);
+      addTearDown(canScroll.dispose);
+      var started = 0;
+
+      await t.pumpWidget(
+        _host(
+          _bar(
+            showBookmark: false,
+            canAutoScroll: canScroll,
+            onAutoScroll: () => started++,
+          ),
+        ),
+      );
+      expect(find.text('Bookmark'), findsNothing);
+      expect(find.bySemanticsLabel('Auto-scroll'), findsOneWidget);
+      await t.tap(find.text('Scroll'));
+      expect(started, 1);
+      expect(t.takeException(), isNull);
+
+      // A surah that fits the screen has nothing to scroll.
+      canScroll.value = false;
+      await t.pump();
+      await t.tap(find.text('Scroll'), warnIfMissed: false);
+      expect(started, 1);
+    });
+
+    testWidgets('has no Auto-scroll unless asked', (t) async {
+      await t.pumpWidget(_host(_bar()));
+      expect(find.text('Scroll'), findsNothing);
     });
 
     testWidgets('drops Listen when the zikr has no audio', (t) async {

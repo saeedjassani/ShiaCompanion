@@ -867,6 +867,7 @@
   "actionSettings": "Paramètres",
   "actionText": "Texte",
   "actionCounter": "Tasbih",
+  "actionAutoScroll": "Défiler",
   "prayerEnableLocationBody": "Activez la localisation pour afficher des horaires de prière précis pour votre région.",
   "qiblaDistance": "Distance",
   "qiblaDirection": "Direction",

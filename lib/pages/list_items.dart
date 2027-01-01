@@ -233,6 +233,7 @@ class _ItemListState extends State<ItemList> {
         matchesAnyLunarPattern(patterns, day: _today.day, night: _today.night);
 
     return ZikrListRow(
+      favoriteSource: FavoriteSource.list,
       item: itemData,
       title: title,
       subtitle: describeZikrOccasions(patterns, context.l10n),
@@ -300,7 +301,7 @@ class _SurahRow extends StatelessWidget {
               ),
               child: SurahArabicName(surah.arabicName),
             ),
-          FavoriteHeartButton(favorite: item),
+          FavoriteHeartButton(favorite: item, source: FavoriteSource.list),
         ],
       ),
       onTap: onTap,

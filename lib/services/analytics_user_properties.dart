@@ -14,6 +14,7 @@ import '../utils/shared_preferences.dart';
 import '../utils/theme_mode.dart';
 import '../widgets/zikr_reading_preferences.dart';
 import 'azaan_opt_in_service.dart';
+import 'favorites_manager.dart';
 
 /// What each setting is *currently* set to, as GA4 user properties.
 ///
@@ -116,6 +117,11 @@ class AnalyticsUserProperties {
           : 'adjusted_${hijriOffset ?? 0}',
       // General
       'theme_mode': ThemeModeProvider.readStored().name,
+      if (Firebase.apps.isNotEmpty &&
+          FavoritesManager.instance.hasLoadedFavorites)
+        'favorites_count': favoritesRange(
+          FavoritesManager.instance.favorites.length,
+        ),
       if (Firebase.apps.isNotEmpty)
         'signed_in': FirebaseAuth.instance.currentUser == null ? 'no' : 'yes',
       if (notifications != null)
@@ -124,6 +130,15 @@ class AnalyticsUserProperties {
         'exact_alarms_allowed': exactAlarms ? 'yes' : 'no',
     };
   }
+
+  /// A range, so that one more favorite is rarely a new value to send.
+  @visibleForTesting
+  static String favoritesRange(int count) => switch (count) {
+    <= 0 => '0',
+    <= 5 => '1-5',
+    <= 20 => '6-20',
+    _ => '21+',
+  };
 
   static Map<String, String> _azan() {
     final prayers = [
