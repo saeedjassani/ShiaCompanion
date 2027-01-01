@@ -199,8 +199,8 @@
   exists. Over the Quran it has a button already, Bookmark not being there.
   Run `python3 -I scripts/usage_report.py` (docs/analytics.md, "Reading the
   numbers"): who counts rather than tries the counter, and on which zikrs.
-  Register `counted` (event) and `favorites_count` (user) in GA4 before the
-  release that sends them. Turned down: a heart in the top bar (no room for
+  `counted` (event) and `favorites_count` (user) are registered in GA4 since
+  2026-12-31. Turned down: a heart in the top bar (no room for
   the title), a setting to choose the buttons, a bigger largest Arabic size.
 
 - **Synced-data managers: one read per launch left on the table, on
