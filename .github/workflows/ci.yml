@@ -60,6 +60,11 @@ jobs:
           path: build/web
           retention-days: 7
 
+      # Previews are Firebase's, so nothing else would notice a build that
+      # Cloudflare refuses until the release itself.
+      - name: Check Cloudflare's limits
+        run: node scripts/cloudflare_headers.mjs build/web
+
   android:
     name: Android release APK
     needs: analyze-and-test
