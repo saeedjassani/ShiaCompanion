@@ -62,15 +62,15 @@ void countAfterPrayer(BuildContext context, String key, AamaalAct act) {
   final l10n = context.l10n;
   unawaited(HapticFeedback.selectionClick());
   final wasDone = store.state.occasion(key).isDone(act.id);
-  unawaited(store.tapAfterPrayer(key, act));
+  unawaited(store.countAfterPrayer(key, act, wasDone ? -1 : 1));
   if (wasDone) return;
-  final marks = store.state.occasion(key);
-  if (marks.isDone(act.id)) _logTicked(key);
-  final count = aamaalCountText(marks.countOf(act.id), act.times!, 0, l10n);
+  if (store.state.occasion(key).isDone(act.id)) _logTicked(key);
+  final count = store.countAfterPrayers(key, act);
   showToast(
-    '${aamaalActTitle(act, l10n)} · $count',
+    '${aamaalActTitle(act, l10n)} · '
+    '${aamaalCountText(count, act.times!, 0, l10n)}',
     actionLabel: l10n.commonUndo,
-    onAction: () => unawaited(store.countOccasion(key, act, -1)),
+    onAction: () => unawaited(store.countAfterPrayer(key, act, -1)),
   );
 }
 

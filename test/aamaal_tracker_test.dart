@@ -484,32 +484,68 @@ void main() {
         expect(marks.isDone('tasbih-instead-of-fast'), isTrue);
       });
 
-      test('a dua after each prayer is done after the fifth', () async {
+      group('a dua after each prayer', () {
         final act = aamaalPeriodDay(
           rajab,
           civil(7, 10),
         )!.dayActs.firstWhere((act) => act.id == 'ya-man-arjuhu');
-        expect((act.times, act.isCounted), (5, false));
-        AamaalDay marks() => store.state.occasion(key);
-        for (var i = 1; i <= 4; i++) {
-          await store.tapAfterPrayer(key, act);
-          expect((marks().countOf(act.id), marks().isDone(act.id)), (i, false));
-        }
-        await store.tapAfterPrayer(key, act);
-        expect(marks().isDone(act.id), isTrue);
-        await store.tapAfterPrayer(key, act);
-        expect((marks().countOf(act.id), marks().isDone(act.id)), (4, false));
-      });
+        (int, bool) shown([AamaalAct? of]) => (
+          store.countAfterPrayers(key, of ?? act),
+          store.state.occasion(key).isDone(act.id),
+        );
 
-      test('one ticked before it was counted can be unticked', () async {
-        final act = aamaalPeriodDay(
-          rajab,
-          civil(7, 10),
-        )!.dayActs.firstWhere((act) => act.id == 'ya-man-arjuhu');
-        await store.setOccasionDone(key, act.id, true);
-        await store.tapAfterPrayer(key, act);
-        final marks = store.state.occasion(key);
-        expect((marks.countOf(act.id), marks.isDone(act.id)), (0, false));
+        test('is done after the fifth', () async {
+          expect((act.times, act.isCounted), (5, false));
+          for (var i = 1; i <= 4; i++) {
+            await store.countAfterPrayer(key, act, 1);
+            expect(shown(), (i, false));
+          }
+          await store.countAfterPrayer(key, act, 1);
+          expect(shown(), (5, true));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (4, false));
+        });
+
+        test('keeps its count where 4.5.0 does not look', () async {
+          await store.countAfterPrayer(key, act, 1);
+          expect(store.state.occasion(key).countOf(act.id), 0);
+        });
+
+        test('ticked whole by an older build, is unticked in one', () async {
+          await store.setOccasionDone(key, act.id, true);
+          expect(shown(), (5, true));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (0, false));
+        });
+
+        test('unticked by an older build, is ticked in one', () async {
+          for (var i = 0; i < 5; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          await store.setOccasionDone(key, act.id, false);
+          await store.countAfterPrayer(key, act, 1);
+          expect(shown(), (5, true));
+        });
+
+        test('can be finished when the day has fewer prayers', () async {
+          for (var i = 0; i < 3; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          final last = act.withTimes(3);
+          await store.countAfterPrayer(key, last, 1);
+          expect(shown(last), (3, true));
+        });
+
+        test('can be corrected on a later day', () async {
+          for (var i = 0; i < 5; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          DailyAamaalStore.debugNow = () => at(civil(7, 12), 12);
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (4, false));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (3, false));
+        });
       });
     });
 

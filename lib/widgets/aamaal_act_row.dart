@@ -74,8 +74,12 @@ class AamaalActRow extends StatelessWidget {
             AamaalCounterPage(act: act, storeKey: storeKey),
           )
         : aamaalActOpener(context, act);
-    // One ticked before it was counted is done all the same.
-    final count = afterPrayers && done ? act.times! : marks.countOf(act.id);
+    // None for an act this build does not count, whatever is stored.
+    final count = afterPrayers
+        ? store.countAfterPrayers(storeKey, act)
+        : act.times == null
+        ? 0
+        : marks.countOf(act.id);
     final label = act.kind == AamaalActKind.custom ? null : act.label;
     // A counter shows the words of anything longer than a line of dhikr.
     final arabic = label == null && act.kind != AamaalActKind.custom

@@ -46,7 +46,8 @@ both: a night is `N09-19`, the evening before the 19th) and `periods`. An act:
 - In periods, `every`: `day`, `night`, `month` (once, any time), `evening` (the
   day's, but still listed in the night after it) or `prayer` (after each
   obligatory prayer: counted out of five, or of those the month's first night
-  and last day have; no `n`, and the source line must say so). `when` limits an
+  and last day have; no `n`, and the source line must say so;
+  the count is stored as `<id>-prayers`, which 4.5.0 ignores). `when` limits an
   act to some days. A night's `when` is the day it leads into.
 
 Names, notes and labels are translated in `assets/aamaal_tracker_i18n/<code>.json`

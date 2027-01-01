@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -7,7 +8,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/aamaal_plan.dart';
-import '../models/activity_stats.dart' show activityDayKey;
+import '../models/activity_stats.dart' show activityDayKey, parseActivityDay;
 import '../models/daily_aamaal.dart';
 import '../utils/aamaal_day.dart';
 import '../utils/aamaal_occasions.dart';
@@ -278,16 +279,44 @@ class DailyAamaalStore extends ChangeNotifier {
             state.markOccasion(key, other, done: false, now: _clock()),
       );
 
-  /// One more of [act], said after each prayer, or the last one taken back
-  /// once it is done.
-  Future<void> tapAfterPrayer(String key, AamaalAct act) {
+  /// After how many prayers [act] of [key] has been said; all of them for one
+  /// ticked whole, as builds before the count did.
+  int countAfterPrayers(String key, AamaalAct act) {
     final marks = state.occasion(key);
-    if (!marks.isDone(act.id)) return countOccasion(key, act, 1);
-    return marks.countOf(act.id) > 0
-        ? countOccasion(key, act, -1)
-        // Ticked before it was counted.
-        : setOccasionDone(key, act.id, false);
+    return marks.isDone(act.id)
+        ? act.times!
+        : math.min(marks.countOf(_prayersId(act)), act.times!);
   }
+
+  /// Counts [act] of [key] after one more prayer, or one fewer, and ticks it
+  /// when that is all of them.
+  Future<void> countAfterPrayer(String key, AamaalAct act, int by) =>
+      _apply((state) {
+        final goal = act.times!;
+        final id = _prayersId(act);
+        final stored = state.occasion(key).countOf(id);
+        // One ticked whole has no count to go back to.
+        final before = state.occasion(key).isDone(act.id) && stored == 0
+            ? 0
+            : countAfterPrayers(key, act);
+        final after = (before + by).clamp(0, goal);
+        final counted = state.countOccasion(
+          key,
+          id,
+          by: after - stored,
+          // The list's own day, whichever day it is counted on.
+          day: parseActivityDay(key.split('/').last) ?? today,
+          now: _clock(),
+        );
+        final isDone = after == goal;
+        return counted.occasion(key).isDone(act.id) == isDone
+            ? counted
+            : _markOccasion(counted, key, act.id, isDone);
+      });
+
+  /// Apart from the tick's own id: 4.5.0, which has no count for these acts,
+  /// fails on one it finds there.
+  static String _prayersId(AamaalAct act) => '${act.id}-prayers';
 
   /// Counts [act] of [key] [by] more times today, or fewer. Reaching its
   /// number ticks it, and falling back below it takes that back.
