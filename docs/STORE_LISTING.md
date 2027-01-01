@@ -696,3 +696,40 @@ Shia Companion 4.5 :
 ### Google Play
 
 **Release notes**: the What's New above.
+
+## Next release (4.6.0): draft
+
+The Ziyarat Guide's point for the What's New of both stores, in the words of
+the app's own note (`whatsNew149ZiyaratGuide`), reviewed in each language. At
+release, move it into each language's What's New and release notes above, with
+whatever else ships. Google Play allows 500 characters for the whole note.
+
+**English** (196)
+```
+• Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, city by city, with what to recite at each, who is buried there, and maps whose tombs and gates you can tap. Find it in All features.
+```
+
+**Arabic** (177)
+```
+• دليل الزيارة: مراقد المدينة المنورة والعراق وإيران ودمشق، مدينةً مدينةً، مع ما يُقرأ عند كل منها، ومن دُفن فيها، وخرائط يمكنك الضغط على أضرحتها وأبوابها. تجده في «جميع الميزات».
+```
+
+**Urdu** (185)
+```
+• زیارت گائیڈ: مدینہ، عراق، ایران اور دمشق کے روضے شہر بہ شہر، ہر جگہ کیا پڑھنا ہے، وہاں کون مدفون ہیں، اور نقشے جن میں مزاروں اور دروازوں پر ٹیپ کیا جا سکتا ہے۔ یہ «تمام سہولیات» میں ہے۔
+```
+
+**Persian (Google Play only)** (217)
+```
+• راهنمای زیارت: حرم‌های مدینه، عراق، ایران و دمشق، شهر به شهر، همراه با آنچه در هر حرم می‌خوانید، نام کسانی که آنجا مدفون‌اند، و نقشه‌هایی که می‌توانید روی آرامگاه‌ها و درب‌هایشان بزنید. آن را در «همهٔ امکانات» ببینید.
+```
+
+**Gujarati** (186)
+```
+• ઝિયારત માર્ગદર્શિકા: મદીના, ઇરાક, ઈરાન અને દમાસ્કસના રોઝા, શહેર પ્રમાણે. દરેક જગ્યાએ શું પઢવું, ત્યાં કોણ દફન છે, અને નકશા જેમાં મઝારો અને દરવાજા પર ટૅપ કરી શકાય. તે «બધી સુવિધાઓ»માં છે.
+```
+
+**French** (273)
+```
+• Guide des ziyarats : les sanctuaires de Médine, d’Irak, d’Iran et de Damas, ville par ville, avec ce qu’il faut réciter dans chacun, les personnes qui y sont inhumées et des plans dont vous pouvez toucher les tombeaux et les entrées. Il se trouve dans Toutes les fonctions.
+```

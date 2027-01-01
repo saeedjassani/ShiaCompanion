@@ -39,11 +39,6 @@ under "Added after the 2026-12-01 pass".
 - [ ] **Esri-read `location`s (`madinah_haram.baqi_imams`, `mashhad_haram.sahn_payambar_azam`, `qom_haram.sahn_atiq`).** The owner accepted them on 2026-11-08. The open question is Esri's terms: Esri lets OSM contributors trace its World Imagery into OSM, but that permission does not clearly cover taking positions for the app itself. Recommend: map the three in OSM (tracing Esri imagery is allowed there), then give the features `osm` ids so `build_plans.py` sets the locations; until then, keep the owner's "accepted". (Overpass was unreachable this pass, so it was not checked whether OSM has them now.)
 - [ ] **Najaf: Bab Muslim ibn Aqil's position.** OSM's node n9723305134 is 5 m north of Bab al-Sa'a's node; the direction is right (imamali.net, the shrine library). Recommend: keep OSM's node (the plans take positions only from OSM or two sources), and have someone on site, or the owner, move it in OSM to the gate's true place, then rebuild `najaf_haram`.
 
-### Found by the 2026-12-25 reviewers, not changed
-
-- [ ] **AN1's closing poem, first two couplets.** The vowels break the metre and the sense. From metre and meaning alone (duas.org is the only copy): «إِنْ عَدَتْكَ» for «إِنْ عَدَّتْكَ», «الْمِقْدَامَا» for «الْمُقْدَامَا», «وَلَئِنْ عَدَتْ» for «وَلَئِنْ عُدْتَ», «كَلَّا رِفْعَةً» for «كِلَا رِفْعَةً»; so "If the Imamate passed you by, it did not surpass the virtues of your courageous self. / And if it passed on to al-Zaki, you will never see it surpass you, no, in loftiness and station." Recommend: change them, with the transliteration and the translations.
-- [ ] **AE3 tab 4, the same line as «عَصِيْبٍ».** «يَا اِمَامَ عَصِيْبٍ» is a construct ("Imam of a hard one"); Bihar reads «اَلسَّلَامُ عَلَيْكَ مِنْ اِمَامٍ عَصِيْبٍ وَاِمَامٍ نَجِيْبٍ وَبَعِيْدٍ قَرِيْبٍ وَمَسْمُوْمٍ غَرِيْبٍ». Recommend: take Bihar's line whole.
-
 ### Unverified, left out of the guide
 
 - [ ] **Add any the owner can confirm:** Ali ibn Babawayh in Qom, Hujr ibn Adi at Adra, Ghadir Khumm/al-Juhfa, Hilla/al-Kifl, Nishapur, Masjid Zayd, the Maqam of Imam al-Mahdi in Wadi al-Salam, Awn ibn Abdullah, the single-source Najaf burials (Muhaddith al-Nuri, Shaykh Abbas al-Qummi, al-Na'ini, al-Hububi, Ashtiani, Adud al-Dawla), and disputed death years (Shaykh Baha'i 1030/1031). Recommend: keep them out until a second source turns up.
@@ -83,6 +78,16 @@ The owner took every recommendation. Done:
 - Already filled by machine translation, so closed: al-Jawadiyya's Urdu, G78's tasbih lines.
 
 Left as they are: AQ5 (no second tab), AJ3's poem, AJ2's hedge, AG21's Rumi verses, B6 at Qom and Damascus, AP12's Quba dua and poems, AP4's first line, AQ7's closing lines, AI18's short form, AP15 and AP17 on duas.org alone, honorifics, B1 «عِبَرًا», G6 beside AG14, and G55/G56 until AG14 has tabs.
+
+### The owner's decisions (2027-01-01)
+
+The owner took both recommendations of the 2026-12-25 reviewers. Done:
+
+- **AN1's closing poem, first two couplets:** «عَدَتْكَ», «الْمِقْدَامَا», «وَلَئِنْ عَدَتْ»,
+  «كَلَّا», with the transliteration, the English and the ur/fa/gu/fr. No second
+  copy of the poem was found; the metre (kamil) scans only with these.
+- **AE3 tab 4:** the «عَصِيْبٍ» line is Bihar's, word for word in both of
+  OpenITI's editions.
 
 ### Added after the 2026-12-01 pass (Urdu runs, guide sessions 23-28)
 

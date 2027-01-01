@@ -30,8 +30,7 @@
   Urdu, which reads it in English. It replaced the Ziyarats list's "Ziyarat
   of Hijaz, Iran & Iraq" row, removed as hardly used.
   Left, none of it blocking: the owner's device check, the review items in
-  `docs/ZIYARAT_GUIDE_REVIEW.md` (two Arabic corrections first: AN1's poem,
-  AE3 tab 4), and verses still without a published translation. The
+  `docs/ZIYARAT_GUIDE_REVIEW.md`, and verses still without a published translation. The
   checklist is "What's left" under "Status and resume here" in
   `docs/ZIYARAT_GUIDE.md`; read it, and "Before a batch" there, before
   resuming.
