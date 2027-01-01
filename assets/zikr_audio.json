@@ -2707,5 +2707,33 @@
       "label": "Munajat for Seeking Protection",
       "reciter": "Muhammad Jalawi"
     }
+  ],
+  "H23": [
+    {
+      "file": "h23_munajat-acceptance-of-repentance_unknown-duas-org_96k.mp3",
+      "label": "Munajat for Acceptance of Repentance",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "H24": [
+    {
+      "file": "h24_munajat-hajj_murtada-quraish_96k.mp3",
+      "label": "Munajat for Hajj",
+      "reciter": "Murtada Quraish"
+    }
+  ],
+  "H25": [
+    {
+      "file": "h25_munajat-safety-from-persecution_muhammad-jalawi_96k.mp3",
+      "label": "Munajat for Safety from Persecution",
+      "reciter": "Muhammad Jalawi"
+    }
+  ],
+  "H27": [
+    {
+      "file": "h27_munajat-granting-of-requests_unknown-duas-org_96k.mp3",
+      "label": "Munajat for Granting of Requests",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
