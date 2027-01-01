@@ -2658,5 +2658,33 @@
       "label": "15th Whispered Prayer - Munajat al-Zahideen",
       "reciter": "Amer al-Kadhimi"
     }
+  ],
+  "H1": [
+    {
+      "file": "h1_munajat-al-taibeen_shubbar-maalla_96k.mp3",
+      "label": "1st Whispered Prayer of the Repenters - Munajat al-Taibeen",
+      "reciter": "Shubbar Ma'alla"
+    }
+  ],
+  "H3": [
+    {
+      "file": "h3_munajat-al-khaifeen_muhammad-al-hujairat_96k.mp3",
+      "label": "3rd Whispered Prayer of the Fearful - Munajat al-Khaifeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H4": [
+    {
+      "file": "h4_munajat-al-rajeen_muhammad-al-hujairat_96k.mp3",
+      "label": "4th Whispered Prayer of the Hopeful - Munajat al-Rajeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H6": [
+    {
+      "file": "h6_munajat-al-shakireen_muhammad-al-hujairat_96k.mp3",
+      "label": "6th Whispered Prayer of the Thankful - Munajat al-Shakireen",
+      "reciter": "Muhammad al-Hujairat"
+    }
   ]
 }
