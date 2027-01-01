@@ -140,21 +140,41 @@ void main() {
       });
     });
 
-    test('says how many are here with the next verse', () {
+    test('says how many are here, and who only where it is shown', () {
       run((async) {
         expect(host.count, 2);
-        host.next();
-        async.elapse(const Duration(seconds: 1));
         expect(guest.count, 2);
+        expect(host.people, hasLength(2));
         expect(guest.people, isEmpty, reason: 'not watched by a follower');
+        guest.holdPeople();
+        async.elapse(const Duration(seconds: 1));
+        expect(guest.people, hasLength(2));
       });
     });
 
-    test('says how many are here without one, a little later', () {
+    test('a server that lost the last verses is told them again', () {
       run((async) {
-        expect(guest.count, 1);
-        async.elapse(QuranCircleSession.countEvery);
-        expect(guest.count, 2);
+        final saved = server.circles[id]!;
+        for (var i = 0; i < 3; i++) {
+          host.next();
+          async.elapse(const Duration(seconds: 1));
+        }
+        expect(guest.place, _at(1, 4));
+
+        // It starts again from what it had stored, and everyone comes back.
+        guestPhone.isConnected = false;
+        hostPhone.isConnected = false;
+        server.put(saved);
+        guestPhone.isConnected = true;
+        async.elapse(const Duration(seconds: 1));
+        expect(guest.place, _at(1, 4), reason: 'not taken back');
+
+        hostPhone.isConnected = true;
+        async.elapse(const Duration(seconds: 1));
+        expect('${server.circles[id]!.place}', '1:4/1');
+        host.next();
+        async.elapse(const Duration(seconds: 1));
+        expect(guest.place, _at(1, 5));
       });
     });
 

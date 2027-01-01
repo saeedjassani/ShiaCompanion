@@ -85,6 +85,8 @@ class QuranCircle {
     required this.place,
     this.isReciting = true,
     this.count = 1,
+    this.isReciterHere = true,
+    this.version = 0,
   });
 
   /// Null when [data] is not a circle this app can show.
@@ -98,6 +100,7 @@ class QuranCircle {
       return null;
     }
     final count = data['n'];
+    final version = data['v'];
     return QuranCircle(
       id: id,
       name: name,
@@ -107,6 +110,8 @@ class QuranCircle {
       place: place,
       isReciting: data['on'] == true,
       count: count is num ? count.toInt() : 1,
+      isReciterHere: data['here'] != false,
+      version: version is num ? version.toInt() : 0,
     );
   }
 
@@ -127,12 +132,29 @@ class QuranCircle {
   /// False between sittings: the circle keeps its link and its place.
   final bool isReciting;
 
-  /// How many have it open, the reciter included, as the reciter's phone last
-  /// counted them.
+  /// How many have it open, the reader included.
   final int count;
 
-  /// As the server keeps it. The keys are short: every byte of a change is
-  /// sent to everyone in the circle (docs/QURAN_CIRCLE.md).
+  /// Whether the phone of whoever's turn it is has the circle open now.
+  final bool isReciterHere;
+
+  /// Goes up with every move, so that an older place is known for one.
+  final int version;
+
+  QuranCircle movedTo(QuranCirclePlace place, {int? version}) => QuranCircle(
+    id: id,
+    name: name,
+    host: host,
+    reciter: reciter,
+    reciterName: reciterName,
+    place: place,
+    isReciting: isReciting,
+    count: count,
+    isReciterHere: isReciterHere,
+    version: version ?? this.version,
+  );
+
+  /// As the server sends it (cloudflare/circles/worker.js).
   Map<String, Object> toMap() => {
     'name': name,
     'host': host,
@@ -141,6 +163,8 @@ class QuranCircle {
     'p': '$place',
     'on': isReciting,
     'n': count,
+    'here': isReciterHere,
+    'v': version,
   };
 
   @override
@@ -150,5 +174,6 @@ class QuranCircle {
       mapEquals(toMap(), other.toMap());
 
   @override
-  int get hashCode => Object.hash(id, place, reciter, isReciting, count);
+  int get hashCode =>
+      Object.hash(id, place, reciter, isReciting, count, version);
 }

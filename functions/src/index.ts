@@ -74,39 +74,6 @@ export const pruneSharedKhatms = functions.scheduler.onSchedule(
   }
 );
 
-/** Days a Quran circle is kept after anyone last changed it. The privacy
- * policy (`web/privacy.html`) promises this number. */
-const QURAN_CIRCLE_RETENTION_DAYS = 180;
-
-/**
- * Deletes Quran circles (docs/QURAN_CIRCLE.md) nobody has recited in for a
- * long while, for the same reason: they hold names, and no account.
- *
- * Every change of a circle stamps `proof/at` beside its keys, which is what
- * tells them apart. The keys a deleted circle leaves behind go the same way.
- */
-export const pruneQuranCircles = functions.scheduler.onSchedule(
-  {schedule: "every day 04:40", timeZone: "UTC"},
-  async () => {
-    const db = admin.database();
-    const cutoff =
-      Date.now() - QURAN_CIRCLE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
-    const stale = await db.ref("quran_circle_keys")
-      .orderByChild("proof/at")
-      .endAt(cutoff)
-      .limitToFirst(500)
-      .get();
-    const removals: Record<string, null> = {};
-    stale.forEach((keys) => {
-      removals[`quran_circles/${keys.key}`] = null;
-      removals[`quran_circle_people/${keys.key}`] = null;
-      removals[`quran_circle_keys/${keys.key}`] = null;
-    });
-    if (stale.exists()) await db.ref().update(removals);
-    console.log(`Pruned ${stale.numChildren()} Quran circles`);
-  }
-);
-
 /** Where the public community summary is published. `database.rules.json`
  * makes exactly this node world-readable and client-unwritable. */
 const COMMUNITY_PATH = "public/community";

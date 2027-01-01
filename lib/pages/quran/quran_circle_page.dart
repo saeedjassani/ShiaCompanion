@@ -59,6 +59,7 @@ class _QuranCirclePageState extends State<QuranCirclePage>
   /// The juz being put together, so that it is not asked for twice.
   QuranCirclePlace? _loading;
   bool _wasSettingVerse = false;
+  late final AppLifecycleListener _lifecycle;
   bool _hasOpened = false;
 
   @override
@@ -72,6 +73,7 @@ class _QuranCirclePageState extends State<QuranCirclePage>
     if (audio.isPlaying) unawaited(audio.togglePlay());
     _session = QuranCircleService.instance.open(widget.circleId)
       ..addListener(_handleSession);
+    _lifecycle = AppLifecycleListener(onResume: _session.checkConnection);
     _reading = QuranCircleReading(
       session: _session,
       returnToVerse: _returnToVerse,
@@ -87,6 +89,7 @@ class _QuranCirclePageState extends State<QuranCirclePage>
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _session
       ..removeListener(_handleSession)
       ..dispose();

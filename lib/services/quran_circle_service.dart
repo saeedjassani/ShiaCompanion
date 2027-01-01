@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/quran_circle.dart';
@@ -94,8 +93,7 @@ class JoinedCircle {
 /// [QuranCircleSession].
 class QuranCircleService extends ChangeNotifier {
   QuranCircleService({QuranCircleRemote? remote, DateTime Function()? now})
-    : _remote = remote ?? const QuranCircleDatabase(),
-      _hasOwnRemote = remote != null,
+    : _remote = remote ?? QuranCircleServer(),
       _now = now ?? DateTime.now;
 
   /// Tests put one of their own here.
@@ -104,18 +102,13 @@ class QuranCircleService extends ChangeNotifier {
   static const String _joinedKey = 'quran_circles';
   static const String _nameKey = 'quran_circle_person_name';
 
-  /// The database throws at an id with some characters, which a hand-typed
-  /// link can have.
+  /// A hand-typed link can have anything in it; the server need not be asked.
   static final RegExp _idPattern = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
 
   final QuranCircleRemote _remote;
-  final bool _hasOwnRemote;
   final DateTime Function() _now;
   final Map<String, JoinedCircle> _joined = {};
   bool _restored = false;
-
-  /// Widget tests render pages without standing up Firebase.
-  bool get _isLive => _hasOwnRemote || Firebase.apps.isNotEmpty;
 
   /// Reads what is kept on the device; cheap, and safe to call again.
   void restore() {
@@ -177,7 +170,6 @@ class QuranCircleService extends ChangeNotifier {
     required QuranCirclePlace place,
   }) async {
     restore();
-    if (!_isLive) throw const QuranCircleException();
     final person = _newPerson();
     final hostKey = randomToken(32);
     final joined = JoinedCircle(
@@ -208,7 +200,7 @@ class QuranCircleService extends ChangeNotifier {
   /// Opens the circle [id]; the page that shows it closes the session.
   QuranCircleSession open(String id) => QuranCircleSession._(this, id);
 
-  bool _canAsk(String id) => _isLive && _idPattern.hasMatch(id);
+  static bool _canAsk(String id) => _idPattern.hasMatch(id);
 
   /// Keeps [circle] as the copy on the device; [opened] when the reader has
   /// just opened it, which puts it in their list. The rest, a change with
@@ -243,7 +235,7 @@ class QuranCircleService extends ChangeNotifier {
   /// Deletes the circle for everyone.
   Future<void> delete(String id) async {
     final hostKey = byId(id)?.hostKey;
-    if (hostKey == null || !_isLive) throw const QuranCircleException();
+    if (hostKey == null) throw const QuranCircleException();
     await _remote.delete(id, hostKey: hostKey);
     await remove(id);
   }
@@ -268,11 +260,7 @@ enum QuranCircleStatus {
 /// is, moves it.
 class QuranCircleSession extends ChangeNotifier {
   QuranCircleSession._(this._service, this.id) {
-    if (!_service._canAsk(id)) {
-      _service._isLive ? _isGone = true : _isUnreachable = true;
-      return;
-    }
-    _listen();
+    QuranCircleService._canAsk(id) ? _listen() : _isGone = true;
   }
 
   final QuranCircleService _service;
@@ -288,22 +276,15 @@ class QuranCircleSession extends ChangeNotifier {
   /// unremarked: most come straight back.
   static const Duration dropGrace = Duration(seconds: 5);
 
-  /// How long a change in how many are here waits for a verse to travel
-  /// with.
-  static const Duration countEvery = Duration(seconds: 15);
-
   /// How long opening a circle waits before saying there is no connection.
   static const Duration openTimeout = Duration(seconds: 12);
 
   final List<StreamSubscription<Object?>> _subscriptions = [];
   StreamSubscription<Map<String, String>>? _peopleWatch;
-  StreamSubscription<bool>? _reciterWatch;
-  String? _watchedReciter;
   Timer? _openTimer;
   Timer? _offlineTimer;
   Timer? _awayTimer;
   Timer? _sendTimer;
-  Timer? _countTimer;
 
   QuranCircle? _circle;
   Map<String, String> _people = const {};
@@ -351,9 +332,7 @@ class QuranCircleSession extends ChangeNotifier {
   Map<String, String> get people => _people;
 
   /// How many are here, this reader included.
-  int get count => _peopleWatch != null && _people.isNotEmpty
-      ? _people.length
-      : _circle?.count ?? 1;
+  int get count => _circle?.count ?? 1;
 
   QuranCircleStatus get status {
     if (_isOffline) return QuranCircleStatus.offline;
@@ -378,10 +357,9 @@ class QuranCircleSession extends ChangeNotifier {
             ),
       )
       ..add(
-        _remote.watchConnection().listen(
-          _handleConnection,
-          onError: _handleError,
-        ),
+        _remote
+            .watchConnection(id)
+            .listen(_handleConnection, onError: _handleError),
       );
   }
 
@@ -393,33 +371,45 @@ class QuranCircleSession extends ChangeNotifier {
 
   /// Asks again, after [isUnreachable].
   void retry() {
-    if (_isClosed || !_service._canAsk(id)) return;
+    if (_isClosed || !QuranCircleService._canAsk(id)) return;
     _cancelWatches();
     _isUnreachable = false;
     _listen();
     _notify();
   }
 
-  void _handleCircle(QuranCircle? circle) {
+  /// Looks at the connection now rather than at its next turn: the app is
+  /// back in front, and the phone may have dropped it meanwhile.
+  void checkConnection() => _remote.checkConnection(id);
+
+  void _handleCircle(QuranCircle? latest) {
     _openTimer?.cancel();
     _isUnreachable = false;
-    if (circle == null) {
+    if (latest == null) {
       _isGone = true;
       _circle = null;
       unawaited(_service.remove(id));
       _notify();
       return;
     }
-    final first = _circle == null;
+    final before = _circle;
+    var circle = latest;
+    if (before != null && latest.version < before.version) {
+      // The server stores only some of the moves, and has lost the last few.
+      // This phone saw them, and the reciter's tells it again.
+      circle = latest.movedTo(before.place, version: before.version);
+      if (circle.reciter == me) _draft ??= before.place;
+    }
     _circle = circle;
-    _service._seen(circle, opened: first);
+    _service._seen(circle, opened: before == null);
     // The server has said back what was sent, or the turn has passed on.
     if (_draft != null &&
         (!isMyTurn || (_isDraftSent && circle.place == _draft))) {
       _dropDraft();
     }
     unawaited(_enterIfReady());
-    _syncWatches();
+    _syncPeopleWatch();
+    _syncReciterAway(circle);
     _notify();
   }
 
@@ -451,17 +441,14 @@ class QuranCircleSession extends ChangeNotifier {
     _hasEntered = true;
     try {
       await _remote.enter(id, joined.person, joined.myName);
-      // Closed while on its way in: taken out again.
-      if (_isClosed) await _remote.leave(id, joined.person.id);
     } on QuranCircleException {
       _hasEntered = false;
     }
   }
 
-  /// Watches who is here, and whether the reciter is, only where it is shown
-  /// or counted: in a large circle every arrival would otherwise be sent to
-  /// everyone.
-  void _syncWatches() {
+  /// Watches who is here only where it is shown: in a large circle every
+  /// arrival would otherwise be sent to everyone.
+  void _syncPeopleWatch() {
     final circle = _circle;
     final wantsPeople =
         circle != null && (isHost || isMyTurn || _peopleHolds > 0);
@@ -474,28 +461,16 @@ class QuranCircleSession extends ChangeNotifier {
       _peopleWatch = null;
       _people = const {};
     }
-
-    final reciter = circle == null || isMyTurn ? null : circle.reciter;
-    if (reciter == _watchedReciter) return;
-    _watchedReciter = reciter;
-    unawaited(_reciterWatch?.cancel());
-    _reciterWatch = null;
-    _awayTimer?.cancel();
-    _awayTimer = null;
-    _isReciterAway = false;
-    if (reciter == null) return;
-    _reciterWatch = _remote
-        .watchPerson(id, reciter)
-        .listen(_handleReciterHere, onError: _handleError);
   }
 
-  void _handleReciterHere(bool isHere) {
-    _awayTimer?.cancel();
-    if (isHere) {
+  /// A reciter who is not there is not remarked on for [dropGrace].
+  void _syncReciterAway(QuranCircle circle) {
+    if (circle.isReciterHere) {
+      _awayTimer?.cancel();
+      _awayTimer = null;
       _isReciterAway = false;
-      _notify();
-    } else {
-      _awayTimer = Timer(dropGrace, () {
+    } else if (!_isReciterAway) {
+      _awayTimer ??= Timer(dropGrace, () {
         _isReciterAway = true;
         _notify();
       });
@@ -504,37 +479,18 @@ class QuranCircleSession extends ChangeNotifier {
 
   void _handlePeople(Map<String, String> people) {
     _people = people;
-    if (isMyTurn && people.isNotEmpty && people.length != _circle!.count) {
-      _countTimer ??= Timer(countEvery, () {
-        _countTimer = null;
-        unawaited(_sendCount());
-      });
-    }
     _notify();
-  }
-
-  Future<void> _sendCount() async {
-    final circle = _circle;
-    if (!isMyTurn || !_isConnected || circle == null || count == circle.count) {
-      return;
-    }
-    try {
-      await _write({'n': count});
-    } on QuranCircleException {
-      // It goes with the next verse.
-      return;
-    }
   }
 
   /// Keeps [people] up to date while a list of them is open.
   void holdPeople() {
     _peopleHolds++;
-    _syncWatches();
+    _syncPeopleWatch();
   }
 
   void releasePeople() {
     _peopleHolds--;
-    if (!_isClosed) _syncWatches();
+    if (!_isClosed) _syncPeopleWatch();
   }
 
   // --- Reciting ---
@@ -570,19 +526,18 @@ class QuranCircleSession extends ChangeNotifier {
     }
   }
 
-  /// Sends where the reciter is now. Without a connection it waits for one:
-  /// the database would otherwise queue every verse passed meanwhile, and
-  /// run everyone through them all.
+  /// Sends where the reciter is now. Without a connection it waits for one,
+  /// so that everyone is taken to the last verse passed meanwhile and not
+  /// through them all.
   void _send() {
     final draft = _draft;
     if (draft == null || _isDraftSent || _isClosed) return;
     if (!_isConnected || !setsVerse) return;
     _isDraftSent = true;
     _sentAt = _service._now();
-    final circle = _circle!;
     unawaited(() async {
       try {
-        await _write({'p': '$draft', if (count != circle.count) 'n': count});
+        await _write(_moveTo(draft));
         // Said back before the write was: nothing more is coming.
         if (_draft == draft && _circle?.place == draft) _dropDraft();
       } on QuranCircleException {
@@ -598,10 +553,14 @@ class QuranCircleSession extends ChangeNotifier {
     _isDraftSent = false;
   }
 
+  /// With the last version seen, which the server numbers this move above.
+  Map<String, Object> _moveTo(QuranCirclePlace place) => {
+    'p': '$place',
+    'v': _circle?.version ?? 0,
+  };
+
   Future<void> _write(Map<String, Object> fields) async {
     final joined = _joined;
-    // Refused now rather than left for the database to carry out later, when
-    // the turn or the sitting may be someone else's.
     if (joined == null || !_isConnected) throw const QuranCircleException();
     return _remote.write(id, fields, key: joined.hostKey ?? joined.person.key);
   }
@@ -642,16 +601,15 @@ class QuranCircleSession extends ChangeNotifier {
     _notify();
   }
 
-  /// Leaves the circle as its page closes. A reciter leaves the turn with
+  /// Leaves the circle as its page closes, which closes the connection. A reciter leaves the turn with
   /// the host, or, being the host, pauses the circle.
   Future<void> close() async {
     if (_isClosed) return;
     final wasMyTurn = setsVerse;
-    final person = _joined?.person.id;
     final draft = _draft;
     if (wasMyTurn && _isConnected) {
       try {
-        if (draft != null && !_isDraftSent) await _write({'p': '$draft'});
+        if (draft != null && !_isDraftSent) await _write(_moveTo(draft));
         isHost ? await setReciting(false) : await handBack();
       } on QuranCircleException {
         // The others see the reciter drop out instead.
@@ -660,15 +618,12 @@ class QuranCircleSession extends ChangeNotifier {
     }
     _isClosed = true;
     _cancelWatches();
-    unawaited(_service._changed());
-    if (person != null && _hasEntered) {
-      try {
-        await _remote.leave(id, person);
-      } on QuranCircleException {
-        // The server takes them out once the connection goes.
-        return;
-      }
+    // Not waiting for the server to say a last move back.
+    final circle = _circle;
+    if (draft != null && circle != null) {
+      _service._seen(circle.movedTo(draft));
     }
+    unawaited(_service._changed());
   }
 
   void _cancelWatches() {
@@ -678,19 +633,10 @@ class QuranCircleSession extends ChangeNotifier {
     _subscriptions.clear();
     unawaited(_peopleWatch?.cancel());
     _peopleWatch = null;
-    unawaited(_reciterWatch?.cancel());
-    _reciterWatch = null;
-    _watchedReciter = null;
-    for (final timer in [
-      _openTimer,
-      _offlineTimer,
-      _awayTimer,
-      _sendTimer,
-      _countTimer,
-    ]) {
+    for (final timer in [_openTimer, _offlineTimer, _awayTimer, _sendTimer]) {
       timer?.cancel();
     }
-    _countTimer = null;
+    _awayTimer = null;
     _sendTimer = null;
   }
 

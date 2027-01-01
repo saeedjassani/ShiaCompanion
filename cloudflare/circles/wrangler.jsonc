@@ -1,0 +1,16 @@
+// The server of Quran Circle (docs/QURAN_CIRCLE.md). A Worker of its own, so
+// that nothing here can take the website down. It is reached at
+// circles.shiacompanion.app, a custom domain set in Cloudflare's dashboard.
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "shia-companion-circles",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{"name": "CIRCLES", "class_name": "Circle"}]
+  },
+  // The free plan has only the SQLite kind.
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Circle"]}]
+}

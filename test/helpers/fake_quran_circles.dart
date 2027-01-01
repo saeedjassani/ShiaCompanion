@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:shia_companion/models/quran_circle.dart';
 import 'package:shia_companion/services/quran_circle_remote.dart';
@@ -34,9 +35,32 @@ class FakeQuranCircles {
     _changes.add(id);
   }
 
-  Stream<T> _watch<T>(String id, T Function() read) async* {
-    yield read();
-    yield* _changes.stream.where((changed) => changed == id).map((_) => read());
+  /// The circle [id] as the server tells it: with who is here counted.
+  QuranCircle? _view(String id) {
+    final circle = circles[id];
+    final here = people[id] ?? const {};
+    return circle == null
+        ? null
+        : QuranCircle.fromMap(id, {
+            ...circle.toMap(),
+            'n': here.length,
+            'here': here.containsKey(circle.reciter),
+          });
+  }
+
+  Stream<T> _watch<T>(String id, T Function() read) {
+    late final StreamController<T> controller;
+    StreamSubscription<String>? changes;
+    controller = StreamController(
+      onListen: () {
+        controller.add(read());
+        changes = _changes.stream
+            .where((changed) => changed == id)
+            .listen((_) => controller.add(read()));
+      },
+      onCancel: () => changes?.cancel(),
+    );
+    return controller.stream;
   }
 }
 
@@ -50,7 +74,7 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
   bool _isConnected = true;
 
   /// Drops the connection, or brings it back. The server takes out whoever
-  /// was on it, as the database's onDisconnect does.
+  /// was on it, as it does when a socket closes.
   set isConnected(bool value) {
     _isConnected = value;
     if (!value) {
@@ -80,22 +104,36 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
 
   @override
   Stream<QuranCircleSnapshot> watch(String id) =>
-      server._watch(id, () => (circle: server.circles[id])).distinct();
+      server._watch(id, () => (circle: server._view(id))).distinct();
 
   @override
   Stream<Map<String, String>> watchPeople(String id) =>
       server._watch(id, () => {...?server.people[id]});
 
+  /// Whoever entered is out again once nobody listens, as when the socket
+  /// closes.
   @override
-  Stream<bool> watchPerson(String id, String person) => server
-      ._watch(id, () => server.people[id]?.containsKey(person) ?? false)
-      .distinct();
+  Stream<bool> watchConnection(String id) {
+    late final StreamController<bool> controller;
+    StreamSubscription<bool>? changes;
+    controller = StreamController(
+      onListen: () {
+        controller.add(_isConnected);
+        changes = _connection.stream.listen(controller.add);
+      },
+      onCancel: () {
+        changes?.cancel();
+        for (final here in _here.where((here) => here.$1 == id).toList()) {
+          _here.remove(here);
+          server.setPerson(id, here.$2, null);
+        }
+      },
+    );
+    return controller.stream;
+  }
 
   @override
-  Stream<bool> watchConnection() async* {
-    yield _isConnected;
-    yield* _connection.stream;
-  }
+  void checkConnection(String id) {}
 
   @override
   Future<void> enter(String id, QuranCirclePerson person, String name) async {
@@ -103,13 +141,6 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
     (server.personKeys[id] ??= {})[person.id] = person.key;
     _here.add((id, person.id));
     server.setPerson(id, person.id, name);
-  }
-
-  @override
-  Future<void> leave(String id, String person) async {
-    _checkOnline();
-    _here.remove((id, person));
-    server.setPerson(id, person, null);
   }
 
   @override
@@ -121,13 +152,21 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
     _checkOnline();
     final circle = server.circles[id];
     if (circle == null) throw const QuranCircleException();
-    // As database.rules.json has it.
+    // As cloudflare/circles/worker.js has it.
     final isHost = server.hostKeys[id] == key;
     if (!isHost && server.personKeys[id]?[circle.reciter] != key) {
       throw const QuranCircleException();
     }
     server.writes.add(fields);
-    server.put(QuranCircle.fromMap(id, {...circle.toMap(), ...fields})!);
+    final seen = fields['v'] as int? ?? 0;
+    final version = max(circle.version, seen) + 1;
+    server.put(
+      QuranCircle.fromMap(id, {
+        ...circle.toMap(),
+        ...fields,
+        'v': fields.containsKey('p') ? version : circle.version,
+      })!,
+    );
   }
 
   @override

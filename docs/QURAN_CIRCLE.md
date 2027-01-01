@@ -24,16 +24,14 @@ service.
 | Take the turn back, delete the circle | no | no | yes |
 
 **The link is the permission** to follow: the id is 20 random letters and
-digits, and the rules allow reading a circle by its id but never listing them.
+digits, and the server answers only to an id; it has no list of them.
 `/circle/**` is served as `noindex`.
 
 **Moving it takes a key.** The host's key, and one for each person, are 32
-random characters made and kept on their own device (`QuranCircleService`). A
-change writes the key to `quran_circle_keys/{id}/proof`, with the server's
-time, in the same update; nobody can read that node, and the rules compare the
-key with the host's or with that of whoever has the turn. The time has to be
-the moment of the write, so an earlier proof cannot be used again. A new phone
-or cleared data loses the key: that circle can then only be followed, and
+random characters made and kept on their own device (`QuranCircleService`).
+Every change carries one, and the server compares it with the host's or with
+that of whoever has the turn. It never sends a key to anyone. A new phone or
+cleared data loses the key: that circle can then only be followed, and
 starting another takes a few seconds.
 
 ## Following and reciting
@@ -56,75 +54,103 @@ starting another takes a few seconds.
 
 ## Where it is kept, and what it costs
 
-The Realtime Database, not Firestore. Firestore bills one read per follower
-per verse: a juz of about 200 verses with 30 followers is 6,000 reads, so eight
-such circles would use up the day's 50,000 free reads, which the rest of the
-app needs too. The Realtime Database bills what is sent, and a verse is little.
+On Cloudflare, in a Worker of its own (`shia-companion-circles`), so that
+nothing here can take the website down. Each circle is a **Durable Object**: a
+small server with its own storage, which every phone in the circle has a
+WebSocket to. It sleeps between verses, connections kept, and costs nothing
+while it does.
 
-Measured on the emulator (2026-12-31): 86 bytes a verse for each follower,
-about 120 with the connection's own overhead, and about 4 KB to join.
+Decided with the owner (2026-12-31), who wants no surprise bills from Google
+and may leave its billing plan. Firestore bills a read for every follower at
+every verse, about 6,000 for a juz with 30 people. The Realtime Database, which
+this was first built on, bills by size, and without billing allows only 100
+people connected at once. Cloudflare charges nothing for what it sends, and
+its free plan stops rather than bills.
 
-| | |
-| --- | --- |
-| A juz with 30 followers | about 1 MB |
-| Free each month on the Blaze plan | 10 GB sent, about 360 MB a day |
-| Circles of 30 reading a juz, free each day | about 350 |
-| After that | $1 a GB, about 1,000 such circles |
-| At once | 200,000 connections (the free Spark plan allows only 100) |
+A circle of 30 people reading a juz (about 200 verses):
+
+| Free each day | One circle uses | Circles a day |
+| --- | --- | --- |
+| 100,000 requests | about 45: 32 to connect, and 1 for every 20 messages sent to the server | about 2,200 |
+| 100,000 rows written | about 25 | about 4,000 |
+
+These are worked out from Cloudflare's prices, not measured. Phones that
+reconnect add a request each. The 100,000 requests to Workers are shared with
+the account's other Workers, the website's included. Past a limit, circles stop
+working until midnight UTC; the paid plan, $5 a month, includes a million
+requests a month to Durable Objects and ten million to Workers.
 
 What keeps it that small, and should stay so:
 
-- the circle's fields have short names, and a move changes only `p`;
-- a run of taps goes out at most every 400 ms;
-- only the host, the reciter and an open list of people watch who is there: in
-  a circle of 100, each arrival would otherwise go to all 100. The others get
-  the number from `n`, which goes with a verse;
-- the list of circles shows them as last seen and asks the server nothing.
+- **A move is stored once in ten**, and whenever anything else changes or the
+  phone that made it goes. Everyone is still sent every move at once. Until it
+  is stored, the last one is attached to the reciter's connection, which
+  outlives the object's sleep.
+- **No timers on the server**: one would keep it awake, which is billed by the
+  second. It learns that a reciter's phone has gone silent when a follower who
+  has heard nothing for about a minute asks (`check`), and tells everyone.
+- **A phone pings only after 45 quiet seconds**, and Cloudflare answers without
+  waking the circle.
+- A run of taps goes out at most every 400 ms.
+- Only the host, the reciter and an open list of people are told who comes and
+  goes. The others get the number, and beyond 50 people only every tenth.
+- The list of circles shows them as last seen and asks the server nothing.
 
-## The data
+**If the server restarts**, it may have lost up to nine moves. Each move has a
+number (`v`), so a phone knows an older place when it is told one and stays
+where it is, and the reciter's sends theirs again as soon as it is back.
 
-| Node | Read by | |
-| --- | --- | --- |
-| `quran_circles/{id}` | anyone with the id | `name`; `host` and `by`, the ids of who started it and who has the turn; `who`, the reciter's name; `p`, the place, `2:255/3` juz by juz or `2:255` surah by surah; `on`, whether someone is reciting; `n`, how many are there |
-| `quran_circle_people/{id}/{person}` | anyone with the id | The person's name, empty for a guest. The server removes it when their connection drops |
-| `quran_circle_keys/{id}` | nobody | `host`, `people/{person}`, `proof` |
+## What is said
 
-A circle nobody has changed for 180 days is deleted (`pruneQuranCircles`).
+`cloudflare/circles/worker.js` begins with the messages. The circle's fields:
+`name`; `host` and `by`, the ids of who started it and who has the turn; `who`,
+the reciter's name; `p`, the place, `2:255/3` juz by juz or `2:255` surah by
+surah; `on`, whether someone is reciting; `v`, the number of the last move;
+`n`, how many are there; `here`, whether the reciter is.
+
+Stored are the circle and the keys of its host and its reciter. The names of
+the others are only with their connections, and go with them. A circle nobody
+has changed for 180 days deletes itself.
 
 ## Where things are
 
 | Piece | Where |
 | --- | --- |
 | The circle and its place | `lib/models/quran_circle.dart` |
-| The database | `lib/services/quran_circle_remote.dart` |
+| The connection to the server | `lib/services/quran_circle_remote.dart` |
+| The server, its configuration and its tests | `cloudflare/circles/` |
 | What this device keeps, and one open circle (`QuranCircleSession`) | `lib/services/quran_circle_service.dart` |
 | Pages, the capsule's bar and the sheets | `lib/pages/quran/quran_circle*.dart` |
 | The reader's side of it | `circle` in `lib/pages/zikr/zikr_page.dart` |
 | Links, `/circle` and `/circle/<id>` | `lib/utils/deep_links.dart` |
-| Rules, and their tests on the emulator | `database.rules.json`, `scripts/firestore_rules/quran_circle.test.js` |
-| Deleting old circles | `pruneQuranCircles` in `functions/src/index.ts` |
 
 It is reached from All features, the Quran screen's row and the links.
 
-Test the rules with `cd scripts/firestore_rules && npm install && npm test`
-(needs Java) after touching them or what the app writes. Move `node_modules`
-away afterwards, or `flutter analyze` reads it too.
+Test the server with `cd cloudflare/circles && npm install && npm test`, after
+touching it or what the app sends (`circles.yml` does so on a pull request). To
+run the app against a server on this computer, `npx wrangler dev` there and
+`--dart-define=QURAN_CIRCLES_URL=ws://localhost:8787`.
+
+An app already installed goes on talking to the newest server, so a change to
+the messages has to keep working for the apps that are out.
 
 ## Shipping it
 
-1. Deploy the rules (`firebase deploy --only database`) and the function
-   (`--only functions:pruneQuranCircles`) **before** the app or the web reaches
-   anyone. `rules-deployed.yml` watches only Firestore's rules, so nothing
-   goes red if this is forgotten.
-2. Deploy the web app with or before the store releases: it is what opens a
+1. Deploy the server **before** the app or the web reaches anyone:
+   `cd cloudflare/circles && npx wrangler login && npx wrangler deploy`. From
+   then on `web-release.yml` deploys it with each web release.
+2. In Cloudflare, under the Worker's Settings, Domains & Routes, add the custom
+   domain `circles.shiacompanion.app`. The app knows no other address.
+   `curl -i https://circles.shiacompanion.app/x` then answers 426.
+3. Deploy the web app with or before the store releases: it is what opens a
    link for anyone without the latest app.
-3. Try it on two phones and a browser: follow a page of verses, pass the turn
+4. Try it on two phones and a browser: follow a page of verses, pass the turn
    and take it back, turn the reciter's Wi-Fi off and on, lock the reciter's
-   phone.
-4. A What's new entry with the release, and the stores' privacy forms: a name
+   phone, switch to WhatsApp and back.
+5. A What's new entry with the release, and the stores' privacy forms: a name
    the user types, not linked to them, for app functionality.
-5. After the first busy evening, look at the Realtime Database's usage in the
-   Firebase console against the figures above.
+6. After the first busy evening, look at the Worker's Durable Objects metrics
+   in Cloudflare against the figures above.
 
 ## Ideas for later
 
