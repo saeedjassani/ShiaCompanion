@@ -2813,5 +2813,19 @@
       "label": "Night of Eid al-Adha — Ya Daim al-Fadl",
       "reciter": "Unknown (Shia Devotions)"
     }
+  ],
+  "Y10": [
+    {
+      "file": "y10_rest-of-shaban_unknown-youtube_96k.mp3",
+      "label": "Rest of Shaban — Allahumma in lam takun ghafarta lana",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "AC21": [
+    {
+      "file": "ac21_dua-mubahala_abdulhai-qambar_96k.mp3",
+      "label": "Dua al-Mubahala",
+      "reciter": "AbdulHai Qambar"
+    }
   ]
 }
