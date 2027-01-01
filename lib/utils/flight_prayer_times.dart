@@ -269,7 +269,7 @@ class FlightPrayerPlan {
 /// Computes when each prayer comes in over the course of a flight.
 ///
 /// [departureUtc] and [arrivalUtc] must both be UTC instants. [prayerTime] is
-/// used for its configured calculation method (Jafari, Hanafi asr, and the
+/// used for its configured calculation method (Jafari, one-shadow asr, and the
 /// high-latitude rule) — its time format is saved and restored.
 /// When [useAircraftHorizon] is true (the default) the sun's depression is
 /// measured from the horizon visible at the aircraft's altitude, which puts

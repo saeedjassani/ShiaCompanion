@@ -9,7 +9,7 @@ import 'package:shia_companion/utils/prayer_times.dart';
 PrayerTime buildCalculator() {
   final prayerTime = PrayerTime();
   prayerTime.setCalcMethod(prayerTime.getJafari());
-  prayerTime.setAsrJuristic(prayerTime.getHanafi());
+  prayerTime.setAsrJuristic(prayerTime.getShafii());
   prayerTime.setAdjustHighLats(prayerTime.getAngleBased());
   return prayerTime;
 }

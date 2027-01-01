@@ -119,6 +119,7 @@ Shia Companion 5.0:
 • Khatm Together: share a Khatm by link, a juz each
 • Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
 • Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
+• Asr times are earlier than before, to match the Jafari method
 • Recitations for 58 more duas, ziyarats and namaz
 • An auto-scroll button on surah and juz pages
 • Nad-e-Ali Kabir, and corrections to many duas
@@ -182,7 +183,8 @@ Shia Companion 5.0:
 • Khatm Together: share a Khatm by link, a juz each
 • Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
 • Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
-• Recitations for 58 more duas, ziyarats and namaz
+• Asr times are earlier than before, to match the Jafari method
+• 58 more recitations
 • An auto-scroll button on surah and juz pages
 • Nad-e-Ali Kabir, and corrections to many duas
 ```
@@ -265,6 +267,7 @@ Shia Companion 5.0:
 • ختمة جماعية: شارك ختمة برابط، ولكل شخص جزء
 • دليل الزيارة: مراقد المدينة المنورة والعراق وإيران ودمشق، وما يُقرأ عند كل منها، مع خرائط تفاعلية
 • فضائل كثير من الأدعية والسور بالعربية
+• صارت أوقات العصر أبكر من ذي قبل، لتوافق المذهب الجعفري
 • تلاوات جديدة لـ٥٨ من الأدعية والزيارات والصلوات
 • زر التمرير التلقائي على صفحة السورة والجزء
 • دعاء ناد عليًّا الكبير، وتصحيحات في أدعية كثيرة
@@ -399,6 +402,7 @@ Shia Companion 5.0:
 • ختم قرآن: لنک کے ذریعے مل کر ختم کریں، ہر شخص ایک پارہ لے
 • زیارت گائیڈ: مدینہ، عراق، ایران اور دمشق کے روضے، ہر جگہ کیا پڑھنا ہے، اور نقشے
 • ایپ، قرآن اور 200 سے زیادہ دعائیں، زیارتیں اور نمازیں رومن اردو میں بھی
+• عصر کا وقت اب پہلے سے جلدی آتا ہے، جعفری طریقے کے مطابق
 • مزید 58 دعاؤں، زیارتوں اور نمازوں کی تلاوت
 • سورہ اور پارے کے صفحے پر خودکار اسکرول کا بٹن
 • ناد علی کبیر، اور بہت سی دعاؤں میں تصحیحات
@@ -454,7 +458,8 @@ app in place of Apple Watch.
 مفت، بغیر اشتہارات کے۔ کسی متن میں غلطی نظر آئی؟ اسے منتخب کر کے اطلاع دیں۔
 ```
 
-**Release notes**: the What's New above.
+**Release notes**: the What's New above, without its thanks (500 characters
+at most).
 
 ### Screenshot captions
 
@@ -523,6 +528,7 @@ Shia Companion 5.0:
 • ختم گروهی: ختم قرآن با یک پیوند، هر نفر یک جزء
 • راهنمای زیارت: حرم‌های مدینه، عراق، ایران و دمشق، آنچه در هر حرم می‌خوانید، و نقشه‌های لمسی
 • اردو با حروف انگلیسی: برنامه، قرآن و بیش از ۲۰۰ دعا، زیارت و نماز
+• وقت نماز عصر اکنون زودتر از قبل است تا با روش جعفری هماهنگ باشد
 • صوت ۵۸ دعا، زیارت و نماز دیگر
 • دکمهٔ پیمایش خودکار در صفحهٔ سوره و جزء
 • ناد علی کبیر، و اصلاح متن بسیاری از دعاها
@@ -606,6 +612,7 @@ Shia Companion 5.0:
 • સામૂહિક ખત્મ: લિંક દ્વારા મળીને ખત્મ કરો, દરેક જણ એક જુઝ લે
 • ઝિયારત માર્ગદર્શિકા: મદીના, ઇરાક, ઈરાન અને દમાસ્કસના રોઝા, દરેક જગ્યાએ શું પઢવું, અને નકશા
 • રોમન ઉર્દૂમાં ઍપ, કુરઆન અને ૨૦૦થી વધુ દુઆઓ, ઝિયારતો અને નમાઝો
+• અસરનો સમય હવે પહેલાં કરતાં વહેલો છે, જેથી તે જાફરી પદ્ધતિ પ્રમાણે હોય
 • વધુ ૫૮ દુઆઓ, ઝિયારતો અને નમાઝોનું પઠન
 • સૂરહ અને જુઝના પાના પર ઑટો-સ્ક્રોલનું બટન
 • નાદે અલી કબીર, અને ઘણી દુઆઓમાં સુધારા
@@ -688,8 +695,8 @@ Shia Companion 5.0 :
 • Khatm à plusieurs : partagez un Khatm par un lien, un juz chacun
 • Guide des ziyarats : les sanctuaires de Médine, d’Irak, d’Iran et de Damas, que réciter dans chacun, et des plans
 • Ourdou romanisé : l’app, le Coran et plus de 200 douas, ziyarats et prières
-• Récitations pour 58 douas, ziyarats et prières de plus
-• Bouton de défilement auto (sourates et juz)
+• L’Asr est désormais plus tôt qu’avant, conformément à la méthode jafarite
+• 58 récitations de plus
 • Nad-e-Ali Kabir, et des corrections
 ```
 

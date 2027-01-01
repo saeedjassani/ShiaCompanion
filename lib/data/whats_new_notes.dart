@@ -142,6 +142,7 @@ final List<WhatsNewEntry> whatsNewNotes = <WhatsNewEntry>[
       (l10n) => l10n.whatsNew149QuranCircle,
       (l10n) => l10n.whatsNew149SharedKhatm,
       (l10n) => l10n.whatsNew149AutoScroll,
+      (l10n) => l10n.whatsNew149Asr,
       (l10n) => l10n.whatsNew149Recitations,
       (l10n) => l10n.whatsNew149Content,
     ],

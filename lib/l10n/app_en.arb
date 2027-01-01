@@ -1148,8 +1148,8 @@
   "hijriMonth5": "Jumada Al-Awwal",
   "hijriMonth6": "Jumada Al-Thani",
   "hijriMonth7": "Rajab",
-  "hijriMonth8": "Sha'aban",
-  "hijriMonth9": "Ramadan",
+  "hijriMonth8": "Shaban",
+  "hijriMonth9": "Ramazan",
   "hijriMonth10": "Shawwal",
   "hijriMonth11": "Dhu Al-Qi'dah",
   "hijriMonth12": "Dhu Al-Hijjah",
@@ -2246,6 +2246,10 @@
   "whatsNew149AutoScroll": "Auto-scroll is now a button on the page while you read a surah or juz.",
   "@whatsNew149AutoScroll": {
     "description": "Release note (build 149): the Auto-scroll button (readerAutoScroll) is now on surah and juz pages, no longer only in a menu."
+  },
+  "whatsNew149Asr": "Asr times are earlier than before, to match the Jafari method.",
+  "@whatsNew149Asr": {
+    "description": "Release note (build 149): the Asr prayer time was computed by the Hanafi rule (two shadow lengths) and now by the one-shadow rule Jafari timetables use, which is earlier."
   },
   "whatsNew149Recitations": "Recitations for 58 more duas, ziyarats and namaz, among them several of the fifteen Munajat.",
   "@whatsNew149Recitations": {
