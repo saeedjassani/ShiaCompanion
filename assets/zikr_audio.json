@@ -2616,5 +2616,26 @@
       "label": "Namaz of Imam al-Askari",
       "reciter": "Unknown"
     }
+  ],
+  "H7": [
+    {
+      "file": "h7_munajat-al-muteeen_muhammad-al-hujairat_96k.mp3",
+      "label": "7th Whispered Prayer - Munajat al-Muteeen Lillah",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H8": [
+    {
+      "file": "h8_munajat-al-mureedeen_muhammad-al-hujairat_96k.mp3",
+      "label": "8th Whispered Prayer - Munajat al-Mureedeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
+  ],
+  "H9": [
+    {
+      "file": "h9_munajat-al-muhibbeen_muhammad-al-hujairat_96k.mp3",
+      "label": "9th Whispered Prayer - Munajat al-Muhibbeen",
+      "reciter": "Muhammad al-Hujairat"
+    }
   ]
 }
