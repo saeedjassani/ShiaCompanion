@@ -21,7 +21,8 @@ domain to the Worker. `www` still redirects to it from Firebase.
 can serve the domain. Pull request previews and `staging` stay on Firebase.
 
 **Limits (free plan):** 20,000 files (the site has about 15,200), 25 MiB a
-file, and 100,000 Worker runs a day. Only addresses with no file of their own
+file, 100 rules in `_headers` (the script leaves out the cache header that
+Cloudflare sends anyway), and 100,000 Worker runs a day. Only addresses with no file of their own
 count towards the last one.
 
 **Differences from Firebase**, from comparing 2,156 addresses on 2026-12-28:
