@@ -47,6 +47,23 @@ void main() {
         const Offset(0, 100));
   });
 
+  testWidgets('mostEven picks the split that ends most level', (tester) async {
+    await tester.pumpWidget(_app(BalancedColumns(
+      spacing: 10,
+      mostEven: true,
+      start: [_box('history', 800)],
+      end: const [],
+      floating: [_box('top', 260), _box('quran', 150), _box('all', 550)],
+    )));
+    Offset at(String key) => tester.getTopLeft(find.byKey(ValueKey(key)));
+    // 800 + 150 against 260 + 550, where one by one under the shorter would
+    // leave 800 against 980.
+    expect(at('top'), const Offset(205, 0));
+    expect(at('quran'), const Offset(0, 810));
+    expect(at('all'), const Offset(205, 270));
+    expect(tester.getSize(find.byType(BalancedColumns)).height, 960);
+  });
+
   testWidgets('shares the width by flex, start on the right in RTL',
       (tester) async {
     await tester.pumpWidget(_app(

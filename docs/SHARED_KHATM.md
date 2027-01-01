@@ -65,10 +65,9 @@ is told who has it.
 Firestore's free quota is 50,000 reads and 20,000 writes a day. A change is
 one read and one write, plus a read for everyone else with the page open;
 opening a page is a read. On launch, Home asks only about khatms in which the
-reader has a juz still to read, the Quran screen only about the one it shows,
-and none twice within ten minutes. Estimated: about 60 writes and 600-900 reads
-a month for a khatm of 30 people, most of the reads on its first evening and
-while juz are unread.
+reader has a juz still to read, and none twice within ten minutes. Estimated:
+about 60 writes and 600-900 reads a month for a khatm of 30 people, most of
+the reads on its first evening and while juz are unread.
 
 ## Where things are
 
@@ -82,8 +81,9 @@ while juz are unread.
 | Rules, and their tests on the emulator | `firestore.rules`, `scripts/firestore_rules/` |
 | Deleting khatms untouched for 180 days | `pruneSharedKhatms` in `functions/src/index.ts` |
 
-It is reached from All features, the Quran screen's row, Home's Continue (a
-juz taken and not finished) and the links.
+It is reached from All features, Home's Continue (a juz taken and not
+finished) and the links. It has no row on the Quran screen: All features is
+enough (owner, 2027-01-01).
 
 Test the rules with `cd scripts/firestore_rules && npm install && npm test`
 (needs Java). Do so after touching `shared_khatms` in the rules or what the

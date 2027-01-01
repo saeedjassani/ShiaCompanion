@@ -87,6 +87,9 @@ enum PlaylistStartResult {
   /// only streams.
   offlineNeedsConnection,
 
+  /// An earlier start is still loading, and goes on.
+  alreadyStarting,
+
   /// The player could not start.
   failed;
 
@@ -97,7 +100,7 @@ enum PlaylistStartResult {
   String? get message {
     final strings = L10n.current;
     return switch (this) {
-      started => null,
+      started || alreadyStarting => null,
       startedDownloadedOnly => strings.playlistOfflinePartial,
       nothingToPlay => strings.playlistNothingToPlay,
       offlineNothingDownloaded => strings.playlistOfflineNothingDownloaded,
@@ -294,7 +297,7 @@ class PlaylistAudioService extends ChangeNotifier {
     ZikrPlaylist playlist, {
     int startZikrIndex = 0,
   }) async {
-    if (_isStarting) return PlaylistStartResult.failed;
+    if (_isStarting) return PlaylistStartResult.alreadyStarting;
     _isStarting = true;
     notifyListeners();
     try {
@@ -367,7 +370,7 @@ class PlaylistAudioService extends ChangeNotifier {
     required String title,
     int? surah,
   }) async {
-    if (_isStarting) return PlaylistStartResult.failed;
+    if (_isStarting) return PlaylistStartResult.alreadyStarting;
     final first = ordinalOfVerse(from);
     final last = ordinalOfVerse(to);
     if (last < first) return PlaylistStartResult.nothingToPlay;

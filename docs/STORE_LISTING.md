@@ -1,4 +1,4 @@
-# Store listing - 4.0 (What's New and release notes: 4.5.0)
+# Store listing - 4.0 (What's New and release notes: 5.0.0)
 
 Listing text for the App Store and Google Play, per language, and the plan for
 the screenshots each language shows. Field limits are checked by
@@ -114,14 +114,14 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 
 **What's New** (4000)
 ```
-Shia Companion 4.5:
-• Aamaal Tracker: the recommended aamaal of Rajab, Shaban, Shab-e-Qadr and other special nights and days, to tick off as you go
-• Learn Namaz: the five daily prayers, step by step with photos, and how to do wudu
-• Slideshow: a dua or surah one verse at a time, full screen, in any mix of languages
-• Search finds duas by their name in any script, and the app's features and settings
-• The Qibla Finder follows your exact position, even close to the Kaaba
-• Added: funeral rites and talqeen, aqiqah, Nad-e-Ali and more, recitations for the daily duas of Ramazan, more translations, and corrections
-• Fixes to syncing, azan and reminders
+Shia Companion 5.0:
+• Quran Circle: one person recites, and everyone's page follows
+• Khatm Together: share a Khatm by link, a juz each
+• Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
+• Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
+• Recitations for 58 more duas, ziyarats and namaz
+• An auto-scroll button on surah and juz pages
+• Nad-e-Ali Kabir, and corrections to many duas
 
 Jazakallah to everyone who sent corrections and requests.
 ```
@@ -177,15 +177,14 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 
 **Release notes** (500)
 ```
-Shia Companion 4.5:
-• Aamaal Tracker: the aamaal of Rajab, Shaban, Shab-e-Qadr and other special days, to tick off
-• Learn Namaz: the five prayers, step by step with photos, and wudu
-• Slideshow: one verse at a time, full screen, in any mix of languages
-• Search by name in any script
-• Qibla from your exact position
-• Funeral rites, aqiqah, Nad-e-Ali and more, recitations for Ramazan's daily duas, and corrections
-• Fixes to syncing, azan and reminders
-• Now for Android 7 and later
+Shia Companion 5.0:
+• Quran Circle: one person recites, and everyone's page follows
+• Khatm Together: share a Khatm by link, a juz each
+• Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
+• Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
+• Recitations for 58 more duas, ziyarats and namaz
+• An auto-scroll button on surah and juz pages
+• Nad-e-Ali Kabir, and corrections to many duas
 ```
 
 ### Screenshot captions
@@ -261,13 +260,14 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.5:
-• متتبع الأعمال: الأعمال المستحبة لرجب وشعبان وليالي القدر وسائر الليالي والأيام المخصوصة، تضع علامة على ما تؤديه
-• تعلّم الصلاة: الصلوات اليومية الخمس خطوة بخطوة مع الصور، والوضوء
-• عرض الشرائح: دعاء أو سورة، آية أو سطر في كل مرة بملء الشاشة
-• البحث عن الأدعية بأسمائها بأي أبجدية، وعن ميزات التطبيق وإعداداته
-• محدّد القبلة يتابع موقعك الدقيق، حتى قرب الكعبة
-• آداب الميت والتلقين والعقيقة وغيرها، وتلاوات لأدعية أيام شهر رمضان، وتصحيحات
+Shia Companion 5.0:
+• حلقة قرآن: يتلو شخص واحد، وتتبع صفحات الجميع الآية
+• ختمة جماعية: شارك ختمة برابط، ولكل شخص جزء
+• دليل الزيارة: مراقد المدينة المنورة والعراق وإيران ودمشق، وما يُقرأ عند كل منها، مع خرائط تفاعلية
+• فضائل كثير من الأدعية والسور بالعربية
+• تلاوات جديدة لـ٥٨ من الأدعية والزيارات والصلوات
+• زر التمرير التلقائي على صفحة السورة والجزء
+• دعاء ناد عليًّا الكبير، وتصحيحات في أدعية كثيرة
 
 جزاكم الله خيراً على كل تصحيح واقتراح.
 ```
@@ -394,14 +394,14 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.5:
-• اعمال ٹریکر: رجب، شعبان، شبِ قدر اور دیگر خاص دنوں کے مستحب اعمال، نشان لگاتے جائیں
-• نماز سیکھیں: پانچوں نمازیں مرحلہ وار، تصویروں کے ساتھ، اور وضو
-• سلائیڈ شو: ایک ایک آیت، پوری اسکرین پر، پسند کی زبانوں میں
-• تلاش: دعا کا نام کسی بھی رسم الخط میں، اور ایپ کی سہولیات
-• قبلہ نما آپ کے عین مقام کے مطابق
-• تجہیز و تکفین، تلقین، عقیقہ اور مزید، رمضان کی روزانہ دعاؤں کی تلاوت، اور تصحیحات
-• سنک، اذان اور یاد دہانیوں میں بہتری
+Shia Companion 5.0:
+• حلقۂ قرآن: ایک شخص تلاوت کرے اور سب کا صفحہ ساتھ چلے
+• ختم قرآن: لنک کے ذریعے مل کر ختم کریں، ہر شخص ایک پارہ لے
+• زیارت گائیڈ: مدینہ، عراق، ایران اور دمشق کے روضے، ہر جگہ کیا پڑھنا ہے، اور نقشے
+• ایپ، قرآن اور 200 سے زیادہ دعائیں، زیارتیں اور نمازیں رومن اردو میں بھی
+• مزید 58 دعاؤں، زیارتوں اور نمازوں کی تلاوت
+• سورہ اور پارے کے صفحے پر خودکار اسکرول کا بٹن
+• ناد علی کبیر، اور بہت سی دعاؤں میں تصحیحات
 
 آپ کی تصحیحات اور تجاویز کا شکریہ۔ جزاک اللہ۔
 ```
@@ -518,15 +518,14 @@ Shia Companion: دعا و قرآن
 
 **Release notes**
 ```
-Shia Companion 4.5:
-• دفتر اعمال: اعمال مستحب رجب، شعبان، شب‌های قدر و دیگر شب‌ها و روزهای ویژه، با امکان علامت زدن
-• آموزش نماز: نمازهای پنج‌گانه، گام‌به‌گام و با عکس، و وضو
-• نمایش اسلایدی: هر بار یک فراز، تمام‌صفحه، به زبان‌های دلخواه
-• جستجوی دعا با نامش به هر خطی، و جستجوی تنظیمات
-• قبله‌نما بر اساس موقعیت دقیق شما
-• آداب میت و تلقین، عقیقه، ناد علی و موارد دیگر، صوت دعاهای روزانهٔ ماه رمضان، و اصلاحات
-• رفع اشکال در همگام‌سازی، اذان و یادآورها
-• اکنون برای اندروید ۷ و بالاتر
+Shia Companion 5.0:
+• حلقهٔ قرآن: یک نفر تلاوت می‌کند و صفحهٔ همه با او پیش می‌رود
+• ختم گروهی: ختم قرآن با یک پیوند، هر نفر یک جزء
+• راهنمای زیارت: حرم‌های مدینه، عراق، ایران و دمشق، آنچه در هر حرم می‌خوانید، و نقشه‌های لمسی
+• اردو با حروف انگلیسی: برنامه، قرآن و بیش از ۲۰۰ دعا، زیارت و نماز
+• صوت ۵۸ دعا، زیارت و نماز دیگر
+• دکمهٔ پیمایش خودکار در صفحهٔ سوره و جزء
+• ناد علی کبیر، و اصلاح متن بسیاری از دعاها
 ```
 
 ### Screenshot captions
@@ -602,13 +601,14 @@ Shia Companion
 
 **What's New**
 ```
-Shia Companion 4.5:
-• આમાલ ટ્રેકર: રજબ, શાબાન, શબે કદ્ર અને બીજી ખાસ રાતો અને દિવસોના મુસ્તહબ આમાલ, જે કરો તેના પર નિશાની કરતા જાઓ
-• નમાઝ શીખો: પાંચ વખતની નમાઝ, એક એક પગલે, ફોટા સાથે, અને વુઝૂ
-• સ્લાઇડશો: દુઆ કે સૂરહ, એક એક આયત કે લીટી, આખી સ્ક્રીન પર, તમારી પસંદની ભાષાઓમાં
-• શોધ: કોઈ પણ લિપિમાં દુઆનું નામ, અને એપની સુવિધાઓ અને સેટિંગ્સ
-• કિબલા શોધક તમારા ચોક્કસ સ્થાન મુજબ, કાબાની નજીક પણ
-• દફનની વિધિ અને તલ્કીન, અકીકો, નાદે અલી અને બીજું ઘણું, રમઝાનની રોજની દુઆઓનું પઠન, અને સુધારા
+Shia Companion 5.0:
+• કુરઆન સર્કલ: એક જણ પઠન કરે અને બધાનું પાનું સાથે ચાલે
+• સામૂહિક ખત્મ: લિંક દ્વારા મળીને ખત્મ કરો, દરેક જણ એક જુઝ લે
+• ઝિયારત માર્ગદર્શિકા: મદીના, ઇરાક, ઈરાન અને દમાસ્કસના રોઝા, દરેક જગ્યાએ શું પઢવું, અને નકશા
+• રોમન ઉર્દૂમાં ઍપ, કુરઆન અને ૨૦૦થી વધુ દુઆઓ, ઝિયારતો અને નમાઝો
+• વધુ ૫૮ દુઆઓ, ઝિયારતો અને નમાઝોનું પઠન
+• સૂરહ અને જુઝના પાના પર ઑટો-સ્ક્રોલનું બટન
+• નાદે અલી કબીર, અને ઘણી દુઆઓમાં સુધારા
 ```
 
 ### Google Play
@@ -683,53 +683,16 @@ notes for each release are kept here.
 
 **What's New**
 ```
-Shia Companion 4.5 :
-• Suivi des a‘mal : les actes recommandés de Rajab, de Sha’aban, des nuits du Qadr et d’autres jours, à cocher
-• Apprendre la prière : les cinq prières, étape par étape, en photos, et les ablutions
-• Diaporama : un verset à la fois, en plein écran, dans les langues de votre choix
-• Recherche par nom dans toutes les écritures
-• Qibla selon votre position exacte
-• Rites funéraires, aqîqa, Nad-e-Ali, récitations des douas de Ramadan
-• Hadith du jour et événements en français
+Shia Companion 5.0 :
+• Cercle de Coran : une personne récite, et la page de chacun suit
+• Khatm à plusieurs : partagez un Khatm par un lien, un juz chacun
+• Guide des ziyarats : les sanctuaires de Médine, d’Irak, d’Iran et de Damas, que réciter dans chacun, et des plans
+• Ourdou romanisé : l’app, le Coran et plus de 200 douas, ziyarats et prières
+• Récitations pour 58 douas, ziyarats et prières de plus
+• Bouton de défilement auto (sourates et juz)
+• Nad-e-Ali Kabir, et des corrections
 ```
 
 ### Google Play
 
 **Release notes**: the What's New above.
-
-## Next release (4.6.0): draft
-
-The Ziyarat Guide's point for the What's New of both stores, in the words of
-the app's own note (`whatsNew149ZiyaratGuide`), reviewed in each language. At
-release, move it into each language's What's New and release notes above, with
-whatever else ships. Google Play allows 500 characters for the whole note.
-
-**English** (196)
-```
-• Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, city by city, with what to recite at each, who is buried there, and maps whose tombs and gates you can tap. Find it in All features.
-```
-
-**Arabic** (177)
-```
-• دليل الزيارة: مراقد المدينة المنورة والعراق وإيران ودمشق، مدينةً مدينةً، مع ما يُقرأ عند كل منها، ومن دُفن فيها، وخرائط يمكنك الضغط على أضرحتها وأبوابها. تجده في «جميع الميزات».
-```
-
-**Urdu** (185)
-```
-• زیارت گائیڈ: مدینہ، عراق، ایران اور دمشق کے روضے شہر بہ شہر، ہر جگہ کیا پڑھنا ہے، وہاں کون مدفون ہیں، اور نقشے جن میں مزاروں اور دروازوں پر ٹیپ کیا جا سکتا ہے۔ یہ «تمام سہولیات» میں ہے۔
-```
-
-**Persian (Google Play only)** (217)
-```
-• راهنمای زیارت: حرم‌های مدینه، عراق، ایران و دمشق، شهر به شهر، همراه با آنچه در هر حرم می‌خوانید، نام کسانی که آنجا مدفون‌اند، و نقشه‌هایی که می‌توانید روی آرامگاه‌ها و درب‌هایشان بزنید. آن را در «همهٔ امکانات» ببینید.
-```
-
-**Gujarati** (186)
-```
-• ઝિયારત માર્ગદર્શિકા: મદીના, ઇરાક, ઈરાન અને દમાસ્કસના રોઝા, શહેર પ્રમાણે. દરેક જગ્યાએ શું પઢવું, ત્યાં કોણ દફન છે, અને નકશા જેમાં મઝારો અને દરવાજા પર ટૅપ કરી શકાય. તે «બધી સુવિધાઓ»માં છે.
-```
-
-**French** (273)
-```
-• Guide des ziyarats : les sanctuaires de Médine, d’Irak, d’Iran et de Damas, ville par ville, avec ce qu’il faut réciter dans chacun, les personnes qui y sont inhumées et des plans dont vous pouvez toucher les tombeaux et les entrées. Il se trouve dans Toutes les fonctions.
-```

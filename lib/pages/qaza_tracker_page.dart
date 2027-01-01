@@ -78,7 +78,8 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
                 ]
               : [
                   // The summary on the left and the prayers on the right,
-                  // once a desktop has room for both.
+                  // once a desktop has room for both; the fasts go under
+                  // the shorter of the two.
                   SliverPadding(
                     padding: gutter,
                     sliver: SliverToBoxAdapter(
@@ -89,7 +90,7 @@ class _QazaTrackerPageState extends State<QazaTrackerPage> {
                               ? _buildBulkPrompt(context)
                               : _buildSummary(context, state),
                         ],
-                        end: [
+                        floating: [
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [

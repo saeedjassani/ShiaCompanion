@@ -177,8 +177,9 @@ class _SettingsPageState extends State<SettingsPage> {
         (currentUser == null ? null : AccountProfile.of(currentUser, l10n));
     final gutter = pageGutter(context, maxWidth: widePageWidth);
 
-    // Account and the settings people come for first on the left, the
-    // rest on the right, once a desktop has room for both.
+    // Account and the settings people come for first on the left, each
+    // group after them under the shorter column, once a desktop has room
+    // for both.
     return LargeTitlePage(
       title: l10n.actionSettings,
       maxWidth: widePageWidth,
@@ -272,6 +273,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ],
                 ),
+              ],
+              floating: [
                 _SettingsGroup(
                   label: l10n.settingsSectionPrayerTimes,
                   rows: [
@@ -364,8 +367,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                   ],
                 ),
-              ],
-              end: [
                 if (!kIsWeb)
                   _SettingsGroup(
                     label: l10n.settingsSectionNotifications,

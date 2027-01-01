@@ -183,7 +183,7 @@ class _StatsHistoryCardState extends State<StatsHistoryCard> {
             children: [
               Expanded(child: StatsSectionTitle(l10n.statsHistory)),
               if (bestIndex >= 0)
-                Flexible(
+                Expanded(
                   child: Text(
                     isAllTime
                         ? l10n.statsBestMonthShort(

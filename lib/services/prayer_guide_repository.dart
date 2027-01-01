@@ -9,7 +9,14 @@ import '../models/prayer_guide.dart';
 const String prayerGuideAssetPath = 'assets/prayer_guide.json';
 
 /// The languages `assets/prayer_guide_i18n/` translates the guide into.
-const Set<String> prayerGuideLanguages = {'ar', 'ur', 'fa', 'gu', 'fr'};
+const Set<String> prayerGuideLanguages = {
+  'ar',
+  'ur',
+  'ur_Latn',
+  'fa',
+  'gu',
+  'fr',
+};
 
 String prayerGuideTranslationPath(String languageCode) =>
     'assets/prayer_guide_i18n/$languageCode.json';

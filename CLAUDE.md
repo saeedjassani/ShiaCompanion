@@ -23,11 +23,11 @@
 
 ## TODO / follow-ups
 
-- **Ziyarat Guide: open to everyone (2027-01-01), in the next release.** The
+- **Ziyarat Guide: open to everyone (2027-01-01), in 5.0.0.** The
   places pilgrims visit (regions -> cities -> shrines), each shrine linking
   its ziyarats in the zikr corpus, with about, burials, tips, directions and
-  tappable shrine plans; the guide's text is in all languages but Roman
-  Urdu, which reads it in English. It replaced the Ziyarats list's "Ziyarat
+  tappable shrine plans; the guide's text is in every app language (Roman
+  Urdu since 2027-01-01). It replaced the Ziyarats list's "Ziyarat
   of Hijaz, Iran & Iraq" row, removed as hardly used.
   Left, none of it blocking: the owner's device check, the review items in
   `docs/ZIYARAT_GUIDE_REVIEW.md`, and verses still without a published translation. The
@@ -44,25 +44,16 @@
   devices (tick on one, open the other). Ideas not built: a reminder on
   the night, a What's new entry, a home screen widget.
 
-- **Khatm Together (shared khatm): built, not deployed.** A khatm read by a
-  group, a juz each, from a link; no sign-in; open to everyone (owner,
-  2026-12-27). Read `docs/SHARED_KHATM.md` first. Left, in this order: deploy
-  the Firestore rules and the `pruneSharedKhatms` function, then the web app
-  with or before the store releases (Ramazan is about 8 Feb 2027); a What's
-  new entry; the stores' privacy forms; a try on two phones. After touching
-  its rules or what it writes, run the tests in `scripts/firestore_rules`.
-
-- **Quran Circle: server live, app not released.** One person recites and everyone
-  else's page follows the verse, from a link; no sign-in; the host can pass the
-  turn; open to everyone (owner, 2026-12-31). Read `docs/QURAN_CIRCLE.md`
-  first. Its server is a Cloudflare Worker of its own (`cloudflare/circles/`),
-  not Firebase, so that it can never run up a bill (owner, 2026-12-31). It is
-  deployed at `circles.shiacompanion.app` (2026-12-31). Left, in this order: a
-  try on two phones and a browser; the web app with or before the store
-  releases (Ramazan is about 8 Feb 2027); a What's new entry; the stores'
-  privacy forms. Its name stays Halqa-e-Quran in Urdu and Roman Urdu
-  (owner, 2026-12-31; not Mehfil or Quran Khaani). After touching the server or
-  what the app sends it, run the tests in `cloudflare/circles`.
+- **Khatm Together and Quran Circle: in 5.0.0.** A khatm read by a group, a
+  juz each, and a recitation everyone's page follows; both from a link, no
+  sign-in. The rules, `pruneSharedKhatms` and the circles Worker are live and
+  the owner has tried both (2027-01-01); the stores' privacy forms already
+  cover them. Khatm Together is in All features only, not on the Quran screen,
+  and is plain "Khatm-e-Quran" in Urdu and Roman Urdu (owner, 2027-01-01).
+  The web app goes out with or before the store releases, as their links open
+  it. Read `docs/SHARED_KHATM.md` and `docs/QURAN_CIRCLE.md` first. After
+  touching the khatm's rules or what it writes, run the tests in
+  `scripts/firestore_rules`.
 
 - **Islamic centers: admin-only, not shipped.** Home
   suggests the nearest center from a directory (`islamic_centers/directory`
@@ -189,8 +180,10 @@
   and Ramazan entries and the end of Rajab and the most-opened namaz and
   ziyarats shipped (216 zikrs besides the Quran).**
   Each is respelled from the Urdu by `docs/ROMAN_URDU.md` (the list is under
-  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`, 2026-12-29); every other
-  zikr reads in English. Next, when wanted: any other entry with an Urdu file
+  "Roman Urdu" in `scripts/zikr_i18n/SOURCES.md`); every other zikr reads in
+  English. Since 5.0.0 the titles, recording names, calendar events, hadith
+  of the day, Aamaal Tracker, Learn Namaz and Ziyarat Guide are in it too:
+  **a changed Urdu line there needs its `ur_Latn` one**. Next, when wanted: any other entry with an Urdu file
   in `assets/zikr_i18n/ur/` and none in `ur_Latn/`, the most-opened first, by
   "Drafting a batch" in `docs/ROMAN_URDU.md`. It needs no app code. Open:
   - smaller doubts about the Urdu, listed in PRs #696-#702 and under "Doubts

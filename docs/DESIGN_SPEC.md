@@ -280,7 +280,7 @@ Top to bottom, each section hidden when it has nothing to show:
 8. **Hadith of the day** — full text, source, Share button.
 9. **Get the app** — web only: a card with the official App Store and
    Google Play badges (both, whatever the browser), last on a phone;
-   from the tablet breakpoint up it and the hadith each go under whichever
+   from the tablet breakpoint up it, the hadith and Daily Aamaal each go under whichever
    column is shorter (`BalancedColumns`).
 
 ### All features
@@ -292,7 +292,8 @@ items already on Home; "Edit shortcuts" top-right.
 Large title + Recent sessions and My Stats buttons; Khatm cards only: one
 per Khatm the reader started (with its %), the one read last first and dark,
 then "Start a Khatm" (with a line on what one is) or, once one exists, "New
-Khatm". Reading counts for a Khatm only when opened from its card; anything
+Khatm". From 600 up, until there is a Khatm, "Start a Khatm" is a row above
+Quran Circle's instead of a small card alone on its line. Reading counts for a Khatm only when opened from its card; anything
 else is "Other reading", with no card here (Home's Continue picks up a surah
 left part-way). A surah or juz tapped in the lists opens at its top as usual;
 when a Khatm is up to it, a toast over the reader says where the Khatm is
@@ -302,9 +303,8 @@ reading the surah is not stopped. Readers who read straight through the old "My 
 had it turned into a Khatm of that name, once, with a note whose Undo
 shows only until something is read in it (after that it would take that
 reading with it);
-under the Khatm cards, one card with a **Khatm Together** row (what it is, or
-how the shared khatm opened last stands) and a **Quran Circle** row (what it
-is, or the circle opened last and its verse);
+under the Khatm cards, a card with a **Quran Circle** row (what it is, or the
+circle opened last and its verse); Khatm Together is in All features only;
 **Go to a verse** button (opens the
 two-step picker: surah list with quick picks → verse number grid in
 groups of 50); Surahs / Juz / Collections as a segmented switcher; surah
@@ -903,16 +903,19 @@ Recitations' groups).
 **Dashboards go two columns** at the same 880 (`WideColumns`), most-used
 on the left:
 
-- **Home** — prayer card, Today, Daily Aamaal, Continue · Shortcuts, with the hadith
-  and Get the app (web) each under the shorter column so the two end
-  level (from 600 already; see Home).
-- **Settings** — the sign-in card, Appearance, Prayer times · Notifications,
-  Reading, Offline audio, Support. The version line stays centred under
-  both.
-- **My Stats** — streak, history · most recited, Quran progress with the
-  privacy note, community.
+- Where a section's height depends on the reader, it has no fixed side:
+  each in turn goes under the shorter column (`WideColumns`' `floating`), so
+  the two end about level. Below, those follow "then".
+- **Home** — prayer card, Today, Continue · Shortcuts, then Daily Aamaal, the
+  hadith and Get the app (web) (from 600 already; see Home).
+- **Settings** — the sign-in card, Appearance, then Prayer times,
+  Notifications, Reading, Offline audio, Support. The version line stays
+  centred under both.
+- **My Stats** — streak, totals, history, then most recited, Quran progress
+  with the privacy note, and the community, arranged however the two columns
+  end most level (`mostEven`).
 - **Qaza** — the summary card (or "Missed prayers for a while?") · the
-  prayer rows and Fasts.
+  prayer rows, then Fasts.
 - **Qibla** — the dial (up to 380 px) and the turn instruction · Pointing
   towards, notices, the Distance / Direction / You face tiles and the
   location line. On a tablet in portrait the one column keeps its phone

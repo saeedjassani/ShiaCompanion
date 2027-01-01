@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'balanced_columns.dart';
 import '../l10n/l10n.dart';
 import '../services/playlist_audio_service.dart';
 import '../theme/shia_colors.dart';
@@ -1741,13 +1742,20 @@ class PillButton extends StatelessWidget {
 /// right; one column, [start] then [end], on anything narrower
 /// (docs/DESIGN_SPEC.md, "Responsive behaviour").
 ///
+/// Side by side, each of [floating] in turn goes under whichever column is
+/// shorter, so the two end about level ([BalancedColumns]); in one column
+/// they follow [end]. For sections whose height depends on the reader (a
+/// list that grows, a card that may not show).
+///
 /// Each child is a section and brings no outer spacing of its own:
 /// [spacing] goes between them.
 class WideColumns extends StatelessWidget {
   const WideColumns({
     super.key,
     required this.start,
-    required this.end,
+    this.end = const [],
+    this.floating = const [],
+    this.mostEven = false,
     this.spacing = 22,
     this.gap = 32,
     this.startFlex = 1,
@@ -1756,6 +1764,10 @@ class WideColumns extends StatelessWidget {
 
   final List<Widget> start;
   final List<Widget> end;
+  final List<Widget> floating;
+
+  /// See [BalancedColumns.mostEven].
+  final bool mostEven;
 
   /// Between two sections, one above the other.
   final double spacing;
@@ -1783,8 +1795,21 @@ class WideColumns extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (!splits(constraints.maxWidth) || end.isEmpty) {
-          return column([...start, ...end]);
+        if (!splits(constraints.maxWidth) ||
+            (end.isEmpty && floating.isEmpty)) {
+          return column([...start, ...end, ...floating]);
+        }
+        if (floating.isNotEmpty) {
+          return BalancedColumns(
+            start: start,
+            end: end,
+            floating: floating,
+            startFlex: startFlex,
+            endFlex: endFlex,
+            gap: gap,
+            spacing: spacing,
+            mostEven: mostEven,
+          );
         }
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,

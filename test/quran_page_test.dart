@@ -253,6 +253,35 @@ void main() {
     },
   );
 
+  testWidgets(
+    'starting the first Khatm is a card on a phone, a row across on a tablet',
+    (tester) async {
+      Future<double> cardWidth(double width) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 900);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(const MaterialApp(home: QuranPage()));
+        await tester.pumpAndSettle();
+        return tester
+            .getSize(
+              find
+                  .ancestor(
+                    of: find.text('Start a Khatm'),
+                    matching: find.byType(InkWell),
+                  )
+                  .first,
+            )
+            .width;
+      }
+
+      expect(await cardWidth(400), 200);
+      expect(await cardWidth(1194), greaterThan(1000));
+      await tester.tap(find.text('Start a Khatm'));
+      await tester.pumpAndSettle();
+      expect(find.text('More options'), findsOneWidget);
+    },
+  );
+
   testWidgets('everyday reading has no card among the Khatms', (tester) async {
     // Not awaited: the save queues behind the screen's earlier writes, which
     // only finish as the test's clock is pumped - as the sheet's own do.

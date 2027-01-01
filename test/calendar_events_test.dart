@@ -31,8 +31,11 @@ void main() {
           '02-07': {'content': 'ولادة الإمام', 'title': ' ولادة '},
         },
       );
-      expect(events['02-07'],
-          {'content': 'ولادة الإمام', 'color': 1, 'title': 'ولادة'});
+      expect(events['02-07'], {
+        'content': 'ولادة الإمام',
+        'color': 1,
+        'title': 'ولادة',
+      });
       expect(events['02-10'], {'content': 'Martyrdom', 'color': 0});
     });
 
@@ -62,18 +65,17 @@ void main() {
 
     test('an English day is cut out of its content as before', () {
       final text = eventHeadline({
-        'content':
-            'Birth of Imam Moosa al‐Kazim(a.s.) – the 7th Holy Imam ‐ (128 A.H.)',
+        'content': 'Birth of Imam Moosa al‐Kazim(a.s.) – the 7th Holy Imam ‐ (128 A.H.)',
       });
       expect(text.kind, 'Birth');
     });
   });
 
-  for (final code in ['ar', 'ur', 'fa', 'gu', 'fr']) {
+  for (final code in ['ar', 'ur', 'ur_Latn', 'fa', 'gu', 'fr']) {
     test('$code translates every day of events.json, line for line', () async {
-      final translations =
-          json.decode(File('assets/events_i18n/$code.json').readAsStringSync())
-              as Map;
+      final translations = json.decode(
+        File('assets/events_i18n/$code.json').readAsStringSync(),
+      ) as Map;
       expect(translations.keys.toList(), english.keys.toList());
       for (final key in english.keys) {
         final source = english[key]['content'] as String;
@@ -87,9 +89,10 @@ void main() {
           '\n\n'.allMatches(source).length,
           reason: '$code $key keeps its paragraphs',
         );
-        // French is in Latin letters, so only an untranslated line shows.
+        // French and Roman Urdu are in Latin letters, so only an
+        // untranslated line shows.
         expect(
-          code == 'fr'
+          code == 'fr' || code == 'ur_Latn'
               ? content == source
               : RegExp('[A-Za-z]').hasMatch(content + title),
           isFalse,
@@ -99,8 +102,10 @@ void main() {
     });
 
     test('$code loads through CalendarEvents', () async {
-      final events =
-          await CalendarEvents.load(languageCode: code, bundle: _DiskBundle());
+      final events = await CalendarEvents.load(
+        languageCode: code,
+        bundle: _DiskBundle(),
+      );
       expect(events.length, english.length);
       final first = events[english.keys.first] as Map;
       expect(first['title'], isNotEmpty);
@@ -109,8 +114,10 @@ void main() {
   }
 
   test('English loads events.json unchanged', () async {
-    final events =
-        await CalendarEvents.load(languageCode: 'en', bundle: _DiskBundle());
+    final events = await CalendarEvents.load(
+      languageCode: 'en',
+      bundle: _DiskBundle(),
+    );
     expect(events, english);
   });
 }

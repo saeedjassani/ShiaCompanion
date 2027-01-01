@@ -104,8 +104,8 @@ class _MyStatsPageState extends State<MyStatsPage> {
         ];
         final metric = metrics.contains(_metric) ? _metric : metrics.first;
 
-        // The streak and its history on the left; what was recited, the
-        // Quran and the community on the right, once a desktop has room.
+        // Once a desktop or a tablet on its side has room: the streak and
+        // its history on the left, the rest beside and under them.
         return LargeTitlePage(
           maxWidth: widePageWidth,
           title: l10n.statsTitle,
@@ -115,6 +115,7 @@ class _MyStatsPageState extends State<MyStatsPage> {
               sliver: SliverToBoxAdapter(
                 child: WideColumns(
                   spacing: 18,
+                  mostEven: true,
                   start: [
                     // Nothing read yet: one card on how it starts, not a
                     // page of zeros.
@@ -141,7 +142,9 @@ class _MyStatsPageState extends State<MyStatsPage> {
                       ),
                     ],
                   ],
-                  end: [
+                  // Their heights follow what the reader reads, so each goes
+                  // where there is room.
+                  floating: [
                     if (summary.zikrCounts.isNotEmpty)
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -192,16 +195,22 @@ class _MyStatsPageState extends State<MyStatsPage> {
                       ],
                     ),
                     if (community != null)
-                      _CommunitySection(
-                        stats: community,
-                        format: _count,
-                        top: [
-                          for (final zikr in community.top)
-                            (
-                              zikr.uid,
-                              _titleFor(zikr.uid, zikr.title),
-                              zikr.recitations,
-                            ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _CommunityCard(stats: community, format: _count),
+                          const SizedBox(height: 18),
+                          _CommunityTop(
+                            stats: community,
+                            top: [
+                              for (final zikr in community.top)
+                                (
+                                  zikr.uid,
+                                  _titleFor(zikr.uid, zikr.title),
+                                  zikr.recitations,
+                                ),
+                            ],
+                          ),
                         ],
                       ),
                   ],
@@ -576,17 +585,83 @@ class _PrivacyNote extends StatelessWidget {
 }
 
 /// The anonymous community summary, as a card: the week's recitations
-/// across everyone, a bar per day, the all-time total, and what was
-/// recited most.
-class _CommunitySection extends StatelessWidget {
-  const _CommunitySection({
-    required this.stats,
-    required this.format,
-    required this.top,
-  });
+/// across everyone, a bar per day, and the all-time total.
+class _CommunityCard extends StatelessWidget {
+  const _CommunityCard({required this.stats, required this.format});
 
   final CommunityStats stats;
   final NumberFormat format;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = ShiaColors.of(context);
+    final caption = ShiaText.caption.copyWith(color: colors.textMuted);
+    final maxDay = stats.days.fold<int>(
+      0,
+      (max, day) => math.max(max, day.recitations),
+    );
+
+    return StatsCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          StatsSectionTitle(l10n.statsAcrossCommunity),
+          const SizedBox(height: 10),
+          Text(
+            format.format(stats.weekRecitations),
+            style: ShiaText.largeTitle.copyWith(
+              fontSize: 28,
+              height: 34 / 28,
+              color: colors.accent,
+            ),
+          ),
+          Text(
+            l10n.statsRecitedThisWeek,
+            style: ShiaText.secondary.copyWith(color: colors.textMuted),
+          ),
+          if (stats.days.isNotEmpty && maxDay > 0) ...[
+            const SizedBox(height: 14),
+            StatsBarChart(
+              values: [for (final day in stats.days) day.recitations],
+              labels: [
+                for (final day in stats.days)
+                  shortWeekdayName(day.day.weekday, l10n),
+              ],
+              tooltips: [
+                for (final day in stats.days)
+                  '${DateFormat('EEE, MMM d').format(day.day)}'
+                      ' - ${format.format(day.recitations)}',
+              ],
+              highlightLast: false,
+              barArea: 56,
+              format: (value) => localizeDigits(
+                value < 1000
+                    ? format.format(value)
+                    : NumberFormat.compact().format(value),
+                l10n,
+              ),
+            ),
+          ],
+          if (stats.allTimeRecitations > 0) ...[
+            const SizedBox(height: 10),
+            Text(
+              l10n.statsAllTime(format.format(stats.allTimeRecitations)),
+              style: caption,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// What everyone recited most this week, and the note on where the
+/// community's numbers come from.
+class _CommunityTop extends StatelessWidget {
+  const _CommunityTop({required this.stats, required this.top});
+
+  final CommunityStats stats;
   final List<(String, String, int)> top;
 
   String _updatedAgo() {
@@ -603,79 +678,23 @@ class _CommunitySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = ShiaColors.of(context);
-    final caption = ShiaText.caption.copyWith(color: colors.textMuted);
-    final maxDay = stats.days.fold<int>(
-      0,
-      (max, day) => math.max(max, day.recitations),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StatsCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              StatsSectionTitle(l10n.statsAcrossCommunity),
-              const SizedBox(height: 10),
-              Text(
-                format.format(stats.weekRecitations),
-                style: ShiaText.largeTitle.copyWith(
-                  fontSize: 28,
-                  height: 34 / 28,
-                  color: colors.accent,
-                ),
-              ),
-              Text(
-                l10n.statsRecitedThisWeek,
-                style: ShiaText.secondary.copyWith(color: colors.textMuted),
-              ),
-              if (stats.days.isNotEmpty && maxDay > 0) ...[
-                const SizedBox(height: 14),
-                StatsBarChart(
-                  values: [for (final day in stats.days) day.recitations],
-                  labels: [
-                    for (final day in stats.days)
-                      shortWeekdayName(day.day.weekday, l10n),
-                  ],
-                  tooltips: [
-                    for (final day in stats.days)
-                      '${DateFormat('EEE, MMM d').format(day.day)}'
-                          ' - ${format.format(day.recitations)}',
-                  ],
-                  highlightLast: false,
-                  barArea: 56,
-                  format: (value) => localizeDigits(
-                    value < 1000
-                        ? format.format(value)
-                        : NumberFormat.compact().format(value),
-                    l10n,
-                  ),
-                ),
-              ],
-              if (stats.allTimeRecitations > 0) ...[
-                const SizedBox(height: 10),
-                Text(
-                  l10n.statsAllTime(format.format(stats.allTimeRecitations)),
-                  style: caption,
-                ),
-              ],
-            ],
-          ),
-        ),
         if (top.isNotEmpty) ...[
-          const SizedBox(height: 18),
           GroupLabel(l10n.statsMostRecitedThisWeek),
           const SizedBox(height: 8),
           _RankedZikrList(entries: top),
+          const SizedBox(height: 8),
         ],
-        const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             l10n.statsCommunityNote(_updatedAgo()),
-            style: caption.copyWith(height: 18 / 13),
+            style: ShiaText.caption.copyWith(
+              color: ShiaColors.of(context).textMuted,
+              height: 18 / 13,
+            ),
           ),
         ),
       ],

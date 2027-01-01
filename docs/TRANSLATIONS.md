@@ -202,9 +202,13 @@ guide; read it before writing any.
   `languageCode` alone, which would give Urdu. `lib/l10n/roman_urdu.dart`
   gives it Flutter's English strings, left-to-right layout, its own day names
   and 0-9 digits; without it Flutter falls back to Urdu script.
-- Like French, it `readsEnglishWhereUntranslated`: titles, place names,
-  events, the hadith, the guides and every zikr without a `ur_Latn` file show
-  in English.
+- Since 5.0.0 the calendar events, the hadith of the day, Learn Namaz, the
+  Aamaal Tracker, the Ziyarat Guide, zikr titles and the names of recordings
+  are in it too, each in the file beside the Urdu's (`ur_Latn.json`). **A new
+  or changed Urdu line in any of them needs its Roman Urdu.** Surah titles
+  stay in English on purpose.
+- Like French, it `readsEnglishWhereUntranslated`: city names and every zikr
+  without a `ur_Latn` file show in English.
 - It has no web pages of its own.
 
 ## Zikr content (`assets/zikr_i18n/<code>/`)

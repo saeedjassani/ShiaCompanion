@@ -59,7 +59,9 @@ class _ZiyaratGuidePageState extends State<ZiyaratGuidePage> {
                     glyph: OutlineGlyph.alert,
                     title: l10n.ziyaratGuideLoadFailed,
                     actionLabel: l10n.commonRetry,
-                    onAction: () => setState(() => _guide = _load()),
+                    onAction: () => setState(() {
+                      _guide = _load();
+                    }),
                   ),
                 ),
               )

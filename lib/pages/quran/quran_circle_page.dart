@@ -123,6 +123,9 @@ class _QuranCirclePageState extends State<QuranCirclePage>
     setState(() {});
   }
 
+  /// The juz the circle is at could not be put together.
+  bool _placeFailed = false;
+
   /// Opens the surah or juz the circle is at, unless it is on screen.
   Future<void> _showPlace() async {
     final place = _session.place;
@@ -133,16 +136,30 @@ class _QuranCirclePageState extends State<QuranCirclePage>
     }
     if (_loading?.sharesPageWith(place) ?? false) return;
     _loading = place;
-    final portion = place.byJuz
-        ? await loadJuzPortion(place.juz, DefaultAssetBundle.of(context))
-        : null;
+    QuranPortion? portion;
+    if (place.byJuz) {
+      try {
+        portion = await loadJuzPortion(
+          place.juz,
+          DefaultAssetBundle.of(context),
+        );
+      } catch (error) {
+        debugPrint('Quran circle: no juz ${place.juz} ($error)');
+      }
+    }
     // The circle may have gone on, or back, while the juz was put together.
     if (!mounted || _loading != place) return;
     _loading = null;
-    if (place.byJuz && (portion == null || portion.isEmpty)) return;
+    if (place.byJuz && (portion == null || portion.isEmpty)) {
+      setState(() => _placeFailed = true);
+      return;
+    }
     // It may have moved on within the juz, which is where to open it.
     final now = _session.place ?? place;
-    setState(() => _shown = (place: now, portion: portion));
+    setState(() {
+      _placeFailed = false;
+      _shown = (place: now, portion: portion);
+    });
   }
 
   /// The next verse, or the one before, brought into view.
@@ -202,6 +219,7 @@ class _QuranCirclePageState extends State<QuranCirclePage>
     if (_session.isGone || _session.isUnreachable) {
       return _buildWithoutCircle(context);
     }
+    if (shown == null && _placeFailed) return _buildWithoutCircle(context);
     if (shown == null) {
       return Scaffold(
         backgroundColor: ShiaColors.of(context).readerGround,
@@ -263,7 +281,12 @@ class _QuranCirclePageState extends State<QuranCirclePage>
                     glyph: OutlineGlyph.cloud,
                     title: l10n.commonNetworkError,
                     actionLabel: l10n.commonTryAgain,
-                    onAction: _session.retry,
+                    onAction: _placeFailed && !_session.isUnreachable
+                        ? () {
+                            setState(() => _placeFailed = false);
+                            unawaited(_showPlace());
+                          }
+                        : _session.retry,
                   ),
           ),
         ),

@@ -108,7 +108,9 @@ class _PrayerStepsPageState extends State<PrayerStepsPage> {
     onChanged: () {
       if (!mounted) return;
       // A new Arabic font has its own Quran text.
-      setState(() => _content = _load());
+      setState(() {
+        _content = _load();
+      });
     },
   );
 
@@ -170,7 +172,9 @@ class _PrayerStepsPageState extends State<PrayerStepsPage> {
                     ? SingleChildScrollView(
                         padding: const EdgeInsets.all(16),
                         child: PrayerGuideLoadError(
-                          onRetry: () => setState(() => _content = _load()),
+                          onRetry: () => setState(() {
+                            _content = _load();
+                          }),
                         ),
                       )
                     : content == null

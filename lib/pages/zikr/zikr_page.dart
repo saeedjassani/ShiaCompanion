@@ -1027,6 +1027,10 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     final previous = _playingVerse;
     if (previous != null && verse != null && verse != previous) {
       _countRecitedInCircle(previous, verse);
+      // A scroll from before the verse moved says nothing about where the
+      // reciter is now.
+      _circleScrollTimer?.cancel();
+      _circlePosition = null;
     }
     setState(() => _playingVerse = mine);
   }
@@ -1139,7 +1143,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// Listen. On a Quran page it recites the whole surah (or juz) verse by
   /// verse, unless the reader chose the surah's recording instead; tapped
   /// again while this page is being recited, it offers the choice of
-  /// reciter.
+  /// reciter, or pauses where there is only one.
   void _listen(List<ZikrAudioTrack> tracks) {
     if (!_isQuran) {
       _openAudioPlayer();
@@ -1148,7 +1152,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
     if (_playingVerse != null || _showAudioPlayer) {
       if (tracks.isNotEmpty) {
         unawaited(_chooseQuranReciter(tracks));
-      } else if (!PlaylistAudioService.instance.isPlaying) {
+      } else {
+        // A juz has no other reciter to offer: Listen pauses and resumes.
         unawaited(PlaylistAudioService.instance.togglePlay());
       }
       return;
@@ -1697,6 +1702,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
         parameters: {'zikr_uid': widget.item.getUId()},
       ),
     );
+    // The player takes the place of the auto-scroll controls, which would
+    // leave the page moving with nothing to stop it by.
+    _autoScroll.stop();
     setState(() => _showAudioPlayer = true);
     // Reading down the page hides the chrome; opening the player has to
     // bring it back or the reader taps Listen and sees nothing happen. Always

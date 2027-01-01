@@ -29,7 +29,6 @@ import 'quran_navigation.dart';
 import '../../data/quran_sajdah_verses.dart';
 import 'recent_recitations_page.dart';
 import 'recitation_track_sheet.dart';
-import 'shared_khatms_page.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/responsive_content.dart' show MouseDragScroll;
 
@@ -184,10 +183,15 @@ class _QuranPageState extends State<QuranPage>
         const SliverToBoxAdapter(child: _MyReadingPortNotice()),
         SliverPadding(
           padding: gutter.copyWith(top: 10),
-          // What is read with others: one card, a row each.
-          sliver: const SliverToBoxAdapter(
-            child: CardList(
-              children: [SharedKhatmEntryRow(), QuranCircleEntryRow()],
+          sliver: SliverToBoxAdapter(
+            child: ListenableBuilder(
+              listenable: RecitationTrackerManager.instance,
+              builder: (context, _) => CardList(
+                children: [
+                  if (_startsKhatmFromRow(context)) const _StartKhatmRow(),
+                  QuranCircleEntryRow(first: !_startsKhatmFromRow(context)),
+                ],
+              ),
             ),
           ),
         ),
@@ -285,6 +289,9 @@ enum _QuranView { surahs, juz, collections }
 /// only a guess. A surah left part-way is picked up from Home instead
 /// (continueEntries). Until someone starts a Khatm, the card that would has
 /// room to say what one is.
+///
+/// On a wide screen that one small card would sit alone on a long empty
+/// line, so there it is a row of the card below ([_StartKhatmRow]).
 class _RecitationTrackCards extends StatelessWidget {
   const _RecitationTrackCards({required this.gutter});
 
@@ -297,6 +304,7 @@ class _RecitationTrackCards extends StatelessWidget {
       builder: (context, _) {
         final state = RecitationTrackerManager.instance.state;
         final labels = khatmsByRecency(state);
+        if (_startsKhatmFromRow(context)) return const SizedBox.shrink();
 
         return MouseDragScroll(
           child: SingleChildScrollView(
@@ -325,6 +333,33 @@ class _RecitationTrackCards extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Whether the first Khatm is started from a [_StartKhatmRow].
+bool _startsKhatmFromRow(BuildContext context) =>
+    MediaQuery.sizeOf(context).width >= 600 &&
+    RecitationTrackerManager.instance.state.labels.isEmpty;
+
+/// Starts the first Khatm, on a wide screen.
+class _StartKhatmRow extends StatelessWidget {
+  const _StartKhatmRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return CardListRow(
+      first: true,
+      minHeight: 60,
+      leading: OutlineIcon(
+        OutlineGlyph.plus,
+        size: 24,
+        color: ShiaColors.of(context).accent,
+      ),
+      title: Text(l10n.quranStartKhatm),
+      subtitle: Text(l10n.quranStartKhatmHint),
+      onTap: () => showRecitationTrackSheet(context),
     );
   }
 }

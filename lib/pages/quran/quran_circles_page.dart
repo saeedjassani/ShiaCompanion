@@ -204,10 +204,13 @@ class _CircleRow extends StatelessWidget {
   }
 }
 
-/// Quran Circle on the Quran screen, the row under Khatm Together's: what it
+/// Quran Circle on the Quran screen, under the reader's own Khatms: what it
 /// is, or the circle opened last, a tap away.
 class QuranCircleEntryRow extends StatelessWidget {
-  const QuranCircleEntryRow({super.key});
+  const QuranCircleEntryRow({super.key, this.first = true});
+
+  /// Whether it tops its card.
+  final bool first;
 
   @override
   Widget build(BuildContext context) {
@@ -218,6 +221,7 @@ class QuranCircleEntryRow extends StatelessWidget {
       builder: (context, _) {
         final latest = QuranCircleService.instance.joined.firstOrNull?.circle;
         return CardListRow(
+          first: first,
           last: true,
           minHeight: 60,
           leading: OutlineIcon(

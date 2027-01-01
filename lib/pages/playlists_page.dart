@@ -633,6 +633,13 @@ class PlaylistDetailPage extends StatefulWidget {
 
   final String playlistId;
 
+  /// Whether the page of playlist [id] is the one on screen.
+  static bool isShowing(String id) => _PlaylistDetailPageState._mounted.any(
+    (page) =>
+        page.playlistId == id &&
+        (ModalRoute.of(page.context)?.isCurrent ?? false),
+  );
+
   @override
   State<PlaylistDetailPage> createState() => _PlaylistDetailPageState();
 }
@@ -649,9 +656,18 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
 
   String get playlistId => widget.playlistId;
 
+  static final Set<_PlaylistDetailPageState> _mounted = {};
+
+  @override
+  void dispose() {
+    _mounted.remove(this);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _mounted.add(this);
     AudioDownloadStore.instance.load();
     if (_audioReady) return;
     ZikrAudioIndex.instance.load().then((_) {

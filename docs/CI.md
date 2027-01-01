@@ -186,6 +186,12 @@ near-empty site of the same name as the project and reports a stale `live` row
 and no preview channels at all. Same distinction in the console:
 https://console.firebase.google.com/project/shia-comapnion/hosting/sites/shia-companion
 
+**Browsers recheck every file** (`Cache-Control` on `/**` in `firebase.json`,
+as Cloudflare does for the live site). Firebase's own default lets them keep a
+file for an hour, so after a deploy a browser could run the new
+`main.dart.mjs` with the old `main.dart.wasm`; the app then fails to start and
+the plain page of links shows instead (2027-01-01).
+
 **The staging URL is stable, but not permanent.** The hash belongs to the
 channel rather than to any single deploy, so redeploying does not change it.
 Preview channels are capped at a 30-day expiry by Firebase, and this one's

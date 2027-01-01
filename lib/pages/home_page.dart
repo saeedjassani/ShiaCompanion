@@ -668,9 +668,10 @@ class _MyHomePageState extends State<MyHomePage>
     final Widget content;
     if (wide) {
       // Tablet and up, two columns: the prayer card (and the color card
-      // under it), Today and Continue on the left, Shortcuts on the right; the hadith and (on the web)
-      // Get the app each go under whichever column is shorter, so the two
-      // end level rather than one leaving a gap.
+      // under it), Today and Continue on the left, Shortcuts on the right;
+      // the tracker's card, the hadith and (on the web) Get the app each go
+      // under whichever column is shorter, so the two end level rather than
+      // one leaving a gap.
       content = Padding(
         padding: EdgeInsets.symmetric(horizontal: gutter),
         child: Column(
@@ -687,11 +688,10 @@ class _MyHomePageState extends State<MyHomePage>
                 colorCard,
                 centerCard,
                 today(horizontalPadding: 0, grid: true),
-                aamaal,
                 ContinueSection(topSpacing: gap, horizontalPadding: 0),
               ],
               end: [shortcuts],
-              floating: [hadithCard, getApp],
+              floating: [aamaal, hadithCard, getApp],
             ),
           ],
         ),
