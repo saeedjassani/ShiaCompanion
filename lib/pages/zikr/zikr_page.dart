@@ -350,8 +350,9 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   late final ValueNotifier<bool> _showCounter;
   late final ValueNotifier<int> _counterCount;
 
-  /// Taps on the counter since this page opened, for analytics.
+  /// Taps on the counter not yet sent to analytics; see [_sendCounted].
   int _countedThisVisit = 0;
+  late final AppLifecycleListener _lifecycle;
 
   /// Whether the reading chrome - the progress strip and the bottom action
   /// bar, which move as one - is on screen. Scroll direction is the primary
@@ -453,6 +454,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(onPause: _sendCounted);
     _autoScroll.addListener(_handleAutoScrollChanged);
     PlaylistAudioService.instance.visible.addListener(_handlePlaylistShown);
     PlaylistAudioService.instance.playingVerse.addListener(_handlePlayingVerse);
@@ -1389,14 +1391,8 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
       routeObserver.unsubscribe(this);
     }
     _counterOffset.dispose();
-    if (_countedThisVisit > 0) {
-      unawaited(
-        AnalyticsService.zikrCounterUsed(
-          widget.item.uid,
-          count: _countedThisVisit,
-        ),
-      );
-    }
+    _lifecycle.dispose();
+    _sendCounted();
     _showCounter.dispose();
     _counterCount.dispose();
     _chromeIdleTimer?.cancel();
@@ -1926,6 +1922,19 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   void _updateCounterOffset(Offset offset) {
     _counterOffset.value = offset;
     _persistCounterSession(offset: offset);
+  }
+
+  /// Sent as the page closes, and as the app goes to the background: an app
+  /// closed from there never disposes its page.
+  void _sendCounted() {
+    if (_countedThisVisit == 0) return;
+    unawaited(
+      AnalyticsService.zikrCounterUsed(
+        widget.item.uid,
+        count: _countedThisVisit,
+      ),
+    );
+    _countedThisVisit = 0;
   }
 
   void _setCounterCount(int count) {

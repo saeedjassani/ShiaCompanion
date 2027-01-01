@@ -363,6 +363,7 @@ def main():
             "readers": ask(ga.rows, [], eventName="zikr_view"),
             "views": ask(ga.rows, [uid], ("eventCount",), eventName="zikr_view"),
             "sources": ask(ga.rows, [source], eventName="zikr_view"),
+            "reporting": ask(ga.feature, "zikr_text_opened", ["appVersion"]),
             "features": ask(ga.rows, ["customEvent:feature"],
                             eventName="feature_use"),
             "counter": ask(ga.feature, "zikr_counter_shown", [uid]),
@@ -398,6 +399,15 @@ def main():
 
         heading("App versions")
         table([["", "people"]] + got["versions"][:6])
+
+        if not versions:
+            newer = sorted({row[0] for row in said(got["reporting"])})
+            print("\nThe text sheet, counting on the tasbeeh, and which zikr the "
+                  "tasbeeh and\nauto-scroll were for are only sent by: "
+                  + (", ".join(newer) or "no release yet") + ".")
+            if newer:
+                print("Older ones are among the readers below and make these look "
+                      "less used.\nTo leave them out: --versions " + ",".join(newer))
 
         heading("Reader controls")
         print(f"{readers:,} people opened {opens:,} zikrs and surahs.")

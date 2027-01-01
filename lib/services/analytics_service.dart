@@ -365,9 +365,10 @@ class AnalyticsService {
     parameters: {'zikr_uid': uid.split('|').last.trim()},
   );
 
-  /// Records that the reader's Tasbeeh was counted on over [uid], once as
-  /// the page closes: [count] taps, sent as a range ([countedRange]). Beside
-  /// [zikrCounterShown] it tells counting from trying the button.
+  /// Records that the reader's Tasbeeh was counted on over [uid], as the
+  /// page closes or the app goes to the background: [count] taps since the
+  /// last time, sent as a range ([countedRange]). Beside [zikrCounterShown]
+  /// it tells counting from trying the button.
   ///
   /// GA4 only: on the dashboard it would rank one use of the counter twice.
   static Future<void> zikrCounterUsed(String uid, {required int count}) =>

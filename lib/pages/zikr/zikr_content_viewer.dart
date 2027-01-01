@@ -915,8 +915,10 @@ class _ZikrContentViewerWidgetState extends State<ZikrContentViewerWidget>
 
   /// Keeps [verse], the one being recited, in view: left alone while it is
   /// on screen, eased into view when it is close, and jumped to when it is
-  /// not built yet. Waits for a few seconds after the reader's own scroll.
+  /// not built yet. Waits for a few seconds after the reader's own scroll,
+  /// and leaves the page to auto-scroll while that is moving it.
   Future<void> _followPlayingVerse(VerseKey verse) async {
+    if (widget.autoScroll?.running ?? false) return;
     final last = _lastUserScrollAt;
     if (last != null &&
         DateTime.now().difference(last) < const Duration(seconds: 6)) {

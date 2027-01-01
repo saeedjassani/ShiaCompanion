@@ -197,8 +197,8 @@
 - **Reader controls: decide at the end of January 2027 (owner, 2026-12-31).**
   Whether Auto-scroll should take Counter's place on zikrs too; few know it
   exists. Over the Quran it has a button already, Bookmark not being there.
-  Run `python3 -I scripts/usage_report.py` (docs/analytics.md, "Reading the
-  numbers"): who counts rather than tries the counter, and on which zikrs.
+  Run `python3 -I scripts/usage_report.py`, then again with the `--versions`
+  it names (docs/analytics.md, "Reading the numbers"): who counts rather than tries the counter, and on which zikrs.
   `counted` (event) and `favorites_count` (user) are registered in GA4 since
   2026-12-31. Turned down: a heart in the top bar (no room for
   the title), a setting to choose the buttons, a bigger largest Arabic size.
