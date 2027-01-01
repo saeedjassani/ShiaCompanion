@@ -23,6 +23,9 @@ import '../widgets/reader_content.dart';
 import '../widgets/reader_top_bar.dart';
 import '../widgets/responsive_content.dart';
 import '../services/analytics_service.dart';
+import '../services/library_audio_service.dart';
+import '../services/playlist_audio_service.dart';
+import '../widgets/now_playing_capsule.dart';
 import '../l10n/l10n.dart';
 import '../widgets/app_toast.dart';
 
@@ -131,6 +134,14 @@ class _ChapterPageState extends State<ChapterPage>
 
   final Stopwatch _activeReadingTime = Stopwatch();
 
+  /// Whether the pages follow the voice while this book is read aloud: on
+  /// until the reader pages somewhere else, back on when they return to it.
+  bool _followVoice = true;
+
+  /// Set while the page turns because the voice moved on, so the turn isn't
+  /// taken for the reader paging away.
+  bool _turningForVoice = false;
+
   /// Holds the keyboard for the reader, so the arrow keys turn pages on web and
   /// desktop instead of walking focus around the controls.
   final FocusNode _keyboardFocusNode = FocusNode(
@@ -162,11 +173,16 @@ class _ChapterPageState extends State<ChapterPage>
     _chapterFuture = LibraryService.loadChapterMarkdown(_slug);
     _checkSaved();
     _activeReadingTime.start();
+    LibraryAudioService.instance.position.addListener(_onVoiceMoved);
+    if (_hasChapterList && widget.bookSlug != null) {
+      LibraryAudioService.instance.warmUp();
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    LibraryAudioService.instance.position.removeListener(_onVoiceMoved);
     if (_pageRoute != null) {
       routeObserver.unsubscribe(this);
     }
@@ -432,9 +448,21 @@ class _ChapterPageState extends State<ChapterPage>
   /// the book reads as one continuous flow and Back still returns to whatever
   /// opened the reader.
   void _openAdjacentChapter({required bool forward}) {
-    if (_isChangingChapter) return;
+    if (!_turningForVoice && _voiceInBook != null) _followVoice = false;
+    _switchChapter(
+      _chapterIndex + (forward ? 1 : -1),
+      landOnLastPage: !forward,
+    );
+  }
 
-    final targetIndex = _chapterIndex + (forward ? 1 : -1);
+  /// Opens chapter [targetIndex] in place, at [blockIndex] or, with
+  /// [landOnLastPage], at its end.
+  void _switchChapter(
+    int targetIndex, {
+    bool landOnLastPage = false,
+    int blockIndex = 0,
+  }) {
+    if (_isChangingChapter) return;
     if (targetIndex < 0 || targetIndex >= widget.chapters.length) return;
 
     final bookSlug = _bookSlug;
@@ -459,8 +487,8 @@ class _ChapterPageState extends State<ChapterPage>
       _measuredFor = null;
       _paginationReady = false;
       _currentPageIndex = 0;
-      _savedBlockIndex = 0;
-      _landOnLastPage = !forward;
+      _savedBlockIndex = blockIndex;
+      _landOnLastPage = landOnLastPage;
       _pageController = null;
     });
 
@@ -626,9 +654,15 @@ class _ChapterPageState extends State<ChapterPage>
     // disposed without reporting the change.
     _clearTextSelection();
 
+    final voice = _voiceHere;
     setState(() {
       _currentPageIndex = contentIndex;
       _savedBlockIndex = _blockIndexForPage(result, contentIndex);
+      // Paging away from the paragraph being read stops the pages following
+      // the voice; paging back to it starts them again.
+      if (voice != null && !_turningForVoice) {
+        _followVoice = _pageHolds(result, contentIndex, voice.blockIndex);
+      }
     });
     _saveProgress();
 
@@ -762,6 +796,182 @@ class _ChapterPageState extends State<ChapterPage>
           page: pagination.pages[pageIndex],
           pageHeight: _pageHeight,
           styleSheet: readerStyleSheet(context, fontSize: _readerFontSize),
+          highlightedBlock: _voiceHere?.blockIndex,
+        ),
+      ),
+    );
+  }
+
+  // --- Reading aloud -------------------------------------------------------
+
+  /// Where the voice is, while it reads this book.
+  LibraryListeningPosition? get _voiceInBook {
+    final voice = LibraryAudioService.instance.position.value;
+    final bookSlug = _bookSlug;
+    return voice != null && bookSlug != null && voice.bookSlug == bookSlug
+        ? voice
+        : null;
+  }
+
+  /// Where the voice is, while it reads this chapter.
+  LibraryListeningPosition? get _voiceHere {
+    final voice = _voiceInBook;
+    return voice != null && voice.chapterIndex == _chapterIndex ? voice : null;
+  }
+
+  static bool _pageHolds(ReaderPagination pagination, int page, int block) {
+    if (page < 0 || page >= pagination.pageCount) return false;
+    final p = pagination.pages[page];
+    return block >= p.firstBlock && block <= p.lastBlock;
+  }
+
+  bool get _canListen =>
+      LibraryAudioService.isSupported && _hasChapterList && _bookSlug != null;
+
+  /// Starts the voice at the top of the page showing, or pauses and resumes
+  /// it while it reads this chapter.
+  Future<void> _listen() async {
+    final audio = LibraryAudioService.instance;
+    if (_voiceHere != null && audio.player != null) {
+      await audio.togglePlay();
+      return;
+    }
+    final pagination = _pagination;
+    final bookSlug = _bookSlug;
+    if (!_paginationReady || pagination == null || bookSlug == null) return;
+    final page = _currentPageIndex.clamp(0, pagination.pageCount - 1);
+    setState(() => _followVoice = true);
+    await audio.start(
+      bookSlug: bookSlug,
+      bookTitle: widget.bookTitle ?? _title,
+      chapters: widget.chapters,
+      chapterIndex: _chapterIndex,
+      blocks: _blocks,
+      blockIndex: pagination.isEmpty ? 0 : pagination.pages[page].firstBlock,
+    );
+  }
+
+  /// Keeps the page on the paragraph being read: turns to it, and on into
+  /// the next chapter when the voice gets there.
+  void _onVoiceMoved() {
+    if (!mounted) return;
+    final voice = _voiceInBook;
+    // Repaints the highlight, and the chip back to the voice.
+    setState(() {});
+    if (voice == null || !_followVoice || _isChangingChapter) return;
+
+    if (voice.chapterIndex != _chapterIndex) {
+      if (voice.chapterIndex == _chapterIndex + 1) {
+        _saveProgress();
+        _switchChapter(voice.chapterIndex, blockIndex: voice.blockIndex);
+      }
+      return;
+    }
+    final pagination = _pagination;
+    final controller = _pageController;
+    if (!_paginationReady || pagination == null || controller == null) {
+      _savedBlockIndex = voice.blockIndex;
+      return;
+    }
+    if (_pageHolds(pagination, _currentPageIndex, voice.blockIndex)) return;
+    unawaited(_turnTo(pagination.pageForBlock(voice.blockIndex)));
+  }
+
+  Future<void> _turnTo(int page) async {
+    final controller = _pageController;
+    if (controller == null || !controller.hasClients) return;
+    _turningForVoice = true;
+    try {
+      await controller.animateToPage(
+        _leadingSlotCount + page,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? const Duration(milliseconds: 1)
+            : const Duration(milliseconds: 420),
+        curve: Curves.easeInOutCubic,
+      );
+    } finally {
+      _turningForVoice = false;
+    }
+  }
+
+  /// Back to the paragraph being read, from wherever the reader paged to.
+  void _returnToVoice() {
+    final voice = _voiceInBook;
+    if (voice == null) return;
+    setState(() => _followVoice = true);
+    if (voice.chapterIndex != _chapterIndex) {
+      _saveProgress();
+      _switchChapter(voice.chapterIndex, blockIndex: voice.blockIndex);
+      return;
+    }
+    final pagination = _pagination;
+    if (pagination != null && _paginationReady) {
+      unawaited(_turnTo(pagination.pageForBlock(voice.blockIndex)));
+    }
+  }
+
+  Widget _buildListenButton() {
+    final audio = LibraryAudioService.instance;
+    final colors = ShiaColors.of(context);
+    final l10n = context.l10n;
+    return ListenableBuilder(
+      listenable: audio,
+      builder: (context, _) {
+        final here = _voiceHere != null && audio.player != null;
+        final playing = here && audio.isPlaying;
+        return RoundIconButton(
+          label: playing
+              ? l10n.libraryListenPause
+              : here
+              ? l10n.libraryListenResume
+              : l10n.libraryListen,
+          icon: OutlineIcon(
+            playing ? OutlineGlyph.pause : OutlineGlyph.speaker,
+            size: 20,
+            color: colors.accent,
+            strokeWidth: 2,
+          ),
+          onPressed: _paginationReady ? () => unawaited(_listen()) : null,
+        );
+      },
+    );
+  }
+
+  /// Shown while the book is read aloud and the reader has paged away from
+  /// the paragraph being read.
+  Widget _buildReturnToVoice() {
+    final colors = ShiaColors.of(context);
+    final show = _voiceInBook != null && !_followVoice;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+    return IgnorePointer(
+      ignoring: !show,
+      child: AnimatedOpacity(
+        opacity: show ? 1 : 0,
+        duration: duration,
+        child: AnimatedSlide(
+          offset: show ? Offset.zero : const Offset(0, 0.3),
+          duration: duration,
+          curve: Curves.easeOutCubic,
+          child: Center(
+            child: ExcludeSemantics(
+              excluding: !show,
+              child: ActionChip(
+                avatar: OutlineIcon(
+                  OutlineGlyph.speaker,
+                  size: 16,
+                  color: colors.accent,
+                  strokeWidth: 2,
+                ),
+                label: Text(context.l10n.libraryListenReturn),
+                backgroundColor: colors.surface,
+                elevation: 3,
+                shadowColor: Colors.black26,
+                onPressed: _returnToVoice,
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -979,6 +1189,10 @@ class _ChapterPageState extends State<ChapterPage>
           ? Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (_canListen) ...[
+                  _buildListenButton(),
+                  const SizedBox(width: 6),
+                ],
                 RoundIconButton(
                   label: _isSaved
                       ? l10n.libraryRemoveOffline
@@ -1044,10 +1258,45 @@ class _ChapterPageState extends State<ChapterPage>
                         onAction: _retry,
                       );
                     }
-                    return ResponsiveContent(
-                      maxWidth: readerColumnWidth(context),
-                      padding: EdgeInsets.zero,
-                      child: _buildPagedReader(snapshot.data ?? ''),
+                    // Room under the text for the now-playing capsule, which
+                    // floats over the bottom of the reader while anything
+                    // plays: a new page height, so the chapter is paged
+                    // again, keeping the reader's place. The way back to the
+                    // voice floats just above it, over the text, so showing
+                    // it never pages the chapter again.
+                    return ListenableBuilder(
+                      listenable: Listenable.merge([
+                        LibraryAudioService.instance.visible,
+                        PlaylistAudioService.instance.visible,
+                      ]),
+                      builder: (context, child) {
+                        final clearance =
+                            LibraryAudioService.instance.visible.value ||
+                                PlaylistAudioService.instance.visible.value
+                            ? NowPlayingCapsule.contentClearance
+                            : 0.0;
+                        return Stack(
+                          children: [
+                            Positioned.fill(
+                              child: Padding(
+                                padding: EdgeInsets.only(bottom: clearance),
+                                child: child,
+                              ),
+                            ),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: clearance + 8,
+                              child: _buildReturnToVoice(),
+                            ),
+                          ],
+                        );
+                      },
+                      child: ResponsiveContent(
+                        maxWidth: readerColumnWidth(context),
+                        padding: EdgeInsets.zero,
+                        child: _buildPagedReader(snapshot.data ?? ''),
+                      ),
                     );
                   },
                 ),
@@ -1055,45 +1304,51 @@ class _ChapterPageState extends State<ChapterPage>
             ),
           ],
         ),
-        bottomNavigationBar: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.readerGround,
-            border: Border(top: BorderSide(color: colors.divider)),
-          ),
-          child: SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 10),
-                  // No text-size buttons: the text follows the reading size
-                  // set in a zikr's Text & reading sheet and the app's Text
-                  // size, which a button here would change everywhere.
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildPageNavControl(
-                        forward: false,
-                        pageCount: pageCount,
-                      ),
-                      if (_paginationReady)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Text(
-                            localizeDigits(
-                              '${_currentPageIndex + 1} / $pageCount',
-                              context.l10n,
+        // A floating slot, so the now-playing capsule sits above the bar.
+        bottomNavigationBar: FloatingBottomSlot(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.readerGround,
+              border: Border(top: BorderSide(color: colors.divider)),
+            ),
+            child: SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 6, 8, 10),
+                    // No text-size buttons: the text follows the reading size
+                    // set in a zikr's Text & reading sheet and the app's Text
+                    // size, which a button here would change everywhere.
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _buildPageNavControl(
+                          forward: false,
+                          pageCount: pageCount,
+                        ),
+                        if (_paginationReady)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Text(
+                              localizeDigits(
+                                '${_currentPageIndex + 1} / $pageCount',
+                                context.l10n,
+                              ),
+                              style: theme.textTheme.bodyMedium,
                             ),
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        )
-                      else
-                        const SizedBox(width: 48),
-                      _buildPageNavControl(forward: true, pageCount: pageCount),
-                    ],
+                          )
+                        else
+                          const SizedBox(width: 48),
+                        _buildPageNavControl(
+                          forward: true,
+                          pageCount: pageCount,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

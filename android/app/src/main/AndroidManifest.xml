@@ -22,6 +22,11 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- Reading library books aloud: Android 11+ hides the device's
+             text-to-speech engines from apps that don't ask for them. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <!-- The INTERNET permission is required for development. Specifically,

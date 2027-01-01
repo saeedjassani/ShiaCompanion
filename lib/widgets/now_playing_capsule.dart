@@ -11,16 +11,19 @@ import '../data/uid_title_data.dart';
 import '../l10n/l10n.dart';
 import '../models/quran_listening.dart';
 import '../models/zikr_audio_track.dart';
+import '../pages/chapter_page.dart';
 import '../pages/playlists_page.dart';
 import '../pages/quran/quran_navigation.dart';
 import '../pages/zikr/zikr_page.dart';
 import '../services/analytics_service.dart';
 import '../services/audio_playback_speed.dart';
+import '../services/library_audio_service.dart';
 import '../services/playlist_audio_service.dart';
 import '../services/preferences_sync_service.dart';
 import '../services/zikr_audio_index.dart';
 import '../theme/shia_colors.dart';
 import '../utils/quran_index.dart';
+import 'choice_sheet.dart';
 import 'glass_surface.dart';
 import 'outline_icon.dart';
 import 'page_chrome.dart';
@@ -206,12 +209,14 @@ class NowPlayingCapsule extends StatefulWidget {
   static Listenable get layout => Listenable.merge([
     hiddenByPage,
     PlaylistAudioService.instance.visible,
+    LibraryAudioService.instance.visible,
     FloatingBottomSlot.reserved,
     nowPlayingRouteObserver.popupOnTop,
   ]);
 
   static bool _shown(BuildContext context) =>
-      PlaylistAudioService.instance.visible.value &&
+      (PlaylistAudioService.instance.visible.value ||
+          LibraryAudioService.instance.visible.value) &&
       !nowPlayingRouteObserver.popupOnTop.value &&
       !hiddenByPage.value &&
       MediaQuery.viewInsetsOf(context).bottom == 0;
@@ -241,16 +246,20 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
   void initState() {
     super.initState();
     PlaylistAudioService.instance.visible.addListener(_collapseWhenGone);
+    LibraryAudioService.instance.visible.addListener(_collapseWhenGone);
   }
 
   @override
   void dispose() {
     PlaylistAudioService.instance.visible.removeListener(_collapseWhenGone);
+    LibraryAudioService.instance.visible.removeListener(_collapseWhenGone);
     super.dispose();
   }
 
   void _collapseWhenGone() {
-    if (!PlaylistAudioService.instance.visible.value && _expanded) {
+    if (!PlaylistAudioService.instance.visible.value &&
+        !LibraryAudioService.instance.visible.value &&
+        _expanded) {
       _expanded = false;
       _entry.markNeedsBuild();
     }
@@ -287,6 +296,32 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
                 UidTitleData(zikrUid, items[zikrUid]?.toString() ?? zikrUid),
                 source: ZikrOpenSource.playlist,
               ),
+      ),
+    );
+  }
+
+  /// The book being read aloud, open at the paragraph being read.
+  Future<void> _openBook() async {
+    final audio = LibraryAudioService.instance;
+    final at = audio.position.value;
+    final navigator = appNavigatorKey.currentState;
+    if (at == null || navigator == null) return;
+    final chapters = audio.chapters;
+    if (at.chapterIndex < 0 || at.chapterIndex >= chapters.length) return;
+    _expanded = false;
+    _entry.markNeedsBuild();
+    final chapter = chapters[at.chapterIndex];
+    await navigator.push(
+      MaterialPageRoute(
+        builder: (_) => ChapterPage(
+          '${at.bookSlug}/${chapter.uid}',
+          chapter.title,
+          bookTitle: audio.bookTitle,
+          bookSlug: at.bookSlug,
+          chapters: chapters,
+          chapterIndex: at.chapterIndex,
+          initialBlockIndex: at.blockIndex,
+        ),
       ),
     );
   }
@@ -342,15 +377,17 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
 
   Widget _buildEntry(BuildContext context) {
     final audio = PlaylistAudioService.instance;
+    final book = LibraryAudioService.instance;
     return ListenableBuilder(
-      listenable: Listenable.merge([audio, NowPlayingCapsule.layout]),
+      listenable: Listenable.merge([audio, book, NowPlayingCapsule.layout]),
       builder: (context, _) {
         final player = audio.player;
         final current = audio.current;
+        final bookPlayer = book.player;
+        final reading = book.visible.value && bookPlayer != null;
         final shown =
             NowPlayingCapsule._shown(context) &&
-            player != null &&
-            current != null;
+            (reading || (player != null && current != null));
         final reduceMotion = MediaQuery.disableAnimationsOf(context);
         final duration = reduceMotion
             ? Duration.zero
@@ -385,12 +422,21 @@ class _NowPlayingCapsuleState extends State<NowPlayingCapsule> {
                           child: child,
                         ),
                       ),
-                      child: shown
+                      child: shown && reading
+                          ? _BookCapsuleBody(
+                              key: const ValueKey('now-reading'),
+                              audio: book,
+                              player: bookPlayer,
+                              expanded: _expanded,
+                              onToggleExpanded: _toggleExpanded,
+                              onOpenBook: _openBook,
+                            )
+                          : shown
                           ? _CapsuleBody(
                               key: const ValueKey('now-playing'),
                               audio: audio,
-                              player: player,
-                              current: current,
+                              player: player!,
+                              current: current!,
                               expanded: _expanded,
                               onToggleExpanded: _toggleExpanded,
                               onOpenPlaylist: _openPlaylist,
@@ -866,6 +912,358 @@ class _SpeedButton extends StatelessWidget {
               ),
             ),
           ),
+        );
+      },
+    );
+  }
+}
+
+/// The capsule while a library book is read aloud: the chapter and book,
+/// play and pause ringed by how far through the chapter the voice is, and
+/// the next paragraph. Expanded: the paragraph before, speed, the sleep
+/// timer and the way back to the page.
+class _BookCapsuleBody extends StatelessWidget {
+  const _BookCapsuleBody({
+    super.key,
+    required this.audio,
+    required this.player,
+    required this.expanded,
+    required this.onToggleExpanded,
+    required this.onOpenBook,
+  });
+
+  final LibraryAudioService audio;
+  final AudioPlayer player;
+  final bool expanded;
+  final VoidCallback onToggleExpanded;
+  final VoidCallback onOpenBook;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final l10n = context.l10n;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
+    final summary = Semantics(
+      button: true,
+      expanded: expanded,
+      onTapHint: expanded
+          ? l10n.playlistHideControls
+          : l10n.playlistShowControls,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onToggleExpanded,
+        onVerticalDragEnd: (details) {
+          final velocity = details.primaryVelocity ?? 0;
+          if (velocity < -200 && !expanded) onToggleExpanded();
+          if (velocity > 200 && expanded) onToggleExpanded();
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                audio.chapterTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ShiaText.secondary.copyWith(
+                  color: colors.text,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                audio.bookTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ShiaText.caption.copyWith(color: colors.textMuted),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final row = SizedBox(
+      height: NowPlayingCapsule.height,
+      child: Row(
+        children: [
+          const SizedBox(width: 8),
+          _BookPlayButton(audio: audio, player: player),
+          const SizedBox(width: 10),
+          Expanded(child: summary),
+          IconButton(
+            icon: Icon(Icons.skip_next_rounded, color: colors.accent),
+            tooltip: l10n.libraryListenNextParagraph,
+            onPressed: player.hasNext ? audio.next : null,
+          ),
+          IconButton(
+            icon: OutlineIcon(
+              OutlineGlyph.close,
+              size: 20,
+              color: colors.textMuted,
+              strokeWidth: 2,
+            ),
+            tooltip: l10n.commonStop,
+            onPressed: audio.stop,
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+    );
+
+    final more = Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+      child: Row(
+        children: [
+          IconButton(
+            icon: Icon(Icons.skip_previous_rounded, color: colors.accent),
+            tooltip: l10n.libraryListenPreviousParagraph,
+            onPressed: audio.previous,
+          ),
+          const _SpeedButton(),
+          _SleepTimerButton(audio: audio),
+          const Spacer(),
+          TextButton.icon(
+            onPressed: onOpenBook,
+            icon: OutlineIcon(
+              OutlineGlyph.lines,
+              size: 18,
+              color: colors.accent,
+            ),
+            label: Text(
+              l10n.libraryListenOpenBook,
+              style: ShiaText.caption.copyWith(
+                color: colors.accent,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: GlassSurface(
+          borderRadius: BorderRadius.circular(NowPlayingCapsule.height / 2),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.5,
+            child: AnimatedSize(
+              duration: reduceMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.bottomCenter,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [row, if (expanded) more],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Play / pause, ringed by how far through the chapter the voice is.
+class _BookPlayButton extends StatelessWidget {
+  const _BookPlayButton({required this.audio, required this.player});
+
+  final LibraryAudioService audio;
+  final AudioPlayer player;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final l10n = context.l10n;
+    return StreamBuilder<PlayerState>(
+      stream: player.playerStateStream,
+      initialData: player.playerState,
+      builder: (context, snapshot) {
+        final state = snapshot.data;
+        final loading =
+            state?.processingState == ProcessingState.loading ||
+            state?.processingState == ProcessingState.buffering;
+        final playing = state?.playing ?? false;
+        return Tooltip(
+          message: playing ? l10n.commonPause : l10n.commonPlay,
+          excludeFromSemantics: true,
+          child: Semantics(
+            button: true,
+            label: playing ? l10n.commonPause : l10n.commonPlay,
+            excludeSemantics: true,
+            onTap: audio.togglePlay,
+            child: SizedBox.square(
+              dimension: 48,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: StreamBuilder<Duration>(
+                      stream: player.positionStream,
+                      builder: (context, snapshot) {
+                        final chapter = audio.chapterProgress;
+                        final total = player.duration?.inMilliseconds ?? 0;
+                        final position = snapshot.data?.inMilliseconds ?? 0;
+                        final within = total <= 0
+                            ? 0.0
+                            : (position / total).clamp(0.0, 1.0);
+                        return CircularProgressIndicator(
+                          value: loading
+                              ? null
+                              : chapter == null
+                              ? 0
+                              : (chapter.start + chapter.span * within).clamp(
+                                  0.0,
+                                  1.0,
+                                ),
+                          strokeWidth: 2.5,
+                          color: colors.accent,
+                          backgroundColor: colors.accent.withValues(
+                            alpha: 0.16,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  Material(
+                    color: colors.accent,
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: audio.togglePlay,
+                      child: SizedBox.square(
+                        dimension: 38,
+                        child: Center(
+                          child: OutlineIcon(
+                            playing ? OutlineGlyph.pause : OutlineGlyph.play,
+                            size: 18,
+                            color: colors.onAccent,
+                            strokeWidth: 2.2,
+                            filled: !playing,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The sleep timer: a moon, with the minutes left while one is running.
+class _SleepTimerButton extends StatelessWidget {
+  const _SleepTimerButton({required this.audio});
+
+  final LibraryAudioService audio;
+
+  static const int _endOfChapter = -1;
+
+  Future<void> _pick(BuildContext context) async {
+    final l10n = context.l10n;
+    final timer = audio.sleepTimer.value;
+    final current = timer == null
+        ? 0
+        : timer.endOfChapter
+        ? _endOfChapter
+        : timer.duration!.inMinutes;
+    // The capsule sits above the app's navigator; the sheet opens in it.
+    final sheetContext = appNavigatorKey.currentContext ?? context;
+    final picked = await showChoiceSheet<int>(
+      sheetContext,
+      title: l10n.librarySleepTimer,
+      current: current,
+      choices: [
+        for (final minutes in LibrarySleepTimer.minuteChoices)
+          Choice(
+            minutes,
+            minutes == 0
+                ? l10n.librarySleepTimerOff
+                : l10n.durationMinutes(minutes),
+          ),
+        Choice(_endOfChapter, l10n.librarySleepTimerEndOfChapter),
+      ],
+    );
+    if (picked == null) return;
+    audio.setSleepTimer(
+      minutes: picked == _endOfChapter ? 0 : picked,
+      endOfChapter: picked == _endOfChapter,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShiaColors.of(context);
+    final l10n = context.l10n;
+    return ValueListenableBuilder<LibrarySleepTimer?>(
+      valueListenable: audio.sleepTimer,
+      builder: (context, timer, _) {
+        // Ticks while a timer runs, so the minutes left stay true.
+        return StreamBuilder<void>(
+          stream: timer?.endsAt == null
+              ? null
+              : Stream<void>.periodic(const Duration(seconds: 15)),
+          builder: (context, _) {
+            final endsAt = timer?.endsAt;
+            final left = endsAt == null
+                ? null
+                : (endsAt.difference(DateTime.now()).inSeconds / 60).ceil();
+            final label = timer == null
+                ? l10n.librarySleepTimer
+                : timer.endOfChapter
+                ? l10n.librarySleepTimerEndOfChapter
+                : l10n.durationMinutes(math.max(1, left ?? 1));
+            final icon = OutlineIcon(
+              OutlineGlyph.moon,
+              size: 20,
+              color: timer == null ? colors.chevron : colors.accent,
+              strokeWidth: 2,
+            );
+            return Tooltip(
+              message: l10n.librarySleepTimer,
+              excludeFromSemantics: true,
+              child: Semantics(
+                button: true,
+                label: timer == null
+                    ? l10n.librarySleepTimer
+                    : '${l10n.librarySleepTimer}: $label',
+                excludeSemantics: true,
+                onTap: () => unawaited(_pick(context)),
+                child: timer == null
+                    ? IconButton(
+                        icon: icon,
+                        onPressed: () => unawaited(_pick(context)),
+                      )
+                    : TextButton.icon(
+                        onPressed: () => unawaited(_pick(context)),
+                        icon: icon,
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                        ),
+                        label: Text(
+                          label,
+                          style: ShiaText.caption.copyWith(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+              ),
+            );
+          },
         );
       },
     );
