@@ -2595,5 +2595,26 @@
       "label": "Namaz of Imam al-Kazim",
       "reciter": "Unknown"
     }
+  ],
+  "F22": [
+    {
+      "file": "f22_namaz-imam-al-reza_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Reza",
+      "reciter": "Unknown"
+    }
+  ],
+  "F23": [
+    {
+      "file": "f23_namaz-imam-al-jawad_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Jawad",
+      "reciter": "Unknown"
+    }
+  ],
+  "F25": [
+    {
+      "file": "f25_namaz-imam-al-askari_unknown_96k.mp3",
+      "label": "Namaz of Imam al-Askari",
+      "reciter": "Unknown"
+    }
   ]
 }
