@@ -318,6 +318,20 @@ void main() {
       ]);
     });
 
+    test("Ramazan's Quran stays open through the night", () {
+      final ramazan = month('ramazan');
+      final first = civil(9, 1);
+      final eve = DateTime(first.year, first.month, first.day - 1);
+      final day = aamaalPeriodDay(ramazan, first)!;
+      expect(ids(day.actsAt(at(first, 12))), contains('quran'));
+      expect(ids(day.actsAt(at(first, 21))), contains('quran'));
+      // One tick for the day and the night after it, so not before the first.
+      expect(
+        ids(aamaalPeriodDay(ramazan, eve)!.actsAt(at(eve, 21))),
+        isNot(contains('quran')),
+      );
+    });
+
     test('a fast can be ticked until midnight, and not at suhoor', () {
       final date = civil(8, 6);
       final day = aamaalPeriodDay(month('shaban'), date)!;
