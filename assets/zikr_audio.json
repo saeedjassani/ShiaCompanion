@@ -2740,5 +2740,19 @@
       "label": "Munajat for Granting of Requests",
       "reciter": "Unknown (duas.org)"
     }
+  ],
+  "X12": [
+    {
+      "file": "x12_day-four-unit-prayer-and-dua_shiadevotions_96k.mp3",
+      "label": "Day: Four-Unit Prayer and Dua",
+      "reciter": "Unknown (Shia Devotions)"
+    }
+  ],
+  "X18": [
+    {
+      "file": "x18_dua-ya-man-amara-bil-afw_duas-org_96k.mp3",
+      "label": "Dua Ya Man Amara bil-Afw",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
