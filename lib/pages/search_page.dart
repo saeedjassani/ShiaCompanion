@@ -680,6 +680,7 @@ class _SearchPageState extends State<SearchPage> {
     };
 
     return ZikrListRow(
+      favoriteSource: FavoriteSource.search,
       item: item,
       title: title,
       subtitle: subtitle,

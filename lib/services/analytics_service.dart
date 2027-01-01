@@ -358,6 +358,39 @@ class AnalyticsService {
     if (countOnDashboard) _count(metricFeature, name, label: label ?? name);
   }
 
+  /// Records the reader's Tasbeeh being shown over [uid].
+  static Future<void> zikrCounterShown(String uid) => feature(
+    'zikr_counter_shown',
+    label: 'Tasbeeh counter shown',
+    parameters: {'zikr_uid': uid.split('|').last.trim()},
+  );
+
+  /// Records that the reader's Tasbeeh was counted on over [uid], once as
+  /// the page closes: [count] taps, sent as a range ([countedRange]). Beside
+  /// [zikrCounterShown] it tells counting from trying the button.
+  ///
+  /// GA4 only: on the dashboard it would rank one use of the counter twice.
+  static Future<void> zikrCounterUsed(String uid, {required int count}) =>
+      feature(
+        'zikr_counter_used',
+        parameters: {
+          'zikr_uid': uid.split('|').last.trim(),
+          'counted': countedRange(count),
+        },
+        countOnDashboard: false,
+      );
+
+  /// One or two taps are someone seeing what it does; a tasbeeh is 33 or
+  /// more.
+  @visibleForTesting
+  static String countedRange(int count) => switch (count) {
+    <= 2 => '1-2',
+    <= 9 => '3-9',
+    <= 32 => '10-32',
+    <= 99 => '33-99',
+    _ => '100+',
+  };
+
   /// Records the "Prayer Times Shown" selection being saved — which times the
   /// home card, the list widget and the Up Next countdown treat as the next
   /// prayer.
@@ -493,6 +526,28 @@ class AnalyticsService {
       debugPrint('AnalyticsService: dropped an event: $error');
     }
   }
+}
+
+/// Where a heart was tapped, sent with `favorite_added`.
+///
+/// GA4's own screen name can't say: it stays at the last page *opened*, so
+/// a heart tapped in a list after coming back from a zikr counted as the
+/// zikr's page. The ids are [ZikrOpenSource]'s where both have the place.
+class FavoriteSource {
+  const FavoriteSource._();
+
+  static const String unknown = ZikrOpenSource.unknown;
+  static const String list = ZikrOpenSource.list;
+  static const String search = ZikrOpenSource.search;
+  static const String todaysRecitation = ZikrOpenSource.todaysRecitation;
+  static const String quran = ZikrOpenSource.quran;
+  static const String library = ZikrOpenSource.library;
+  static const String favorites = ZikrOpenSource.favorites;
+  static const String ziyaratGuide = ZikrOpenSource.ziyaratGuide;
+  static const String prayerGuide = ZikrOpenSource.prayerGuide;
+
+  /// The heart in the reader's top bar, which only the web has.
+  static const String reader = 'reader';
 }
 
 /// Where a zikr open came from. Stable ids, because they become database keys

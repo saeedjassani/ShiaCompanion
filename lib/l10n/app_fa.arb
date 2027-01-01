@@ -866,6 +866,7 @@
   "actionSettings": "تنظیمات",
   "actionText": "متن",
   "actionCounter": "تسبیح",
+  "actionAutoScroll": "پیمایش",
   "prayerEnableLocationBody": "موقعیت مکانی را روشن کنید تا اوقات شرعی دقیق منطقهٔ شما نمایش داده شود.",
   "qiblaDistance": "فاصله",
   "qiblaDirection": "جهت",

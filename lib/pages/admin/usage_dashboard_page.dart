@@ -294,6 +294,7 @@ const Set<String> _readingContentFeatureKeys = {
   'shared_khatm_dua',
   'zikr_auto_scroll_started',
   'zikr_slideshow_started',
+  'zikr_text_opened',
 };
 
 const Set<String> _findingContentFeatureKeys = {

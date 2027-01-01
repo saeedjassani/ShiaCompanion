@@ -866,6 +866,7 @@
   "actionSettings": "الإعدادات",
   "actionText": "نص",
   "actionCounter": "العدّاد",
+  "actionAutoScroll": "تمرير",
   "prayerEnableLocationBody": "فعّل الموقع لعرض أوقات صلاة دقيقة لمنطقتك.",
   "qiblaDistance": "المسافة",
   "qiblaDirection": "الاتجاه",

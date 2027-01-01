@@ -188,6 +188,7 @@ class TodaysRecitationRow extends StatelessWidget {
     }
 
     return ZikrListRow(
+      favoriteSource: FavoriteSource.todaysRecitation,
       item: itemData,
       title: title,
       subtitle: subtitle,

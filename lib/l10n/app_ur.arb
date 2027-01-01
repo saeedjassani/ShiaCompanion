@@ -866,6 +866,7 @@
   "actionSettings": "ترتیبات",
   "actionText": "متن",
   "actionCounter": "تسبیح",
+  "actionAutoScroll": "اسکرول",
   "prayerEnableLocationBody": "اپنے علاقے کے درست نماز کے اوقات دکھانے کے لیے مقام کی اجازت دیں۔",
   "qiblaDistance": "فاصلہ",
   "qiblaDirection": "سمت",
