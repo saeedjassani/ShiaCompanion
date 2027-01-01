@@ -2686,5 +2686,26 @@
       "label": "6th Whispered Prayer of the Thankful - Munajat al-Shakireen",
       "reciter": "Muhammad al-Hujairat"
     }
+  ],
+  "H20": [
+    {
+      "file": "h20_munajat-travel_hani-mahfoodh_96k.mp3",
+      "label": "Munajat for Help in Travel",
+      "reciter": "Hani Mahfoodh"
+    }
+  ],
+  "H21": [
+    {
+      "file": "h21_munajat-sustenance_hani-al-khazali_96k.mp3",
+      "label": "Munajat for Sustenance",
+      "reciter": "Hani al-Khazali"
+    }
+  ],
+  "H22": [
+    {
+      "file": "h22_munajat-protection_muhammad-jalawi_96k.mp3",
+      "label": "Munajat for Seeking Protection",
+      "reciter": "Muhammad Jalawi"
+    }
   ]
 }
