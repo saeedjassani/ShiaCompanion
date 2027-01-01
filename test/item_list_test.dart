@@ -98,19 +98,19 @@ void main() {
 
   testWidgets('a group row says what is inside and opens it', (tester) async {
     items = {
-      'G4': 'Ziyarat Ashura',
-      'G0~B': 'Ziyarat of Hijaz, Iran & Iraq',
+      'C4': 'Rajab',
+      'C0~B': 'Places',
       'B3': 'Etiquettes of Ziyarat',
       'B~AE7': 'Iran',
       'B~AF8': 'Iraq',
     };
     itemMetadata = {};
-    await pumpPushed(tester, ItemList('G', 'Ziyarats'));
+    await pumpPushed(tester, ItemList('C', 'Aamaal'));
 
     expect(find.byType(ZikrGroupRow), findsOneWidget);
     expect(find.text('Iran, Iraq · 3 sections'), findsOneWidget);
 
-    await tester.tap(find.text('Ziyarat of Hijaz, Iran & Iraq'));
+    await tester.tap(find.text('Places'));
     await tester.pumpAndSettle();
 
     expect(find.text('Etiquettes of Ziyarat'), findsOneWidget);

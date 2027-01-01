@@ -163,13 +163,13 @@ void main() {
       );
     });
 
-    test('only an admin sees the Ziyarat Guide, after Ziyarats', () {
-      isUserAdmin = false;
-      expect(visibleHomeMenuItems, isNot(contains(ziyaratGuideMenuItem)));
-      isUserAdmin = true;
-      final shown = visibleHomeMenuItems.map((item) => item.label).toList();
-      expect(shown.indexOf('Ziyarat Guide'), shown.indexOf('Ziyarats') + 1);
-      isUserAdmin = false;
+    test('everyone sees the Ziyarat Guide once, after Ziyarats', () {
+      for (final admin in [true, false]) {
+        isUserAdmin = admin;
+        final shown = visibleHomeMenuItems.map((item) => item.label).toList();
+        expect(shown.indexOf('Ziyarat Guide'), shown.indexOf('Ziyarats') + 1);
+        expect(shown.where((label) => label == 'Ziyarat Guide'), hasLength(1));
+      }
     });
 
     test('only a super admin sees Manage Admins, after the admin tools', () {

@@ -2227,6 +2227,10 @@
   "@whatsNew148Fixes": {
     "description": "Release note (build 148): sync, schedule and date fixes. Today's Recitations is menuTodaysRecitations."
   },
+  "whatsNew149ZiyaratGuide": "Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, city by city, with what to recite at each, who is buried there, and maps whose tombs and gates you can tap. Find it in All features.",
+  "@whatsNew149ZiyaratGuide": {
+    "description": "Release note (build 149): the Ziyarat Guide (menuZiyaratGuide), found in All features (homeAllFeatures). Its shrine plans' tombs and gates show what to recite there when tapped."
+  },
   "pickerChooseZikr": "Choose a zikr",
   "pickerSearchZikrHint": "Search zikr, dua, ziyarat...",
   "todaysNone": "No recitations configured.",

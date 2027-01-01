@@ -197,6 +197,7 @@ final List<HomeMenuItem> homeMenuItems = List.unmodifiable([
     icon: Icons.mosque_rounded,
     pageBuilder: () => ItemList("G", L10n.current.menuZiyarats),
   ),
+  ziyaratGuideMenuItem,
   surahsMenuItem,
   HomeMenuItem(
     label: 'Aamaal',
@@ -379,13 +380,12 @@ final HomeMenuItem myStatsMenuItem = HomeMenuItem(
   pageBuilder: () => const MyStatsPage(),
 );
 
-/// The Ziyarat Guide (docs/ZIYARAT_GUIDE.md). Admin-only while its content
-/// and translations are reviewed: [visibleHomeMenuItems] adds it for an
-/// admin, after Ziyarats. To ship it, move it into [homeMenuItems] there.
+/// The Ziyarat Guide (docs/ZIYARAT_GUIDE.md): the places pilgrims visit, and
+/// what to recite at each.
 final HomeMenuItem ziyaratGuideMenuItem = HomeMenuItem(
   label: 'Ziyarat Guide',
   analyticsId: 'ziyarat_guide',
-  glyphType: HomeGlyphType.ziyaraat,
+  glyphType: HomeGlyphType.ziyaratGuide,
   icon: Icons.place_rounded,
   pageBuilder: () => const ZiyaratGuidePage(),
 );
@@ -455,7 +455,6 @@ final HomeMenuItem manageAdminsMenuItem = HomeMenuItem(
 final List<HomeMenuItem> allHomeMenuItems = List.unmodifiable([
   ...homeMenuItems,
   quranMenuItem,
-  ziyaratGuideMenuItem,
   centerProgramsMenuItem,
   ...adminHomeMenuItems,
   manageAdminsMenuItem,
@@ -468,7 +467,6 @@ List<HomeMenuItem> get visibleHomeMenuItems {
   return List.unmodifiable([
     for (final item in homeMenuItems) ...[
       if (item.label == 'Surahs') quranMenuItem else item,
-      if (item.label == 'Ziyarats' && isUserAdmin) ziyaratGuideMenuItem,
       if (item == calendarMenuItem && centerProgramsEnabled)
         centerProgramsMenuItem,
     ],

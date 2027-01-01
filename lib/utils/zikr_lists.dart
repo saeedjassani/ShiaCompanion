@@ -39,7 +39,8 @@ bool isZikrGroup(UidTitleData entry) => entry.getUId().contains("~");
 
 /// Where each zikr sits in the lists, as search names it under a result:
 /// "Ziyarats", "Aamaal › Muharram". [roots] are the lists the menu opens,
-/// each with its name; a zikr in more than one is placed in the first.
+/// each with its name; a zikr in more than one is placed in the first. "B",
+/// the holy places, has no list of its own: the Ziyarat Guide links them all.
 ///
 /// Group rows are placed too, by the list they sit in. Aliases
 /// ("<uid>|<target>") are not: search never lists them.

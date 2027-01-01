@@ -37,6 +37,10 @@ enum HomeGlyphType {
   /// The Holy Shrine of Ahlulbayt: onion dome, twin minarets, and the Alam.
   ziyaraat,
 
+  /// A folded map under a pin whose eye is a shrine's dome: the places to
+  /// visit, where [ziyaraat] is what to recite there.
+  ziyaratGuide,
+
   /// Three library volumes on a shelf plinth with the right tome resting against the centerpiece.
   library,
 
@@ -129,6 +133,8 @@ class _HomeGlyphPainter extends CustomPainter {
         _paintTodaysRecitations(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.ziyaraat:
         _paintZiyaraat(canvas, strokePaint, detailPaint, fillPaint);
+      case HomeGlyphType.ziyaratGuide:
+        _paintZiyaratGuide(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.library:
         _paintLibrary(canvas, strokePaint, detailPaint, fillPaint);
       case HomeGlyphType.baqeyaat:
@@ -735,6 +741,64 @@ class _HomeGlyphPainter extends CustomPainter {
       ..quadraticBezierTo(13.6, 2.8, 12.0, 3.7)
       ..close();
     canvas.drawPath(flag, fill);
+  }
+
+  /// ZIYARAT GUIDE: a folded map under a pin whose eye is a shrine's dome.
+  void _paintZiyaratGuide(
+    Canvas canvas,
+    Paint stroke,
+    Paint detail,
+    Paint fill,
+  ) {
+    // A layer, so the pin's eye and the ring around it can be cut out
+    // whatever the tile's colour.
+    canvas.saveLayer(const Rect.fromLTWH(0, 0, 24, 24), Paint());
+
+    // The map, in three folds
+    final map = Path()
+      ..moveTo(2.0, 13.2)
+      ..lineTo(8.6, 11.0)
+      ..lineTo(15.4, 13.2)
+      ..lineTo(22.0, 11.0)
+      ..lineTo(22.0, 20.0)
+      ..lineTo(15.4, 22.2)
+      ..lineTo(8.6, 20.0)
+      ..lineTo(2.0, 22.2)
+      ..close();
+    canvas.drawPath(map, stroke);
+    canvas.drawLine(const Offset(8.6, 11.0), const Offset(8.6, 20.0), detail);
+    canvas.drawLine(const Offset(15.4, 13.2), const Offset(15.4, 22.2), detail);
+
+    // The pin, clear of the map
+    final pin = Path()
+      ..moveTo(12.0, 18.0)
+      ..cubicTo(12.0, 18.0, 6.0, 13.0, 6.0, 7.2)
+      ..arcToPoint(const Offset(18.0, 7.2), radius: const Radius.circular(6.0))
+      ..cubicTo(18.0, 13.0, 12.0, 18.0, 12.0, 18.0)
+      ..close();
+    final clear = Paint()..blendMode = BlendMode.clear;
+    canvas.drawPath(
+      pin,
+      Paint()
+        ..blendMode = BlendMode.clear
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = 2.4,
+    );
+    canvas.drawPath(pin, clear);
+    canvas.drawPath(pin, fill);
+
+    // The onion dome, left open
+    final dome = Path()
+      ..moveTo(9.9, 10.0)
+      ..cubicTo(8.2, 8.3, 8.9, 6.1, 10.9, 4.9)
+      ..cubicTo(11.6, 4.4, 12.0, 4.0, 12.0, 3.2)
+      ..cubicTo(12.0, 4.0, 12.4, 4.4, 13.1, 4.9)
+      ..cubicTo(15.1, 6.1, 15.8, 8.3, 14.1, 10.0)
+      ..close();
+    canvas.drawPath(dome, clear);
+
+    canvas.restore();
   }
 
   /// 8. TAQEEBAT: Traditional Sajadah (prayer rug) with inner Mihrab arch.

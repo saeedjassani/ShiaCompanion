@@ -385,7 +385,7 @@ bar. Results scroll behind it under the same fade.
   so: "Every day", "Saturdays", "On 20 Safar", "On 17 and 29 Safar, 11 and
   23 Dhul Qa'dah". A **Today** pill when it matches today
   (`matchTodaysZikrs`); none on every-day entries, where it would be noise.
-- Group rows (`~` uids such as "Ziyarat of Hijaz, Iran & Iraq" and the
+- Group rows (`~` uids such as "Sahifa Sajjadiya" and the
   Aamaal months): a folder tile, bold title, what's inside on a sub-line, a
   chevron and no heart.
 - **Today's Recitations:** title + today's civil and Hijri dates, then one

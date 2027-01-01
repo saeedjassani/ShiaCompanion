@@ -22,6 +22,7 @@ void main() {
           HomeGlyphType.taqeebat,
           HomeGlyphType.todaysRecitations,
           HomeGlyphType.ziyaraat,
+          HomeGlyphType.ziyaratGuide,
           HomeGlyphType.library,
           HomeGlyphType.baqeyaat,
         ]),

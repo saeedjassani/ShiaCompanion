@@ -16,7 +16,8 @@ String ziyaratGuideTranslationPath(String languageCode) =>
     'assets/ziyarat_guide_i18n/$languageCode.json';
 
 /// Loads the Ziyarat Guide once per language for the life of the app: the
-/// files never change under a running build.
+/// files never change under a running build. Files are read past the bundle's
+/// own cache, which would keep a failed read for good.
 class ZiyaratGuideRepository {
   ZiyaratGuideRepository._();
 
@@ -31,7 +32,8 @@ class ZiyaratGuideRepository {
 
   static Future<ShrinePlan?> _loadPlan(String path, AssetBundle bundle) async {
     try {
-      final decoded = json.decode(await bundle.loadString(path)) as Map;
+      final decoded =
+          json.decode(await bundle.loadString(path, cache: false)) as Map;
       return ShrinePlan.fromJson(decoded.cast<String, dynamic>());
     } catch (error) {
       debugPrint('Ziyarat guide: no plan at $path ($error)');
@@ -47,15 +49,30 @@ class ZiyaratGuideRepository {
   }) {
     final code = languageCode ?? L10n.current.localeName;
     if (bundle != null) return _load(code, bundle);
-    return _cache[code] ??= _load(code, rootBundle);
+    return _cache[code] ??= _forgetOnError(code, _load(code, rootBundle));
+  }
+
+  /// Keeps a failed load out of the cache, so Retry loads again (on the web
+  /// the files come over the network).
+  static Future<ZiyaratGuide> _forgetOnError(
+    String code,
+    Future<ZiyaratGuide> load,
+  ) async {
+    try {
+      return await load;
+    } catch (_) {
+      _cache.remove(code)?.ignore();
+      rethrow;
+    }
   }
 
   static Future<ZiyaratGuide> _load(String language, AssetBundle bundle) async {
     // A language the guide is not translated into reads it in English
     // rather than with its prose hidden.
     final code = ziyaratGuideLanguages.contains(language) ? language : 'en';
-    final source =
-        json.decode(await bundle.loadString(ziyaratGuideAssetPath)) as Map;
+    final source = json.decode(
+      await bundle.loadString(ziyaratGuideAssetPath, cache: false),
+    ) as Map;
     return ZiyaratGuide.fromJson(
       source.cast<String, dynamic>(),
       languageCode: code,
@@ -69,7 +86,10 @@ class ZiyaratGuideRepository {
   ) async {
     try {
       final decoded = json.decode(
-        await bundle.loadString(ziyaratGuideTranslationPath(code)),
+        await bundle.loadString(
+          ziyaratGuideTranslationPath(code),
+          cache: false,
+        ),
       );
       if (decoded is! Map) return const {};
       return {

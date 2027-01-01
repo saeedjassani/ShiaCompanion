@@ -178,7 +178,7 @@ class TodayPill extends StatelessWidget {
   }
 }
 
-/// A row that opens a group of zikr ("Ziyarat of Hijaz, Iran & Iraq", an
+/// A row that opens a group of zikr ("Sahifa Sajjadiya", an
 /// Aamaal month): a folder tile, the title in bold, what is inside on a
 /// sub-line, and a chevron. No heart: a group is not something to keep.
 class ZikrGroupRow extends StatelessWidget {

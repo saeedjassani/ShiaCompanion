@@ -23,22 +23,17 @@
 
 ## TODO / follow-ups
 
-- **Ziyarat Guide: on master, admin-only, not shipped.** A home feature
-  listing the places pilgrims visit (regions -> cities -> shrines), each
-  shrine linking its ziyarats in the zikr corpus, with about, burials,
-  tips, directions and tappable shrine plans; the guide's text is in all
-  five languages. Left: the owner's device check, the review items the
-  doc lists, translations of the restored entries' merits and verses, the
-  remaining missing ziyarats (Makkah, Iran, Madinah's graves without
-  uids; Najaf and Kufa done 2026-11-15, Mada'in 11-16, Samarra 11-19,
-  Kazimayn and Karbala 11-22, Baghdad and Madinah 11-23), then
-  ungating it. The checklist is "What's left"
-  under "Status and resume here" in `docs/ZIYARAT_GUIDE.md`; read it
-  before resuming. Start the session with this repo selected (best in
-  the "Shia Companion" cloud environment): without it there is no push
-  and no Flutter. Check push, Flutter and mafatih.duas.co first ("Before
-  a batch" there). Phase 3 is done (batch 19, 2026-11-27); next is item 3's published
-  translations (Urdu from mafatih.duas.co, a set per run).
+- **Ziyarat Guide: open to everyone (2027-01-01), in the next release.** The
+  places pilgrims visit (regions -> cities -> shrines), each shrine linking
+  its ziyarats in the zikr corpus, with about, burials, tips, directions and
+  tappable shrine plans; the guide's text is in all languages but Roman
+  Urdu, which reads it in English. It replaced the Ziyarats list's "Ziyarat
+  of Hijaz, Iran & Iraq" row, removed as hardly used.
+  Left, none of it blocking: the owner's device check, the review items in
+  `docs/ZIYARAT_GUIDE_REVIEW.md`, and verses still without a published translation. The
+  checklist is "What's left" under "Status and resume here" in
+  `docs/ZIYARAT_GUIDE.md`; read it, and "Before a batch" there, before
+  resuming.
 
 - **Aamaal Tracker: built, not tried on a phone yet.** Checklists for the
   special nights, days and months, with a card on Home when one is on, plus

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shia_companion/data/holy_sites.dart';
 import 'package:shia_companion/models/shrine_plan.dart';
 import 'package:shia_companion/models/ziyarat_guide.dart';
+import 'package:shia_companion/services/ziyarat_guide_repository.dart';
 import 'package:shia_companion/utils/geo_utils.dart';
 
 // The rules of docs/ZIYARAT_GUIDE.md that a script can check, over
@@ -173,6 +175,41 @@ void main() {
       }
     }
     expect(problems, isEmpty);
+  });
+
+  test('links every ziyarat of the holy places', () {
+    // The `B` lists (Iran, Iraq, Karbala...) are opened by no menu: an entry
+    // added to them that the guide does not link is found by search alone.
+    final linked = <String>{};
+    void collect(Object? node) {
+      if (node is Map) {
+        if (node['uid'] case final String uid) linked.add(uid);
+        node.values.forEach(collect);
+      } else if (node is List) {
+        node.forEach(collect);
+      } else if (node is String) {
+        for (final link in _linkPattern.allMatches(node)) {
+          linked.add(link.group(2)!.split('?').first);
+        }
+      }
+    }
+
+    collect(guide);
+    String prefix(String uid) => uid.replaceAll(RegExp('[0-9].*'), '');
+    final unlinked = <String>[];
+    void visit(String list) {
+      for (final key in zikrKeys) {
+        if (prefix(key.split('~').first) != list) continue;
+        if (key.contains('~')) {
+          visit(prefix(key.split('~').last));
+        } else if (!linked.contains(key.split('|').last)) {
+          unlinked.add(key);
+        }
+      }
+    }
+
+    visit('B');
+    expect(unlinked, isEmpty);
   });
 
   test('plans: their sites, features and drawings agree', () {
@@ -441,5 +478,25 @@ void main() {
     final gu = ZiyaratGuide.fromJson(fixture, languageCode: 'gu');
     expect(gu.city('najaf')!.name, 'Najaf',
         reason: 'no Gujarati and no script to fall back on: the name stays');
+  });
+
+  test('a load that failed is tried again, not remembered', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    ZiyaratGuideRepository.clearCache();
+    addTearDown(() {
+      ZiyaratGuideRepository.clearCache();
+      messenger.setMockMessageHandler('flutter/assets', null);
+    });
+    messenger.setMockMessageHandler('flutter/assets', (_) async => null);
+    await expectLater(
+        ZiyaratGuideRepository.load(languageCode: 'en'), throwsA(anything));
+
+    final bytes = File(_guidePath).readAsBytesSync();
+    messenger.setMockMessageHandler(
+        'flutter/assets', (_) async => ByteData.sublistView(bytes));
+    final loaded = await ZiyaratGuideRepository.load(languageCode: 'en');
+    expect(loaded.sites, isNotEmpty);
   });
 }
