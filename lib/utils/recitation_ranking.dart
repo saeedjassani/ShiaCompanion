@@ -100,7 +100,6 @@ final List<String> rankedRecitations = [
   'X4', // Ziyarat Rajabiyah
   'X20|X5', // Namaz on Fridays of Rajab
   'X3', // Daily Supplications of Rajab
-  'H17', // Munajat of Amir al-Mu'minin
   'X2', // General Aamal in Rajab
   // All through Shaban.
   'Y3', // Daily Salawat of Shaban

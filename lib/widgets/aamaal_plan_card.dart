@@ -14,6 +14,7 @@ import '../utils/aamaal_labels.dart';
 import '../utils/aamaal_occasions.dart';
 import '../utils/zikr_occasions.dart';
 import 'aamaal_act_row.dart';
+import 'app_toast.dart';
 import 'outline_icon.dart';
 import 'page_chrome.dart';
 
@@ -51,16 +52,35 @@ AamaalAct? aamaalDoneInstead(
 void toggleAamaalAct(String key, AamaalAct act, bool done) {
   unawaited(HapticFeedback.selectionClick());
   unawaited(DailyAamaalStore.instance.setOccasionDone(key, act.id, done));
-  if (done) {
-    unawaited(
-      AnalyticsService.feature(
-        'aamaal_tracker_ticked',
-        label: 'Aamaal Tracker act ticked',
-        parameters: {'occasion': key.split('/')[1]},
-      ),
-    );
-  }
+  if (done) _logTicked(key);
 }
+
+/// Counts [act] after one more prayer, with Undo for a tap too many; once
+/// all are counted, takes the last one back.
+void countAfterPrayer(BuildContext context, String key, AamaalAct act) {
+  final store = DailyAamaalStore.instance;
+  final l10n = context.l10n;
+  unawaited(HapticFeedback.selectionClick());
+  final wasDone = store.state.occasion(key).isDone(act.id);
+  unawaited(store.countAfterPrayer(key, act, wasDone ? -1 : 1));
+  if (wasDone) return;
+  if (store.state.occasion(key).isDone(act.id)) _logTicked(key);
+  final count = store.countAfterPrayers(key, act);
+  showToast(
+    '${aamaalActTitle(act, l10n)} · '
+    '${aamaalCountText(count, act.times!, 0, l10n)}',
+    actionLabel: l10n.commonUndo,
+    onAction: () => unawaited(store.countAfterPrayer(key, act, -1)),
+  );
+}
+
+void _logTicked(String key) => unawaited(
+  AnalyticsService.feature(
+    'aamaal_tracker_ticked',
+    label: 'Aamaal Tracker act ticked',
+    parameters: {'occasion': key.split('/')[1]},
+  ),
+);
 
 /// What [occurrence] is known for, or else its Hijri date, unless its name is
 /// already that date: "Laylat al-Qadr", "18 Dhul Hijjah", null for "1st of

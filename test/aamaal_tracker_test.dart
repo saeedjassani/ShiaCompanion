@@ -257,6 +257,64 @@ void main() {
     });
   });
 
+  group("what goes on from a month's day into its night", () {
+    AamaalPlan month(String id) =>
+        plans.periods.firstWhere((plan) => plan.id == id);
+    List<String> ids(List<AamaalAct> acts) => [for (final act in acts) act.id];
+    int prayersOf(List<AamaalAct> acts) =>
+        acts.singleWhere((act) => act.isAfterEachPrayer).times!;
+
+    test("Rajab's evening keeps the dua after prayers and the istighfar", () {
+      final date = civil(7, 10);
+      final day = aamaalPeriodDay(month('rajab'), date)!;
+      expect(
+        ids(day.actsAt(at(date, 12))),
+        containsAllInOrder([
+          'ya-man-arjuhu',
+          'istighfar-70-morning',
+          'istighfar-70-evening',
+        ]),
+      );
+      expect(ids(day.actsAt(at(date, 21))), [
+        'fast',
+        'tasbih-instead-of-fast',
+        'ya-man-arjuhu',
+        'istighfar-70-evening',
+        'sixty-unit-prayer',
+        'daily-surahs-and-litanies-night',
+      ]);
+      // The month's page lists each once.
+      expect(ids(day.nightActs), [
+        'sixty-unit-prayer',
+        'daily-surahs-and-litanies-night',
+      ]);
+    });
+
+    test('a fast can be ticked until midnight, and not at suhoor', () {
+      final date = civil(8, 6);
+      final day = aamaalPeriodDay(month('shaban'), date)!;
+      expect(ids(day.actsAt(at(date, 21))), [
+        'fast',
+        'daily-surahs-and-litanies-night',
+      ]);
+      final next = DateTime(date.year, date.month, date.day + 1);
+      expect(ids(day.actsAt(at(next, 3))), ['daily-surahs-and-litanies-night']);
+    });
+
+    test("only the month's own prayers are counted", () {
+      final ramazan = month('ramazan');
+      final first = civil(9, 1);
+      final eve = DateTime(first.year, first.month, first.day - 1);
+      expect(prayersOf(aamaalPeriodDay(ramazan, eve)!.actsAt(at(eve, 21))), 2);
+      expect(prayersOf(aamaalPeriodDay(ramazan, first)!.dayActs), 5);
+      final eid = civil(10, 1);
+      final last = DateTime(eid.year, eid.month, eid.day - 1);
+      final lastDay = aamaalPeriodDay(ramazan, last)!;
+      expect(prayersOf(lastDay.dayActs), 3);
+      expect(lastDay.actsAt(at(last, 21)), isEmpty);
+    });
+  });
+
   group('ticks', () {
     final now = DateTime(2027, 2, 25, 21);
 
@@ -424,6 +482,70 @@ void main() {
         marks = store.state.occasion(key);
         expect(marks.isDone('fast'), isFalse);
         expect(marks.isDone('tasbih-instead-of-fast'), isTrue);
+      });
+
+      group('a dua after each prayer', () {
+        final act = aamaalPeriodDay(
+          rajab,
+          civil(7, 10),
+        )!.dayActs.firstWhere((act) => act.id == 'ya-man-arjuhu');
+        (int, bool) shown([AamaalAct? of]) => (
+          store.countAfterPrayers(key, of ?? act),
+          store.state.occasion(key).isDone(act.id),
+        );
+
+        test('is done after the fifth', () async {
+          expect((act.times, act.isCounted), (5, false));
+          for (var i = 1; i <= 4; i++) {
+            await store.countAfterPrayer(key, act, 1);
+            expect(shown(), (i, false));
+          }
+          await store.countAfterPrayer(key, act, 1);
+          expect(shown(), (5, true));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (4, false));
+        });
+
+        test('keeps its count where 4.5.0 does not look', () async {
+          await store.countAfterPrayer(key, act, 1);
+          expect(store.state.occasion(key).countOf(act.id), 0);
+        });
+
+        test('ticked whole by an older build, is unticked in one', () async {
+          await store.setOccasionDone(key, act.id, true);
+          expect(shown(), (5, true));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (0, false));
+        });
+
+        test('unticked by an older build, is ticked in one', () async {
+          for (var i = 0; i < 5; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          await store.setOccasionDone(key, act.id, false);
+          await store.countAfterPrayer(key, act, 1);
+          expect(shown(), (5, true));
+        });
+
+        test('can be finished when the day has fewer prayers', () async {
+          for (var i = 0; i < 3; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          final last = act.withTimes(3);
+          await store.countAfterPrayer(key, last, 1);
+          expect(shown(last), (3, true));
+        });
+
+        test('can be corrected on a later day', () async {
+          for (var i = 0; i < 5; i++) {
+            await store.countAfterPrayer(key, act, 1);
+          }
+          DailyAamaalStore.debugNow = () => at(civil(7, 12), 12);
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (4, false));
+          await store.countAfterPrayer(key, act, -1);
+          expect(shown(), (3, false));
+        });
       });
     });
 

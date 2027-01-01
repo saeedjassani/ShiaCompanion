@@ -59,7 +59,7 @@ void main() {
     await SessionRefreshService.loadItemsFromAssets();
   });
 
-  const rajab = ['X19|X5', 'X4', 'X3', 'H17', 'X2'];
+  const rajab = ['X19|X5', 'X4', 'X3', 'X2'];
   const shaban = ['Y3', 'Y4', 'Y2'];
 
   test(
@@ -135,6 +135,38 @@ void main() {
     expect(_noon(9, 5).take(3), ['Z6', 'AA5', 'AA50|AA3']);
     // The day's short dua is no reason to hide the every-day cards.
     expect(_noon(9, 5), containsAll(['G4', 'E18', 'G6']));
+  });
+
+  test('weekday recitations keep to their civil weekday up to Eid, however '
+      'the Hijri date is moved', () {
+    const ziyarats = ['M3', 'N3', 'O3', 'Q3', 'J3', 'K3', 'L3'];
+    _locate();
+    addTearDown(() {
+      lat = long = null;
+      hijriDate = 0;
+    });
+    for (hijriDate = -2; hijriDate <= 2; hijriDate++) {
+      for (
+        var day = DateTime(2027);
+        day.isBefore(DateTime(2027, 3, 12));
+        day = DateTime(day.year, day.month, day.day + 1)
+      ) {
+        for (final hour in const [3, 12, 21]) {
+          final now = DateTime(day.year, day.month, day.day, hour);
+          final cards = _at(now);
+          final reason = '$now, moved $hijriDate';
+          expect(cards.where(ziyarats.contains), [
+            ziyarats[day.weekday - 1],
+          ], reason: reason);
+          // Until Friday's Maghrib, and never on Saturday.
+          expect(
+            cards.contains('E26'),
+            day.weekday == DateTime.friday && hour != 21,
+            reason: reason,
+          );
+        }
+      }
+    }
   });
 
   test('Ramazan\'s own days and nights', () {

@@ -1175,6 +1175,7 @@
   "aamaalWholeMonth": "تمام ماه",
   "aamaalEachDay": "هر روز",
   "aamaalEachNight": "هر شب",
+  "aamaalAfterEachPrayer": "پس از هر نماز",
   "aamaalAnyTime": "هر زمان در طول ماه",
   "aamaalNotInMonth": "این روز در این ماه نیست.",
   "aamaalFastsKept": "{count, plural, =1{{count} روز روزه در این ماه} other{{count} روز روزه در این ماه}}",
