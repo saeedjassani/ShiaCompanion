@@ -136,12 +136,13 @@ the messages has to keep working for the apps that are out.
 
 ## Shipping it
 
-1. Deploy the server **before** the app or the web reaches anyone:
-   `cd cloudflare/circles && npx wrangler login && npx wrangler deploy`. From
-   then on `web-release.yml` deploys it with each web release.
-2. In Cloudflare, under the Worker's Settings, Domains & Routes, add the custom
-   domain `circles.shiacompanion.app`. The app knows no other address.
-   `curl -i https://circles.shiacompanion.app/x` then answers 426.
+1. Done (2026-12-31): the server is deployed. From now on `web-release.yml`
+   deploys it with each web release; by hand it is
+   `cd cloudflare/circles && npx wrangler login && npx wrangler deploy`.
+2. Done (2026-12-31): its custom domain, `circles.shiacompanion.app`, the only
+   address the app knows, added with `wrangler deploy --domain`. It is not in
+   `wrangler.jsonc`, and a deploy without it keeps it.
+   `curl -i https://circles.shiacompanion.app/x` answers 426.
 3. Deploy the web app with or before the store releases: it is what opens a
    link for anyone without the latest app.
 4. Try it on two phones and a browser: follow a page of verses, pass the turn

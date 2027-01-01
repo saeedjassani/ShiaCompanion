@@ -57,14 +57,15 @@
   new entry; the stores' privacy forms; a try on two phones. After touching
   its rules or what it writes, run the tests in `scripts/firestore_rules`.
 
-- **Quran Circle: built, not deployed.** One person recites and everyone
+- **Quran Circle: server live, app not released.** One person recites and everyone
   else's page follows the verse, from a link; no sign-in; the host can pass the
   turn; open to everyone (owner, 2026-12-31). Read `docs/QURAN_CIRCLE.md`
   first. Its server is a Cloudflare Worker of its own (`cloudflare/circles/`),
-  not Firebase, so that it can never run up a bill (owner, 2026-12-31). Left, in
-  this order: deploy that Worker and give it `circles.shiacompanion.app`, then
-  the web app with or before the store releases (Ramazan is about 8 Feb 2027); a try on two phones and a browser; a What's new entry; the
-  stores' privacy forms. Its name stays Halqa-e-Quran in Urdu and Roman Urdu
+  not Firebase, so that it can never run up a bill (owner, 2026-12-31). It is
+  deployed at `circles.shiacompanion.app` (2026-12-31). Left, in this order: a
+  try on two phones and a browser; the web app with or before the store
+  releases (Ramazan is about 8 Feb 2027); a What's new entry; the stores'
+  privacy forms. Its name stays Halqa-e-Quran in Urdu and Roman Urdu
   (owner, 2026-12-31; not Mehfil or Quran Khaani). After touching the server or
   what the app sends it, run the tests in `cloudflare/circles`.
 

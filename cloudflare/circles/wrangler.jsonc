@@ -1,6 +1,6 @@
 // The server of Quran Circle (docs/QURAN_CIRCLE.md). A Worker of its own, so
 // that nothing here can take the website down. It is reached at
-// circles.shiacompanion.app, a custom domain set in Cloudflare's dashboard.
+// circles.shiacompanion.app, a custom domain kept in Cloudflare, not here.
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "shia-companion-circles",
