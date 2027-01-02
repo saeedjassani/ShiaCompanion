@@ -44,11 +44,11 @@
   devices (tick on one, open the other). Ideas not built: a reminder on
   the night, a What's new entry, a home screen widget.
 
-- **Khatm Together and Quran Circle: in 5.0.0.** A khatm read by a group, a
+- **Gift a Khatm (once Khatm Together) and Quran Circle: in 5.0.0.** A khatm read by a group, a
   juz each, and a recitation everyone's page follows; both from a link, no
   sign-in. The rules, `pruneSharedKhatms` and the circles Worker are live and
   the owner has tried both (2027-01-01); the stores' privacy forms already
-  cover them. Khatm Together is in All features only, not on the Quran screen,
+  cover them. Gift a Khatm is in All features only, not on the Quran screen,
   and is plain "Khatm-e-Quran" in Urdu and Roman Urdu (owner, 2027-01-01).
   The web app goes out with or before the store releases, as their links open
   it. Read `docs/SHARED_KHATM.md` and `docs/QURAN_CIRCLE.md` first. After

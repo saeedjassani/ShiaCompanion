@@ -249,7 +249,7 @@ Top to bottom, each section hidden when it has nothing to show:
    text size, up to eight on a wide screen. A tap ticks or unticks. More than
    ten end in a "3 more" cell. The same ⋯ hides it for today or for good.
 5. **Continue** — up to 5 cards, newest first: the Khatm read last, the juz
-   taken in a shared khatm and read last (Khatm Together; opens it over the
+   taken in a shared khatm and read last (Gift a Khatm; opens it over the
    khatm's page) and a surah left part-way outside either
    (`RecitationTrackerManager`, a card each), dua bookmark (`ZikrBookmarksManager`), library chapter
    (`LibraryProgressStore`). Under Today. On a phone a sideways strip of
@@ -308,7 +308,7 @@ had it turned into a Khatm of that name, once, with a note whose Undo
 shows only until something is read in it (after that it would take that
 reading with it);
 under the Khatm cards, a card with a **Quran Circle** row (what it is, or the
-circle opened last and its verse); Khatm Together is in All features only;
+circle opened last and its verse); Gift a Khatm is in All features only;
 **Go to a verse** button (opens the
 two-step picker: surah list with quick picks → verse number grid in
 groups of 50); Surahs / Juz / Collections as a segmented switcher; surah
@@ -639,12 +639,12 @@ the iPhone takbir.
   progress shows its bar and Stop; the rest a remove button), the older
   recordings card, and "Remove all downloads" in danger text.
 
-### Khatm Together
+### Gift a Khatm
 A khatm several people read, a juz each, from a link sent to the group; how
 it works is in `docs/SHARED_KHATM.md`. No scores and no ranking of readers.
 
 - **List:** a card of the khatms started or opened here (name, "12 of 30 juz
-  read · Your juz: 7, 12", a thin bar), then **Start a Khatm Together**. Empty,
+  read · Your juz: 7, 12", a thin bar), then **Start a Khatm**. Empty,
   one card says what it is.
 - **A khatm:** its name as the large title, Share and ⋯ top-right (Edit and
   **Delete for everyone** for whoever started it, **Remove from my list** for

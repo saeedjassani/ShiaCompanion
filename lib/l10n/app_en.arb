@@ -2235,9 +2235,9 @@
   "@whatsNew149QuranCircle": {
     "description": "Release note (build 149): Quran Circle (quranCircleTitle), on the Quran screen and in All features."
   },
-  "whatsNew149SharedKhatm": "Khatm Together: share a Khatm with family or friends by link. Each person takes a juz, and everyone sees what has been read. Find it in All features.",
+  "whatsNew149SharedKhatm": "Gift a Khatm: read a Khatm with family or friends by link, and gift it to someone. Each person takes a juz, and everyone sees what has been read. Find it in All features.",
   "@whatsNew149SharedKhatm": {
-    "description": "Release note (build 149): Khatm Together (sharedKhatmTitle), found in All features (homeAllFeatures)."
+    "description": "Release note (build 149): Gift a Khatm (sharedKhatmTitle), found in All features (homeAllFeatures)."
   },
   "whatsNew149RomanUrdu": "Shia Companion is now in Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz in Urdu written in English letters. Choose it in Settings › App language.",
   "@whatsNew149RomanUrdu": {
@@ -6188,21 +6188,21 @@
   "@prayerGuidePostureSitting": {
     "description": "Read by screen readers for a photo."
   },
-  "sharedKhatmTitle": "Khatm Together",
+  "sharedKhatmTitle": "Gift a Khatm",
   "@sharedKhatmTitle": {
-    "description": "Name of the feature: a khatm (full reading of the Quran) several people read together, each taking a juz. Title of its page and its tile in All features."
+    "description": "Name of the feature: a khatm (full reading of the Quran) several people read, each taking a juz, usually to gift it (its reward) to someone who has died or to the Masumeen. Title of its page and its tile in All features."
   },
-  "sharedKhatmIntro": "Read the whole Quran with family or friends, each person taking a juz.",
+  "sharedKhatmIntro": "Read a Khatm with family or friends, each person taking a juz, and gift it to someone.",
   "@sharedKhatmIntro": {
     "description": "Line under sharedKhatmTitle, saying what it is."
   },
-  "sharedKhatmStart": "Start a Khatm Together",
+  "sharedKhatmStart": "Start a Khatm",
   "@sharedKhatmStart": {
     "description": "Button that opens the form for starting a shared Khatm."
   },
-  "sharedKhatmEmptyBody": "Gift it to someone who has passed away, or read it together in Ramazan. Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
+  "sharedKhatmEmptyBody": "Gift it to someone who has passed away, or to the Masumeen (a.s.). Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
   "@sharedKhatmEmptyBody": {
-    "description": "Shown on the Khatm Together page before the reader has started or opened one, over the sharedKhatmStart button."
+    "description": "Shown on the Gift a Khatm page before the reader has started or opened one, over the sharedKhatmStart button."
   },
   "sharedKhatmProgress": "{done} of {total} juz read",
   "@sharedKhatmProgress": {
@@ -6253,9 +6253,9 @@
   "@sharedKhatmTapToTake": {
     "description": "Hint beside sharedKhatmAllJuz, while some juz are open."
   },
-  "sharedKhatmDedicated": "For the soul of {name}",
+  "sharedKhatmDedicated": "Gifted to {name}",
   "@sharedKhatmDedicated": {
-    "description": "Under the name of a Khatm read for the reward to reach someone who has died. {name} is a person's name.",
+    "description": "Under the name of a Khatm and in the message with its link: whom it is gifted to, someone who has died or one of the Masumeen. {name} is a person's name.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -6303,13 +6303,13 @@
       }
     }
   },
-  "sharedKhatmNameHint": "e.g. Family Khatm, Ramazan",
+  "sharedKhatmNameHint": "e.g. Family Khatm",
   "@sharedKhatmNameHint": {
     "description": "Example in the name field of the form for a shared Khatm."
   },
-  "sharedKhatmDedicationLabel": "For the soul of (optional)",
+  "sharedKhatmDedicationLabel": "Gift to (optional)",
   "@sharedKhatmDedicationLabel": {
-    "description": "Label of an optional field: the name of someone who has died, whom the Khatm is for (sharedKhatmDedicated shows it)."
+    "description": "Label of an optional field: whom the Khatm is gifted to, someone who has died or one of the Masumeen (sharedKhatmDedicated shows it)."
   },
   "sharedKhatmDateLabel": "Finish by",
   "@sharedKhatmDateLabel": {

@@ -3,7 +3,7 @@
 One person recites the Quran, and everyone else's page follows the verse: in a
 living room, at a center, or over a call. One person starts it and sends its
 link; whoever opens the link, in the app or in a browser, is following at once.
-Nobody signs in. (Khatm Together, `docs/SHARED_KHATM.md`, is the other one:
+Nobody signs in. (Gift a Khatm, `docs/SHARED_KHATM.md`, is the other one:
 there each person reads a juz of their own, in their own time.)
 
 Decided with the owner (2026-12-31): the host can pass the turn to someone else

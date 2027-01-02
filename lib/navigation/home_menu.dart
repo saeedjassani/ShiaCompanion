@@ -354,7 +354,8 @@ final HomeMenuItem playlistsMenuItem = HomeMenuItem(
   pageBuilder: () => const PlaylistsPage(),
 );
 
-/// Khatms read by several people, a juz each (docs/SHARED_KHATM.md).
+/// Gift a Khatm: khatms read by several people, a juz each
+/// (docs/SHARED_KHATM.md). Its label is the name it was built under.
 final HomeMenuItem sharedKhatmMenuItem = HomeMenuItem(
   label: 'Khatm Together',
   analyticsId: 'shared_khatm',
