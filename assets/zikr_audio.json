@@ -3048,5 +3048,40 @@
       "label": "Tasbih al-Arba'a (x1)",
       "reciter": "Hussein Ghareeb"
     }
+  ],
+  "I74": [
+    {
+      "file": "i74_hirz-fatimah_unknown_96k.mp3",
+      "label": "Hirz of Lady Fatimah (s.a.)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I76": [
+    {
+      "file": "i76_hirz-sadiq_abdul-ghani-mubarak_96k.mp3",
+      "label": "Hirz of Imam Jafar al-Sadiq (a.s.)",
+      "reciter": "Sayyid Abdul Ghani Mubarak"
+    }
+  ],
+  "I80": [
+    {
+      "file": "i80_hirz-jawad_unknown_96k.mp3",
+      "label": "Hirz of Imam al-Jawad (a.s.)",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "I81": [
+    {
+      "file": "i81_hirz-naqi_unknown-duas-org_96k.mp3",
+      "label": "Hirz of Imam Ali al-Naqi (a.s.)",
+      "reciter": "Unknown (duas.org)"
+    }
+  ],
+  "I82": [
+    {
+      "file": "i82_hirz-askari_unknown_96k.mp3",
+      "label": "Hirz of Imam Hasan al-Askari (a.s.)",
+      "reciter": "Unknown (duas.org)"
+    }
   ]
 }
