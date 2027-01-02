@@ -77,8 +77,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Give the Khatm a name'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).first, 'Family Khatm');
-    await tester.enterText(find.byType(TextField).last, 'Nana');
+    await tester.enterText(find.byType(TextField).first, 'Nana');
+    await tester.enterText(find.byType(TextField).last, 'Family Khatm');
     await tester.tap(find.text('Start Khatm'));
     await tester.pumpAndSettle();
 

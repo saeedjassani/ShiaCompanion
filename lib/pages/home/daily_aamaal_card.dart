@@ -11,6 +11,7 @@ import '../../theme/shia_colors.dart';
 import '../../utils/aamaal_labels.dart';
 import '../../widgets/aamaal_tick.dart';
 import '../../widgets/outline_icon.dart';
+import 'hide_from_home_button.dart';
 import 'home_section.dart';
 
 /// The day's checklist on Home, under Today: every line a circle to tap,
@@ -55,7 +56,9 @@ class _DailyAamaalCardState extends State<DailyAamaalCard> {
       ]),
       builder: (context, _) {
         final store = DailyAamaalStore.instance;
-        if (!store.state.isStarted || !store.showsOnHome) {
+        if (!store.state.isStarted ||
+            !store.showsOnHome ||
+            store.isListClosedForToday) {
           return const SizedBox.shrink();
         }
         final day = store.today;
@@ -101,7 +104,24 @@ class _Checklist extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Header(progress: progress, onOpen: onOpen),
+          Row(
+            children: [
+              Expanded(
+                child: _Header(progress: progress, onOpen: onOpen),
+              ),
+              HideFromHomeButton(
+                cardTitle: context.l10n.dailyAamaalTitle,
+                onHideForToday: () async {
+                  await store.setListClosedForToday(true);
+                  return () => unawaited(store.setListClosedForToday(false));
+                },
+                onHide: () async {
+                  await store.setShownOnHome(false);
+                  return () => unawaited(store.setShownOnHome(true));
+                },
+              ),
+            ],
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
             child: LayoutBuilder(
@@ -164,7 +184,7 @@ class _Header extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 12, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 6),
               child: Row(
                 children: [
                   Expanded(

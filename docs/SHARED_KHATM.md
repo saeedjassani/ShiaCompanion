@@ -6,6 +6,9 @@ and sends its link to the group. Whoever opens the link, in the app or in a
 browser, takes a juz, reads it in the app's own reader and ticks it. Nobody
 signs in.
 
+Most are read for a marhum (owner, 2027-01-01), so the form asks whom it is
+for first. That stays optional: families also read one together in Ramazan.
+
 Decided with the owner (2026-12-27): one person may take several juz but a
 juz is not split; everyone with the link sees the names; open to everyone from
 the start, not admin-only.

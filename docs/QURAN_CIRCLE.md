@@ -34,6 +34,21 @@ that of whoever has the turn. It never sends a key to anyone. A new phone or
 cleared data loses the key: that circle can then only be followed, and
 starting another takes a few seconds.
 
+## Passing the turn
+
+Whoever has the turn sees **Pass the turn** in words at the end of the
+reader's top bar: behind the people icon alone, testers did not find it
+(owner, 2027-01-01). It asks "Who recites next?" and offers the person after
+them in one tap, then everyone else.
+
+- **The order** is by name, and round again, worked out on each phone from who
+  is here; the server keeps none. So passing to the one offered each time gives
+  everyone with a name a turn.
+- **Guests can be given the turn.** They are "Guest 1", "Guest 2", by their
+  ids, so the number is the same on every phone; a guest sees their own in the
+  people sheet. It can change as guests come and go. They are offered after
+  those with names, as most only follow.
+
 ## Following and reciting
 
 - The reciter taps **Next verse**, taps any verse, or only scrolls: once the

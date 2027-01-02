@@ -272,7 +272,9 @@ void main() {
     await _settle(tester);
     expect(find.text('Host · Reciting'), findsOneWidget);
     expect(find.text('1 guest'), findsOneWidget);
-    await tester.tap(find.text('Give the turn'));
+    await tester.tap(find.text('Pass the turn').last);
+    await _settle(tester);
+    await tester.tap(find.text('Pass the turn to Zahra'));
     await _settle(tester);
     expect(_server.circles[mine.id]!.reciter, 'z');
     expect(find.text('Zahra is reciting'), findsWidgets);
@@ -288,12 +290,50 @@ void main() {
     await _close(tester);
   });
 
+  testWidgets('whoever recites passes the turn from the top bar, to a guest '
+      'too', (tester) async {
+    final mine = await _startMine();
+    await _pump(tester, QuranCirclePage(circleId: mine.id));
+    await tester.tap(find.text('Pass the turn'));
+    await _settle(tester);
+    expect(find.text('Who recites next?'), findsOneWidget);
+    expect(find.textContaining('No one else is here yet'), findsOneWidget);
+
+    // Someone opens the link while the sheet is up.
+    _server.setPerson(mine.id, 'g', '');
+    await _settle(tester);
+    await tester.tap(find.text('Pass the turn to Guest 1'));
+    await _settle(tester);
+    expect(_server.circles[mine.id]!.reciter, 'g');
+    expect(_server.circles[mine.id]!.isReciting, isTrue);
+    // No longer this reader's to pass.
+    expect(find.text('Pass the turn'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await _close(tester);
+  });
+
+  testWidgets('the turn can go to someone other than the next', (tester) async {
+    final mine = await _startMine();
+    await _pump(tester, QuranCirclePage(circleId: mine.id));
+    _server
+      ..setPerson(mine.id, 'b', 'Baqir')
+      ..setPerson(mine.id, 'z', 'Zahra');
+    await _settle(tester);
+    await tester.tap(find.text('Pass the turn'));
+    await _settle(tester);
+    expect(find.text('Pass the turn to Baqir'), findsOneWidget);
+    await tester.tap(find.text('Zahra'));
+    await _settle(tester);
+    expect(_server.circles[mine.id]!.reciterName, 'Zahra');
+    await _close(tester);
+  });
+
   testWidgets('a follower adds a name', (tester) async {
     _putCircle();
     await _pump(tester, const QuranCirclePage(circleId: 'c'));
     await tester.tap(find.bySemanticsLabel(RegExp('^People in the circle')));
     await _settle(tester);
-    expect(find.text('Give the turn'), findsNothing);
+    expect(find.text('Pass the turn'), findsNothing);
     await tester.tap(find.text('Add your name'));
     await _settle(tester);
     await tester.enterText(find.byType(TextField), 'Zahra');
@@ -344,6 +384,13 @@ void main() {
       _server.setPerson(mine.id, 'g', '');
       final bar = tester.widget<QuranCircleBar>(find.byType(QuranCircleBar));
       bar.onPeople();
+      await _settle(tester);
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.byType(QuranCircleBar))).pop();
+      await _settle(tester);
+      tester
+          .widget<QuranCirclePassButton>(find.byType(QuranCirclePassButton))
+          .onPressed();
       await _settle(tester);
       expect(tester.takeException(), isNull);
       await _close(tester);

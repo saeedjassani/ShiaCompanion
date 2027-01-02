@@ -14,9 +14,8 @@ import '../../utils/aamaal_labels.dart';
 import '../../utils/aamaal_occasions.dart';
 import '../../widgets/aamaal_act_row.dart';
 import '../../widgets/aamaal_plan_card.dart';
-import '../../widgets/app_toast.dart';
-import '../../widgets/outline_icon.dart';
 import '../../widgets/page_chrome.dart';
+import 'hide_from_home_button.dart';
 import 'home_section.dart';
 
 /// Tonight's or today's aamaal on Home, when it is a special one; otherwise
@@ -52,7 +51,6 @@ typedef _Shown = ({
   bool? isNight,
   List<AamaalAct> acts,
   String key,
-  String closeKey,
 });
 
 class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
@@ -88,7 +86,6 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
       isNight: occurrence.isNight,
       acts: occurrence.plan.acts,
       key: occurrence.key,
-      closeKey: occurrence.key,
     );
     for (final occurrence in occasions) {
       final hasFast = occurrence.plan.acts.any(
@@ -100,27 +97,20 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
     }
     for (final day in currentAamaalPeriods(plans, now)) {
       final acts = day.actsAt(now);
-      if (acts.isEmpty || store.isClosedOnHome(day.monthKey)) continue;
+      if (acts.isEmpty ||
+          store.isClosedOnHome(day.key) ||
+          store.isClosedOnHome(day.monthKey)) {
+        continue;
+      }
       return (
         name: day.plan.name,
         note: null,
         isNight: null,
         acts: acts,
         key: day.key,
-        closeKey: day.monthKey,
       );
     }
     return occasions.isEmpty ? null : ofOccasion(occasions.first);
-  }
-
-  void _close(_Shown shown) {
-    final store = DailyAamaalStore.instance;
-    unawaited(store.setClosedOnHome(shown.closeKey, true));
-    showToast(
-      context.l10n.aamaalHiddenFromHome,
-      actionLabel: context.l10n.commonUndo,
-      onAction: () => store.setClosedOnHome(shown.closeKey, false),
-    );
   }
 
   @override
@@ -138,11 +128,7 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
         if (shown == null) return const SizedBox.shrink();
         return Padding(
           padding: EdgeInsets.only(top: widget.topSpacing),
-          child: _Card(
-            shown: shown,
-            onOpen: widget.onOpen,
-            onClose: () => _close(shown),
-          ),
+          child: _Card(shown: shown, onOpen: widget.onOpen),
         );
       },
     );
@@ -150,15 +136,23 @@ class _AamaalTrackerCardState extends State<AamaalTrackerCard> {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({
-    required this.shown,
-    required this.onOpen,
-    required this.onClose,
-  });
+  const _Card({required this.shown, required this.onOpen});
 
   final _Shown shown;
   final VoidCallback onOpen;
-  final VoidCallback onClose;
+
+  /// Returns what undoes it.
+  Future<VoidCallback> _hideForToday() async {
+    final store = DailyAamaalStore.instance;
+    final closed = await store.closeTrackerForNow();
+    return () => unawaited(store.setClosedOnHome(closed, false));
+  }
+
+  Future<VoidCallback> _hide() async {
+    final store = DailyAamaalStore.instance;
+    await store.setTrackerShownOnHome(false);
+    return () => unawaited(store.setTrackerShownOnHome(true));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -235,14 +229,10 @@ class _Card extends StatelessWidget {
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: l10n.aamaalHideFromHome,
-                onPressed: onClose,
-                icon: OutlineIcon(
-                  OutlineGlyph.close,
-                  size: 18,
-                  color: colors.textMuted,
-                ),
+              HideFromHomeButton(
+                cardTitle: shown.name,
+                onHideForToday: _hideForToday,
+                onHide: _hide,
               ),
             ],
           ),

@@ -16,6 +16,7 @@ import '../utils/aamaal_labels.dart';
 import '../utils/lunar_date_matcher.dart';
 import '../utils/zikr_occasions.dart';
 import '../utils/zikr_reminder_labels.dart';
+import '../widgets/aamaal_widgets.dart';
 import '../widgets/app_toast.dart';
 import '../widgets/choice_sheet.dart';
 import '../widgets/outline_icon.dart';
@@ -158,13 +159,7 @@ class _DailyAamaalEditPageState extends State<DailyAamaalEditPage> {
               sliver: SliverToBoxAdapter(
                 child: CardList(
                   children: [
-                    CardSwitchRow(
-                      label: l10n.aamaalShowOnHome,
-                      value: _store.showsOnHome,
-                      onChanged: (value) =>
-                          unawaited(_store.setShownOnHome(value)),
-                      last: true,
-                    ),
+                    DailyAamaalHomeSwitch(label: l10n.aamaalShowOnHome),
                   ],
                 ),
               ),

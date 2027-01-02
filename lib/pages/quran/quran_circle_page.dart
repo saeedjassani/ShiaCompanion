@@ -84,6 +84,7 @@ class _QuranCirclePageState extends State<QuranCirclePage>
         onPlace: _handlePlaceTap,
         onStep: _step,
       ),
+      topAction: QuranCirclePassButton(session: _session, onPressed: _openPass),
     );
   }
 
@@ -186,9 +187,13 @@ class _QuranCirclePageState extends State<QuranCirclePage>
         session: _session,
         inviting: widget.justStarted,
         onGoTo: _handlePlaceTap,
+        onPass: _openPass,
       ),
     );
   }
+
+  void _openPass() =>
+      unawaited(showPassQuranCircleTurn(context, session: _session));
 
   /// Back, for whoever is reciting: everyone's page stops with theirs, so it
   /// asks first.

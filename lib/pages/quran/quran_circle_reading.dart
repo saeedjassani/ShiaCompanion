@@ -10,6 +10,7 @@ class QuranCircleReading {
     required this.session,
     required this.returnToVerse,
     required this.buildBar,
+    required this.topAction,
   });
 
   final QuranCircleSession session;
@@ -20,4 +21,7 @@ class QuranCircleReading {
   /// The circle's bar; [onText] opens the reader's Text & reading sheet.
   final Widget Function(BuildContext context, {required VoidCallback onText})
   buildBar;
+
+  /// The circle's own action, at the end of the reader's top bar.
+  final Widget topAction;
 }

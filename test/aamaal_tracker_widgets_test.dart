@@ -20,10 +20,10 @@ import 'package:shia_companion/theme/app_theme.dart';
 import 'package:shia_companion/utils/aamaal_occasions.dart';
 import 'package:shia_companion/utils/hijri_date.dart';
 import 'package:shia_companion/utils/shared_preferences.dart';
+import 'package:shia_companion/widgets/page_chrome.dart';
 import 'package:shia_companion/widgets/aamaal_act_row.dart';
 import 'package:shia_companion/widgets/aamaal_tick.dart';
 
-import 'helpers/finders.dart';
 import 'ui/firebase_test_doubles.dart';
 
 /// Dates are Umm al-Qura's: the eve of 19 Ramazan 1448, and a plain day.
@@ -158,16 +158,78 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('closing the card is undone from its toast', (tester) async {
-    await show(tester, home(), now: _qadr);
-    await tester.tap(findTooltip('Hide from Home'));
+  Future<void> choose(WidgetTester tester, String label) async {
+    await tester.tap(find.byType(MoreButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text(label));
     await tester.pump(const Duration(milliseconds: 800));
-    // The next thing that is on takes its place: Ramazan itself.
-    expect(find.text('19th Night of Ramazan'), findsNothing);
-    expect(find.text('Ramazan'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 800));
+  }
+
+  testWidgets('hiding the card for today leaves nothing in its place, and is '
+      'undone from its toast', (tester) async {
+    await show(tester, home(), now: _qadr);
+    await choose(tester, 'Hide for today');
+    // Not even Ramazan's own list.
+    expect(find.byType(AamaalActRow), findsNothing);
     await tester.tap(find.text('Undo'));
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.text('19th Night of Ramazan'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('hidden for today, a card is back the next day', (tester) async {
+    await show(tester, home(), now: _rajab);
+    await choose(tester, 'Hide for today');
+    expect(find.byType(AamaalActRow), findsNothing);
+    await close(tester);
+    await show(tester, home(), now: _rajab.add(const Duration(days: 1)));
+    expect(find.byType(AamaalActRow), findsWidgets);
+    await close(tester);
+  });
+
+  Switch homeSwitch(WidgetTester tester) =>
+      tester.widget<Switch>(find.byType(Switch).first);
+
+  testWidgets('the switch is off while the card is hidden, and one tap '
+      'brings it back', (tester) async {
+    DailyAamaalStore.debugNow = () => _rajab;
+    await store.closeTrackerForNow();
+    await show(tester, const AamaalTrackerPage(), now: _rajab);
+    expect(homeSwitch(tester).value, isFalse);
+    expect(
+      find.text('Hidden for now. Turn on to show it again.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byType(Switch).first);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(homeSwitch(tester).value, isTrue);
+    await close(tester);
+    await show(tester, home(), now: _rajab);
+    expect(find.byType(AamaalActRow), findsWidgets);
+    await close(tester);
+  });
+
+  testWidgets('a month closed in 4.5 stays closed, and the switch says so', (
+    tester,
+  ) async {
+    await store.setClosedOnHome(['1448/rajab'], true);
+    await show(tester, home(), now: _rajab);
+    expect(find.byType(AamaalActRow), findsNothing);
+    await close(tester);
+    await show(tester, const AamaalTrackerPage(), now: _rajab);
+    expect(homeSwitch(tester).value, isFalse);
+    await close(tester);
+  });
+
+  testWidgets('hidden for good from the card, only the switch brings it back', (
+    tester,
+  ) async {
+    await show(tester, home(), now: _qadr);
+    await choose(tester, 'Hide from Home');
+    expect(find.byType(AamaalActRow), findsNothing);
+    expect(store.showsTrackerOnHome, isFalse);
     await close(tester);
   });
 

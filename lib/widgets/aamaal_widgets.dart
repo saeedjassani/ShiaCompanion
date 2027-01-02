@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/hijri_l10n.dart';
 import '../l10n/l10n.dart';
+import '../services/daily_aamaal_store.dart';
 import '../theme/shia_colors.dart';
 import '../utils/aamaal_labels.dart';
 import 'aamaal_tick.dart';
@@ -270,6 +273,33 @@ class AamaalNoteAction extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Whether the reader's daily list shows on Home; its line in a card, the
+/// last one. Called [label], or by the list's own name.
+class DailyAamaalHomeSwitch extends StatelessWidget {
+  const DailyAamaalHomeSwitch({super.key, this.label});
+
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final store = DailyAamaalStore.instance;
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) {
+        final isClosed = store.isListClosedForToday;
+        return CardSwitchRow(
+          label: label ?? l10n.dailyAamaalTitle,
+          hint: store.showsOnHome && isClosed ? l10n.aamaalHiddenForNow : null,
+          value: store.showsOnHome && !isClosed,
+          onChanged: (value) => unawaited(store.setShownOnHome(value)),
+          last: true,
+        );
+      },
     );
   }
 }

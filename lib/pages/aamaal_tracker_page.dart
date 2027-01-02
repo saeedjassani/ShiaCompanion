@@ -81,6 +81,7 @@ class _AamaalTrackerPageState extends State<AamaalTrackerPage> {
           now,
           days: 10,
         ).take(3).toList();
+        final isClosedForNow = _store.isTrackerClosedForNow;
         final list = _store.state.isStarted
             ? _store.state.progressOn(_store.today, current: true)
             : null;
@@ -191,18 +192,30 @@ class _AamaalTrackerPageState extends State<AamaalTrackerPage> {
                     glyph: OutlineGlyph.calendar,
                     title: l10n.menuQazaTracker,
                     subtitle: l10n.qazaSubtitle,
+                    last: true,
                     onTap: () => unawaited(
                       pushPageRoute(context, const QazaTrackerPage()),
                     ),
                   ),
+                ],
+              ),
+            ]),
+            section([
+              GroupLabel(l10n.aamaalShowOnHome),
+              const SizedBox(height: 8),
+              CardList(
+                children: [
                   CardSwitchRow(
-                    label: l10n.aamaalShowOnHome,
-                    hint: l10n.aamaalShowOnHomeHint,
-                    value: _store.showsTrackerOnHome,
+                    label: l10n.aamaalTrackerSubtitle,
+                    hint: _store.showsTrackerOnHome && isClosedForNow
+                        ? l10n.aamaalHiddenForNow
+                        : l10n.aamaalShowOnHomeHint,
+                    value: _store.showsTrackerOnHome && !isClosedForNow,
                     onChanged: (value) =>
                         unawaited(_store.setTrackerShownOnHome(value)),
-                    last: true,
+                    last: list == null,
                   ),
+                  if (list != null) const DailyAamaalHomeSwitch(),
                 ],
               ),
             ]),
@@ -314,6 +327,7 @@ class _LinkRow extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
     this.first = false,
+    this.last = false,
   });
 
   final OutlineGlyph glyph;
@@ -321,12 +335,14 @@ class _LinkRow extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
   final bool first;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
     final colors = ShiaColors.of(context);
     return CardListRow(
       first: first,
+      last: last,
       leading: OutlineIcon(glyph, size: 22, color: colors.accent),
       title: Text(title),
       subtitle: Text(subtitle),

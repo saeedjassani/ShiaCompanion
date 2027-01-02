@@ -4012,7 +4012,19 @@
   },
   "aamaalHideFromHome": "Hide from Home",
   "@aamaalHideFromHome": {
-    "description": "Close button of the aamaal card on Home. Hides it for this night, day or month only."
+    "description": "In the menu of an aamaal card on Home: turns the card off until it is turned on again in Aamaal Tracker."
+  },
+  "aamaalHideForToday": "Hide for today",
+  "@aamaalHideForToday": {
+    "description": "In the menu of an aamaal card on Home, over aamaalHideFromHome: hides the card until tomorrow."
+  },
+  "aamaalHiddenForToday": "Hidden for today. It is still in Aamaal Tracker.",
+  "@aamaalHiddenForToday": {
+    "description": "Toast after aamaalHideForToday, with Undo. Aamaal Tracker is aamaalTrackerTitle."
+  },
+  "aamaalHiddenForNow": "Hidden for now. Turn on to show it again.",
+  "@aamaalHiddenForNow": {
+    "description": "Under a switch in the aamaalShowOnHome group that is off because the reader hid the card for today."
   },
   "aamaalHiddenFromHome": "Hidden from Home. It is still in Aamaal Tracker.",
   "@aamaalHiddenFromHome": {
@@ -6188,7 +6200,7 @@
   "@sharedKhatmStart": {
     "description": "Button that opens the form for starting a shared Khatm."
   },
-  "sharedKhatmEmptyBody": "Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
+  "sharedKhatmEmptyBody": "Gift it to someone who has passed away, or read it together in Ramazan. Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
   "@sharedKhatmEmptyBody": {
     "description": "Shown on the Khatm Together page before the reader has started or opened one, over the sharedKhatmStart button."
   },
@@ -6635,10 +6647,6 @@
       }
     }
   },
-  "quranCircleGuestsHint": "They need to add a name before they can be given the turn.",
-  "@quranCircleGuestsHint": {
-    "description": "Under quranCircleGuests, for whoever can pass the turn to recite."
-  },
   "quranCircleYou": "You",
   "@quranCircleYou": {
     "description": "The reader's own row in the list of people, when they gave no name."
@@ -6669,19 +6677,42 @@
   "@quranCircleChangeName": {
     "description": "In place of quranCircleAddName once a name is given."
   },
-  "quranCircleGiveTurn": "Give the turn",
+  "quranCircleGiveTurn": "Pass the turn",
   "@quranCircleGiveTurn": {
-    "description": "Button beside a person in the list: they recite next. Short."
+    "description": "Button for whoever is reciting, in the top bar and in the list of people: someone else recites next. Short."
   },
-  "quranCircleGiveTurnTo": "Give the turn to {name}",
+  "quranCircleGiveTurnTo": "Pass the turn to {name}",
   "@quranCircleGiveTurnTo": {
-    "description": "quranCircleGiveTurn as a screen reader reads it out.",
+    "description": "Button in the quranCirclePassTitle sheet that lets this person recite next.",
     "placeholders": {
       "name": {
         "type": "String",
         "example": "Ahmed"
       }
     }
+  },
+  "quranCirclePassTitle": "Who recites next?",
+  "@quranCirclePassTitle": {
+    "description": "Title of the sheet where whoever is reciting picks who recites next."
+  },
+  "quranCircleGuestNumber": "Guest {number}",
+  "@quranCircleGuestNumber": {
+    "description": "Someone in the circle who gave no name, told apart by a number.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "2"
+      }
+    }
+  },
+  "quranCircleSomeoneElse": "Or someone else",
+  "@quranCircleSomeoneElse": {
+    "description": "In the quranCirclePassTitle sheet, under a button that passes the turn to the next person and over the list of the other people."
+  },
+  "quranCircleNobodyElse": "No one else is here yet. Share the link to invite someone.",
+  "@quranCircleNobodyElse": {
+    "description": "In the quranCirclePassTitle sheet when the reader is alone in the circle, over the button that shares its link."
   },
   "quranCircleTakeTurn": "Take the turn back",
   "@quranCircleTakeTurn": {

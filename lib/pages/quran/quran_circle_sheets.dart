@@ -224,20 +224,183 @@ class _CircleFormState extends State<_CircleForm> {
 
 /// Who is in the circle, the link to invite others, and what the reader can
 /// do in it: add a name, pass the turn, stop. [inviting] when it has just
-/// been started. [onGoTo] asks the reciter for another verse.
+/// been started. [onGoTo] asks the reciter for another verse, and [onPass]
+/// who recites next.
 Future<void> showQuranCirclePeople(
   BuildContext context, {
   required QuranCircleSession session,
   required VoidCallback onGoTo,
+  required VoidCallback onPass,
   bool inviting = false,
 }) {
   return showRevampSheet<void>(
     context,
     title: session.circle?.name ?? context.l10n.quranCircleTitle,
     closeLabel: context.l10n.commonClose,
-    builder: (_) =>
-        _PeopleSheet(session: session, inviting: inviting, onGoTo: onGoTo),
+    builder: (_) => _PeopleSheet(
+      session: session,
+      inviting: inviting,
+      onGoTo: onGoTo,
+      onPass: onPass,
+    ),
   );
+}
+
+/// What [person] goes by in the circle: their name, or "Guest 2".
+String _personLabel(
+  QuranCircleSession session,
+  String person,
+  AppLocalizations l10n,
+) {
+  final guest = session.guestNumber(person);
+  return guest == null
+      ? session.people[person] ?? ''
+      : l10n.quranCircleGuestNumber(guest);
+}
+
+/// [_personLabel], with "(you)" for the reader.
+String _personTitle(
+  QuranCircleSession session,
+  String person,
+  AppLocalizations l10n,
+) {
+  final label = _personLabel(session, person, l10n);
+  return person == session.me ? l10n.quranCircleYouNamed(label) : label;
+}
+
+/// Asks who recites next, and passes them the turn: whoever comes after the
+/// reciter in one tap, or anyone else here.
+Future<void> showPassQuranCircleTurn(
+  BuildContext context, {
+  required QuranCircleSession session,
+}) {
+  return showRevampSheet<void>(
+    context,
+    title: context.l10n.quranCirclePassTitle,
+    closeLabel: context.l10n.commonCancel,
+    builder: (_) => _PassSheet(session: session),
+  );
+}
+
+class _PassSheet extends StatefulWidget {
+  const _PassSheet({required this.session});
+
+  final QuranCircleSession session;
+
+  @override
+  State<_PassSheet> createState() => _PassSheetState();
+}
+
+class _PassSheetState extends State<_PassSheet> {
+  QuranCircleSession get _session => widget.session;
+
+  /// The first one offered, kept while the sheet is open: someone arriving
+  /// must not change whose button it is under the reader's finger.
+  String? _next;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.holdPeople();
+  }
+
+  @override
+  void dispose() {
+    _session.releasePeople();
+    super.dispose();
+  }
+
+  Future<void> _pass(String person) async {
+    final l10n = context.l10n;
+    final navigator = Navigator.of(context);
+    final said = l10n.quranCircleReciting(_personLabel(_session, person, l10n));
+    unawaited(
+      AnalyticsService.feature(
+        'quran_circle_turn_passed',
+        label: 'Quran Circle turn passed on',
+      ),
+    );
+    final passed = await changeQuranCircle(l10n, () => _session.passTo(person));
+    if (!passed || !mounted) return;
+    navigator.pop();
+    showToast(said);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _session,
+      builder: (context, _) {
+        final circle = _session.circle;
+        if (circle == null) return const SizedBox.shrink();
+        final l10n = context.l10n;
+        final muted = ShiaText.secondary.copyWith(
+          color: ShiaColors.of(context).textMuted,
+        );
+        final people = _session.nextReciters;
+        if (people.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 6),
+              Text(l10n.quranCircleNobodyElse, style: muted),
+              const SizedBox(height: 14),
+              PageButton(
+                label: l10n.sharedKhatmShareLink,
+                glyph: OutlineGlyph.share,
+                filled: true,
+                onPressed: () => shareQuranCircle(circle, l10n),
+              ),
+            ],
+          );
+        }
+        if (!people.contains(_next)) _next = people.first;
+        final next = _next!;
+        final others = people.where((person) => person != next).toList();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 6),
+            PageButton(
+              label: l10n.quranCircleGiveTurnTo(
+                _personTitle(_session, next, l10n),
+              ),
+              filled: true,
+              onPressed: () => _pass(next),
+            ),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              Text(l10n.quranCircleSomeoneElse, style: muted),
+              const SizedBox(height: 8),
+              CardList(
+                children: [
+                  for (final (i, person) in others.indexed)
+                    CardListRow(
+                      first: i == 0,
+                      last: i == others.length - 1,
+                      title: Text(_personTitle(_session, person, l10n)),
+                      subtitle: person == circle.host
+                          ? Text(l10n.quranCircleHost)
+                          : null,
+                      trailing: Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: OutlineIcon(
+                          OutlineGlyph.chevronRight,
+                          size: 16,
+                          color: ShiaColors.of(context).chevron,
+                          strokeWidth: 2.4,
+                        ),
+                      ),
+                      onTap: () => _pass(person),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }
 
 class _PeopleSheet extends StatefulWidget {
@@ -245,11 +408,13 @@ class _PeopleSheet extends StatefulWidget {
     required this.session,
     required this.inviting,
     required this.onGoTo,
+    required this.onPass,
   });
 
   final QuranCircleSession session;
   final bool inviting;
   final VoidCallback onGoTo;
+  final VoidCallback onPass;
 
   @override
   State<_PeopleSheet> createState() => _PeopleSheetState();
@@ -270,26 +435,12 @@ class _PeopleSheetState extends State<_PeopleSheet> {
     super.dispose();
   }
 
-  Future<void> _change(Future<void> Function() change, {String? said}) async {
+  Future<void> _change(Future<void> Function() change) async {
     final l10n = context.l10n;
     final navigator = Navigator.of(context);
     final changed = await changeQuranCircle(l10n, change);
     if (!changed || !mounted) return;
     navigator.pop();
-    if (said != null) showToast(said);
-  }
-
-  Future<void> _pass(String person, String name) async {
-    unawaited(
-      AnalyticsService.feature(
-        'quran_circle_turn_passed',
-        label: 'Quran Circle turn passed on',
-      ),
-    );
-    await _change(
-      () => _session.passTo(person),
-      said: context.l10n.quranCircleReciting(name),
-    );
   }
 
   Future<void> _editName() => showRevampSheet<void>(
@@ -328,6 +479,7 @@ class _PeopleSheetState extends State<_PeopleSheet> {
         }
 
         final myRole = me == null ? null : role(me);
+        final myLabel = me == null ? '' : _personLabel(_session, me, l10n);
         final hasGuests = guests > 0;
         const gap = SizedBox(height: 10);
         return Column(
@@ -354,9 +506,10 @@ class _PeopleSheetState extends State<_PeopleSheet> {
                   first: true,
                   last: named.isEmpty && !hasGuests,
                   title: Text(
-                    _session.myName.isEmpty
+                    // A guest's number, for the reciter to know them by.
+                    myLabel.isEmpty
                         ? l10n.quranCircleYou
-                        : l10n.quranCircleYouNamed(_session.myName),
+                        : l10n.quranCircleYouNamed(myLabel),
                   ),
                   subtitle: myRole == null ? null : Text(myRole),
                   trailing: _RowAction(
@@ -377,24 +530,25 @@ class _PeopleSheetState extends State<_PeopleSheet> {
                       final role? => Text(role),
                       null => null,
                     },
-                    trailing: canPass && person.key != circle.reciter
-                        ? _RowAction(
-                            label: l10n.quranCircleGiveTurn,
-                            semanticsLabel: l10n.quranCircleGiveTurnTo(
-                              person.value,
-                            ),
-                            onPressed: () => _pass(person.key, person.value),
-                          )
-                        : null,
                   ),
                 if (hasGuests)
                   CardListRow(
                     last: true,
                     title: Text(l10n.quranCircleGuests(guests)),
-                    subtitle: canPass ? Text(l10n.quranCircleGuestsHint) : null,
                   ),
               ],
             ),
+            if (canPass) ...[
+              const SizedBox(height: 16),
+              PageButton(
+                label: l10n.quranCircleGiveTurn,
+                glyph: OutlineGlyph.reciter,
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  widget.onPass();
+                },
+              ),
+            ],
             if (_session.isHost && !_session.isMyTurn) ...[
               const SizedBox(height: 16),
               PageButton(

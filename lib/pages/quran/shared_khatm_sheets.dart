@@ -85,10 +85,7 @@ class SharedKhatmBar extends StatelessWidget {
             children: [
               part(khatm.doneCount, colors.accent),
               part(khatm.readingCount, colors.accent.withValues(alpha: 0.35)),
-              part(
-                sharedKhatmJuzCount - khatm.parts.length,
-                colors.divider,
-              ),
+              part(sharedKhatmJuzCount - khatm.parts.length, colors.divider),
             ],
           ),
         ),
@@ -204,11 +201,24 @@ class _KhatmFormState extends State<_KhatmForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 6),
+        // First, as most are read for someone who has died.
+        TextField(
+          controller: _dedication,
+          autofocus: widget.editing == null,
+          maxLength: sharedKhatmDedicationMax,
+          textInputAction: TextInputAction.next,
+          textCapitalization: TextCapitalization.words,
+          style: fieldStyle,
+          decoration: revampFieldDecoration(
+            context,
+            label: l10n.sharedKhatmDedicationLabel,
+          ).copyWith(counterText: ''),
+        ),
+        const SizedBox(height: 14),
         TextField(
           controller: _name,
-          autofocus: widget.editing == null,
           maxLength: sharedKhatmNameMax,
-          textInputAction: TextInputAction.next,
+          textInputAction: TextInputAction.done,
           textCapitalization: TextCapitalization.sentences,
           style: fieldStyle,
           onChanged: (_) {
@@ -219,18 +229,6 @@ class _KhatmFormState extends State<_KhatmForm> {
             label: l10n.trackName,
             hint: l10n.sharedKhatmNameHint,
             error: _nameMissing ? l10n.trackNameRequired : null,
-          ).copyWith(counterText: ''),
-        ),
-        const SizedBox(height: 14),
-        TextField(
-          controller: _dedication,
-          maxLength: sharedKhatmDedicationMax,
-          textInputAction: TextInputAction.done,
-          textCapitalization: TextCapitalization.words,
-          style: fieldStyle,
-          decoration: revampFieldDecoration(
-            context,
-            label: l10n.sharedKhatmDedicationLabel,
           ).copyWith(counterText: ''),
         ),
         const SizedBox(height: 14),
