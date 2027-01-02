@@ -81,12 +81,15 @@ Future<void> main() async {
 
   test('closing a card on Home is for that one night, and turning the '
       'switch back on brings it back', () async {
-    await store.setClosedOnHome('1448/a', true);
+    await store.setClosedOnHome(['1448/a'], true);
     store = await launch();
     expect(store.isClosedOnHome('1448/a'), isTrue);
     expect(store.isClosedOnHome('1448/b'), isFalse);
     await store.setTrackerShownOnHome(false);
     expect(store.showsTrackerOnHome, isFalse);
+    await store.setTrackerShownOnHome(true, keepClosed: true);
+    expect(store.showsTrackerOnHome, isTrue);
+    expect(store.isClosedOnHome('1448/a'), isTrue);
     await store.setTrackerShownOnHome(true);
     expect(store.isClosedOnHome('1448/a'), isFalse);
   });

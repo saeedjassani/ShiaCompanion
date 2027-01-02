@@ -1,10 +1,17 @@
-# Khatm Together (shared khatm)
+# Gift a Khatm (shared khatm)
 
-A khatm several people read together, each taking a juz: for a Quran circle,
-a family in Ramazan, or a khatm for someone who has died. One person starts it
-and sends its link to the group. Whoever opens the link, in the app or in a
+A khatm several people read, each taking a juz, to gift it to someone who has
+died or to the Masumeen. One person starts it and sends its link to the group. Whoever opens the link, in the app or in a
 browser, takes a juz, reads it in the app's own reader and ticks it. Nobody
 signs in.
+
+Named **Gift a Khatm** (owner, 2027-01-01): a khatm shared out like this is
+read to be gifted, to a marhum or to the Masumeen, so the form asks whom it is
+for first. In Ramazan people gather round one reciter, which is Quran Circle.
+It was "Khatm Together", which analytics and the code still call it. Urdu and
+Roman Urdu say "Khatm hadiya karein", and Gujarati the same: not "ka hadiya", which can read as the
+price of a Quran or a fee for reciting, and nothing longer, as All features
+shrinks a name to one line.
 
 Decided with the owner (2026-12-27): one person may take several juz but a
 juz is not split; everyone with the link sees the names; open to everyone from

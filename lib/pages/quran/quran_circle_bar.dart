@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,7 @@ import '../../theme/shia_colors.dart';
 import '../../utils/quran_index.dart';
 import '../../widgets/audio_download_button.dart' show PlayerIconButton;
 import '../../widgets/outline_icon.dart';
+import '../../widgets/reader_top_bar.dart';
 import 'quran_circle_page.dart' show changeQuranCircle;
 
 /// "Al-Baqarah 255", as the app language writes it.
@@ -114,6 +116,66 @@ class QuranCircleBar extends StatelessWidget {
               ),
             ],
           ],
+        );
+      },
+    );
+  }
+}
+
+/// "Pass the turn", at the end of the reader's top bar for whoever has it:
+/// in words, and away from the thumb that goes on to the next verse.
+class QuranCirclePassButton extends StatelessWidget {
+  const QuranCirclePassButton({
+    super.key,
+    required this.session,
+    required this.onPressed,
+  });
+
+  final QuranCircleSession session;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: session,
+      builder: (context, _) {
+        if (!session.isMyTurn) return const SizedBox(width: 44);
+        final colors = ShiaColors.of(context);
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: math.min(MediaQuery.sizeOf(context).width * 0.38, 220),
+          ),
+          child: Semantics(
+            button: true,
+            child: Material(
+              color: colors.tintedNotice,
+              shape: const StadiumBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onPressed,
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  // As wide as its words, and no wider.
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      context.l10n.quranCircleGiveTurn,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      // The top bar is a fixed height.
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: ReaderTopBar.maxTextScale),
+                      style: ShiaText.secondary.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: colors.accent,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         );
       },
     );

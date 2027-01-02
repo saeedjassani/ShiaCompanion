@@ -331,6 +331,42 @@ class QuranCircleSession extends ChangeNotifier {
   /// the host, the reciter, and while [holdPeople] is on.
   Map<String, String> get people => _people;
 
+  /// Everyone here, those with a name first. The same order on every phone,
+  /// so that the turn can go round by it.
+  List<String> get _inOrder {
+    final named = _people.keys.where((id) => _people[id]!.isNotEmpty).toList()
+      ..sort((a, b) {
+        final byName = _people[a]!.compareTo(_people[b]!);
+        return byName != 0 ? byName : a.compareTo(b);
+      });
+    return [...named, ..._guests];
+  }
+
+  List<String> get _guests =>
+      _people.keys.where((id) => _people[id]!.isEmpty).toList()..sort();
+
+  /// Which guest [person] is, from 1, among those who gave no name; null for
+  /// someone who did, or is not here. The same on every phone, but it can
+  /// change as guests come and go.
+  int? guestNumber(String person) {
+    final index = _guests.indexOf(person);
+    return index < 0 ? null : index + 1;
+  }
+
+  /// Everyone the turn can be passed to, in the order it goes round: first
+  /// whoever comes after the one who has it. Guests come last, as most only
+  /// follow.
+  List<String> get nextReciters {
+    final reciter = _circle?.reciter;
+    final order = _inOrder;
+    final at = reciter == null ? -1 : order.indexOf(reciter);
+    final round = [...order.skip(at + 1), ...order.take(at < 0 ? 0 : at)];
+    return [
+      ...round.where((id) => _people[id]!.isNotEmpty),
+      ...round.where((id) => _people[id]!.isEmpty),
+    ];
+  }
+
   /// How many are here, this reader included.
   int get count => _circle?.count ?? 1;
 

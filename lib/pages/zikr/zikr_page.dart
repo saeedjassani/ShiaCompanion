@@ -3221,8 +3221,7 @@ class _ZikrPageState extends State<ZikrPage> with RouteAware {
   /// From tablet width up there is room for the slideshow's own button too,
   /// on the screens it is mostly for; a phone starts it from the Text sheet.
   Widget _buildTopBarAction(BuildContext context) {
-    // A circle's own actions are in its bar.
-    if (_circle != null) return const SizedBox(width: 44);
+    if (widget.circle case final circle?) return circle.topAction;
     final primary = _buildPrimaryTopBarAction(context);
     final showSlideshow =
         ScreenClass.of(context).atLeastTablet && _canStartSlideshow;

@@ -85,10 +85,7 @@ class SharedKhatmBar extends StatelessWidget {
             children: [
               part(khatm.doneCount, colors.accent),
               part(khatm.readingCount, colors.accent.withValues(alpha: 0.35)),
-              part(
-                sharedKhatmJuzCount - khatm.parts.length,
-                colors.divider,
-              ),
+              part(sharedKhatmJuzCount - khatm.parts.length, colors.divider),
             ],
           ),
         ),
@@ -163,7 +160,6 @@ class _KhatmFormState extends State<_KhatmForm> {
       return;
     }
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     final service = SharedKhatmService.instance;
     final details = SharedKhatmDetails(
       name: name,
@@ -186,7 +182,7 @@ class _KhatmFormState extends State<_KhatmForm> {
         await service.edit(editing.id, details);
         khatm = editing;
       }
-      if (mounted) navigator.pop(khatm);
+      if (mounted) closeSheet(context, khatm);
     } on SharedKhatmException catch (error) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -204,11 +200,24 @@ class _KhatmFormState extends State<_KhatmForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 6),
+        // First, as most are read for someone who has died.
+        TextField(
+          controller: _dedication,
+          autofocus: widget.editing == null,
+          maxLength: sharedKhatmDedicationMax,
+          textInputAction: TextInputAction.next,
+          textCapitalization: TextCapitalization.words,
+          style: fieldStyle,
+          decoration: revampFieldDecoration(
+            context,
+            label: l10n.sharedKhatmDedicationLabel,
+          ).copyWith(counterText: ''),
+        ),
+        const SizedBox(height: 14),
         TextField(
           controller: _name,
-          autofocus: widget.editing == null,
           maxLength: sharedKhatmNameMax,
-          textInputAction: TextInputAction.next,
+          textInputAction: TextInputAction.done,
           textCapitalization: TextCapitalization.sentences,
           style: fieldStyle,
           onChanged: (_) {
@@ -219,18 +228,6 @@ class _KhatmFormState extends State<_KhatmForm> {
             label: l10n.trackName,
             hint: l10n.sharedKhatmNameHint,
             error: _nameMissing ? l10n.trackNameRequired : null,
-          ).copyWith(counterText: ''),
-        ),
-        const SizedBox(height: 14),
-        TextField(
-          controller: _dedication,
-          maxLength: sharedKhatmDedicationMax,
-          textInputAction: TextInputAction.done,
-          textCapitalization: TextCapitalization.words,
-          style: fieldStyle,
-          decoration: revampFieldDecoration(
-            context,
-            label: l10n.sharedKhatmDedicationLabel,
           ).copyWith(counterText: ''),
         ),
         const SizedBox(height: 14),
@@ -335,7 +332,6 @@ class _TakeJuzFormState extends State<_TakeJuzForm> {
       return;
     }
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     setState(() => _busy = true);
     try {
       await SharedKhatmService.instance.take(
@@ -351,14 +347,14 @@ class _TakeJuzFormState extends State<_TakeJuzForm> {
           parameters: {'for': _forSomeoneElse ? 'someone_else' : 'self'},
         ),
       );
-      if (mounted) navigator.pop(true);
+      if (mounted) closeSheet(context, true);
     } on SharedKhatmException catch (error) {
       if (!mounted) return;
       showSharedKhatmFailure(error, l10n, juz: widget.juz);
       if (error.failure == SharedKhatmFailure.failed) {
         setState(() => _busy = false);
       } else {
-        navigator.pop(false);
+        closeSheet(context, false);
       }
     }
   }

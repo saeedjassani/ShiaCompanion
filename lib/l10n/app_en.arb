@@ -2235,9 +2235,9 @@
   "@whatsNew149QuranCircle": {
     "description": "Release note (build 149): Quran Circle (quranCircleTitle), on the Quran screen and in All features."
   },
-  "whatsNew149SharedKhatm": "Khatm Together: share a Khatm with family or friends by link. Each person takes a juz, and everyone sees what has been read. Find it in All features.",
+  "whatsNew149SharedKhatm": "Gift a Khatm: read a Khatm with family or friends by link, and gift it to someone. Each person takes a juz, and everyone sees what has been read. Find it in All features.",
   "@whatsNew149SharedKhatm": {
-    "description": "Release note (build 149): Khatm Together (sharedKhatmTitle), found in All features (homeAllFeatures)."
+    "description": "Release note (build 149): Gift a Khatm (sharedKhatmTitle), found in All features (homeAllFeatures)."
   },
   "whatsNew149RomanUrdu": "Shia Companion is now in Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz in Urdu written in English letters. Choose it in Settings › App language.",
   "@whatsNew149RomanUrdu": {
@@ -4012,7 +4012,19 @@
   },
   "aamaalHideFromHome": "Hide from Home",
   "@aamaalHideFromHome": {
-    "description": "Close button of the aamaal card on Home. Hides it for this night, day or month only."
+    "description": "In the menu of an aamaal card on Home: turns the card off until it is turned on again in Aamaal Tracker."
+  },
+  "aamaalHideForToday": "Hide for today",
+  "@aamaalHideForToday": {
+    "description": "In the menu of an aamaal card on Home, over aamaalHideFromHome: hides the card until tomorrow."
+  },
+  "aamaalHiddenForToday": "Hidden for today. It is still in Aamaal Tracker.",
+  "@aamaalHiddenForToday": {
+    "description": "Toast after aamaalHideForToday, with Undo. Aamaal Tracker is aamaalTrackerTitle."
+  },
+  "aamaalHiddenForNow": "Hidden for now. Turn on to show it again.",
+  "@aamaalHiddenForNow": {
+    "description": "Under a switch in the aamaalShowOnHome group that is off because the reader hid the card for today."
   },
   "aamaalHiddenFromHome": "Hidden from Home. It is still in Aamaal Tracker.",
   "@aamaalHiddenFromHome": {
@@ -6176,21 +6188,21 @@
   "@prayerGuidePostureSitting": {
     "description": "Read by screen readers for a photo."
   },
-  "sharedKhatmTitle": "Khatm Together",
+  "sharedKhatmTitle": "Gift a Khatm",
   "@sharedKhatmTitle": {
-    "description": "Name of the feature: a khatm (full reading of the Quran) several people read together, each taking a juz. Title of its page and its tile in All features."
+    "description": "Name of the feature: a khatm (full reading of the Quran) several people read, each taking a juz, usually to gift it (its reward) to someone who has died or to the Masumeen. Title of its page and its tile in All features."
   },
-  "sharedKhatmIntro": "Read the whole Quran with family or friends, each person taking a juz.",
+  "sharedKhatmIntro": "Read a Khatm with family or friends, each person taking a juz, and gift it to someone.",
   "@sharedKhatmIntro": {
     "description": "Line under sharedKhatmTitle, saying what it is."
   },
-  "sharedKhatmStart": "Start a Khatm Together",
+  "sharedKhatmStart": "Start a Khatm",
   "@sharedKhatmStart": {
     "description": "Button that opens the form for starting a shared Khatm."
   },
-  "sharedKhatmEmptyBody": "Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
+  "sharedKhatmEmptyBody": "Gift it to someone who has passed away, or to the Masumeen (a.s.). Start one and send its link to your group. If someone has sent you a link, open it and their Khatm is kept here.",
   "@sharedKhatmEmptyBody": {
-    "description": "Shown on the Khatm Together page before the reader has started or opened one, over the sharedKhatmStart button."
+    "description": "Shown on the Gift a Khatm page before the reader has started or opened one, over the sharedKhatmStart button."
   },
   "sharedKhatmProgress": "{done} of {total} juz read",
   "@sharedKhatmProgress": {
@@ -6241,9 +6253,9 @@
   "@sharedKhatmTapToTake": {
     "description": "Hint beside sharedKhatmAllJuz, while some juz are open."
   },
-  "sharedKhatmDedicated": "For the soul of {name}",
+  "sharedKhatmDedicated": "Gifted to {name}",
   "@sharedKhatmDedicated": {
-    "description": "Under the name of a Khatm read for the reward to reach someone who has died. {name} is a person's name.",
+    "description": "Under the name of a Khatm and in the message with its link: whom it is gifted to, someone who has died or one of the Masumeen. {name} is a person's name.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -6291,13 +6303,13 @@
       }
     }
   },
-  "sharedKhatmNameHint": "e.g. Family Khatm, Ramazan",
+  "sharedKhatmNameHint": "e.g. Family Khatm",
   "@sharedKhatmNameHint": {
     "description": "Example in the name field of the form for a shared Khatm."
   },
-  "sharedKhatmDedicationLabel": "For the soul of (optional)",
+  "sharedKhatmDedicationLabel": "Gift to (optional)",
   "@sharedKhatmDedicationLabel": {
-    "description": "Label of an optional field: the name of someone who has died, whom the Khatm is for (sharedKhatmDedicated shows it)."
+    "description": "Label of an optional field: whom the Khatm is gifted to, someone who has died or one of the Masumeen (sharedKhatmDedicated shows it)."
   },
   "sharedKhatmDateLabel": "Finish by",
   "@sharedKhatmDateLabel": {
@@ -6635,10 +6647,6 @@
       }
     }
   },
-  "quranCircleGuestsHint": "They need to add a name before they can be given the turn.",
-  "@quranCircleGuestsHint": {
-    "description": "Under quranCircleGuests, for whoever can pass the turn to recite."
-  },
   "quranCircleYou": "You",
   "@quranCircleYou": {
     "description": "The reader's own row in the list of people, when they gave no name."
@@ -6669,19 +6677,42 @@
   "@quranCircleChangeName": {
     "description": "In place of quranCircleAddName once a name is given."
   },
-  "quranCircleGiveTurn": "Give the turn",
+  "quranCircleGiveTurn": "Pass the turn",
   "@quranCircleGiveTurn": {
-    "description": "Button beside a person in the list: they recite next. Short."
+    "description": "Button for whoever is reciting, in the top bar and in the list of people: someone else recites next. Short."
   },
-  "quranCircleGiveTurnTo": "Give the turn to {name}",
+  "quranCircleGiveTurnTo": "Pass the turn to {name}",
   "@quranCircleGiveTurnTo": {
-    "description": "quranCircleGiveTurn as a screen reader reads it out.",
+    "description": "Button in the quranCirclePassTitle sheet that lets this person recite next.",
     "placeholders": {
       "name": {
         "type": "String",
         "example": "Ahmed"
       }
     }
+  },
+  "quranCirclePassTitle": "Who recites next?",
+  "@quranCirclePassTitle": {
+    "description": "Title of the sheet where whoever is reciting picks who recites next."
+  },
+  "quranCircleGuestNumber": "Guest {number}",
+  "@quranCircleGuestNumber": {
+    "description": "Someone in the circle who gave no name, told apart by a number.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "2"
+      }
+    }
+  },
+  "quranCircleSomeoneElse": "Or someone else",
+  "@quranCircleSomeoneElse": {
+    "description": "In the quranCirclePassTitle sheet, under a button that passes the turn to the next person and over the list of the other people."
+  },
+  "quranCircleNobodyElse": "No one else is here yet. Share the link to invite someone.",
+  "@quranCircleNobodyElse": {
+    "description": "In the quranCirclePassTitle sheet when the reader is alone in the circle, over the button that shares its link."
   },
   "quranCircleTakeTurn": "Take the turn back",
   "@quranCircleTakeTurn": {

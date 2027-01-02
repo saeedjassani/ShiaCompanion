@@ -43,9 +43,8 @@ Future<void> _pump(
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
       home: page,
@@ -70,20 +69,20 @@ void main() {
 
   testWidgets('starts a khatm from the empty list', (tester) async {
     await _pump(tester, const SharedKhatmsPage());
-    await tester.tap(find.text('Start a Khatm Together'));
+    await tester.tap(find.text('Start a Khatm'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Start Khatm'));
     await tester.pumpAndSettle();
     expect(find.text('Give the Khatm a name'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).first, 'Family Khatm');
-    await tester.enterText(find.byType(TextField).last, 'Nana');
+    await tester.enterText(find.byType(TextField).first, 'Nana');
+    await tester.enterText(find.byType(TextField).last, 'Family Khatm');
     await tester.tap(find.text('Start Khatm'));
     await tester.pumpAndSettle();
 
     expect(find.text('Family Khatm'), findsWidgets);
-    expect(find.text('For the soul of Nana'), findsOneWidget);
+    expect(find.text('Gifted to Nana'), findsOneWidget);
     expect(find.text('0 of 30 juz read'), findsOneWidget);
     expect(find.text('Open'), findsNWidgets(30));
     expect(_remote.khatms, hasLength(1));
@@ -175,13 +174,15 @@ void main() {
       for (var surah = 78; surah <= 114; surah++) {
         // Not waited for: the manager is shared between tests, and its queue of
         // saves belongs to whichever ran first.
-        unawaited(RecitationTrackerManager.instance.logRecitation(
-          id: 'surah$surah',
-          label: unlabeledRecitationLabel,
-          surah: surah,
-          fromAyah: 1,
-          toAyah: surahAyahCounts[surah - 1],
-        ));
+        unawaited(
+          RecitationTrackerManager.instance.logRecitation(
+            id: 'surah$surah',
+            label: unlabeledRecitationLabel,
+            surah: surah,
+            fromAyah: 1,
+            toAyah: surahAyahCounts[surah - 1],
+          ),
+        );
       }
     };
     await tester.tap(find.textContaining('Start reading'));
@@ -194,31 +195,33 @@ void main() {
     expect(find.text('Finished Juz 30?'), findsNothing);
   });
 
-  testWidgets('complete: the dua, and only the organizer starts another round',
-      (tester) async {
-    final khatm = await SharedKhatmService.instance.start(
-      const SharedKhatmDetails(name: 'Family'),
-    );
-    _remote.put(
-      SharedKhatm(
-        id: khatm.id,
-        name: 'Family',
-        parts: {
-          for (var juz = 1; juz <= 30; juz++)
-            juz: SharedKhatmPart(name: 'Ali', claim: 'c$juz', done: true),
-        },
-      ),
-    );
-    await _pump(tester, SharedKhatmPage(khatmId: khatm.id));
-    expect(find.text('Khatm complete - may it be accepted'), findsOneWidget);
-    expect(find.text('Dua Khatm al-Quran'), findsOneWidget);
-    await tester.tap(find.text('Start another round'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start another round').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Round 2'), findsOneWidget);
-    expect(find.text('Open'), findsNWidgets(30));
-  });
+  testWidgets(
+    'complete: the dua, and only the organizer starts another round',
+    (tester) async {
+      final khatm = await SharedKhatmService.instance.start(
+        const SharedKhatmDetails(name: 'Family'),
+      );
+      _remote.put(
+        SharedKhatm(
+          id: khatm.id,
+          name: 'Family',
+          parts: {
+            for (var juz = 1; juz <= 30; juz++)
+              juz: SharedKhatmPart(name: 'Ali', claim: 'c$juz', done: true),
+          },
+        ),
+      );
+      await _pump(tester, SharedKhatmPage(khatmId: khatm.id));
+      expect(find.text('Khatm complete - may it be accepted'), findsOneWidget);
+      expect(find.text('Dua Khatm al-Quran'), findsOneWidget);
+      await tester.tap(find.text('Start another round'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start another round').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Round 2'), findsOneWidget);
+      expect(find.text('Open'), findsNWidgets(30));
+    },
+  );
 
   testWidgets('a dead link says so; offline, the last copy shows', (
     tester,
@@ -246,7 +249,10 @@ void main() {
         dedication: 'نانا جان',
         finishBy: DateTime(2027, 3, 8),
         parts: const {
-          1: SharedKhatmPart(name: 'A very long name that will not fit', claim: 'a'),
+          1: SharedKhatmPart(
+            name: 'A very long name that will not fit',
+            claim: 'a',
+          ),
           2: SharedKhatmPart(name: 'Zahra', claim: 'b', done: true),
         },
       ),
@@ -273,13 +279,14 @@ void main() {
       finishBy: DateTime(2027, 3, 8),
       parts: {
         for (var juz = 1; juz <= 20; juz++)
-          if (juz != 4) juz: SharedKhatmPart(name: 'A', claim: '$juz', done: juz < 4),
+          if (juz != 4)
+            juz: SharedKhatmPart(name: 'A', claim: '$juz', done: juz < 4),
       },
     );
     expect(
       sharedKhatmMessage(khatm, l10n),
       'Family Khatm\n'
-      'For the soul of Nana\n'
+      'Gifted to Nana\n'
       'Finish by 8 March\n'
       '3 of 30 juz read\n'
       'Still open: 4, 21–30\n'

@@ -116,7 +116,7 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 ```
 Shia Companion 5.0:
 • Quran Circle: one person recites, and everyone's page follows
-• Khatm Together: share a Khatm by link, a juz each
+• Gift a Khatm: share one by link, a juz each
 • Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
 • Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
 • Asr times are earlier than before, to match the Jafari method
@@ -180,7 +180,7 @@ Free, with no ads. Spotted a mistake in a text? Select it to report it.
 ```
 Shia Companion 5.0:
 • Quran Circle: one person recites, and everyone's page follows
-• Khatm Together: share a Khatm by link, a juz each
+• Gift a Khatm: share one by link, a juz each
 • Ziyarat Guide: the shrines of Madinah, Iraq, Iran and Damascus, what to recite at each, and maps to tap
 • Roman Urdu: the app, the Quran and over 200 duas, ziyarats and namaz
 • Asr times are earlier than before, to match the Jafari method

@@ -134,6 +134,37 @@ void main() {
       expect(find.text('Daily Aamaal'), findsNothing);
     });
 
+    testWidgets('its menu hides it for today, or for good', (tester) async {
+      await store.start();
+      await pump(tester, card());
+      Future<void> choose(String label) async {
+        await tester.tap(find.byType(MoreButton));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
+
+      await choose('Hide for today');
+      expect(find.text('Daily Aamaal'), findsNothing);
+      expect(store.showsOnHome, isTrue);
+      expect(store.isListClosedForToday, isTrue);
+      final now = store.now;
+      DailyAamaalStore.debugNow = () => now.add(const Duration(days: 1));
+      addTearDown(() => DailyAamaalStore.debugNow = DateTime.now);
+      expect(store.isListClosedForToday, isFalse);
+      DailyAamaalStore.debugNow = () => now;
+
+      // What the switch does.
+      await store.setShownOnHome(true);
+      await tester.pumpAndSettle();
+      expect(find.text('Daily Aamaal'), findsOneWidget);
+
+      await choose('Hide from Home');
+      expect(find.text('Daily Aamaal'), findsNothing);
+      expect(store.showsOnHome, isFalse);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
     testWidgets('says so when all is done, and leaves the rest of a long '
         'list to the page', (tester) async {
       await store.start();

@@ -114,6 +114,48 @@ void main() {
       });
     });
 
+    test('the turn goes round by name, guests last', () {
+      run((async) {
+        final me = host.me!;
+        final other = guest.me!; // No name: a guest.
+        server
+          ..setPerson(id, 'z', 'Zahra')
+          ..setPerson(id, 'b', 'Baqir')
+          ..setPerson(id, 'a', 'Baqir')
+          ..setPerson(id, '0', '');
+        async.elapse(const Duration(seconds: 1));
+        final guests = ['0', other]..sort();
+        void turnTo(String person) {
+          server.put(
+            QuranCircle.fromMap(id, {
+              ...server.circles[id]!.toMap(),
+              'by': person,
+            })!,
+          );
+          async.elapse(const Duration(seconds: 1));
+        }
+
+        expect(host.nextReciters, ['a', 'b', 'z', ...guests]);
+        turnTo('b');
+        expect(host.nextReciters, ['z', me, 'a', ...guests]);
+        turnTo('z');
+        expect(host.nextReciters, [me, 'a', 'b', ...guests]);
+        turnTo(guests.first);
+        expect(host.nextReciters, [me, 'a', 'b', 'z', guests.last]);
+        turnTo('gone');
+        expect(host.nextReciters, [me, 'a', 'b', 'z', ...guests]);
+
+        // The same on both phones.
+        guest.holdPeople();
+        async.elapse(const Duration(seconds: 1));
+        for (final session in [host, guest]) {
+          expect(session.guestNumber(guests.first), 1);
+          expect(session.guestNumber(guests.last), 2);
+          expect(session.guestNumber('z'), isNull);
+        }
+      });
+    });
+
     test('only the reciter moves it', () {
       run((async) {
         guest.next();

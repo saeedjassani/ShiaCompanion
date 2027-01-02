@@ -92,7 +92,7 @@ or `custom`; the reader's own words are never sent) /
 `daily_aamaal_item_removed`. Ticks are not counted: what someone did or did
 not do that day is theirs.
 
-**Khatm Together** — `shared_khatm_started`, `shared_khatm_link_shared`,
+**Gift a Khatm** (`Khatm Together` in its labels) — `shared_khatm_started`, `shared_khatm_link_shared`,
 `shared_khatm_juz_taken` (+`for`: `self` or `someone_else`),
 `shared_khatm_juz_read`, `shared_khatm_juz_freed` (+`whose`: `own` or
 `someone_else`), `shared_khatm_round_started`, `shared_khatm_dua` (Dua Khatm

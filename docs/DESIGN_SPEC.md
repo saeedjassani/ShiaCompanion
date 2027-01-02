@@ -239,15 +239,17 @@ Top to bottom, each section hidden when it has nothing to show:
    the first ten days of Dhul Hijjah, the month's acts for this part of the day
    instead; nothing the rest of the year. At Maghrib a special day gives way
    to the month's night, unless it has a fast to tick or no month has
-   anything for the night: then it stays until midnight. Its close button hides that one
-   night, day or month (with Undo).
+   anything for the night: then it stays until midnight. Its ⋯ has **Hide for
+   today** and **Hide from Home**, both with Undo. For today takes the month's
+   list with the special day's, so that nothing takes its place; what begins
+   next, tonight or tomorrow, shows again.
    Then **Daily Aamaal**, only for a reader who started a list: a header
    (title, "2 of 5 done" or a green "All done", chevron → its page) over 34 px
    circles with the names under them, five across on a phone, fewer at a large
    text size, up to eight on a wide screen. A tap ticks or unticks. More than
-   ten end in a "3 more" cell. "Show on Home" on its edit page turns it off.
+   ten end in a "3 more" cell. The same ⋯ hides it for today or for good.
 5. **Continue** — up to 5 cards, newest first: the Khatm read last, the juz
-   taken in a shared khatm and read last (Khatm Together; opens it over the
+   taken in a shared khatm and read last (Gift a Khatm; opens it over the
    khatm's page) and a surah left part-way outside either
    (`RecitationTrackerManager`, a card each), dua bookmark (`ZikrBookmarksManager`), library chapter
    (`LibraryProgressStore`). Under Today. On a phone a sideways strip of
@@ -306,7 +308,7 @@ had it turned into a Khatm of that name, once, with a note whose Undo
 shows only until something is read in it (after that it would take that
 reading with it);
 under the Khatm cards, a card with a **Quran Circle** row (what it is, or the
-circle opened last and its verse); Khatm Together is in All features only;
+circle opened last and its verse); Gift a Khatm is in All features only;
 **Go to a verse** button (opens the
 two-step picker: surah list with quick picks → verse number grid in
 groups of 50); Surahs / Juz / Collections as a segmented switcher; surah
@@ -637,12 +639,12 @@ the iPhone takbir.
   progress shows its bar and Stop; the rest a remove button), the older
   recordings card, and "Remove all downloads" in danger text.
 
-### Khatm Together
+### Gift a Khatm
 A khatm several people read, a juz each, from a link sent to the group; how
 it works is in `docs/SHARED_KHATM.md`. No scores and no ranking of readers.
 
 - **List:** a card of the khatms started or opened here (name, "12 of 30 juz
-  read · Your juz: 7, 12", a thin bar), then **Start a Khatm Together**. Empty,
+  read · Your juz: 7, 12", a thin bar), then **Start a Khatm**. Empty,
   one card says what it is.
 - **A khatm:** its name as the large title, Share and ⋯ top-right (Edit and
   **Delete for everyone** for whoever started it, **Remove from my list** for
@@ -680,9 +682,12 @@ is in `docs/QURAN_CIRCLE.md`.
   does scrolling on and resting there. Leaving asks first.
 - **A follower** who scrolls away is left alone for a while, as with a
   recording; tapping the verse's name in the capsule goes back to it.
+  **Pass the turn**, in words at the end of the top bar, asks who recites
+  next: the next person in one filled button, everyone else in a list under
+  it, guests as "Guest 2". Alone in the circle, it offers the link to share.
 - **People:** the reader first, then those with a name, then "3 guests". For
-  whoever has the turn or started the circle, **Give the turn** beside each
-  name; for the host while another recites, **Take the turn back**.
+  whoever has the turn or started the circle, **Pass the turn**; for the host
+  while another recites, **Take the turn back**.
 
 ### Aamaal Tracker
 The recommended acts of special nights, days and months, to tick off. The
@@ -695,8 +700,10 @@ and nothing in red, here or in Daily Aamaal.
   **Whole month**; **Coming up** (four, and **All special days and nights**);
   **Just passed** (the last ten days, still open to tick); links to Daily
   Aamaal, the reader's Khatm (where it has got to, or **Start a Khatm**),
-  **Past aamaal** once anything was ticked, and Qaza Tracker; the **Show on
-  Home** switch.
+  **Past aamaal** once anything was ticked, and Qaza Tracker; **Show on
+  Home**, a switch for these and one for Daily Aamaal once it is started. A
+  switch is off while its card is hidden for today too: it says "Hidden for
+  now", and one tap brings the card back.
 - **A row:** its circle ticks it, the row opens the text or the tab that
   explains it. An act from under "more" adds to both numbers of "2 of 6", so
   doing extra never looks like falling short.

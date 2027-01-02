@@ -73,6 +73,9 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
   final Set<(String, String)> _here = {};
   bool _isConnected = true;
 
+  /// How long the server takes to answer a change.
+  Duration writeDelay = Duration.zero;
+
   /// Drops the connection, or brings it back. The server takes out whoever
   /// was on it, as it does when a socket closes.
   set isConnected(bool value) {
@@ -150,6 +153,7 @@ class FakeQuranCircleRemote implements QuranCircleRemote {
     required String key,
   }) async {
     _checkOnline();
+    if (writeDelay > Duration.zero) await Future<void>.delayed(writeDelay);
     final circle = server.circles[id];
     if (circle == null) throw const QuranCircleException();
     // As cloudflare/circles/worker.js has it.

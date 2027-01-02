@@ -101,6 +101,16 @@ Future<T?> showRevampSheet<T>(
   );
 }
 
+/// Closes the sheet [context] is in with [result], after something it waited
+/// for. Not if it is closing already, by its own button meanwhile: a second
+/// pop would take the page under it.
+void closeSheet<T>(BuildContext context, [T? result]) {
+  if (!context.mounted) return;
+  if (ModalRoute.of(context)?.isCurrent ?? false) {
+    Navigator.of(context).pop(result);
+  }
+}
+
 /// What [showRevampSheet] draws around its content.
 class SheetFrame extends StatelessWidget {
   const SheetFrame({

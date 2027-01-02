@@ -122,6 +122,7 @@ class DailyAamaalStore extends ChangeNotifier {
   static const String _trackerHiddenKey = 'aamaal_tracker_hidden_from_home';
   static const String _closedKey = 'aamaal_tracker_closed';
   static const String _hiddenFromHomeKey = 'daily_aamaal_hidden_from_home';
+  static const String _listClosedKey = 'daily_aamaal_closed_on';
 
   static String _userKey(String userId) => 'daily_aamaal_user_$userId';
   static String _dirtyKey(String userId) => 'daily_aamaal_dirty_$userId';
@@ -446,26 +447,65 @@ class DailyAamaalStore extends ChangeNotifier {
   // ---------------------------------------------------------------------------
 
   /// Whether special nights, days and months show on Home at all. This
-  /// device's choice alone, as are the two below.
+  /// device's choice alone, as are the others below.
   bool get showsTrackerOnHome =>
       SP.isInitialized && SP.prefs.getBool(_trackerHiddenKey) != true;
 
-  Future<void> setTrackerShownOnHome(bool shown) async {
+  /// What is on now, each by the keys that close it: a night's or day's own;
+  /// a month's for the day, or for all of it, as builds before 5.0 closed it.
+  List<List<String>> _onNow() {
+    final plans = AamaalPlansRepository.instance.plans;
+    final now = _clock();
+    return [
+      for (final occurrence in currentAamaalOccasions(plans, now))
+        [occurrence.key],
+      for (final day in currentAamaalPeriods(plans, now))
+        if (day.actsAt(now).isNotEmpty) [day.key, day.monthKey],
+    ];
+  }
+
+  /// Whether the reader has closed all there is to show now, so that Home
+  /// has no card though [showsTrackerOnHome] is on. What the switch shows
+  /// goes by this too: on, it must mean that the card is there.
+  bool get isTrackerClosedForNow {
+    final onNow = _onNow();
+    return onNow.isNotEmpty && onNow.every((keys) => keys.any(isClosedOnHome));
+  }
+
+  /// Takes everything on now off Home: the special night or day and the
+  /// month's list with it, or one would only take the other's place. What
+  /// begins next, tonight or tomorrow, shows again. Returns what was closed,
+  /// for [setClosedOnHome] to undo.
+  Future<List<String>> closeTrackerForNow() async {
+    final keys = [
+      for (final keys in _onNow())
+        if (!keys.any(isClosedOnHome)) keys.first,
+    ];
+    await setClosedOnHome(keys, true);
+    return keys;
+  }
+
+  /// Turned on again, it shows what is on now, closed before or not; with
+  /// [keepClosed], to undo turning it off, what was closed stays so.
+  Future<void> setTrackerShownOnHome(
+    bool shown, {
+    bool keepClosed = false,
+  }) async {
     await SP.prefs.setBool(_trackerHiddenKey, !shown);
-    // Turned on again, it shows what is on now, closed before or not.
-    if (shown) await SP.prefs.remove(_closedKey);
+    if (shown && !keepClosed) await SP.prefs.remove(_closedKey);
     notifyListeners();
   }
 
-  /// Whether the reader closed Home's card for [key]: this one night, day or
-  /// month, and not the next.
+  /// Whether the reader closed Home's card for [key]: this one night or day,
+  /// and not the next.
   bool isClosedOnHome(String key) =>
       SP.isInitialized &&
       (SP.prefs.getStringList(_closedKey) ?? const []).contains(key);
 
-  Future<void> setClosedOnHome(String key, bool closed) async {
-    final keys = [...?SP.prefs.getStringList(_closedKey)]..remove(key);
-    if (closed) keys.add(key);
+  Future<void> setClosedOnHome(List<String> changed, bool closed) async {
+    final keys = [...?SP.prefs.getStringList(_closedKey)]
+      ..removeWhere(changed.contains);
+    if (closed) keys.addAll(changed);
     // The oldest are long past.
     await SP.prefs.setStringList(
       _closedKey,
@@ -480,6 +520,19 @@ class DailyAamaalStore extends ChangeNotifier {
 
   Future<void> setShownOnHome(bool shown) async {
     await SP.prefs.setBool(_hiddenFromHomeKey, !shown);
+    if (shown) await SP.prefs.remove(_listClosedKey);
+    notifyListeners();
+  }
+
+  /// Whether the list is off Home until [today] is over.
+  bool get isListClosedForToday =>
+      SP.isInitialized &&
+      SP.prefs.getString(_listClosedKey) == activityDayKey(today);
+
+  Future<void> setListClosedForToday(bool closed) async {
+    closed
+        ? await SP.prefs.setString(_listClosedKey, activityDayKey(today))
+        : await SP.prefs.remove(_listClosedKey);
     notifyListeners();
   }
 
