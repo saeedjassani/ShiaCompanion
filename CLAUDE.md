@@ -48,8 +48,8 @@
   juz each, and a recitation everyone's page follows; both from a link, no
   sign-in. The rules, `pruneSharedKhatms` and the circles Worker are live and
   the owner has tried both (2027-01-01); the stores' privacy forms already
-  cover them. Gift a Khatm is in All features only, not on the Quran screen,
-  and is plain "Khatm-e-Quran" in Urdu and Roman Urdu (owner, 2027-01-01).
+  cover them. Gift a Khatm is in All features only, not on the Quran screen
+  (owner, 2027-01-01).
   The web app goes out with or before the store releases, as their links open
   it. Read `docs/SHARED_KHATM.md` and `docs/QURAN_CIRCLE.md` first. After
   touching the khatm's rules or what it writes, run the tests in

@@ -8,8 +8,10 @@ signs in.
 Named **Gift a Khatm** (owner, 2027-01-01): a khatm shared out like this is
 read to be gifted, to a marhum or to the Masumeen, so the form asks whom it is
 for first. In Ramazan people gather round one reciter, which is Quran Circle.
-It was "Khatm Together", which analytics and the code still call it; in Urdu
-and Roman Urdu it stays "Khatm-e-Quran".
+It was "Khatm Together", which analytics and the code still call it. Urdu and
+Roman Urdu say "Khatm hadiya karein", and Gujarati the same: not "ka hadiya", which can read as the
+price of a Quran or a fee for reciting, and nothing longer, as All features
+shrinks a name to one line.
 
 Decided with the owner (2026-12-27): one person may take several juz but a
 juz is not split; everyone with the link sees the names; open to everyone from
