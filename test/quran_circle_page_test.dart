@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -325,6 +326,82 @@ void main() {
     await tester.tap(find.text('Zahra'));
     await _settle(tester);
     expect(_server.circles[mine.id]!.reciterName, 'Zahra');
+    await _close(tester);
+  });
+
+  for (final (then, action) in [
+    ('another tap', 'Pass the turn to Zahra'),
+    ('Cancel', 'Cancel'),
+  ]) {
+    testWidgets('$then while the turn is being passed leaves the reader open', (
+      tester,
+    ) async {
+      final mine = await _startMine();
+      await _pump(tester, const Text('before'));
+      unawaited(
+        Navigator.of(tester.element(find.text('before'))).push(
+          MaterialPageRoute<void>(
+            builder: (_) => QuranCirclePage(circleId: mine.id),
+          ),
+        ),
+      );
+      await _settle(tester);
+      _server.setPerson(mine.id, 'z', 'Zahra');
+      await _settle(tester);
+      _phone.writeDelay = const Duration(milliseconds: 150);
+      await tester.tap(find.text('Pass the turn'));
+      await _settle(tester);
+      // Where it is: once busy, the button has no words to find it by.
+      final second = tester.getCenter(find.text(action));
+      _server.writes.clear();
+      await tester.tap(find.text('Pass the turn to Zahra'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tapAt(second);
+      await _settle(tester);
+      expect(_server.writes, hasLength(1));
+      expect(_server.circles[mine.id]!.reciter, 'z');
+      expect(find.text('Who recites next?'), findsNothing);
+      expect(find.byType(QuranCircleBar), findsOneWidget);
+      await _close(tester);
+    });
+  }
+
+  testWidgets('the sheet closes when the host takes the turn back', (
+    tester,
+  ) async {
+    _putCircle();
+    await _pump(tester, const QuranCirclePage(circleId: 'c'));
+    final me = QuranCircleService.instance.byId('c')!.person.id;
+    void giveTo(String person) => _server.put(
+      QuranCircle.fromMap('c', {
+        ..._server.circles['c']!.toMap(),
+        'by': person,
+      })!,
+    );
+    giveTo(me);
+    await _settle(tester);
+    await tester.tap(find.text('Pass the turn'));
+    await _settle(tester);
+    expect(find.text('Who recites next?'), findsOneWidget);
+    giveTo('ahmed');
+    await _settle(tester);
+    expect(find.text('Who recites next?'), findsNothing);
+    expect(find.byType(QuranCircleBar), findsOneWidget);
+    await _close(tester);
+  });
+
+  testWidgets('the button is as wide as its words on a wide screen', (
+    tester,
+  ) async {
+    final mine = await _startMine();
+    await _pump(
+      tester,
+      QuranCirclePage(circleId: mine.id),
+      size: const Size(1280, 900),
+    );
+    final button = tester.getSize(find.byType(QuranCirclePassButton)).width;
+    final words = tester.getSize(find.text('Pass the turn')).width;
+    expect(button, lessThanOrEqualTo(words + 28.5));
     await _close(tester);
   });
 

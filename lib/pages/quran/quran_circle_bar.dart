@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -142,7 +143,7 @@ class QuranCirclePassButton extends StatelessWidget {
         final colors = ShiaColors.of(context);
         return ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.38,
+            maxWidth: math.min(MediaQuery.sizeOf(context).width * 0.38, 220),
           ),
           child: Semantics(
             button: true,
@@ -155,17 +156,20 @@ class QuranCirclePassButton extends StatelessWidget {
                 child: Container(
                   height: 44,
                   padding: const EdgeInsets.symmetric(horizontal: 14),
-                  alignment: Alignment.center,
-                  child: Text(
-                    context.l10n.quranCircleGiveTurn,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    // The top bar is a fixed height.
-                    textScaler: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: ReaderTopBar.maxTextScale),
-                    style: ShiaText.secondary.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colors.accent,
+                  // As wide as its words, and no wider.
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      context.l10n.quranCircleGiveTurn,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      // The top bar is a fixed height.
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: ReaderTopBar.maxTextScale),
+                      style: ShiaText.secondary.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: colors.accent,
+                      ),
                     ),
                   ),
                 ),

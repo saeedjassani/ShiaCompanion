@@ -20,7 +20,7 @@ service.
 | --- | --- | --- | --- |
 | Follow, see who is there, add a name, share the link | yes | yes | yes |
 | Move the verse | no | yes | when it is their turn |
-| Give the turn to someone | no | yes | yes |
+| Pass the turn to someone | no | yes | yes |
 | Take the turn back, delete the circle | no | no | yes |
 
 **The link is the permission** to follow: the id is 20 random letters and

@@ -485,10 +485,14 @@ class DailyAamaalStore extends ChangeNotifier {
     return keys;
   }
 
-  Future<void> setTrackerShownOnHome(bool shown) async {
+  /// Turned on again, it shows what is on now, closed before or not; with
+  /// [keepClosed], to undo turning it off, what was closed stays so.
+  Future<void> setTrackerShownOnHome(
+    bool shown, {
+    bool keepClosed = false,
+  }) async {
     await SP.prefs.setBool(_trackerHiddenKey, !shown);
-    // Turned on again, it shows what is on now, closed before or not.
-    if (shown) await SP.prefs.remove(_closedKey);
+    if (shown && !keepClosed) await SP.prefs.remove(_closedKey);
     notifyListeners();
   }
 

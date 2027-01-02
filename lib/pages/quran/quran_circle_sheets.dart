@@ -109,7 +109,6 @@ class _CircleFormState extends State<_CircleForm> {
       return;
     }
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     setState(() => _busy = true);
     try {
       final joined = await QuranCircleService.instance.start(
@@ -124,7 +123,7 @@ class _CircleFormState extends State<_CircleForm> {
           parameters: {'by': _place.byJuz ? 'juz' : 'surah'},
         ),
       );
-      if (mounted) navigator.pop(joined.circle);
+      if (mounted) closeSheet(context, joined.circle);
     } on QuranCircleException {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -297,22 +296,36 @@ class _PassSheetState extends State<_PassSheet> {
   /// The first one offered, kept while the sheet is open: someone arriving
   /// must not change whose button it is under the reader's finger.
   String? _next;
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    _session.holdPeople();
+    _session
+      ..holdPeople()
+      ..addListener(_closeIfTurnLost);
   }
 
   @override
   void dispose() {
-    _session.releasePeople();
+    _session
+      ..removeListener(_closeIfTurnLost)
+      ..releasePeople();
     super.dispose();
   }
 
+  /// The host has taken the turn back meanwhile: it is no longer this
+  /// reader's to pass.
+  void _closeIfTurnLost() {
+    if (!_busy && mounted && !_session.isMyTurn && !_session.isHost) {
+      closeSheet(context);
+    }
+  }
+
   Future<void> _pass(String person) async {
+    if (_busy) return;
+    setState(() => _busy = true);
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     final said = l10n.quranCircleReciting(_personLabel(_session, person, l10n));
     unawaited(
       AnalyticsService.feature(
@@ -321,9 +334,10 @@ class _PassSheetState extends State<_PassSheet> {
       ),
     );
     final passed = await changeQuranCircle(l10n, () => _session.passTo(person));
-    if (!passed || !mounted) return;
-    navigator.pop();
-    showToast(said);
+    if (mounted) {
+      passed ? closeSheet(context) : setState(() => _busy = false);
+    }
+    if (passed) showToast(said);
   }
 
   @override
@@ -366,6 +380,7 @@ class _PassSheetState extends State<_PassSheet> {
                 _personTitle(_session, next, l10n),
               ),
               filled: true,
+              busy: _busy,
               onPressed: () => _pass(next),
             ),
             if (others.isNotEmpty) ...[
@@ -391,7 +406,7 @@ class _PassSheetState extends State<_PassSheet> {
                           strokeWidth: 2.4,
                         ),
                       ),
-                      onTap: () => _pass(person),
+                      onTap: _busy ? null : () => _pass(person),
                     ),
                 ],
               ),
@@ -435,12 +450,15 @@ class _PeopleSheetState extends State<_PeopleSheet> {
     super.dispose();
   }
 
+  bool _busy = false;
+
   Future<void> _change(Future<void> Function() change) async {
+    if (_busy) return;
+    _busy = true;
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     final changed = await changeQuranCircle(l10n, change);
-    if (!changed || !mounted) return;
-    navigator.pop();
+    _busy = false;
+    if (changed && mounted) closeSheet(context);
   }
 
   Future<void> _editName() => showRevampSheet<void>(
@@ -479,7 +497,10 @@ class _PeopleSheetState extends State<_PeopleSheet> {
         }
 
         final myRole = me == null ? null : role(me);
-        final myLabel = me == null ? '' : _personLabel(_session, me, l10n);
+        // Known before the list of people is, which a guest's number needs.
+        final myLabel = _session.myName.isNotEmpty || me == null
+            ? _session.myName
+            : _personLabel(_session, me, l10n);
         final hasGuests = guests > 0;
         const gap = SizedBox(height: 10);
         return Column(
@@ -638,14 +659,13 @@ class _NameFormState extends State<_NameForm> {
   }
 
   Future<void> _submit() async {
-    final navigator = Navigator.of(context);
     setState(() => _busy = true);
     final changed = await changeQuranCircle(
       context.l10n,
       () => widget.session.setMyName(_name.text.trim()),
     );
     if (!mounted) return;
-    changed ? navigator.pop() : setState(() => _busy = false);
+    changed ? closeSheet(context) : setState(() => _busy = false);
   }
 
   @override

@@ -160,7 +160,6 @@ class _KhatmFormState extends State<_KhatmForm> {
       return;
     }
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     final service = SharedKhatmService.instance;
     final details = SharedKhatmDetails(
       name: name,
@@ -183,7 +182,7 @@ class _KhatmFormState extends State<_KhatmForm> {
         await service.edit(editing.id, details);
         khatm = editing;
       }
-      if (mounted) navigator.pop(khatm);
+      if (mounted) closeSheet(context, khatm);
     } on SharedKhatmException catch (error) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -333,7 +332,6 @@ class _TakeJuzFormState extends State<_TakeJuzForm> {
       return;
     }
     final l10n = context.l10n;
-    final navigator = Navigator.of(context);
     setState(() => _busy = true);
     try {
       await SharedKhatmService.instance.take(
@@ -349,14 +347,14 @@ class _TakeJuzFormState extends State<_TakeJuzForm> {
           parameters: {'for': _forSomeoneElse ? 'someone_else' : 'self'},
         ),
       );
-      if (mounted) navigator.pop(true);
+      if (mounted) closeSheet(context, true);
     } on SharedKhatmException catch (error) {
       if (!mounted) return;
       showSharedKhatmFailure(error, l10n, juz: widget.juz);
       if (error.failure == SharedKhatmFailure.failed) {
         setState(() => _busy = false);
       } else {
-        navigator.pop(false);
+        closeSheet(context, false);
       }
     }
   }

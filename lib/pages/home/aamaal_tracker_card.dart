@@ -151,7 +151,7 @@ class _Card extends StatelessWidget {
   Future<VoidCallback> _hide() async {
     final store = DailyAamaalStore.instance;
     await store.setTrackerShownOnHome(false);
-    return () => unawaited(store.setTrackerShownOnHome(true));
+    return () => unawaited(store.setTrackerShownOnHome(true, keepClosed: true));
   }
 
   @override
