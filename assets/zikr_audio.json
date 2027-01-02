@@ -3048,5 +3048,33 @@
       "label": "Tasbih al-Arba'a (x1)",
       "reciter": "Hussein Ghareeb"
     }
+  ],
+  "I78": [
+    {
+      "file": "i78_pocket-taweez_naji-ahmed-eid_96k.mp3",
+      "label": "Pocket Taweez",
+      "reciter": "Naji Ahmed Eid"
+    }
+  ],
+  "I114": [
+    {
+      "file": "i114_rabbana-atina_unknown-islamweb_96k.mp3",
+      "label": "Rabbana Atina (Funeral Prayer)",
+      "reciter": "Unknown (IslamWeb, YouTube)"
+    }
+  ],
+  "F7": [
+    {
+      "file": "f7_child-variant_unknown-yt-qgs8pcrmrqm_96k.mp3",
+      "label": "Child Variant",
+      "reciter": "Unknown (YouTube)"
+    }
+  ],
+  "I60": [
+    {
+      "file": "i60_qalam-51_maher-al-muaiqly_96k.mp3",
+      "label": "Surah al-Qalam, Verse 51",
+      "reciter": "Maher al-Muaiqly"
+    }
   ]
 }
